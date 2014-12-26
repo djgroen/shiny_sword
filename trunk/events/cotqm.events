@@ -8,6 +8,8 @@
 1.next.0=cotqm-no
 1.text.1={if oChurchOfTheQuestionMark==1}
 1.next.1=cotqm-trial
+1.text.2={if oChurchOfTheQuestionMark>1}
+1.next.2=cotqm-trial2
 
 2.name=cotqm-no
 2.type=text
@@ -16,5 +18,9 @@
 3.name=trial1message
 3.type=text
 3.text.0={set f200=1}You find a small mirror in this chest...what could that mean?
+
+4.name=cotqm-trial2
+4.type=mapswitch
+4.text.0=cotqm/trial2
 
 

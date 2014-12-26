@@ -14,3 +14,11 @@ zone.2.event=trial1message
 zone.2.eventfile=cotqm.events
 zone.2.adjacent=true
 
+zone.3.type=notify
+zone.3.text=A huge room with almost nothing in it! What is this about?
+
+zone.4.type=notify
+zone.4.text=Lace: It looks like some kind of riddle to me. I think those chests are probably decoys.
+
+zone.5.type=notify
+zone.5.text=Chris: I'm glad we cracked this one! I hate puzzles!

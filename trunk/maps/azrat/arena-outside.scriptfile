@@ -1,6 +1,13 @@
 general.nextmap=zigguratdistrict
 general.maptype=walkabout
 general.music=music/1man.mid
-general.startx=10
-general.starty=18
+general.startx=1
+general.starty=29
 general.linkedtileset=kalavia.tiles
+
+mark.westentry.x=1
+mark.westentry.y=29
+
+zone.1.type=mapswitch
+zone.1.target=zigguratdistrict
+zone.1.mark=arena

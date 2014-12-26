@@ -1,0 +1,11 @@
+general.nextmap=taziram
+general.mark=cotqm-entry
+general.maptype=battle
+general.music=music/drumbirds.mid
+general.startx=26
+general.starty=26
+general.linkedtileset=kalavia.tiles
+
+zone.1.type=mapswitch
+zone.1.target=taziram
+zone.1.mark=cotqm-entry
