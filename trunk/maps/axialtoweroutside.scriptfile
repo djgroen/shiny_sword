@@ -1,0 +1,10 @@
+general.nextmap=cliff-to-paluna2
+general.mark=northentry
+general.maptype=walkabout
+general.music=music/1man.mid
+general.startx=11
+general.starty=28
+general.repeating=no
+zone.1.type=mapswitch
+zone.1.target=auria
+zone.1.mark=towerentry

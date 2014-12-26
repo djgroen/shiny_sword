@@ -1,0 +1,12 @@
+general.nextmap=azrat-crossing
+general.mark=shackentry
+general.maptype=battle
+general.music=music/tmpshort1.mid
+general.startx=5
+general.starty=9
+general.repeating=yes
+
+zone.1.type=chest
+zone.1.contents=100G
+zone.1.id=5
+zone.1.adjacent=true

@@ -1,0 +1,6 @@
+general.nextmap=zigguratdistrict
+general.maptype=walkabout
+general.music=music/1man.mid
+general.startx=10
+general.starty=18
+general.linkedtileset=kalavia.tiles

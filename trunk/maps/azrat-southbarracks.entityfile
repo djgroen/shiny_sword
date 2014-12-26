@@ -1,0 +1,175 @@
+#This is a Shiny Sword Entity File
+#Wed Dec 22 11:02:17 CET 2004
+
+#X.charname = referencing name I hope
+#X.charclass = Put type of character in here.  NEEDS TO BE VALID
+#X.tx = x-Position on the map
+#X.ty = y-Position on the map
+#X.source = sprite location
+#X.type = 0 = player, 1 = monster.  maybe for battles only?
+#X.level = their level.
+#X.weapon = their weapon (see items? i dunno)
+#X.responsive = if you press a button beside him does he say anything
+#X.text = the thing he says.  putting "shop" without quotes will run the shop system.
+
+
+#========================
+1.charname=Torst the Rebel
+1.tx=1
+1.source=sprites/father.gif
+1.ty=8
+1.responsive=smart
+1.eventfile=rebels.events
+1.event=torst00
+
+2.charname=Zzorin
+2.tx=8
+2.source=sprites/swordman4.gif
+2.ty=10
+2.responsive=smart
+2.event=zzilvor00
+2.eventfile=azrat-crossing.events
+
+3.charname=Vulgar the City Guard
+3.tx=19
+3.ty=24
+3.source=sprites/azrat-guard.png
+3.responsive=smart
+3.event=vulgar00
+3.eventfile=azrat-southbarracks.events
+
+4.charname=Skinny Villager
+4.tx=23
+4.ty=28
+4.source=sprites/thin.gif
+4.responsive=smart
+4.event=acvillager00
+4.eventfile=azrat-crossing.events
+
+5.charname=Kolm the City Guard
+5.tx=14
+5.ty=27
+5.source=sprites/azrat-guard.png
+5.responsive=smart
+5.event=kolm00
+5.eventfile=azrat-southbarracks.events
+
+6.charname=City Guard
+6.tx=9
+6.ty=33
+6.source=sprites/azrat-guard-sword.png
+6.responsive=true
+6.text=[hi] Lawlessness will be punished by imprisonment, death or worse.
+
+7.charname=City Guard
+7.tx=25
+7.ty=15
+7.source=sprites/azrat-guard-sword.png
+7.responsive=true
+7.text=[hi] It is an honor to serve the Legion.
+
+8.charname=City Guard
+8.tx=6
+8.ty=27
+8.source=sprites/azrat-guard-sword.png
+8.responsive=smart
+8.event=distracted-guard
+8.eventfile=azrat-southbarracks.events
+#8.text=[hi] Members of the Legion get served food of excellent quality!
+
+9.charname=City Guard
+9.tx=25
+9.ty=27
+9.source=sprites/azrat-guard-sword.png
+9.responsive=true
+9.text=[hi] We, as Legionnaires, have the privilege to sleep in these incredibly comfortable beds!
+
+10.charname=City Guard
+10.tx=20
+10.ty=13
+10.source=sprites/azrat-guard-sword.png
+10.responsive=true
+10.text=[hi] We, as Legionnaires, have training facilities of unfathomable quality!
+
+11.charname=City Guard
+11.tx=18
+11.ty=13
+11.source=sprites/azrat-guard-sword.png
+11.responsive=true
+11.text=[hi] We, as Legionnaires, have weapons smiths with unprecedented dedication and skill. This is why we are, indeed, always victorious in battle.
+
+22.tx=13
+23.tx=13
+12.tx=13
+13.tx=13
+14.tx=14
+15.tx=14
+16.tx=14
+17.tx=14
+18.tx=15
+19.tx=15
+20.tx=15
+21.tx=15
+
+22.ty=22
+23.ty=23
+12.ty=24
+13.ty=25
+14.ty=22
+15.ty=23
+16.ty=24
+17.ty=25
+18.ty=22
+19.ty=23
+20.ty=24
+21.ty=25
+
+12.charname=Soldier
+13.charname=Soldier
+14.charname=Soldier
+15.charname=Soldier
+16.charname=Soldier
+17.charname=Soldier
+18.charname=Soldier
+19.charname=Soldier
+20.charname=Soldier
+21.charname=Soldier
+22.charname=Soldier
+23.charname=Soldier
+
+12.source=sprites/azrat-guard-sword.png
+13.source=sprites/azrat-guard-sword.png
+14.source=sprites/azrat-guard-sword.png
+15.source=sprites/azrat-guard-sword.png
+16.source=sprites/azrat-guard-sword.png
+17.source=sprites/azrat-guard-sword.png
+18.source=sprites/azrat-guard-sword.png
+19.source=sprites/azrat-guard-sword.png
+20.source=sprites/azrat-guard-sword.png
+21.source=sprites/azrat-guard-sword.png
+22.source=sprites/azrat-guard-sword.png
+23.source=sprites/azrat-guard-sword.png
+
+12.responsive=true
+13.responsive=true
+14.responsive=true
+15.responsive=false
+16.responsive=false
+17.responsive=true
+18.responsive=true
+19.responsive=true
+20.responsive=true
+21.responsive=true
+22.responsive=true
+23.responsive=true
+
+12.text=[hi] We are ready for battle!
+13.text=[hi] We are ready for battle!
+14.text=[hi] We are ready for battle!
+17.text=[hi] We are ready for battle!
+18.text=[hi] We are ready for battle!
+19.text=[hi] We are ready for battle!
+20.text=[hi] We are ready for battle!
+21.text=[hi] We are ready for battle!
+22.text=[hi] Actually, I'm almost ready... just a minute!
+23.text=[hi] We are ready for battle!

@@ -1,0 +1,63 @@
+#This is a Shiny Sword Entity File
+#Wed Dec 22 11:02:17 CET 2004
+
+#X.charname = referencing name I hope
+#X.charclass = Put type of character in here.  NEEDS TO BE VALID
+#X.tx = x-Position on the map
+#X.ty = y-Position on the map
+#X.source = sprite location
+#X.type = 0 = player, 1 = monster.  maybe for battles only?
+#X.level = their level.
+#X.weapon = their weapon (see items? i dunno)
+#X.responsive = if you press a button beside him does he say anything
+#X.text = the thing he says.  putting "shop" without quotes will run the shop system.
+
+
+#========================
+1.charname=Chris the City Guard
+1.tx=39
+1.source=sprites/chris.gif
+1.ty=33
+1.responsive=smart
+1.eventfile=chris.events
+1.event=chris00
+
+2.charname=Suldra
+2.tx=9
+2.source=sprites/questionpriestess.png
+2.ty=33
+2.responsive=smart
+2.event=qpriestess
+2.eventfile=azrat-crossing.events
+
+3.charname=Zzilvor
+3.tx=23
+3.source=sprites/swordman4.gif
+3.ty=33
+3.responsive=smart
+3.event=zzilvor00
+3.eventfile=azrat-crossing.events
+
+4.charname=Zorig
+4.tx=8
+4.source=sprites/questionpriest.gif
+4.ty=33
+4.responsive=smart
+4.event=qpriest
+4.eventfile=azrat-crossing.events
+
+5.charname=Morak the City Guard
+5.tx=38
+5.ty=42
+5.source=sprites/warrior.gif
+5.responsive=smart
+5.event=morak00
+5.eventfile=azrat-crossing.events
+
+6.charname=Skinny Villager
+6.tx=24
+6.ty=29
+6.source=sprites/thin.gif
+6.responsive=smart
+6.event=acvillager00
+6.eventfile=azrat-crossing.events
