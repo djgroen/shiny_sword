@@ -1,0 +1,780 @@
+import java.awt.*;
+import java.awt.event.*;
+import java.util.Arrays;
+import java.util.Enumeration;
+import java.util.Hashtable;
+import java.util.Vector;
+
+import javax.swing.*;
+
+import speech.SpeechFactory;
+
+/*
+ WalkFrame.java
+ (c)1999-2008 SSC Development Team
+ Functions:
+ -Managing the Game Walkabout GUI and input as a whole.
+ Allowed Dependencies: WalkPanel.java
+ */
+
+public class WalkFrame extends JFrame implements ActionListener, KeyListener,
+    WindowFocusListener {
+
+  Container c = getContentPane();
+
+  javax.swing.Timer timer;
+  private JTextField prompt;
+
+  WalkPanel screen;
+
+  /*
+   * Mode var: 0 = just walking around. 1 = talking to nearest entity
+   */
+  private static int shopping = 0;
+
+  public static int Shopping() {
+    return shopping;
+  }
+
+  private static int mode = 0;
+
+  public static int Mode() {
+    return mode;
+  }
+
+  /* Flags Adder!! */
+  private static String tempresp = "";
+  private static boolean bigtext = false;
+  private static int contextmenu = 0;
+  public static int HighlightedEnt = 0;
+
+  public static String TempResp() {
+    return tempresp;
+  }
+
+  public static boolean BigText() {
+    return bigtext;
+  }
+
+  public static boolean ShowStats() {
+    if (ContextMenu.Option.equals("Stats")) {
+      return true;
+    }
+    return false;
+  }
+
+  public static int ContextMenu() {
+    return contextmenu;
+  }
+
+  /* Constructor */
+  public WalkFrame(WalkMap cur_map) {
+    this.setVisible(false);
+
+    if (Buffer.playerIndex() > Buffer.numEnts() - 1) {
+      Buffer.firstPlayer();
+    }
+
+    // this.init();
+    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+    screen = new WalkPanel(cur_map, Buffer.Player().s.x, Buffer.Player().s.y);
+
+    timer = new javax.swing.Timer(Buffer.TimerDelay, this); // Timer
+                                                            // delay.TWEAKABLE
+    prompt = new JTextField("");
+
+    screen.setBounds(0, 0, (int) (Buffer.screenx * Buffer.ScaleRatio),
+        (int) (Buffer.screeny * Buffer.ScaleRatio));
+
+    c.setLayout(null);
+
+    c.add(screen);
+    c.add(prompt);
+
+    prompt.addKeyListener(this);
+    this.addWindowFocusListener(this);
+
+    this.setVisible(true);
+    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+  }
+
+  /* initialization after map switches */
+  public void init() {
+    System.out.println("Set Player location: " + Buffer.Player().s.x + " "
+        + Buffer.Player().s.y);
+    screen = new WalkPanel(Buffer.getCurMap(), Buffer.Player().s.x,
+        Buffer.Player().s.y);
+
+    javax.swing.Timer timer = new javax.swing.Timer(Buffer.TimerDelay, this); // Timer
+                                                                              // delay.
+                                                                              // TWEAKABLE
+    JTextField prompt = new JTextField("");
+
+    screen.setBounds(0, 0, (int) (Buffer.screenx * Buffer.ScaleRatio),
+        (int) (Buffer.screeny * Buffer.ScaleRatio));
+
+    c.setLayout(null);
+
+    c.add(screen);
+    c.add(prompt);
+
+    // Buffer.filterZones();
+    JukeBox.Init();
+
+    prompt.addKeyListener(this);
+    this.addWindowFocusListener(this);
+
+    this.setVisible(true);
+
+    JukeBox.PlayWalkTune();
+    startAnimation();
+    System.out.println("Set Player location: " + Buffer.Player().s.x + " "
+        + Buffer.Player().s.y);
+  }
+
+  /* Switch to a different map! */
+  public void SwitchMap(String mapname) {
+    stopAnimation();
+    JukeBox.StopAll();
+    this.setVisible(false);
+    
+    Buffer.firstPlayer();
+
+    c.remove(screen);
+    c.remove(prompt);
+
+    Buffer.cur_script.clear(); //TODO: build a better script caching system using Hashtables?
+    
+    Lib_Map.initMap(1, this, mapname);
+
+  }
+
+  public synchronized void startAnimation() {
+    timer.start();
+  }
+
+  public synchronized void stopAnimation() {
+    timer.stop();
+  }
+
+  private int anim_delay = Buffer.AnimDelay; // Animation delay per frame.
+                                             // TWEAKABLE
+  private int anim_iterator = 0;
+
+  /*
+   * DRAWING ROUTINE
+   */
+
+  public int chk1(int a) // tiny math
+  {
+    if (a == 1) {
+      return (1);
+    }
+    return (0);
+  }
+
+  private int last_zone_x = 0;
+  private int last_zone_y = 0;
+
+  int pixelskips[] = { 1, 2, 3, 4, 6, 8, 12, 16, 24, 48 };
+
+  /* This function modifies the entity movement on the walkabout map only. */
+  public int getPixelSkip() {
+    int p = Buffer.PixelSkip;
+    int slot = 0;
+    for (int i = 0; i < pixelskips.length; i++) {
+      if (pixelskips[i] == p) {
+        slot = i;
+      }
+    }
+
+    if (Buffer.Player().s.curhp * 3 < Buffer.Player().s.maxhp * 2) {
+      slot -= 1;
+      if (Buffer.Player().s.curhp * 3 < Buffer.Player().s.maxhp) {
+        slot -= 1;
+        if (Buffer.Player().s.curhp * 10 < Buffer.Player().s.maxhp) {
+          slot -= 1;
+          if (Buffer.Player().s.curhp == 1 && Buffer.Player().s.maxhp > 20) {
+            slot -= 1;
+          }
+        }
+      }
+    }
+
+    if (slot > 9) {
+      slot = 9;
+    } else if (slot < 0) {
+      slot = 0;
+    }
+
+    return pixelskips[slot];
+  }
+
+  public void actionPerformed(ActionEvent e) {
+
+    // System.out.println("Set PlayerQ location: "+Buffer.StartX+" "+Buffer.Player().s.x+" "+Buffer.Player().s.y);
+
+    // tile & sprite animation
+    anim_iterator++;
+    if (anim_iterator >= anim_delay) {
+      anim_iterator = 0;
+      Buffer.getCurMap().updateMap();
+      Buffer.anim_toggle = 1 - Buffer.anim_toggle;
+
+      /* Entity animation */
+      if (Buffer.AnimateAllEnts == true) { // Animate all
+        for (int i = 0; i < Buffer.numEnts(); i++) {
+          Buffer.getEnt(i).s.f = Buffer.getEnt(i).s.f
+              - (Buffer.getEnt(i).s.f % 2) + Buffer.anim_toggle;
+        }
+      } else { // Animate player only
+        Buffer.Player().s.f = Buffer.Player().s.f - (Buffer.Player().s.f % 2)
+            + Buffer.anim_toggle;
+      }
+    }
+
+    int newdirection = 0;
+
+    // block next movement if obstructed!
+
+    int px = Buffer.Player().s.x;
+    int py = Buffer.Player().s.y;
+    int bt = Buffer.tilesize;
+
+    int ptx = px / bt; // player tx
+    int pty = py / bt; // player ty
+    int fac = Buffer.Player().s.faction;
+    int spritenum = 0;
+    int zonenum = 0;
+
+    if (py % bt == 0) {
+      if (px % bt == 0) {
+        zonenum = Buffer.getZone(ptx, pty);
+        /* Zone handling */
+        if (ptx != last_zone_x || pty != last_zone_y) {
+          System.out.println(ptx + " " + pty + " " + zonenum);
+          Zone.WalkFrameExecZone(zonenum, this, false);
+          interface_elements.Notification.Expire();
+
+          last_zone_x = ptx;
+          last_zone_y = pty;
+
+          /* Poison mechanism on walkabout map */
+          Hashtable<String, Integer> stat = Buffer.Player().s.status;
+          if (stat.containsKey("Poisoned")) {
+            if (Math.random() * 100 < stat.get("Poisoned").intValue()) {
+              Buffer.Player().s.curhp -= 1;
+              if (Buffer.Player().s.curhp < 1) {
+                Buffer.Player().s.curhp = 1;
+              } else {
+                interface_elements.Notification.Add(this.getGraphics(), Buffer.Player().s.name
+                    + " received 1 poison damage.");
+              }
+            }
+          }
+
+          /*
+           * Recalculate position variables, because the zone could have been
+           * doing a mapswitch or teleport here.
+           */
+          px = Buffer.Player().s.x;
+          py = Buffer.Player().s.y;
+          ptx = px / bt; // player tx
+          pty = py / bt; // player ty
+        }
+      }
+
+      spritenum = Buffer.getCurMap().getValue(ptx, pty - 1, 5);
+      if ((Buffer.getCurMap().getValue(ptx, pty - 1, 3) == 1 || spritenum > 0)
+          && Interactions.up == 1) {
+        Interactions.up = 0;
+        Interactions.opup = 1;
+        newdirection = 1;
+      }
+      spritenum = Buffer.getCurMap().getValue(ptx, pty + 1, 5);
+      if ((Buffer.getCurMap().getValue(ptx, pty + 1, 3) == 1 || spritenum > 0)
+          && Interactions.down == 1) {
+        Interactions.down = 0;
+        Interactions.opdown = 1;
+        newdirection = 1;
+      }
+    }
+
+    if (px % bt == 0) {
+      spritenum = Buffer.getCurMap().getValue(ptx + 1, pty, 5);
+      if ((Buffer.getCurMap().getValue(ptx + 1, pty, 3) == 1 || spritenum > 0)
+          && Interactions.right == 1) {
+        Interactions.right = 0;
+        Interactions.opright = 1;
+        newdirection = 1;
+      }
+      spritenum = Buffer.getCurMap().getValue(ptx - 1, pty, 5);
+      if ((Buffer.getCurMap().getValue(ptx - 1, pty, 3) == 1 || spritenum > 0)
+          && Interactions.left == 1) {
+        Interactions.left = 0;
+        Interactions.opleft = 1;
+        newdirection = 1;
+      }
+    }
+
+    // just added.
+    if (newdirection == 1) {
+      if (Interactions.up == 3) {
+        Interactions.up = 1;
+      } else if (Interactions.down == 3) {
+        Interactions.down = 1;
+      } else if (Interactions.left == 3) {
+        Interactions.left = 1;
+      } else if (Interactions.right == 3) {
+        Interactions.right = 1;
+      }
+      newdirection = 0;
+    }
+
+    // actual movement
+    int d = getPixelSkip();
+
+    if (Interactions.up == 1 && py > 1) {
+      py -= d;
+    } else if (Interactions.down == 1
+        && py < (Buffer.getCurMap().getHeight() * bt) - bt) {
+      py += d;
+    } else if (Interactions.left == 1 && px > 1) {
+      px -= d;
+    } else if (Interactions.right == 1
+        && px < (Buffer.getCurMap().getWidth() * bt) - bt) {
+      px += d;
+    }
+
+    // finish old movement!
+
+    else if (Interactions.up == 2 && py > 1) {
+      if (py % bt != 0) {
+        py -= d;
+      }
+      if (py % bt == 0) {
+        Interactions.up = 0;
+        newdirection = 1;
+      }
+    }
+
+    else if (Interactions.down == 2
+        && py < (Buffer.getCurMap().getHeight() * bt) - bt) {
+      if (py % bt != 0) {
+        py += d;
+      }
+      if (py % bt == 0) {
+        Interactions.down = 0;
+        newdirection = 1;
+      }
+    }
+
+    else if (Interactions.left == 2 && px > 1) {
+      if (px % bt != 0) {
+        px -= d;
+      }
+      if (px % bt == 0) {
+        Interactions.left = 0;
+        newdirection = 1;
+      }
+    }
+
+    else if (Interactions.right == 2
+        && px < (Buffer.getCurMap().getWidth() * bt) - bt) {
+      if (px % bt != 0) {
+        px += d;
+      }
+      if (px % bt == 0) {
+        Interactions.right = 0;
+        newdirection = 1;
+      }
+    } else {
+      newdirection = 1;
+    }
+
+    if (newdirection == 1) {
+      if (Interactions.up == 3) {
+        Interactions.up = 1;
+      } else if (Interactions.down == 3) {
+        Interactions.down = 1;
+      } else if (Interactions.left == 3) {
+        Interactions.left = 1;
+      } else if (Interactions.right == 3) {
+        Interactions.right = 1;
+      }
+    }
+
+    screen.Update(px, py);
+    screen.repaint();
+  }
+
+  /* Launch a shop on this panel. */
+  private void StartShop() {
+    shopping = 1;
+    ShopPanel.menuplace = 2;
+  }
+
+  private void StartText(String entitytext) {
+    tempresp = SpeechFactory.makeSpeech(
+        EventScriptEngine.Parse(entitytext, Buffer.Player()),
+        EventScriptEngine.getP());
+  }
+
+  int promptchoice = 0;
+
+  private void StartPrompt(GameEvent e) {
+    tempresp = SpeechFactory.makeSpeech(
+        EventScriptEngine.Parse(e.event_text.elementAt(0), Buffer.Player()),
+        EventScriptEngine.getP());
+    Interactions.text = e.event_text;
+    Interactions.dtext = SpeechFactory.makeSpeech(
+        EventScriptEngine.filterTildeAndBrackets(e.event_text),
+        EventScriptEngine.getP());
+    Interactions.next = e.next_event;
+    /*
+     * This part eliminates prompt options that are empty due to a
+     * non-triggering if statement.
+     */
+    for (int i = 0; i < Interactions.dtext.size(); i++) {
+      if (EventScriptEngine.Parse(Interactions.dtext.get(i), Buffer.Player()) == "") {
+        System.out.println(e.event_text.get(i) + " " + e.next_event.get(i));
+        e.event_text.remove(i);
+        e.next_event.remove(i);
+        Interactions.dtext.remove(i);
+        Interactions.next.remove(i);
+      }
+    }
+    Interactions.prompting = true;
+  }
+
+  GameEvent activeEvent;
+  GameEvent nextEvent;
+
+  public void resetEventState() {
+    activeEvent = null;
+    nextEvent = null;
+    mode = 0;
+    tempresp = "";
+  }
+
+  public GameEvent NextEvent(GameEvent e) {
+    if (e.next_event.elementAt(0).equals("-1")) {
+      return null;
+    }
+    return Buffer.events.elementAt(Buffer.findEvent(e.next_event.elementAt(0)));
+  }
+
+  public GameEvent ResolveEvent(GameEvent e) {
+    // set variables etc. accordingly for this event.
+    mode = 1;
+    bigtext = false;
+
+    if (e.type.equals("end")) {
+      resetEventState();
+      return null;
+    } else if (e.type.equals("remove_obs") || e.type.equals("removeobs")) {
+      int zonenum = Integer.parseInt(e.event_text.elementAt(0));
+      Buffer.getCurMap().setObsInZone(zonenum, 0);
+      if (NextEvent(e) != null) {
+        return ResolveEvent(NextEvent(e));
+      } else {
+        mode = 0;
+        return null;
+      }
+    } else if (e.type.equals("add_obs") || e.type.equals("addobs")) {
+      int zonenum = Integer.parseInt(e.event_text.elementAt(0));
+      Buffer.getCurMap().setObsInZone(zonenum, 1);
+      if (NextEvent(e) != null) {
+        return ResolveEvent(NextEvent(e));
+      } else {
+        mode = 0;
+        return null;
+      }
+    } else if (e.type.equals("set_tiles") || e.type.equals("settiles")) {
+      int zonenum = Integer.parseInt(e.event_text.elementAt(0));
+      int layer = Integer.parseInt(e.event_text.elementAt(1));
+      int tilenum = Integer.parseInt(e.event_text.elementAt(2));
+      Buffer.getCurMap().setTileInZone(zonenum, layer, tilenum);
+      if (NextEvent(e) != null) {
+        return ResolveEvent(NextEvent(e));
+      } else {
+        mode = 0;
+        return null;
+      }
+    } else if (e.type.equals("shop")) {
+      StartShop();
+      System.out.println("shop started: " + shopping);
+      return NextEvent(e);
+    } else if (e.type.equals("prompt")) {
+      StartPrompt(e);
+      System.out.println(e.name + " " + e.next_event.elementAt(0));
+      return NextEvent(e);
+    } else if (e.type.equals("text")) {
+      StartText(e.event_text.elementAt(0));
+      System.out.println(e.name + " " + e.next_event.elementAt(0));
+      if (e.event_text.size() < 2) {
+        return NextEvent(e);
+      } else {
+        GameEvent f = new GameEvent();
+        f.next_event = e.next_event;
+        f.type = e.type;
+        f.name = e.name;
+        f.event_text = (Vector<String>) e.event_text.clone();
+        f.event_text.remove(0);
+        return f;
+      }
+    } else if (e.type.equals("join")) {
+      StartText(e.event_text.elementAt(0));
+      Lib_Util.addPartyMember(e.event_text.elementAt(1));
+      return NextEvent(e);
+
+    } else if (e.type.equals("switch")) {
+      for (int i = 0; i < e.event_text.size(); i++) {
+        if (EventScriptEngine.BranchParse(e.event_text.elementAt(i))) {
+          if (e.next_event.elementAt(i).equals("-1")) {
+            return null;
+          } else {
+            activeEvent = Buffer.events.elementAt(Buffer.findEvent(e.next_event
+                .elementAt(i)));
+            return ResolveEvent(activeEvent);
+          }
+        }
+      }
+    } else if (e.type.equals("bigtext")) {
+      System.out.println("texts/" + e.event_text.elementAt(0));
+      tempresp = FileIO.loadText("texts/" + e.event_text.elementAt(0));
+      bigtext = true;
+      return NextEvent(e);
+    } else if (e.type.equals("mapswitch")) {
+      String target = e.event_text.elementAt(0);
+      if (EventScriptEngine.IsBattleNeeded(target) == false) {
+        target = Lib_Util.GetNextMapName(target);
+      }
+
+      if (target == null) {
+        System.out.println("Error: Event " + e.name
+            + " has no target map defined for the mapswitch. Ignoring...");
+        return null;
+      }
+      mode = 0;
+      SwitchMap(target);
+    } else if (e.type.equals("trap")) {
+
+    }
+    return null;
+  }
+
+  public void resolveTrap(String trapname) {
+    /* TODO: Write!! */
+    System.out.println("resolveTrap");
+    int id = Traps.getTrapId(trapname);
+
+    String targets = Traps.Targets(id);
+    if (targets.equals("all")) {
+      for (int i = 0; i < Buffer.Party.size(); i++) {
+        Traps.applyTrap(trapname, Buffer.Party.get(i).s);
+      }
+    } else {
+      int num_targets = Integer.parseInt(targets);
+      for (int i = 0; i < num_targets; i++) {
+        Traps.applyTrap(trapname, Buffer.Party.get(i).s);
+      }
+
+    }
+  }
+
+  private void EnableContextMenu() {
+    contextmenu = 1;
+    ContextMenu.Option = "Status";
+    ContextMenu.Screen = "MainMenu";
+  }
+
+  /*
+   * KEYBOARD BUTTON HANDLING
+   */
+
+  public void keyPressed(KeyEvent e) {
+
+    /* key becomes "VK_<something>" */
+    int key = e.getKeyCode();
+
+    /* Arrow keys initiate movement by queueing direction */
+
+    if (mode == 0) {
+      Interactions.WalkAroundKeyPress(e);
+    }
+
+    if (mode == 1) {
+      if (ContextMenu() > 0) {
+        contextmenu = ContextMenu.handleKeyEvent(e);
+
+        if (contextmenu == 2) {
+          SwitchMap(Buffer.mapname);
+          Buffer.Player().s.x = ContextMenu.temp_x;
+          Buffer.Player().s.y = ContextMenu.temp_y;
+          contextmenu = 0;
+        }
+        if (contextmenu == 0) {
+          mode = 0;
+        }
+        return;
+      } else if (shopping == 1) {
+        ShopPanel.ResolveShopNavigation(e);
+      } else if (Interactions.prompting) {
+        boolean triggered = false;
+        int vklist[] = { KeyEvent.VK_1, KeyEvent.VK_2, KeyEvent.VK_3,
+            KeyEvent.VK_4, KeyEvent.VK_5, KeyEvent.VK_6, KeyEvent.VK_7,
+            KeyEvent.VK_8, KeyEvent.VK_9 };
+        for (int i = 1; i < 10; i++) {
+          if (key == vklist[i - 1] && i < Interactions.text.size()) {
+            if (Interactions.next.elementAt(i).equals("-1")) {
+              nextEvent = null;
+            } else {
+              if (Interactions.next.elementAt(i).equals("-1")) {
+                nextEvent = null;
+              } else {
+                nextEvent = Buffer.events.elementAt(Buffer
+                    .findEvent(Interactions.next.elementAt(i)));
+              }
+            }
+            Interactions.prompting = false;
+            triggered = true;
+            EventScriptEngine.applyEffects(Interactions.text.elementAt(i));
+            System.out.println("prompt trigger at " + i);
+          }
+        }
+        if (triggered) {
+          if (nextEvent != null) {
+            activeEvent = nextEvent;
+            nextEvent = ResolveEvent(activeEvent);
+          } else {
+            resetEventState();
+          }
+        }
+      }
+    }
+
+    /*
+     * SSC is not a browser, but F5 does invoke a screen refresh. Just in case
+     * really ;)
+     */
+    if (key == KeyEvent.VK_F5) {
+      this.paint(this.getGraphics());
+    } else if (key == KeyEvent.VK_F4) {
+      EventScriptEngine.QuickSave();
+    } else if (key == KeyEvent.VK_F8) {
+      EventScriptEngine.QuickLoad();
+      int px = Buffer.Player().s.x;
+      int py = Buffer.Player().s.y;
+      SwitchMap(Buffer.mapname);
+      Buffer.Player().s.x = px;
+      Buffer.Player().s.y = py;
+    }
+    // if(key == KeyEvent.VK_ENTER)
+    else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+
+      ContextMenu.Screen = "MainMenu"; // always remove the stats page and
+                                       // ensure it doesn't
+      // return unless called upon.
+
+      /* Thanks to Elvenfyre for this functionality. */
+      if (shopping == 1) {
+        if (ShopPanel.menuplace == 4) {
+          mode = 0;
+          shopping = 0;
+        } else {
+          ShopPanel.ResolveShoppingAction();
+        }
+      } else {
+        if (mode == 1) {
+          System.out.println("next event is " + nextEvent);
+          if (nextEvent != null) {
+            System.out.println("next event triggered: " + nextEvent.name);
+            activeEvent = nextEvent;
+            nextEvent = ResolveEvent(activeEvent);
+          } else {
+            resetEventState();
+          }
+        } else if (mode == 0 && Buffer.DetectTalk() >= 0) {
+          mode = 1;
+
+          Entity ent = Buffer.getEnt(Buffer.DetectTalk());
+
+          if (ent.interactevent != null) {
+            System.out.println("event triggered: " + ent.interactevent.type);
+            activeEvent = ent.interactevent;
+            nextEvent = ResolveEvent(activeEvent);
+            System.out.println("next event will be event " + nextEvent);
+          } else {
+            String entitytext = ent.s.resptext;
+            if (entitytext.equals("shop") == true) {
+              StartShop();
+            }
+            /* Adjusted Flags Adder */
+            else {
+              tempresp = SpeechFactory.makeSpeech(
+                  EventScriptEngine.Parse(entitytext, Buffer.Player()),
+                  EventScriptEngine.getP());
+            }
+          }
+        } else if (mode == 0 && Buffer.DetectTalk() < -10) {
+          // if DetectTalk returns -10 or less, a zone is triggered.
+          Zone.WalkFrameExecZone((Buffer.DetectTalk() + 10) * -1, this, true);
+        }
+      }
+    } else if (key == KeyEvent.VK_S) // Cancel button
+    {
+      if (mode == 0) {
+        mode = 1;
+        EnableContextMenu();
+        HighlightedEnt = 0;
+      } else if (shopping == 0) {
+        mode = 0;
+        contextmenu = 0;
+      } else {
+        // Useful but shallow routines for getting back in the shop system ;)
+        if (ShopPanel.menuplace == 3) {
+          ShopPanel.menuplace = 4;
+        }
+        if (ShopPanel.menuplace == 5 || ShopPanel.menuplace == 51) {
+          ShopPanel.menuplace = 3;
+        } else if (ShopPanel.menuplace == 6 || ShopPanel.menuplace == 10
+            || ShopPanel.menuplace == 11 || ShopPanel.menuplace == 13) {
+          ShopPanel.menuplace = 7;
+        } else if (ShopPanel.menuplace == 52) {
+          ShopPanel.menuplace = 51;
+        } else if (ShopPanel.menuplace == 53) {
+          ShopPanel.menuplace = 54;
+        }
+      }
+      // END ELVENS INSERTION
+    } else if (key == KeyEvent.VK_F && mode == 0) {
+      Buffer.Player().s.f = (Buffer.Player().s.f + 2) % 8;
+    }
+
+  }
+
+  public void keyTyped(KeyEvent e) {
+  }
+
+  public void keyReleased(KeyEvent e) {
+    Interactions.WalkAroundKeyRelease(e);
+  }
+
+  public void Refocus() {
+    prompt.requestFocus();
+  }
+
+  /* Start animation routine on focus */
+  public void windowGainedFocus(WindowEvent e) {
+    Refocus();
+    timer.start();
+  }
+
+  /* Halt animation routine on unfocus */
+  public void windowLostFocus(WindowEvent e) {
+    timer.stop();
+  }
+
+}

@@ -1,0 +1,241 @@
+import interface_elements.Notification;
+
+public class Zone {
+
+  public static String PrepareMapSwitch(int zonenum) {
+    String target = Buffer.cur_script
+        .getProperty("zone." + zonenum + ".target");
+    Buffer.mapMarker = Buffer.cur_script.getProperty("zone." + zonenum
+        + ".mark", null);
+    if (EventScriptEngine.IsBattleNeeded(target) == false) {
+      target = Lib_Util.GetNextMapName(target);
+    }
+
+    if (target == null) {
+      System.out.println("Error: Zone " + zonenum
+          + " has no target map defined for the mapswitch. Ignoring...");
+    }
+    return target;
+  }
+
+  /* Execute Zones */
+  public static void WalkFrameExecZone(int zonenum, WalkFrame f,
+      boolean adjacent) {
+
+    if (zonenum < 1)
+      return;
+
+    if (Buffer.cur_script == null) {
+      System.out.println("Error: The map script has not been buffered.");
+      return;
+    }
+
+    String adj_zone = Buffer.cur_script.getProperty("zone." + zonenum
+        + ".adjacent", "false");
+    if (adj_zone.equalsIgnoreCase("false") && adjacent == true) {
+      return;
+    }
+    if (adj_zone.equalsIgnoreCase("true") && adjacent == false) {
+      return;
+    }
+
+    /*
+     * Resolve probability...null event of random 0-100 number is less or equal
+     * to probability
+     */
+    /*
+     * double prob = Double.parseDouble(Buffer.cur_script.getProperty("zone." +
+     * zonenum + ".probability", "1.0"));
+     * 
+     * if (prob <= Math.random()) { System.out.println(prob); return; }
+     */
+
+    String reventfile = Buffer.cur_script.getProperty("zone." + zonenum
+        + ".eventfile", "none");
+    if (!reventfile.equals("none")) {
+      System.out.println("Loading in eventfile: " + reventfile);
+      Lib_Util.initGameEventFile(System.getProperty("user.dir") + "/events/"
+          + reventfile);
+    }
+
+    String type = Buffer.cur_script.getProperty("zone." + zonenum + ".type");
+    if (type == null) {
+      System.out.println("Error: Zone " + zonenum
+          + " has no defined type. Ignoring...");
+      return;
+    } else if (type.equals("event")) {
+
+      String ename = Buffer.cur_script.getProperty(
+          "zone." + zonenum + ".event", "error");
+      if (ename.equals("error")) {
+        System.out.println("ERROR: Field zone." + zonenum
+            + ".event does not appear to exist in the map .scriptfile!");
+      } else {
+        f.nextEvent = f.ResolveEvent(Buffer.events.elementAt(Buffer
+            .findEvent(ename)));
+        f.repaint();
+      }
+    } else if (type.equals("mapswitch")) {
+      String target = PrepareMapSwitch(zonenum);
+      f.SwitchMap(target);
+
+    } else if (type.equals("notify")) {
+      String text = Buffer.cur_script.getProperty("zone." + zonenum + ".text");
+      String charname = parsing.StringExtraction.getCharName(text);
+      if (Buffer.InParty(charname)) {
+        Notification.Add(f.getGraphics(), text);
+      }
+      Buffer.stripZoneNumber();
+
+    } else if (type.equals("text")) {
+      GameEvent e = new GameEvent();
+      e.type = "text";
+
+      e.event_text.add(Buffer.cur_script.getProperty("zone." + zonenum
+          + ".text", "Error: developer forgot to put text here!"));
+      e.next_event.add("-1");
+      f.ResolveEvent(e);
+      return;
+
+    } else if (type.equals("chest")) {
+      /* Chest handling code. */
+
+      String chest_contents = Buffer.cur_script.getProperty("zone." + zonenum
+          + ".contents");
+      String chest_flag = Buffer.cur_script.getProperty("zone." + zonenum
+          + ".id");
+
+      if (EventScriptEngine.getChestVar(chest_flag) == true) {
+        return;
+      }
+      String[] itemList = chest_contents.split(",");
+      int item_count = 0;
+      for (String item : itemList) {
+        if (item.matches("[0-9]+G")) {
+          continue;
+        } else {
+          item_count++;
+        }
+      }
+
+      GameEvent e = new GameEvent();
+      e.type = "text";
+
+      /* If there are no slots available, then we don't even open the chest! */
+      if (item_count > Buffer.getNumberOfAvailableItemSlots()) {
+        e.event_text
+            .add("We have too many items already! We can't carry this as well...");
+        e.next_event.add("-1");
+        f.ResolveEvent(e);
+        return;
+      }
+
+      for (String item : itemList) {
+        if (item.matches("[0-9]+G")) {
+          Buffer.gold += Integer.parseInt(item.substring(0, item.length() - 1));
+        } else {
+          Buffer.GiveItemToParty(item);
+        }
+      }
+      e.event_text.add("Received " + chest_contents);
+      e.next_event.add("-1");
+      f.ResolveEvent(e);
+      EventScriptEngine.setChestVar(chest_flag, true); // chest is set as open
+
+    } else if (type.equals("trap")) {
+      System.out.println("trap.");
+      String tname = Buffer.cur_script.getProperty("zone." + zonenum
+          + ".trapname", "error");
+      if (tname.equals("error")) {
+        System.out.println("ERROR: Field zone." + zonenum
+            + ".trapname does not appear to exist in the map .scriptfile!");
+      } else {
+
+        /* Remove the "trap" zone, so that it doesn't trigger multiple times. */
+        Buffer.stripZone();
+        Buffer.stripSpot();
+
+        /* ...and now we resolve the trap */
+        f.resolveTrap(tname);
+        f.repaint();
+        return;
+      }
+    }
+
+  }
+
+  // public static int BattleFrameExecZoneStay(int zonenum, BattleFrame f) {
+  // Create when player resides in a crucial zone at the end of a turn.
+  // }
+
+  public static int BattleFrameExecZoneAdj(int zonenum, BattleFrame f) {
+
+    if (zonenum < 1)
+      return 1;
+
+    if (Buffer.cur_script == null) {
+      System.out.println("Error: The map script has not been buffered.");
+      return 1;
+    }
+
+    String type = Buffer.cur_script.getProperty("zone." + zonenum + ".type");
+
+    /* Go over all the types. */
+    if (type == null) {
+      System.out.println("Error: Zone " + zonenum
+          + " has no defined type. Ignoring...");
+      return 1;
+    } else if (type.equals("mapswitch")) {
+      String target = PrepareMapSwitch(zonenum);
+      f.SwitchMap(target);
+      return 0;
+    } else if (type.equals("chest")) {
+      /* Chest handling code. */
+
+      String chest_contents = Buffer.cur_script.getProperty("zone." + zonenum
+          + ".contents");
+      String chest_flag = Buffer.cur_script.getProperty("zone." + zonenum
+          + ".id");
+
+      if (EventScriptEngine.getChestVar(chest_flag) == true) {
+        return 1;
+      }
+      String[] itemList = chest_contents.split(",");
+      int item_count = 0;
+      for (String item : itemList) {
+        if (item.matches("[0-9]+G")) {
+          continue;
+        } else {
+          item_count++;
+        }
+      }
+
+      GameEvent e = new GameEvent();
+      e.type = "text";
+
+      /* If there are no slots available, then we don't even open the chest! */
+      if (item_count > Buffer.getNumberOfAvailableItemSlots()) {
+        e.event_text
+            .add("We have too many items already! We can't carry this as well...");
+        e.next_event.add("-1");
+        f.ResolveTextEvent(e);
+        return 1;
+      }
+
+      for (String item : itemList) {
+        if (item.matches("[0-9]+G")) {
+          Buffer.gold += Integer.parseInt(item.substring(0, item.length() - 1));
+        } else {
+          Buffer.GiveItemToParty(item);
+        }
+      }
+      e.event_text.add("Received " + chest_contents);
+      e.next_event.add("-1");
+      f.ResolveTextEvent(e);
+      EventScriptEngine.setChestVar(chest_flag, true); // chest is set as open
+      return 0;
+    }
+    return 1;
+  }
+
+}

@@ -1,0 +1,7 @@
+1.charname=Lafebre Ducati
+1.tx=13
+1.source=sprites/merchant.gif
+1.ty=3
+1.responsive=smart
+1.eventfile=lafebre.events
+1.event=lafebre00

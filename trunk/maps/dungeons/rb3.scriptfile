@@ -1,0 +1,29 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/grotto1.mid
+general.startx=13
+general.starty=28
+general.linkedtileset=kalavia.tiles
+mark.up.x=30
+mark.up.y=32
+mark.down.x=4
+mark.down.y=22
+zone.1.type=mapswitch
+zone.1.target=dungeons/rb2
+zone.1.mark=down
+zone.2.type=mapswitch
+zone.2.target=dungeons/rb4
+zone.2.mark=up
+zone.3.type=trap
+zone.3.probability=1.0
+zone.3.trapname=PoisonousGas
+
+zone.4.type=notify
+zone.4.text=Aeo: No monsters sofar, but these tunnels are narrow! That'd make for some very crammed combat!
+
+zone.5.type=notify
+zone.5.text=Chris: With these tiny tunnels, it'll be difficult to charge through. Do we have enough archers and long-range spells for this?
+
+zone.6.type=notify
+zone.6.text=He: Hmm... the tiles are very sticky here. Not good here.
+

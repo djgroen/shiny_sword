@@ -1,0 +1,16 @@
+Lesson 2: The Choosing
+
+Each female in Azrat is born as a "Candidate". All Candidates are 
+summoned by the Czar once they reach maturity. Depending on the 
+outcome of the Choosing, they may become a Chosen (if accepted),
+a Merciful (if rejected) or a Stained (if they avoid the Choosing
+to begin with).
+
+The Chosen do not stay Chosen, as a foul turn of events later on
+in their life may turn them into one of the ex-Chosen, or Matriarchs...
+
+The Chosen: those chosen by Taureo
+The Merciful: those rejected by Taureo
+The Stained: those who avoided their choosing
+The Matriarchs: ex-Chosen
+The Candidates: whose who are yet to get their choosing 

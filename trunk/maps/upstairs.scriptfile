@@ -1,0 +1,6 @@
+general.nextmap=zigguratdistrict
+general.maptype=battle
+general.music=music/tmpshort1.mid
+general.startx=4
+general.starty=3
+general.repeating=yes

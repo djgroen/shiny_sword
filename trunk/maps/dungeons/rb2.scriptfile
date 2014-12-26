@@ -1,0 +1,29 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/grotto1.mid
+general.startx=13
+general.starty=28
+general.linkedtileset=kalavia.tiles
+mark.up.x=3
+mark.up.y=5
+zone.1.type=mapswitch
+zone.1.target=redbasement-walk
+zone.1.mark=down
+zone.2.type=mapswitch
+zone.2.target=dungeons/rb3
+zone.2.mark=up
+zone.3.type=trap
+zone.3.probability=0.5
+zone.3.trapname=Spear
+zone.4.type=trap
+zone.4.probability=0.5
+zone.4.trapname=Pit
+
+zone.5.type=notify
+zone.5.text=Aeo: The Azrat Bunker, a widely known death trap punishment for misbehaving gladiators.
+
+zone.6.type=notify
+zone.6.text=Moshtar: I have only recently learnt about this place... only now even to be exact!
+
+zone.7.type=notify
+zone.7.text=Chris: Watch out crew, I smell the stench of poison ahead! 

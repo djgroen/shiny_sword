@@ -1,0 +1,16 @@
+general.nextmap=cliff-caverns-walk
+general.mark=northentry
+general.maptype=battle
+general.music=music/grotto1.mid
+general.startx=12
+general.starty=8
+general.repeating=no
+general.linkedtileset=kalavia.tiles
+
+mark.northentry.x=12
+mark.northentry.y=8
+
+zone.1.type=chest
+zone.1.contents=125G
+zone.1.id=6
+zone.1.adjacent=true

@@ -1,0 +1,1 @@
+java -cp bin Shiny_Sword

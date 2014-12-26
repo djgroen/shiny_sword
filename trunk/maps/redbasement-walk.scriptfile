@@ -1,0 +1,27 @@
+general.nextmap=zigguratdistrict
+general.maptype=walkabout
+general.music=music/tmpshort1.mid
+general.startx=10
+general.starty=18
+general.linkedtileset=kalavia.tiles
+
+mark.up.x=10
+mark.up.y=18
+mark.down.x=9
+mark.down.y=8
+
+zone.1.type=chest
+zone.1.contents=VodkaBottle
+zone.1.id=2
+zone.1.adjacent=true
+
+zone.2.type=mapswitch
+zone.2.target=dungeons/rb2
+zone.2.mark=up
+
+zone.3.type=mapswitch
+zone.3.target=zigguratdistrict
+zone.3.mark=redbasement
+
+zone.4.type=notify
+zone.4.text=The basement seems very dusty today.

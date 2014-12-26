@@ -1,0 +1,146 @@
+#This is a Shiny Sword Entity File
+#Wed Dec 22 11:02:17 CET 2004
+
+#X.charname = referencing name I hope
+#X.charclass = Put type of character in here.  NEEDS TO BE VALID
+#X.tx = x-Position on the map
+#X.ty = y-Position on the map
+#X.source = sprite location
+#X.type = 0 = player, 1 = monster.  maybe for battles only?
+#X.level = their level.
+#X.weapon = their weapon (see items? i dunno)
+#X.responsive = if you press a button beside him does he say anything
+#X.text = the thing he says.  putting "shop" without quotes will run the shop system.
+
+
+#========================
+1.charname=Ragnorak
+1.charclass=NPC
+1.tx=37
+1.source=sprites/ragnorak.gif
+1.ty=37
+1.type=1
+1.responsive=true
+1.text=Llamar is up with the Mayor in the square.
+1.level=1
+#=========================
+2.charname=Aeo
+2.charclass=NPC
+2.tx=35
+2.ty=39
+2.source=sprites/aeo.gif
+2.type=1
+2.responsive=true
+2.text=This place serves great beer!
+2.level=1
+#=========================
+3.charname=Kyra
+3.charclass=NPC
+3.tx=36
+3.ty=37
+3.source=sprites/kyra.gif
+3.type=1
+3.responsive=true
+3.text=I hate it how smalltown people get so afraid of things that come and steal their children.  They need to fight back!
+3.level=1
+#=========================
+4.charname=Lucy
+4.charclass=NPC
+4.tx=7
+4.ty=27
+4.source=sprites/lucy.gif
+4.type=1
+4.responsive=true
+4.text=Can't we break out the purse for a widdle silver sword faw widdle ole me?  [flutters eyelashes]
+4.level=1
+#=========================
+5.charname=Llamar
+5.charclass=NPC
+5.tx=35
+5.ty=24
+5.source=sprites/llamar.gif
+5.type=1
+5.responsive=true
+5.text=A child has been snatched by an evil force in the forest, some say Centaurs, others say Dark Elves, others say something even worse. . .
+5.level=1
+#=========================
+6.charname=Benedict
+6.charclass=NPC
+6.tx=33
+6.ty=25
+6.source=sprites/benedict.gif
+6.type=1
+6.responsive=true
+6.text=I don't think it's safe we hang around here anymore.
+6.level=1
+#=========================
+7.charname=Merchant
+7.charclass=NPC
+7.tx=10
+7.ty=28
+7.source=sprites/merchant.gif
+7.type=1
+7.responsive=true
+7.text=shop
+7.level=1
+#=========================
+8.charname=Priest
+8.charclass=NPC
+8.tx=30
+8.ty=30
+8.source=sprites/elfpriest.gif
+8.type=1
+8.responsive=true
+8.text=priest
+8.level=1
+#=========================
+9.charname=Mayor
+9.charclass=NPC
+9.tx=31
+9.ty=30
+9.source=sprites/mayor.gif
+9.type=1
+9.responsive=true
+9.text=We need your help, please - go out and find the child!
+9.level=1
+#=========================
+10.charname=Father
+10.charclass=NPC
+10.tx=32
+10.ty=30
+10.source=sprites/father.gif
+10.type=1
+10.responsive=true
+10.text=I'm afraid my son is lost forever. . .
+10.level=1
+#=========================
+11.charname=Mother
+11.charclass=NPC
+11.tx=33
+11.ty=30
+11.source=sprites/mother.gif
+11.type=1
+11.responsive=true
+11.text={if f0=1 say}I'm so sad. . .{if f0=0 set f0=1}I'm so sad. . .Oh yes you can talk to my son.
+11.level=1
+#=========================
+12.charname=Child
+12.charclass=NPC
+12.tx=34
+12.ty=30
+12.source=sprites/thin.gif
+12.type=1
+12.responsive=true
+12.text={if f0=1 say}Look at me, I can talk now :).{if f0=0 say}I can't talk to strangers! Please talk to Mommy first!
+12.level=1
+#=========================
+#13.charname=Other
+#13.charclass=NPC
+#13.tx=35
+#13.ty=30
+#13.source=sprites/merchant.gif
+#13.type=1
+#13.responsive=true
+#13.text=Hello
+#13.level=1
+

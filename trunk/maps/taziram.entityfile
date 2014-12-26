@@ -1,0 +1,80 @@
+#This is a Shiny Sword Entity File
+#Wed Dec 22 11:02:17 CET 2004
+
+#X.charname = referencing name I hope
+#X.charclass = Put type of character in here.  NEEDS TO BE VALID
+#X.tx = x-Position on the map
+#X.ty = y-Position on the map
+#X.source = sprite location
+#X.type = 0 = player, 1 = monster.  maybe for battles only?
+#X.level = their level.
+#X.weapon = their weapon (see items? i dunno)
+#X.responsive = if you press a button beside him does he say anything
+#X.text = the thing he says.  putting "shop" without quotes will run the shop system.
+
+
+#========================
+1.charname=Tamara
+1.tx=70
+1.source=sprites/questionpriestess2.png
+1.ty=68
+1.responsive=smart
+1.eventfile=taziram.events
+1.event=tamara00
+
+2.charname=Moshtar
+2.tx=73
+2.source=sprites/benedict.gif
+2.ty=73
+2.responsive=smart
+2.eventfile=moshtar.events
+2.event=moshtar00
+2.condition=NotInParty
+
+3.charname=Guard
+3.tx=78
+3.source=sprites/swordman4.gif
+3.ty=73
+3.responsive=smart
+3.event=tazguard00
+3.eventfile=taziram.events
+
+4.charname=Mazrik
+4.tx=63
+4.source=sprites/questionpriest.gif
+4.ty=66
+4.responsive=smart
+4.event=mazrik00
+4.eventfile=taziram.events
+
+5.charname=Sulara
+5.tx=59
+5.source=sprites/questionpriestess.png
+5.ty=70
+5.responsive=smart
+5.event=sulara00
+5.eventfile=sulara.events
+
+6.charname=Dohan
+6.tx=21
+6.source=sprites/llamar.gif
+6.ty=68
+6.responsive=smart
+6.event=dohan00
+6.eventfile=taziram.events
+
+7.charname=Grezk
+7.tx=7
+7.source=sprites/pointy.gif
+7.ty=59
+7.responsive=smart
+7.event=grezk00
+7.eventfile=taziram.events
+
+8.charname=Lafebre
+8.tx=19
+8.ty=50
+8.source=sprites/merchant.gif
+8.responsive=smart
+8.event=lafebre00
+8.eventfile=lafebre.events

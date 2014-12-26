@@ -1,0 +1,12 @@
+general.nextmap=redbasement-walk
+general.maptype=battle
+general.music=music/tmpshort1.mid
+general.startx=10
+general.starty=18
+general.repeating=no
+general.linkedtileset=kalavia.tiles
+
+zone.1.type=chest
+zone.1.contents=VodkaBottle
+zone.1.id=2
+zone.1.adjacent=true

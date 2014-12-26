@@ -1,0 +1,70 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/TMP2.mid
+general.startx=16
+general.starty=32
+general.linkedtileset=kalavia.tiles
+mark.westentry.x=1
+mark.westentry.y=24
+mark.redbasement.x=13
+mark.redbasement.y=39
+zone.1.type=event
+zone.1.event=opendoor
+zone.1.adjacent=true
+zone.2.type=toggleroof
+zone.3.type=event
+zone.3.event=skythia-switch
+zone.3.eventfile=zigguratdistrict.events
+zone.3.adjacent=true
+zone.4.type=mapswitch
+zone.4.target=azrat-crossing
+zone.5.type=mapswitch
+zone.5.target=ziggurat
+zone.6.type=event
+zone.6.adjacent=true
+zone.6.event=idiotschoolsign
+zone.7.type=event
+zone.7.adjacent=true
+zone.7.event=houseslesson
+zone.8.type=event
+zone.8.adjacent=true
+zone.8.event=houseslesson2
+zone.9.type=mapswitch
+zone.9.target=upstairs
+
+zone.10.type=notify
+zone.10.text=Lace: The Downstairs Tavern...boiling hot and dusty as always.
+
+zone.11.type=notify
+zone.11.text=Moshtar: Ugh, I smell the putrid stench of unskilled witch doctors.
+
+zone.12.type=notify
+zone.12.text=Chris: This shop really sells nothing useful...at all.
+
+zone.13.type=notify
+zone.13.text=Aeo: The Ziggurat. A place of great prestige...and danger.
+
+zone.14.type=notify
+zone.14.text=Moshtar: Can't wait until we get to a better part of town!
+
+zone.15.type=text
+zone.15.adjacent=true
+zone.15.text=The Ziggurat: BEWARE OF RAMPAGING MONSTERS. DO NOT ENTER WITH SMALL GROUPS OR WITH INFANTS. Enjoy your day.
+
+zone.16.type=trap
+zone.16.probability=0.0
+zone.16.trapname=PoisonousGas
+zone.17.type=mapswitch
+zone.17.target=redbasement
+zone.18.type=event
+zone.18.adjacent=true
+zone.18.event=basinredeemers
+zone.19.type=chest
+zone.19.contents=20G
+zone.19.id=3
+zone.19.adjacent=true
+
+zone.20.type=mapswitch
+zone.20.target=azrat/arena-outside
+zone.20.mark=westentry
+

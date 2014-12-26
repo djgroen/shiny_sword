@@ -1,0 +1,8 @@
+general.nextmap=redeemers
+general.maptype=walkabout
+general.music=music/walk01.mid
+general.startx=7
+general.starty=28
+zone.1.type=mapswitch
+zone.1.target=world1
+

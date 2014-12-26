@@ -1,0 +1,14 @@
+general.nextmap=zigmedusa-walk
+general.maptype=walkabout
+general.music=music/tmpshort1.mid
+general.startx=30
+general.starty=25
+general.repeating=no
+
+zone.1.type=chest
+zone.1.contents=100G
+zone.1.id=4
+zone.1.adjacent=true
+zone.2.type=mapswitch
+zone.2.target=zigtop
+zone.2.mark=tunnel

@@ -1,0 +1,11 @@
+#This is a Shiny Sword Frame File
+totalframes=3
+1.framename=First
+1.frameticks=0
+1.source=images/title1.gif
+2.framename=Second
+2.frameticks=0
+2.source=images/title2.gif
+3.framename=Third
+3.frameticks=0
+3.source=images/title3.gif

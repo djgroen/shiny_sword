@@ -1,0 +1,6 @@
+#This is a Shiny Sword Frame File
+totalframes=1
+1.framename=First
+1.frameticks=0
+1.source=images/gameover.png
+

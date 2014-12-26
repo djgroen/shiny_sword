@@ -1,0 +1,20 @@
+* Shiny Sword - TODO
+
+** TODO Debug switch in cotqm trial.
+
+** DONE Getting SMEE and ShinySword to run under Linux.
+** DONE Fix the shopping system and/or set up a character equipping system that works on the walk maps.
+** TODO Higher resolution walkmap sprites for Chris and Moshtar.
+** TODO Construct walkmap sprites and battle animations for new baddies. Relevant baddies for the near future may include:
+*** the Sork
+Sorks are stocky humanoids who stand about 6'5" to 7' tall. They usually wear very little clothing and tend to have a relatively light skin, with older specimen having blisters on their shoulders as well as some other places. Sorks do not have hair, and their eye color is often either yellow or red. Their ears are relatively large. Sorks are desert dwellers who tend to flock around water sources. They form tribes of roughly 20 specimen, and usually move to a different location at the end of summer. 
+*** the Zratix (could have multiple on one tile)
+Zratixes are tiny-sized flies which can shoort rays through their mouths. 
+*** the Sabre Wasp
+Sabre Wasps are thick-skinned wasps which can obtain a length of up 3' (95cm). They have a large solid stinger attached to their beak, which they use to inflict damage or pry loose objects. In combat, Sabre Wasps are very apt at performing disarm attacks. When a Sabre Wasp hits it choose to forego two points of damage and perform a disarm instead. 
+** TODO Construct walkmap sprites and battle animations for one or two additional good guys, e.g.:
+*** SLV-66
+Slave 66 is someone who slightly sticks out in the crowd of slave living in Azrat. He is a tall man walking proudly and straight and he seems not to fit in with the other slaves. Slave 66 feels he was born to lead the slaves elsewhere, he feels very strongly about this. He chooses to keep his head shaved, although he is not bold. He has brown eyes. Except for his air of confidence he does not stand out too much between the other slaves. He still has the raggedly looks of someone who has to work too long and too long every day. SLV-66, like all Shimbazi, has his name tattood on his forehead like a license plate. Also, he has minimal clothing and no equipment.
+*** Zyco
+Zyco is a 2m00 tall minotaur, has black hair, and dresses in a dark gray cloak. He is a City Druid: someone who knows the ins and outs of Azrat, and usually steers clear of major action. However, we could introduce him as a party member in some of the more dramatic battles .
+- I'm open to any other character suggestions. Feel free to suggest anything and I'll let you know if we need to adjust anything to make it fit in the setting .

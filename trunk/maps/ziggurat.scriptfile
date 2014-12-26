@@ -1,0 +1,9 @@
+general.nextmap=ziggurat-walkabout
+general.maptype=battle
+general.music=music/TMP1.mid
+general.startx=18
+general.starty=33
+# zone.1.type=mapswitch
+# zone.1.target=zigguratdistrict
+# zone.2.type=mapswitch
+# zone.2.target=ziggurat-top

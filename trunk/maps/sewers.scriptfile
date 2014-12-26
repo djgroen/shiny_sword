@@ -1,0 +1,5 @@
+general.nextmap=sewers-walkabout
+general.maptype=battle
+general.music=music/walk01.mid
+general.startx=4
+general.starty=4

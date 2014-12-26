@@ -1,0 +1,16 @@
+general.nextmap=taziram
+general.mark=cotqm-entry
+general.maptype=walkabout
+general.music=music/grotto1.mid
+general.startx=28
+general.starty=27
+
+zone.1.type=mapswitch
+zone.1.target=taziram
+zone.1.mark=cotqm-entry
+
+zone.2.type=event
+zone.2.event=trial1message
+zone.2.eventfile=cotqm.events
+zone.2.adjacent=true
+

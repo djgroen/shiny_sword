@@ -1,0 +1,31 @@
+#This is a Shiny Sword Entity File
+#Wed Dec 22 11:02:17 CET 2004
+
+#X.charname = referencing name I hope
+#X.charclass = Put type of character in here.  NEEDS TO BE VALID
+#X.tx = x-Position on the map
+#X.ty = y-Position on the map
+#X.source = sprite location
+#X.type = 0 = player, 1 = monster.  maybe for battles only?
+#X.level = their level.
+#X.weapon = their weapon (see items? i dunno)
+#X.responsive = if you press a button beside him does he say anything
+#X.text = the thing he says.  putting "shop" without quotes will run the shop system.
+
+
+#========================
+1.charname=Skum1
+1.tx=11
+1.source=sprites/skum.png
+1.ty=25
+1.type=1
+1.responsive=smart
+1.eventfile=skythia.events
+1.event=paxon1
+
+2.charname=Merchant
+2.tx=24
+2.ty=25
+2.source=sprites/merchant.gif
+2.responsive=true
+2.text=shop

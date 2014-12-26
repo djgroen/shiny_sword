@@ -1,0 +1,14 @@
+These tiles in towntiles.png were made by the following users from opengameart.org
+
+daneeklu
+Jetrel
+Hyptosis
+Redshrike
+Bertram
+
+You can find the proper web page at: http://opengameart.org/content/rpg-tiles-cobble-stone-paths-town-objects
+
+The tiles are under CC-BY-SA 3.0 license, and can be reused etc. as long as one adheres to that license.
+
+All *other* tiles are under the same license, but I won't hunt you down if you end up not strictly adhering to it
+in those cases.

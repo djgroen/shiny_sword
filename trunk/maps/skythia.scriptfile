@@ -1,0 +1,13 @@
+general.nextmap=zigguratdistrict
+general.maptype=walkabout
+general.music=music/walk01.mid
+general.startx=17
+general.starty=30
+zone.1.type=mapswitch
+zone.1.target=sewers-walkabout
+zone.2.type=mapswitch
+zone.2.target=zigguratdistrict
+zone.3.type=chest
+zone.3.contents=50G,SimpleWeddingRing
+zone.3.id=1
+zone.3.adjacent=true

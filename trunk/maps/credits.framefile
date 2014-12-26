@@ -1,0 +1,20 @@
+#This is a Shiny Sword Frame File
+totalframes=6
+1.framename=First
+1.frameticks=0
+1.source=images/credits1.gif
+2.framename=Second
+2.frameticks=0
+2.source=images/credits2.gif
+3.framename=Third
+3.frameticks=0
+3.source=images/credits3.gif
+4.framename=First
+4.frameticks=0
+4.source=images/credits1.gif
+5.framename=Second
+5.frameticks=0
+5.source=images/credits2.gif
+6.framename=Third
+6.frameticks=0
+6.source=images/credits3.gif
