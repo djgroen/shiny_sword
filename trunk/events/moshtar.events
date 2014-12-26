@@ -1,0 +1,58 @@
+#This is an events file specific for moshtar the Healer
+
+0.name=moshtar00
+0.type=switch
+0.text.0={if oRedeemers==0 say}
+0.next.0=moshtarhi
+0.text.1={if f3==0 say}
+0.next.1=moshtarnew
+0.text.2={if f3>0 say}
+0.next.2=moshtarbattleblurb
+
+1.name=moshtarhi
+1.type=text
+1.text.0=[hifriend] I am Moshtar. I used to be a healer in the Azrat Legion, but now I am retired.
+
+2.name=moshtarbattleblurb
+2.type=prompt
+2.text.0=[hifriend] I am sharpening my wand for the next challenging battle!
+2.text.1=What did you do before you joined us?
+2.next.1=moshtarhist00
+
+3.name=moshtarnew
+3.type=prompt
+3.text.0=Ah, it is you, <player>. I have been looking around for you, as I gather that you recently joined the Redeemers?
+3.text.1=[yesihave] Would you like to join my new search party?
+3.next.1=moshtarwantstojoin
+3.text.2=[yesihave] But I'm not interested in having the likes of you joining!
+3.next.2=moshtarisee
+3.text.3=[noihavenot]
+3.next.3=moshtarisee
+
+4.name=moshtarwantstojoin
+4.type=prompt
+4.text.0=I have recently become...available to contribute to the Redeemers. Would you like to have me on board?
+4.text.1=[yes]
+4.next.1=moshtar-joins
+4.text.2=I have recently decided that you can indeed join.
+4.next.2=moshtar-joins
+4.text.3=[no]
+4.next.3=moshtarisee
+
+5.name=moshtarisee
+5.type=text
+5.text.0=I was recently given a wrong impression then...
+
+6.name=moshtar-joins
+6.type=join
+6.joinname=Moshtar
+6.text.0={set f3=1}Excellent. This recent addition to your squad will not disappoint you! (moshtar joins the squad)
+
+7.name=moshtarhist00
+7.type=text
+7.text.0=Until recently, I was a healer in the Azrat legion, and a good one too! I patched up a lot of soldiers and gladiators.
+7.text.1={if f4>0 say}For example, I patched up Aeo there last week after he got scorched by some temperamental fire mage in the Monthly Tournament{if f4<1 say}For example, I heal fallen gladiators during the Monthly Tournament.
+7.text.2=Recently, the Legion expelled me after I did some minor healing on several bandits we caught. I felt it was cruel to lock them up with open wounds.
+7.text.3=Apparently these bandits escaped prison soon after due to another guy sleeping on duty. But the leadership decided to shove all the blame on me.
+7.text.4={if f2>0 say}Chris: I remember that, I think he got demoted himself...{if f2<1 say}So then I was out of a job all of a sudden.
+7.text.5=Anyway, enough talk, let's get going!

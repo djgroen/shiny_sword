@@ -1,0 +1,9 @@
+0.name=zigplaque
+0.type=text
+0.text.0=<Player> investigates the plaque.
+0.text.1=The Plaque reads: Built By Our Glorious Czar Taureo Taza in the Year 1218.
+
+1.name=medusiabattleplaque
+1.type=text
+1.text.0=<Player> investigates the plaque. The Plague read:
+1.text.1=In Memory of the Great Serpentine Cleansing of 2442.

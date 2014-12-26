@@ -1,0 +1,23 @@
+#This is an events file specific for moshtar the Healer
+
+0.name=tarsha-start
+0.type=prompt
+0.text.0=[hifriend] How can I be of help today?
+0.text.1=[tell] yourself?>>tarsha-self
+0.text.2=[tell] the basement?>>tarsha-basement
+0.text.3=[tell] what to do?>>tarsha-todo
+
+1.name=tarsha-self
+1.text.0=I'm Tarsha, and I do all the paperwork for the Redeemers.
+
+2.name=tarsha-basement
+2.text.0=The basement is nothing special, but the floors below it are quite dangerous.
+2.text.1=Make sure you're ready when you go there, as it is littered with traps!
+2.text.2=Traps will never kill you, but if you're heavily injured then walking around takes ages.
+2.text.3=Besides, you'll be a piece of cannon fodder once battle does commence!
+2.text.4=Being poisoned is no fun either, as you'll lose strength even long after you stepped into the trap.
+
+3.name=tarsha-todo
+3.text.0=Well... a good start is always to go around and look for assistance.
+3.text.1=I'm sure there are a few people willing to help outside, in the bar, or to the west of here.
+

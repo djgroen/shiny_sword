@@ -1,0 +1,7 @@
+#This is an events file specific for flimsy clerics.
+
+0.name=flimsy-cleric
+0.type=text
+0.text.0=I am a priest, but since the Gods have been banished I am practically powerless.
+0.text.1=However, I can offer you a bit of bandaging free of charge.
+0.text.2={heal 12}The party has been healed back to up to 12 hit points each!

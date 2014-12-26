@@ -1,0 +1,109 @@
+#This is an events file specific for Mephos
+
+0.name=mephos00
+0.type=switch
+0.text.0={if oRedeemers==0 say}>>mephosnew
+0.text.1={if oRedeemers>0 say}>>mephosquest
+
+1.name=mephosnew
+1.type=prompt
+1.text.0=[hifriend] The Redeemers are looking for fresh reinforcements! Would you like to join?
+1.text.1=[yes]
+1.next.1=mephosjoining
+1.text.2=[no]
+1.text.3=What do they do?
+1.next.3=mephosdescredeem
+
+2.name=mephosdescredeem
+2.type=text
+2.text.0=We are an organisation which seeks to rescue hapless adventurers from peril. We receive big rewards from the Czar for anyone who is found back!
+2.next.0=mephosasksagain
+
+3.name=mephosasksagain
+3.type=prompt
+3.text.0=So, are you convinced and willing to join now?
+3.text.1=[yes]
+3.next.1=mephosjoining
+3.text.2=[no]
+
+4.name=mephosjoining
+4.type=text
+4.text.0={set oRedeemers=1} In that case, welcome onboard!
+
+5.name=mephos1a
+5.type=text
+5.text.0=You are now in charge of Search Party Beta. And actually, I already have a quest for you!
+5.next.0=mephos1a2
+
+6.name=mephos1a2
+6.type=prompt
+6.text.0=You see, Jozias the cobbler was due to marry his wife Martha, but she mysteriously disappeared last night! Would you be able to track her down?
+6.text.1=[yes]
+6.next.1=mephos1a3
+6.text.2=[no]
+
+
+7.name=mephosquest
+7.type=switch
+7.text.0={if f100==3 say}
+7.next.0=mephos1c
+7.text.1={if f100==1 say}
+7.next.1=mephos1b
+7.text.2={if f100==0 say}
+7.next.2=mephos1a
+7.text.3={if f100==2 say}
+7.next.3=mephos1b
+7.text.4={if f100>3 say}
+7.next.4=mephosquest2
+
+8.name=mephos1a3
+8.type=text
+8.text.0={set f100=1} Good! You can find Jozias in the Downstairs bar across the road.
+
+9.name=mephos1b
+9.type=text
+9.text.0=I think Jozias is still in the Downstairs bar. You can ask him if you wonder where his wife could be.
+
+10.name=mephos1c
+10.type=text
+10.text.0={set f100=4}{give 50G} Well done! Here is 50 gold as a reward.
+
+11.name=mephosnoquest
+11.type=text
+11.text.0=[hifriend] Thank you for all your efforts so far. I have no quests for you at the moment.
+
+#----------SECOND QUEST---------
+
+12.name=mephosquest2
+12.type=switch
+12.text.0={if f104==1 say}
+12.next.0=mephos2b
+12.text.1={if f104==0 say}
+12.next.1=mephos2a
+12.text.2={if f104==2 say}
+12.next.2=mephos2c
+12.text.3={if f104>3 say}
+12.next.3=mephosnoquest
+
+13.name=mephos2a
+13.text.0=This quest is trickier. Lafebre Ducati, a famous archaeological explorer here in Azrat, has gone missing.
+13.next.1=He has supposedly been last sighted at the entrance of the Ziggurat. If this is true, then you'll be facing some tough opposition.
+13.next.2=The Ziggurat is home to many ReAssembled, those who have woken up from the dead. And there are rumours of even more sinister creatures residing there.
+13.next.0=mephos2a2
+
+14.name=mephos2a2
+14.type=prompt
+14.text.0=Are you willing to rescue Lafebre Ducati for us? Of course I will reward you appropriately.
+14.text.1=[yes]
+14.next.1=mephos2a3
+14.text.2=[no]
+
+15.name=mephos2a3
+15.text.0={set f104=1}Great! You will find the Ziggurat to the northeast of here.
+
+16.name=mephos2b
+16.text.0=You will find the Ziggurat to the northeast of here. I surely hope Lafebre will still be alive when you find him...
+
+17.name=mephos2c
+17.type=text
+17.text.0={set f104=4}{give 200G}{set oRedeemers=2} I am impressed! Here is 200 gold as a reward.

@@ -1,0 +1,20 @@
+0.name=cotqm-trial
+0.type=mapswitch
+0.text.0=cotqm-trial1
+
+1.name=cotqm-totrial
+1.type=switch
+1.text.0={if oChurchOfTheQuestionMark==0}
+1.next.0=cotqm-no
+1.text.1={if oChurchOfTheQuestionMark==1}
+1.next.1=cotqm-trial
+
+2.name=cotqm-no
+2.type=text
+2.text.0=(You're not allowed to enter this area, and everybody is watching you in broad daylight)
+
+3.name=trial1message
+3.type=text
+3.text.0={set f200=1}You find a small mirror in this chest...what could that mean?
+
+

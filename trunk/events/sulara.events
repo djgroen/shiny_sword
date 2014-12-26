@@ -1,0 +1,44 @@
+
+0.name=sulara-trial
+0.type=text
+0.text.0=Welcome to the Church of the Question Mark. You have the choice to prove your worth in the trial downstairs, which contains a great treasure.
+
+1.name=sulara00
+1.type=switch
+1.text.0={if oChurchOfTheQuestionMark==0}
+1.next.0=sulara-new
+1.text.1={if f200==1}
+1.next.1=sulara-trialquestion
+1.text.2={if oChurchOfTheQuestionMark==1}
+1.next.2=sulara-trial
+1.text.3={if oChurchOfTheQuestionMark>1}
+1.next.3=sulara-hi
+
+2.name=sulara-new
+2.type=text
+2.text.0=Hi, I'm Sulara, and I'm a priestess of the Church of the Questions Mark.
+2.text.1=We from the Question Mark do like to question everything, or do we?
+
+3.name=sulara-trialquestion
+3.type=prompt
+3.text.0=So you've been downstairs. Did you find the treasure?
+3.text.1=No, I only found a silly mirror.
+3.next.1=sulara-wrong1
+3.text.2=I may or may not have found the treasure.
+3.next.2=sulara-wrong1
+3.text.3=Yes, I found self-reflection.
+3.next.3=sulara-wrong1
+3.text.4=Am I the treasure?
+3.next.4=sulara-correct1
+
+4.name=sulara-wrong1
+4.type=text
+4.text.0=Hmmm....
+
+5.name=sulara-correct1
+5.type=text
+5.text.0={set f200=2}{set oChurchOfTheQuestionMark=2}Are you? And perhaps there will be paths to progress even further in the Church? 
+5.text.1={give 30G}You are now holding 30 gold in your hand, Sulara may or may not be responsible for placing it there...
+
+6.name=sulara-hi
+6.text.0=Hi again there. What wonders will enrich our lives in the near future?

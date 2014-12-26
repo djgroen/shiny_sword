@@ -1,0 +1,51 @@
+#This is a Shiny Sword GameEvent file.
+
+0.name=default
+0.type=text
+0.text.0=Hello, this is a default conversation.
+
+1.name=text1
+1.type=prompt
+1.text.0=Hello, this is a test. Would you like to shop?
+1.text.1=[yes]
+1.next.1=shop1
+1.text.2=~ps+~[no]
+
+2.name=shop1
+2.type=shop
+
+3.name=zig-guard
+3.type=prompt
+3.text.0=Please do not ascend or enter the Ziggurat. It is a place of great danger.
+3.text.1=~pd-~I see. I'll stay away then.
+3.text.2=What dangers are there?
+3.next.2=zig-guard2
+3.text.3=Bah! Danger cowers at the sight of my magnificence!
+
+4.name=zig-guard2
+4.type=prompt
+4.text.0=Reptiles, creatures of the dead, but worst of all those foul adventuring parties who kill each encounter on sight!
+4.text.1=Oh, I see.
+
+5.name=houseslesson
+5.type=bigtext
+5.text.0=houses.txt
+
+6.name=houseslesson2
+6.type=bigtext
+6.text.0=houses2.txt
+
+8.name=basinredeemers
+8.type=text
+8.text.0=<Player> looks into the basin.
+8.text.1=It's full of hot water.
+
+9.name=idiotschoolsign
+9.type=text
+9.text.0=Welcome to the Simpleton Education Program.
+
+7.name=opendoor
+7.type=remove_obs
+7.text.0=5
+
+

@@ -1,0 +1,81 @@
+#This is an events file specific for Zyco
+
+0.name=slv01
+0.type=switch
+0.text.0={if oRedeemers==0 say}>>slv-blurb
+0.text.1={if oRedeemers>0 say}>>slvquestswitch
+
+1.name=slv1c
+1.type=text
+1.text.0={take VodkaBottle}I see that you have cleared the basement. Well done there. 
+1.text.1={set f101=2}Although I'm sure the rats will keep coming back, so feel free to battle there as you wish.
+1.text.2={give 25G}Here is 25 gold as a reward
+
+2.name=slv-blurb
+2.type=prompt
+2.text.0=[hifriend] I am SLV-99. What can I help you with?
+2.text.1=[tell] the Redeemers?>>slvredeeminfo
+2.text.2=[tell] the basement here?>>slvbasement
+2.text.3=Why are you named SLV-99?>>slvname
+
+3.name=slv-quest
+3.type=prompt
+3.text.0=Are you willing to fight some rats in the basement for me and get me my vodka? Of course I'll reward you.
+3.text.1=[yes]>>slv-goodluck
+3.text.2=[no]>>-1
+
+4.name=slv-goodluck
+4.type=text
+4.text.0={set f101=1} Great! Good luck with beating those rats.
+
+5.name=slv1a
+5.type=text
+5.text.0=I see you joined the Redeemers now! I guess that means I can trust you at least some extent. 
+5.text.1=Unfortunately our basement is not up to scratch today, and there's a really good bottle of vodka I need from there!
+5.next.0=slv-quest
+
+6.name=slvquestswitch
+6.type=switch
+6.text.0={if iVodkaBottle>0 say}>>slv1c
+6.text.1={if f101==1 say}>>slv1b
+6.text.2={if f101==0 say}>>slv1a
+6.text.3={if f101==2 say}>>slv-hi
+
+7.name=slv1b
+7.type=text
+7.text.0=Remember that bottle of wine in the basement here...?
+
+8.name=slv-hi
+8.type=prompt
+8.text.0=[hifriend]
+8.text.1=[tell] the Redeemers?>>slvredeeminfo
+8.text.2=[tell] the basement here?>>slvbasement
+8.text.3=Why are you named SLV-99?>>slvname
+
+9.name=slvname
+9.text.0=I am one of the Shimbazi, a House that is designated to do all the hard physical labour here in Azrat. 
+9.text.1=I have an license code, but no officiale name. Likewise, I am not permitted to have any possessions. In my case that's not much of a problem, because I can use all I need here at the Redeemers, thanks to Mephos.
+9.next.0=slv04
+
+10.name=slv04
+10.type=prompt
+10.text.0=Most of my friends call me 'Slevee' though, since SLV-99 takes too much effort to pronounce fully.
+10.text.1=~pf-~So you're basically a slave then?>>slv05
+10.text.2=You sounds quite sophisticated...for a labourer...>>slv06
+10.text.3=Oh, I didn't know all that. That was enlightening, thank you.
+10.text.3=~pf-~[...]
+
+11.name=slv05
+11.text.0=I suppose many people consider us as such.
+
+12.name=slv06
+12.text.0=Mephos allows me to read some of his books every now and then. I've learned a lot from all that, and I do enjoy reading them!
+
+13.name=slvredeeminfo
+13.type=text
+13.text.0=We as Redeemers try to recover lost people. Adventurers, explorers, treasure hunters, you name it! We try to recover anyone who gets stuck somewhere!
+
+14.name=slvbasement
+14.type=text
+14.text.0=We use the top level of the basement to store our drinks. It's very cool and convenient, although the occasional rat infestation can be a nuisance.
+14.text.1=I wouldn't recommend going further downstairs. There are a lot of traps there!

@@ -1,0 +1,47 @@
+#This is an events file specific for Chris the City Guard
+
+0.name=chris00
+0.type=switch
+0.text.0={if oRedeemers==0 say}
+0.next.0=chrishi
+0.text.1={if f2==0 say}
+0.next.1=chrisnew
+0.text.2={if f2>0 say}
+0.next.2=chrisbattleblurb
+
+1.name=chrishi
+1.type=text
+1.text.0=[hifriend] I'm Chris the City Guard.
+
+2.name=chrisbattleblurb
+2.type=text
+2.text.0=[hifriend] I'm sharpening my axe for the next challenging battle!
+
+3.name=chrisnew
+3.type=prompt
+3.text.0=Ah, it is you, <player>. I've been on the lookout for you, as I gather that you're with the Redeemers?
+3.text.1=[yesihave] Would you like to join my new search party?
+3.next.1=chriswantstojoin
+3.text.2=[yesihave] But I'm not interested in having the likes of you joining!
+3.next.2=chrisisee
+3.text.3=[noihavenot]
+3.next.3=chrisisee
+
+4.name=chriswantstojoin
+4.type=prompt
+4.text.0=I've been asked by the Azrat Legion to join the Redeemers actually. Would you like to have me on board?
+4.text.1=[yes]
+4.next.1=chris-joins
+4.text.2=~ph+~Sure, as long as you don't get "board"...
+4.next.2=chris-joins
+4.text.3=[no]
+4.next.3=chrisisee
+
+5.name=chrisisee
+5.type=text
+5.text.0=Then my superiors were wrong. I'd better go and talk to Mephos then.
+
+6.name=chris-joins
+6.type=join
+6.joinname=Chris
+6.text.0={set f2=1}Super! (Chris joins the squad)

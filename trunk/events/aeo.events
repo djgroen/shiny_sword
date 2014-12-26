@@ -1,0 +1,46 @@
+#This is an events file specific for Aeo the Gladiatorial Archer
+
+0.name=aeo00
+0.type=switch
+0.text.0={if oRedeemers==0 say}
+0.next.0=aeohi
+0.text.1={if f4==0 say}
+0.next.1=aeonew
+0.text.2={if f4>0 say}
+0.next.2=aeoblurb
+
+1.name=aeohi
+1.type=text
+1.text.0=[hifriend] I am Aeo the Gladiator Archer. I am practising for the next Arena battle...
+1.text.1=However, I'll probably need to clear out the monster infestation at the Ziggurat before any tournaments will take place again.
+
+2.name=aeoblurb
+2.type=text
+2.text.0=[hifriend] Always ready to launch a salvo!
+
+3.name=aeonew
+3.type=prompt
+3.text.0=Ah, it is you, <player>. I heard you're with the Redeemers. I've had quite the adventures myself as well.
+3.text.1=[yesihave] Would you like to join my new search party?
+3.next.1=aeowantstojoin
+3.text.2=[yesihave] But I'm not interested in having the likes of you joining!
+3.next.2=aeoisee
+3.text.3=[noihavenot]
+3.next.3=aeoisee
+
+4.name=aeowantstojoin
+4.type=prompt
+4.text.0=I do Arena battles every now and then, but I can certainly tag along. Are you sure?
+4.text.1=[yes]
+4.next.1=aeo-joins
+4.text.2=[no]
+4.next.2=aeoisee
+
+5.name=aeoisee
+5.type=text
+5.text.0=Fair enough.
+
+6.name=aeo-joins
+6.type=join
+6.joinname=Aeo
+6.text.0={set f4=1}You've made a solid decision you won't regret. (Aeo joins the squad)

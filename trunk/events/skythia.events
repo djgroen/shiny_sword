@@ -1,0 +1,26 @@
+# This is an event file specific for the Skythia village in the sewers.
+
+0.name=paxon1
+0.type=switch
+0.text.0={if f100>2 say}
+0.next.0=paxon4
+0.text.1={if iSimpleWeddingRing>0 say}
+0.next.1=paxon2
+0.text.2={if iSimpleWeddingRing==0 say}
+0.next.2=paxon3
+
+1.name=paxon2
+1.type=text
+1.text.0={set f100=3}Please mind your own business, then I'll mind mine.
+1.text.1=S: [tell] this wedding ring?
+1.text.2=(the Paxon looks at the Simple Wedding Ring)
+1.text.3=Why yes... that used to be Martha's. She's remarried to Tarim yesterday! It was a great party!
+1.text.4=Tarim??? Who is he?
+1.text.5=Oh, just a good Paxon-friend of mine. Very good with the butcher's blade too...
+1.text.6=[...] (I think I'm better of telling Jozias)
+
+2.name=paxon3
+2.text.0=[hi]. Please stay away from my house.
+
+3.name=paxon4
+3.text.0=[hi]. Please mind your own business, then I'll mind mine.

@@ -1,0 +1,19 @@
+Party join flags
+1: Lace
+2: Chris
+3: Moshtar
+4: Aeo
+5: Kyra
+
+
+Quest flags
+100: Wedding Ring
+101: Rats in the Basement
+102: Upstairs in Downstairs
+103: Stairs to Paluna
+104: Rescuing Lafebre Ducati
+
+200: CotQM trial 1
+
+300: Rebels quest 1: Copy guard rotation documents.
+301: Rebels quest 1 - is the guard watching?

@@ -1,0 +1,37 @@
+#Trapfile
+#direction: leftright, all, above or below (d: all)
+#attack: base chance that the trap takes effect (no d:)
+#mindam: minimum damage (d:0)
+#damran: damage range (d:0)
+#damtype: damage type (d:piercing)
+#spot: easier (+X) or harder (-X) to spot than usual (d:0)
+#targets: <number of characters> or all (d:1)
+#effect: status effect inflicted. (d:none)
+Spear.id=1
+1.direction=leftright
+1.attack=100
+1.spot=5
+1.mindam=2
+1.damran=3
+1.damtype=piercing
+
+NauseousGas.id=2
+2.spot=-5
+2.effect=nauseous
+2.attack=25
+2.targets=all
+
+Pit.id=3
+3.direction=below
+3.attack=80
+3.spot=15
+3.mindam=3
+3.damran=3
+3.damtype=falling
+3.targets=3
+
+PoisonousGas.id=4
+4.spot=0
+4.effect=poison
+4.attack=25
+4.targets=all

@@ -1,0 +1,74 @@
+0.name=mazrik00
+0.type=prompt
+0.text.0=Welcome to the Church of the Question Mark! How is it I can or cannot help you?
+0.text.1=I would like to join the Church.
+0.next.1=cotqjoin
+0.text.2=I would like to donate to the Church.
+0.next.2=cotqdonate
+0.text.3=[tell] the Church?
+0.next.3=cotqinfo
+0.text.4=[no]
+
+1.name=tamara00
+1.type=text
+1.text.0=Hi, my name is Tamara, and I'm a priestess of the Church of the Question Mark.
+1.text.1=Is there a Church of the Question Mark to the west of here? And is joining simple? Possibly!
+
+2.name=openlafebredoor
+2.text.0=Now that you have rescued Lafebre Ducati, he returned back to his home.
+2.next.0=openlafebredoor2
+
+3.name=tazguard00
+3.type=text
+3.text.0=Stay safe out here, and don't do anything unusual, okay?
+
+4.name=cotqjoin
+4.text.0={set oChurchOfTheQuestionMark=1} In that case, welcome to the Church!
+
+5.name=cotqdonate
+5.type=prompt
+5.text.0=How much would you like to donate?
+5.text.1={if iG>0 say}1 Gold.
+5.next.1=cotqd1
+5.text.2={if iG>10 say}~pa+~10 Gold.
+5.next.2=cotqd10
+5.text.3={if iG>100 say}~pa+~~ps+~100 Gold.
+5.next.3=cotqd100
+
+6.name=cotqinfo
+6.text.0=What is the essence of the Church of the Question Mark? And could this be the beginning of a spiritual journey of undetermined length?
+
+7.name=cotqd1
+7.text.0={take 1G}Thank you for your kind donation!
+
+8.name=cotqd10
+8.text.0={take 10G}Thank you for your generous donation!
+8.text.1=We will make good use of it.
+
+9.name=cotqd100
+9.text.0={take 100G}{reset_chest}Thank you for your kind donation!
+9.text.1=We will make good use of it.
+9.text.2=And the Higher Powers will potentially look after you!
+
+10.name=dohan00
+10.text.0=[hifriend] My name is Dohan, and I am an Acolyte Voidcloaker.
+
+11.name=grezk00
+11.text.0=[hifriend] My name is Grezk, and I am an Initiate of the Land
+11.text.1=The Lord of Land has long abandoned us, but we treasure his Gifts nonetheless.
+11.text.2=In honour of his greatness, we maintain this holy site day and night!
+
+12.name=openlafebredoor2
+12.type=remove_obs
+12.text.0=13
+
+13.name=taziram-lafebre
+13.type=switch
+13.text.0={if f104>2}
+13.next.0=openlafebredoor
+13.text.1={if f104<3}
+13.next.1=lafebrelocked
+
+14.name=lafebrelocked
+14.text.0=This appears to be Lafebre Ducati's House. The door is locked and he does not appear to be here...
+

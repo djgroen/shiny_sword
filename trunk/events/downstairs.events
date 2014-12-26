@@ -1,0 +1,149 @@
+#This is an events file specific for the Downstairs Tavern chat.
+# Phas is a reasonable guy, who mainly occupies himself with sewer maintenance.
+# Jozias is a cobbler who lost his wife, after she married one of the Paxons (green Rat/fish humanoids from the Deeper Sewers).
+
+0.name=tavern00
+0.type=switch
+0.text.0={if f2==0 say}
+0.next.0=dsintro
+0.text.1={if f2>0 say}
+0.next.1=dshiagain
+
+1.name=dsintro
+1.type=text
+1.text.0=Ph: But why the death penalty Jozias? What's wrong with just putting them in the Gray?
+1.text.1=Jo: Isn't it clear, Phas? Evil clumps together and grows new evil. Read any historic book and you'll find clear evidence. Also, just look at the lower Districts in town.
+1.text.2=Ph: But what if they change their minds from evil to good later in their life?
+1.text.3=Jo: You see, good is repulsed by evil, therefore evil can never turn to good. Besides, if evil could turn good, what is the point of destroying evil??
+1.text.4={set f2=1}Ph: Oh, hi there. We were just chattering some. Care to join in?
+
+2.name=dshiagain
+2.type=prompt
+2.text.0=Ph: [hifriend] What are you up to today?
+2.text.1=About this death penalty you were talking about... I'm all for it.
+2.next.1=dsdeathpenpro1
+2.text.2=About this death penalty you were talking about... I'm against it.
+2.next.2=dsdeathpencon1
+2.text.3=[whoareyou]
+2.next.3=dsintroduceyourself
+
+3.name=dsdeathpenpro1
+3.type=prompt
+3.text.0=Ph: Really? You as well? How could you possibly be in favor of such cruelty??
+3.text.1=~pf-~ When it comes to evil people, I think less is more.
+3.next.1=dsdppro2
+3.text.2=Victims of heavy crimes deserve a proper hanging!
+3.next.2=dsdppro2
+3.text.3=~ps+~The Gods will it. Simple as that!
+3.next.3=dsdppro3
+3.text.4=~ph+~They make prettier splatters than monsters when they get smashed.
+3.next.4=dshaha
+3.text.5=~pi-~Euhmm... did I say I was for it? I'm against it actually.
+3.next.5=dsdpreally
+
+4.name=dsdpreally
+4.type=text
+4.text.0=Jo: Oh, really? You're serious?
+4.text.1=Ph: Ha! I think <player> just flip-flopped in my favor! *smiles*
+
+5.name=dshaha
+5.type=text
+5.text.0=Jo: Is he serious?
+5.text.1=Ph: *laughs* Serious? Don't know. Hilarious? Definitely!
+
+6.name=dsdppro2
+6.type=text
+6.text.0=Ph: You primitive soul.. You'd almost deserve to be hanged in innocence...
+6.text.1=Jo: Come on now, the good soul has a solid point here!
+6.text.2=Ph: Ugh... I'm tired of this discussion...
+
+7.name=dsdppro3
+7.type=text
+7.text.0=Ph: The Gods have been imprisoned ages ago. And by the sound of that, all for the better!
+7.text.1=Jo: I don't have much with them half-Goats these days any way. I much prefer a proper hanging!
+7.text.2=Ph: Ugh... Jozias, you're such an arse sometimes...
+
+8.name=dsdeathpencon1
+8.type=text
+8.text.0=Ph: Makes perfect sense to me! I wholeheartedly agree.
+8.text.1=Jo: ...but I sure don't. Softies like the two of you will lead to the downfall of this empire!
+
+9.name=dsintroduceyourself
+9.type=text
+9.text.0=Ph: Well, I am Phas and Í clean sewers!
+9.text.1=Jo: And I am Jozias the cobbler. My wife went missing but I've found new love in this pint of excellent ale!
+
+10.name=jozias0
+10.type=switch
+10.text.0={if f100==0 say}
+10.next.0=tavern00
+10.text.1={if f100==1 say}
+10.next.1=jozias1
+10.text.2={if f100==2 say}
+10.next.2=jozias2
+10.text.3={if f100>2 say}
+10.next.3=jozias3
+
+
+11.name=jozias1
+11.type=text
+11.text.0=Ah, it's great to see you <player>! I heard that you were looking for me.
+11.text.1=You see, my wife mysteriously vanished last night, and now I don't know where she ended up. 
+11.text.2={set f100=2}Please investigate my house near the crossing to the West of here, and best of luck to you! Of course I will reward you greatly!
+
+12.name=jozias2
+12.type=text
+12.text.0=[hifriend] Any luck with finding my wife yet?
+
+13.name=jozias3
+13.type=text
+13.text.0=Thank you for finding out what happened to my wife. I'm truly disgusted by all this mess! Oh well... at least I can go on the prowl now...
+13.text.1=I left a reward for you with Mephos.
+
+
+14.name=zig-talaris
+14.type=switch
+14.text.0={if f102==1 say}
+14.next.0=zig-talreward
+14.text.1={if f102!=1 say}
+14.next.1=zig-talaris2
+
+15.name=zig-talreward
+15.text.0={give 40G}It's very kind of you to bring some peace to this place. As a reward I'll give you the tips from this week.
+15.text.1=<player> receives 40 gold.
+
+16.name=zig-talaris2
+16.type=prompt
+16.text.0=[hifriend] How can I help you today? Beer is free!
+#TODO: Make a better beer system
+16.text.1=~pd+~I'd like to order a beer.
+16.next.1=zig-talbeer
+16.text.2=Do you have some interesting stories?
+16.next.2=zig-talstory
+16.text.3=I'd like to give you some feedback about your tavern.
+16.next.3=zig-talfeedback
+
+17.name=zig-talfeedback
+17.type=prompt
+17.text.0=So, what do you think of Downstairs?
+17.text.1=~pf+~ I think it looks really nice!
+17.text.2=~ph+~ It would look much better with a care bear mascot.
+17.text.3=~pc+~ Why don't you add a nice picture of the Czar on the wall?
+17.text.4=~pf-~ It looks like crap man.
+
+18.name=zig-talbeer
+18.type=text
+18.text.0=Here is an classic lager from East-Zarat. Enjoy!
+
+19.name=zig-talstory
+19.type=text
+19.text.0={if f1>0 say}It's a shame Lace joined your party now. She used to be such a good help here in the bar!{if f1<1 say}You see that girl by the stairs? Pure magic I tell you, she is the biggest talent I've ever seen!
+
+20.name=zig-sewguard
+20.type=text
+20.text.0=[hi] I see you thinking...what is a city guard doing in a storage room in the Downstairs bar?
+20.next.0=zig-sewguard2
+
+21.name=zig-sewguard2
+21.type=text
+21.text.0=Well, actually I'm here to watch this green pipe. Beyond lies the Azrat Sewers, which is full of dangers!

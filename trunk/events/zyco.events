@@ -1,0 +1,72 @@
+0.name=zyco-blurb
+0.type=text
+0.text.0=[hifriend] I'm Zyco, the City Druid of Azrat. Actually, you know me already but I'm just paying Mephos a visit today. He's looking old as usual.
+
+1.name=zyco-redeeminfo
+1.type=text
+1.text.0=The Redeemers are an organization which seek to rescue adventurers from perilous situations. We do not care about good or evil, but the value of human life!
+
+2.name=zyco00
+2.type=switch
+2.text.0={if oRedeemers==0 say}>>zyco-blurb
+2.text.1={if f101==1 say}>>zyco02
+2.text.2={if f101!=1 say}>>zyco03
+2.text.3={if oRedeemers==2 say}>>zyco-goodwork
+2.text.4={if oRedeemers>2 say}>>zyco-redeeminfo
+
+3.name=zyco02
+3.type=text
+3.text.0=So you're helping out Zyco with getting his vodka?
+3.text.1=He tends to store it in a battle chest in the corner of the basement. Make sure you don't kill all the rats before getting it though.
+3.text.2=If you do you'll disrupt The Ecosystem, and you'll have to try again to get that bottle...
+
+4.name=zyco-advice
+4.type=prompt
+4.text.0=[hifriend] I see you've built up quite the party here. Would you like me to give you some battle advice?
+4.text.1=[yes]>>zyco-advice2
+4.text.2=[no]>>-1
+
+5.name=zyco-advice2
+5.type=text
+5.text.0=Well <player>, you are the leader of the party. You're especially strong when you attack enemies from the back. 
+5.text.1={if f1>0 say} Lace is a mage who provides a lot of blast power early on. However, keep her away from the brutes on the frontline.
+5.text.2={if f2>0 say} Chris is a solid defender. He's well suited for the frontline, to catch blows from the big bosses.
+5.text.3={if f3>0 say} Moshtar can heal, but not really fight. His spells are powerful but expensive. Make sure to use them only when the need is highest.
+5.text.4={if f4>0 say} With special arrows Aeo can attack from great range. However, his defense is even worse than that of the spellcasters.
+5.text.5={if f5>0 say} Kyra specializes in fire. She combines range with sheer power, but she has difficulty defending herself in the front.
+
+6.name=zyco-goodwork
+6.type=text
+6.text.0=I see you've been doing some good work for the Redeemers here. I'm particularly impressed with your rescue of Lafebre Ducati.
+6.text.1=Lafebre is one of the chief advisors of the Czar. I'm sure Lafebre was thankful that you helped him out, but you should be careful when dealing with him.
+6.next.0=zyco-plagues
+
+7.name=zyco-plagues
+7.type=prompt
+7.text.0=Although I would have preferred it differently, the Czar does wield infinite power here. He is the only one who can protect us from the Divine Plagues.
+7.text.1=What are these Divine Plagues?>>zyco-explainsplagues
+7.text.2=Thanks for telling me.
+7.text.3=~pa-~Whatever. I don't care about him or the Czar.
+
+8.name=zyco-explainsplagues
+8.type=prompt
+8.text.0=Here in Auria the Plagues mainly manifest themselves through intense heat, dust storms and the rise of the ReAssembled.
+8.text.1=Intense heat?>>zyco-heat
+8.text.2=Dust storms?>>zyco-storms
+8.text.3=ReAssembled?>>zyco-reassembled
+8.text.4=Thanks for telling me.
+
+9.name=zyco-heat
+9.type=text
+9.text.0=The Czar restricts the temperature here in Azrat, but outside the city the temperature can easily shoot up to 50 degrees or more! Clearly unsafe for adventurers like us.>>zyco-explainsplagues
+
+10.name=zyco-storms
+10.type=text
+10.text.0=Auria, outside of Azrat, is plagued by intense magical storms. Some of these storms cause people to disappear forever...>>zyco-explainsplagues
+
+11.name=zyco-reassembled
+11.type=text
+11.text.0=Perhaps the most serious plague, the Curse of the Reassembled causes any buried body to return to life over time as a ReAssembled monster.
+11.text.1=Even the Czar cannot protect us from these monsters anymore, and indeed the Ziggurat itself is infested with Bonewalkers!
+11.text.2=Before the Plagues befell us we used to bury our dead in the Ziggurat, but now cremation is the only option left.
+11.next.0=zyco-explainsplagues

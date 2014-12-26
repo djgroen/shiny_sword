@@ -1,0 +1,39 @@
+#This is an events file specific for Mephos
+
+0.name=lafebre00
+0.type=switch
+0.text.0={if oRedeemers==0 say}
+0.next.0=lafebrenew
+0.text.1={if oRedeemers>0 say}
+0.next.1=lafebrequest
+
+1.name=lafebrequest
+1.type=switch
+1.text.0={if f104==0 say}
+1.next.0=lafebrenew
+1.text.1={if f104==1 say}
+1.next.1=lafebrethanks
+1.text.2={if f104>3 say}
+1.next.2=lafebrebackground
+1.text.3={if f104>1 say}
+1.next.3=lafebrethanksagain
+
+2.name=lafebrenew
+2.type=text
+2.text.0=[hi] Thank you for rescuing me!
+
+3.name=lafebrethanks
+3.type=text
+3.text.0={set f104=2}[hithere] So you've been sent to rescue me? Thank you so much! Please send Mephos my gratitude!
+
+4.name=lafebrethanksagain
+4.type=text
+4.text.0=[hi] Thank you again for rescuing me.
+
+5.name=lafebrebackground
+5.text.0=You did a good job rescuing me from that Ziggurat. I am a man of great influence and you are a man of great potential.
+5.text.1=I believe you are well-suited to strengthen the agenda of the Czar, and to spread his influence all across Auria, and beyond.
+5.text.2=However, now is not yet the time to embark on such epic quests.
+5.text.3=And yet, I do look forward to your participation in our effort towards universal domination. 
+5.text.4=(This is as far as the main plot currently stretches in the game. However, feel free to roam the game map and find other interesting things) 
+5.text.5=(Also, if you save your game you will be able to pick up where you left in future versions)

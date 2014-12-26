@@ -1,0 +1,159 @@
+#This is a Shiny Sword Item File
+
+#here you list all the items for the entire game, even the ones monsters have.
+
+#rather than calling them by number, like the other files 1.sword, 2.lance etc, call from a reference name.
+
+
+#=============================
+0.wname=
+0.wcallname=empty
+0.wtype=Sword
+0.wprice=0
+0.wimage=items/empty.gif
+0.damage=0
+0.range=0
+#==============================
+1.wname=Wooden Sword
+1.wcallname=Wooden Sword
+1.wtype=Sword
+1.wprice=20
+1.wimage=items/woodensword.gif
+1.damage=4
+1.range=0
+#=============================
+2.wname=Iron Axe
+2.wcallname=IronAxe
+2.wtype=Axe
+2.wprice=110
+2.wimage=items/axe.gif
+2.damage=11
+2.range=0
+#=============================
+3.wname=Arrows
+3.wcallname=Arrows
+3.wtype=Arrows
+3.wprice=60
+3.wimage=items/arrow.gif
+3.damage=3
+3.range=1
+#=============================
+4.wname=Staff
+4.wcallname=Staff
+4.wtype=Staff
+4.wprice=50
+4.wimage=items/staff.gif
+4.damage=3
+4.range=0
+#=============================
+5.wname=Lance
+5.wcallname=Lance
+5.wtype=Lancespear
+5.wprice=70
+5.wimage=items/lance.gif
+5.damage=5
+5.range=0
+#=============================
+6.wname=Spear
+6.wcallname=Spear
+6.wtype=Lancespear
+6.wprice=70
+6.wimage=items/spear.gif
+6.damage=5
+6.range=1
+#=============================
+7.wname=Silver Sword
+7.wcallname=SilverSword
+7.wtype=Sword
+7.wprice=150
+7.wimage=items/silversword.gif
+7.damage=12
+7.range=0
+#=============================
+8.wname=Silver Axe
+8.wcallname=SilverAxe
+8.wtype=Axe
+8.wprice=190
+8.wimage=items/silveraxe.gif
+8.damage=14
+8.range=0
+#=============================
+9.wname=Silver Arrows
+9.wcallname=SilverArrows
+9.wtype=Arrows
+9.wprice=180
+9.wimage=items/silverarrow.gif
+9.damage=6
+9.range=2
+#=============================
+10.wname=Medicine
+10.wcallname=Medicine
+10.wtype=Potion
+10.wprice=10
+10.wimage=items/medicine.gif
+10.damage=0
+10.range=1
+#=============================
+11.wname=Simple Wedding Ring
+11.wcallname=SimpleWeddingRing
+11.wtype=Ring
+11.wprice=100
+11.wimage=items/jewelry/simpleweddingring.gif
+11.damage=0
+11.range=0
+#=============================
+12.wname=Vodka Bottle
+12.wcallname=VodkaBottle
+12.wtype=Misc
+12.wprice=10
+12.wimage=items/food/vodkabottle.gif
+12.damage=0
+12.range=0
+#=============================
+13.wname=Iron Short Sword
+13.wcallname=IronShortSword
+13.wtype=Sword
+13.wprice=50
+13.wimage=items/ironshortsword.gif
+13.damage=6
+13.range=0
+#=============================
+14.wname=Iron Sword
+14.wcallname=IronSword
+14.wtype=Sword
+14.wprice=90
+14.wimage=items/ironsword.gif
+14.damage=10
+14.range=0
+#=============================
+15.wname=Iron Staff
+15.wcallname=IronStaff
+15.wtype=Staff
+15.wprice=110
+15.wimage=items/staff.gif
+15.damage=6
+15.range=0
+#=============================
+16.wname=Arrows
+16.wcallname=Arrows
+16.wtype=Arrows
+16.wprice=110
+16.wimage=items/arrow.gif
+16.damage=6
+16.range=1
+#=============================
+17.wname=Wooden Axe
+17.wcallname=WoodenAxe
+17.wtype=Axe
+17.wprice=90
+17.wimage=items/woodenaxe.gif
+17.damage=4
+17.range=0
+#=============================
+18.wname=Iron Ore
+18.wcallname=IronOre
+18.wtype=Material
+18.wprice=8
+18.wimage=items/materials/ironore.png
+18.damage=0
+18.range=0

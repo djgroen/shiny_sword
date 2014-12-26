@@ -1,0 +1,58 @@
+#This is an events file specific for the South Barracks 
+
+0.name=kolm00
+0.type=switch
+0.text.0={if oAzratLegion==0 say}
+0.next.0=kolmhi
+0.text.1={if oAzratLegion<0 say}
+0.next.1=kolmdislike
+0.text.2={if oAzratLegion>0 say}
+0.next.2=kolmexplains
+
+1.name=kolmhi
+1.type=text
+1.text.0=[hi] I am sorry, but I don't have time to chatter now, as we are preparing for a mission now.
+
+2.name=kolmexplains
+2.type=text
+2.text.0=[hi] We are preparing for a mission down south today. Rebels are roaming within the Cliff Caves there, but we'll be sure to change that!
+
+3.name=kolmdislike
+3.type=text
+3.text.0=[dislikehi]
+
+4.name=table-docs
+4.type=switch
+4.text.0={if f300==1}
+4.next.0=table-docs2
+4.text.1={if f300!=1}
+4.next.1=-1
+
+5.name=distracted-guard
+5.type=switch
+5.text.0={if f301==0}
+5.next.0=dis-guard0
+5.text.1={if f301>0}
+5.next.1=dis-guard1
+
+6.name=table-docs3
+6.type=text
+6.text.0=You found the rotation documents. However, a guard is paying attention to you, so it would be unsafe to take it now.{if f301==1}
+
+7.name=table-docs4
+7.text.0={set f301=2}{set f300=2}You grab the rotation documents.
+
+8.name=table-docs2
+8.type=switch
+8.text.0={if f301==0}
+8.next.0=table-docs3
+8.text.1={if f301==1}
+8.next.1=table-docs4
+
+9.name=dis-guard0
+9.text.0=This meal is excellent!
+9.text.1=He: Are you sure? It doesn't look that special...
+9.text.2={set f301=1}Good point. I'm not sure if this meal is excellent, or just passable. Let me think deeply about it...*contemplates*
+
+10.name=dis-guard1
+10.text.0=*the guard is still in contemplation*

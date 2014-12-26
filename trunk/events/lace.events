@@ -1,0 +1,93 @@
+#This is an events file specific for Lace
+
+0.name=lace00
+0.type=switch
+0.text.0={if f1==0 say}
+0.next.0=lace01
+0.text.1={if bupstairs==0 say}
+0.next.1=lacequest1
+0.text.1={if bupstairs==1 say}
+0.next.1=lacequest2
+0.text.2={if f1>0 say}
+0.next.2=lacehi
+
+
+1.name=lace02
+1.type=prompt
+1.text.0=They've invited me to join as well. I am member of the Voidcloakers, but I could do this as a side-job... I'm not sure whether to accept though.
+1.text.1=The Redeemers are a great bunch. You'll love it there!
+1.next.1=lace-joins
+1.text.2=~pd-~It's not the best in town, but at least you'll get pay.
+1.next.2=lace-joins2
+1.text.3=~pd+~Why decline? It's either this or prostitution for you at this point.
+1.next.3=lace-ignore
+1.text.4=~pd+~Don't bother, the Redeemers are a waste of time.
+1.next.4=lace-oh
+1.text.5=~pa-~Only if you become my personal servant.
+1.next.5=lace-ignore
+1.text.6=~pf-~The Redeemers don't need geeks like you.
+1.next.6=lace-oh
+
+2.name=lace-ignore
+2.type=text
+2.text.0=She ignores your presence.
+
+3.name=lace-oh
+3.type=text
+3.text.0=Oh, I see. I see...
+
+4.name=lace-joins
+4.type=join
+4.joinname=Lace
+4.text.0={set f1=1}Oh, count me in then! (Lace joins the squad)
+
+5.name=lace-joins2
+5.type=join
+5.joinname=Lace
+5.text.0={set f1=1}...and remotely decent companions. Guess I'm in then. (Lace joins the squad)
+
+6.name=laceredeemer
+6.type=prompt
+6.text.0=Hey, I know you. You are with the Redeemers aren't you?
+6.text.1=[yesiam]
+6.next.1=lace02
+6.text.2=[noiamnot]
+6.next.2=lace-oh
+
+7.name=lacehi
+7.type=prompt
+7.text.0=[hifriend] As usual, I'm studying arcane lore in preparation of my next battle.
+7.text.1=What kind of spells are you studying this time?
+7.next.1=lacespells
+7.text.2=Who are the Voidcloakers?
+7.next.2=laceguild
+
+8.name=lacespells
+8.text.0=I'm much into pyromancy these days. I greatly enjoy it ever since I set the Elementalists tower ablaze last week.
+
+9.name=laceguild
+9.text.0=Oh, the Voidcloakers are not very organized. We have an orange shed in Taziram where we meet up, but aside from that members are free to do as they please.
+9.text.1=We mainly practise enhancement spells and transmutational spells. However, I also acquaint myself with more straightforward combat spells.
+9.text.2=One day, I actually hope to become chair of the Voidcloakers. Until then I'll be studying a lot of magic.
+
+10.name=lacequest1
+10.type=text
+10.text.0=Hmm... do you hear that noise upstairs? That doesn't sound too good. Perhaps we should investigate?
+
+11.name=lacequest2
+11.text.0={set f102=1}That was great fun! I'm sure Talaris will be very pleased!
+
+12.name=lace01
+12.type=switch
+12.text.0={if oRedeemers==0 say}
+12.next.0=lacenotredeemer
+12.text.1={if oRedeemers>0 say}
+12.next.1=laceredeemer
+
+13.name=lacenotredeemer
+13.type=prompt
+13.text.0=Hey, I'm really bored here. Shall we go and explore some dungeons together?
+13.text.1=[yes]
+13.next.1=lace-joins
+13.text.2=[no]
+13.next.2=lace-oh

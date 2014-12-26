@@ -1,0 +1,56 @@
+0.name=dolcik00
+0.type=switch
+0.text.0={if f103==0 say}
+0.next.0=dolcik3left
+0.text.1={if f103==1 say}
+0.next.1=dolcik2left
+0.text.2={if f103==2 say}
+0.next.2=dolcik1left
+0.text.3={if f103==3 say}
+0.next.3=dolcikbuilding
+0.text.4={if f103==4 say}
+0.next.4=dolcikdone
+
+1.name=dolcik3left
+1.type=prompt
+1.text.0=[hifriend] Care to help me finishing this ladder up to Paluna? I will need 3 Iron Ores to finish it!
+1.text.1=[yes]
+1.next.1=dolcikfindore
+1.text.2=[no]
+
+2.name=dolcik2left
+2.type=prompt
+2.text.0=[hifriend] Care to help me finishing this ladder up to Paluna? I will need 2 Iron Ores to finish it!
+2.text.1=[yes]
+2.next.1=dolcikfindore
+2.text.2=[no]
+
+3.name=dolcik1left
+3.type=prompt
+3.text.0=[hifriend] Care to help me finishing this ladder up to Paluna? I will need 1 Iron Ores to finish it!
+3.text.1=[yes]
+3.next.1=dolcikfindore
+3.text.2=[no]
+
+4.name=dolcikfindore
+4.type=switch
+4.text.0={if iIronOre>0 say}
+4.next.0=dolciktakeore
+4.text.1={if iIronOre==0 say}
+4.next.1=dolciksorry
+
+5.name=dolciksorry
+5.type=text
+5.text.0=I'm sorry, but you don't have any ore! Perhaps you should have a look around in a few caves or mines?
+
+6.name=dolciktakeore
+6.type=text
+6.text.0={take IronOre}{set f103+=1} [thanks] I will make good use of that Iron Ore!
+
+7.name=dolcikbuilding
+7.type=text
+7.text.0={set f103+=1}Thank you for your contributions! I'll start building straight away. It will be done as soon as you will visit again.
+
+8.name=dolcikdone
+8.type=text
+8.text.0=And how do you like the end result?

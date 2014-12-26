@@ -1,0 +1,37 @@
+#This is a Shiny Sword Shop file.
+
+#For listing the different shops by mapname and calling the items from the item file.
+
+0.sname=zigguratdistrict
+0.totalitems=5
+0.shoptype=weapons
+0.product[0]=IronShortSword
+0.product[1]=IronAx
+0.product[2]=Arrows
+0.product[3]=Staff
+0.product[4]=IronArrows
+
+#============================
+
+1.sname=redeemers
+1.totalitems=1
+1.shoptype=weapons
+1.product[0]=Medicine
+
+#============================
+
+2.sname=skythia
+2.totalitems=2
+2.shoptype=weapons
+2.product[0]=SilverArrows
+2.product[1]=IronSword
+
+#============================
+
+3.sname=taziram
+3.totalitems=4
+3.shoptype=weapons
+3.product[0]=IronShortSword
+3.product[1]=SilverAxe
+3.product[2]=IronStaff
+3.product[3]=Medicine

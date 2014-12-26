@@ -1,0 +1,30 @@
+# This is an event file specific for the Ziggurat District.
+
+0.name=skythia-switch
+0.type=switch
+0.text.0={if f100>1 say}
+0.next.0=skythia-open
+0.text.1={if f100<2 say}
+0.next.1=skythia-closed
+
+1.name=skythia-open
+1.type=mapswitch
+1.text.0=skythia
+
+2.name=skythia-closed
+2.type=text
+2.text.0=Strange sounds come from this sewage pipe. Perhaps it will be safe to enter once you've cleared out the monsters on the other side?
+
+# NW Family home entries
+
+3.name=dulf01
+3.text.0=[hi] My name is Dulf, and I trade in construction materials. The House of Elerote is the best of them all!
+
+4.name=sonzi01
+4.text.0=[hi] My name is Sonzi, and I'm Dulf's wife. I dabble in tailoring, but I also spend a good amount of time raising our children. As a Rejected I enjoy life with little fuss around it.
+
+5.name=sonzichild01
+5.text.0=[hi]
+
+6.name=sonzichild02
+6.text.0=[hi] I'm hungry...
