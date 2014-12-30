@@ -8,8 +8,10 @@
 1.next.0=cotqm-no
 1.text.1={if oChurchOfTheQuestionMark==1}
 1.next.1=cotqm-trial
-1.text.2={if oChurchOfTheQuestionMark>1}
+1.text.2={if f201==1}
 1.next.2=cotqm-trial2
+1.text.3={if f201==2}
+1.next.3=cotqm-no
 
 2.name=cotqm-no
 2.type=text

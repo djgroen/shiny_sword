@@ -14,18 +14,11 @@
 
 
 #========================
-1.charname=Skum1
-1.tx=11
-1.source=sprites/skum.png
-1.ty=25
-1.type=1
-1.responsive=smart
-1.eventfile=skythia.events
-1.event=paxon1
+1.charname=Arena Guard
+1.tx=19
+1.source=sprites/warrior.gif
+1.ty=28
+1.responsive=true
+1.text=I'm sorry, there are no tournaments today. Stay safe!
 
-2.charname=Merchant
-2.tx=24
-2.ty=25
-2.source=sprites/merchant.gif
-2.responsive=true
-2.text=shop
+

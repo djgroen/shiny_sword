@@ -11,8 +11,10 @@
 1.next.1=sulara-trialquestion
 1.text.2={if oChurchOfTheQuestionMark==1}
 1.next.2=sulara-trial
-1.text.3={if oChurchOfTheQuestionMark>1}
-1.next.3=sulara-hi
+1.text.3={if oChurchOfTheQuestionMark==2}
+1.next.3=sulara-trial2
+1.text.4={if oChurchOfTheQuestionMark>2}
+1.next.4=sulara-hi
 
 2.name=sulara-new
 2.type=text
@@ -42,3 +44,31 @@
 
 6.name=sulara-hi
 6.text.0=Hi again there. What wonders will enrich our lives in the near future?
+
+7.name=sulara-trial2a
+7.type=text
+7.text.0={set f201=1}A next trial? Possibly. Did you bring a few allies?
+7.text.1=Enemies may or may not await you, can you outsmart them? 
+
+8.name=sulara-trial2c
+8.type=text
+8.text.0={set f201=2}The Church could be delighted by your actions!
+8.text.1={give 50G}You are now holding 50 gold in your hands?
+
+9.name=sulara-trial2
+9.type=switch
+9.text.0={if f201==0}
+9.next.0=sulara-trial2a
+9.text.1={if f201==1}
+9.next.1=sulara-trial2b
+
+10.name=sulara-trial2b
+10.type=switch
+10.text.0={if btrial1==0}
+10.next.0=sulara-howgoestrial2
+10.text.1={if btrial1>0}
+10.next.1=sulara-trial2c
+
+11.name=sulara-howgoestrial2
+11.type=text
+11.text.0=And..can you outsmart the enemies?

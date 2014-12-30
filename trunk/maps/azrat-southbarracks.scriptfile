@@ -9,6 +9,8 @@ mark.taziramentry.x=5
 mark.taziramentry.y=1
 mark.southentry.x=11
 mark.southentry.y=35
+mark.sewers.x=25
+mark.sewers.y=27
 
 zone.1.type=mapswitch
 zone.1.target=azrat-crossing

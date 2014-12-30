@@ -3,8 +3,14 @@ general.maptype=walkabout
 general.music=music/walk01.mid
 general.startx=17
 general.starty=30
+general.linkedtileset=kalavia.tiles
+
+mark.south.x=17
+mark.south.y=30
+
 zone.1.type=mapswitch
-zone.1.target=sewers-walkabout
+zone.1.target=sewers/zig-sewers
+zone.1.mark=skythia
 zone.2.type=mapswitch
 zone.2.target=zigguratdistrict
 zone.3.type=chest
