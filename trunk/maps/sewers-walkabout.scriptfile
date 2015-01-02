@@ -15,6 +15,7 @@ zone.2.target=azrat-southbarracks
 zone.2.mark=sewers
 zone.3.type=mapswitch
 zone.3.target=sewers/taz-sewers
+zone.3.mark=crossing
 
 zone.4.type=mapswitch
 zone.4.target=sewers/zig-sewers

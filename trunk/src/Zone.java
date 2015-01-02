@@ -97,6 +97,14 @@ public class Zone {
       f.ResolveEvent(e);
       return;
 
+    } else if (type.equals("bigtext")) {
+      GameEvent e = new GameEvent();
+      e.type = "bigtext";
+      e.event_text.add(Buffer.cur_script.getProperty("zone." + zonenum
+          + ".textfile"));
+      e.next_event.add("-1");
+      f.ResolveEvent(e);
+      return;
     } else if (type.equals("chest")) {
       /* Chest handling code. */
 

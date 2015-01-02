@@ -14,14 +14,14 @@
 
 
 #========================
-1.charname=Skum1
+1.charname=Memet
 1.tx=11
 1.source=sprites/paxon.png
 1.ty=25
 1.type=1
 1.responsive=smart
 1.eventfile=skythia.events
-1.event=paxon1
+1.event=paxonmemet1
 
 2.charname=Merchant
 2.tx=24
@@ -31,10 +31,29 @@
 2.text=shop
 2.probability=0.7
 
-3.charname=Paxon Priest
+3.charname=PaxonPriest
 3.source=sprites/paxon.png
 3.tx=15
 3.ty=7
+3.responsive=smart
 3.eventfile=cleric.events
 3.event=cleric
-3.probability=0.5
+3.probability=1.0
+
+4.charname=Adrila
+4.tx=27
+4.source=sprites/paxon.png
+4.ty=21
+4.type=1
+4.responsive=smart
+4.eventfile=skythia.events
+4.event=paxonadrila1
+
+5.charname=Tom
+5.tx=23
+5.source=sprites/paxon.png
+5.ty=19
+5.type=1
+5.responsive=smart
+5.eventfile=skythia.events
+5.event=paxontom1

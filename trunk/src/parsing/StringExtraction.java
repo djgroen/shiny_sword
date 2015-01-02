@@ -11,9 +11,9 @@ public class StringExtraction {
     return "";
   }
   
-  /* TODO: make usable for more than 3 lines. */
+  /* TODO: make usable for more than 3 lines. 
+   * TODO: do once, not repeatedly at every render? */
   public static Vector<String> splitLines(FontMetrics f, String source, int width) {
-    System.out.println("textBox called!");
     Vector<String> out_text = new Vector<String>();
     String a, b, c;
     a = "";

@@ -72,3 +72,21 @@ zone.20.type=mapswitch
 zone.20.target=azrat/arena-outside
 zone.20.mark=westentry
 
+zone.21.type=bigtext
+zone.21.textfile=redeemers.txt
+zone.21.adjacent=true
+
+zone.22.type=bigtext
+zone.22.textfile=onarmor.txt
+zone.22.adjacent=true
+
+zone.23.type=bigtext
+zone.23.textfile=ongold.txt
+zone.23.adjacent=true
+
+zone.24.type=bigtext
+zone.24.textfile=talesfromtalakku1.txt
+zone.24.adjacent=true
+
+
+
