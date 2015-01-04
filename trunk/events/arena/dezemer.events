@@ -1,12 +1,12 @@
 0.name=dezemer00
 0.type=switch
-0.text.0={if oArena==0 if bdezemer1==0 say}
+0.text.0={if oArena==0 say}
 0.next.0=dezemerhi
-0.text.1={if oArena==1 say}
+0.text.1={if oArena==1 if bazrat/dezemer1==0 say}
 0.next.1=dezemerfirstbattle
 0.text.2={if oArena>1 say}
 0.next.2=dezemerbattle2
-0.text.3={if oArena==0 if bdezemer1==1 say}
+0.text.3={if oArena==1 if bazrat/dezemer1==1 say}
 0.next.3=dezemerwelldone1
 
 1.name=dezemerhi
@@ -45,7 +45,7 @@
 7.type=prompt
 7.text.0=Would you like to fight another practise battle?
 7.text.1=[yes]>>dezemerlaterbattle
-7.text.2=[no]>>dezemerlaterbattle
+7.text.2=[no]>>dezemeroh
 7.text.3=~pd+~I'm ready to spill your guts!>>dezemerlaterbattle
 
 8.name=dezemerwelldone1

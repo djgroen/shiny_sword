@@ -63,8 +63,8 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
     this.a = a;
     this.d = d;
     frame = 0;
-    checkHit = Stats.checkHit(a,d,'M');
-    damage = Stats.genDmg(a.s,d.s);
+    checkHit = Stats.checkHit(a, d, 'M');
+    damage = Stats.genDmg(a.s, d.s);
     startAnimation();  
   }
   

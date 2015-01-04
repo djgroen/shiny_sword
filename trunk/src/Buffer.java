@@ -329,7 +329,17 @@ public class Buffer {
     }
     if (zone > 0) {
       System.out.println("zone." + zone + ".adjacent");
-      if (Buffer.cur_script.getProperty("zone." + zone + ".adjacent").equals(
+      
+      /* Chests and doors are always adjacent activated. */
+      if (Buffer.cur_script.getProperty("zone." + zone + ".type").equals(
+          "chest")) {
+        return (-zone - 10);
+      }
+      else if (Buffer.cur_script.getProperty("zone." + zone + ".type").equals(
+          "door")) {
+        return (-zone - 10);
+      }
+      else if (Buffer.cur_script.getProperty("zone." + zone + ".adjacent").equals(
           "true")) {
         return (-zone - 10);
       }

@@ -41,6 +41,18 @@ public class Zone {
 
     String adj_zone = Buffer.cur_script.getProperty("zone." + zonenum
         + ".adjacent", "false");
+    
+    /* Chests and doors are always adjacent activated. */
+    if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
+        "chest")) {
+      adj_zone = "true";
+    }
+    else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
+        "door")) {
+      adj_zone = "true";
+    }
+    
+    
     if (adj_zone.equalsIgnoreCase("false") && adjacent == true) {
       return;
     }
@@ -91,11 +103,10 @@ public class Zone {
     } else if (type.equals("notify")) {
       String text = Buffer.cur_script.getProperty("zone." + zonenum + ".text");
       String charname = parsing.StringExtraction.getCharName(text);
-      if (Buffer.InParty(charname)) {
+      if (Buffer.InParty(charname) || charname.length() == 0) {
         Notification.Add(f.getGraphics(), text);
+        Buffer.stripZoneNumber();
       }
-      Buffer.stripZoneNumber();
-
     } else if (type.equals("text")) {
       GameEvent e = new GameEvent();
       e.type = "text";

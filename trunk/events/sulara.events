@@ -54,6 +54,7 @@
 8.type=text
 8.text.0={set f201=2}The Church could be delighted by your actions!
 8.text.1={give 50G}You are now holding 50 gold in your hands?
+8.text.2={give MysteriousKey}And why did I get this Mysterious Key?
 
 9.name=sulara-trial2
 9.type=switch

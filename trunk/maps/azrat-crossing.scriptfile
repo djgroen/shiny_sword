@@ -32,3 +32,11 @@ zone.7.type=mapswitch
 zone.7.target=azrat-southbarracks
 zone.7.mark=xentry
 
+zone.8.type=door
+zone.8.key=Shimbazi
+
+zone.9.type=notify
+zone.9.text=Chris: Ahead is the Shimbazi District. Non-Shimbazi are only allowed to enter under exceptional circumstances.
+
+zone.10.type=notify
+zone.10.text=Shimbazi District.

@@ -12,6 +12,8 @@ mark.arena.x=33
 mark.arena.y=24
 mark.sewers.x=4
 mark.sewers.y=11
+mark.ruins.x=27
+mark.ruins.y=8
 
 zone.1.type=door
 zone.1.adjacent=true
@@ -92,5 +94,15 @@ zone.24.type=bigtext
 zone.24.textfile=talesfromtalakku1.txt
 zone.24.adjacent=true
 
+zone.25.type=door
+zone.25.adjacent=true
+zone.25.key=Mysterious
+
+zone.26.type=mapswitch
+zone.26.target=ruins/naemora-entrance
+
+zone.27.type=notify
+zone.27.text=There's something weird about this little pond...
+zone.27.probability=0.01
 
 

@@ -298,10 +298,10 @@ public class Stats {
 
     // Backstab increases the effective attack chance by 5% and halves the dodge
     // chance.
-    int hit_score = (int) (a.att + 5 * hitback - tile_miss - Math.random() * 100);
-    int dodge = (int) (d.dod - (hitback * d.dod) / 2.0);
+    int hit_score = (int) (a.att + (5 * hitback) - tile_miss - (Math.random() * 100));
+    int dodge = (int) (d.dod - ((hitback * d.dod) / 2.0));
 
-    System.out.println(hit_score);
+    System.out.println("Hit score: "+hit_score+", tile miss: "+tile_miss);
 
     if (hit_score < 0) {
       return ('m');
@@ -442,9 +442,9 @@ public class Stats {
       "images/BGindoor.png", "images/BGindoor.png", "images/BGwall.png",
       "images/BGwall.png", "images/BGindoor.png", "images/BGhill.png" };
   private static int[] LEMeleeMiss = { 0, 5, 10, -5, 10, 0, 0, 20, 20, 5, 5, 0,
-      5, 10, 30, 30, 0, -10, 25 };
+      5, 10, 30, 30, 20, -10, 25 };
   private static int[] LEMissileMiss = { 0, 15, 5, 0, 5, 0, 10, 20, 20, 50, 5,
-      -10, 0, 20, 0, 0, 0, -10, 75 };
+      -10, 0, 20, 0, 0, 50, -10, 75 };
   private static int[] LandMoveCost = { 11, 13, 18, 10, 18, 1000, 13, 25, 20,
       30, 13, 10, 15, 25, 100, 100, 10, 20, 40 };
 

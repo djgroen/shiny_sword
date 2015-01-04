@@ -266,13 +266,13 @@ public class Lib_Util {
         Item h = new Item();
         h.wcallname = wcallname;
         h.wname = itemfile.getProperty(i + ".wname", "none");
-        h.wtype = itemfile.getProperty(i + ".wtype", "none");
+        h.wtype = itemfile.getProperty(i + ".wtype", "Miscellaneous");
         h.wprice = Integer
-            .parseInt(itemfile.getProperty(i + ".wprice", "none"));
+            .parseInt(itemfile.getProperty(i + ".wprice", "0"));
         h.wimage = itemfile.getProperty(i + ".wimage", "none");
         h.damage = Integer
-            .parseInt(itemfile.getProperty(i + ".damage", "none"));
-        h.range = Integer.parseInt(itemfile.getProperty(i + ".range", "none"));
+            .parseInt(itemfile.getProperty(i + ".damage", "0"));
+        h.range = Integer.parseInt(itemfile.getProperty(i + ".range", "0"));
 
         Buffer.items.addElement(h);
 
