@@ -7,6 +7,8 @@ general.linkedtileset=kalavia.tiles
 
 mark.cotqm-entry.x=60
 mark.cotqm-entry.y=66
+mark.cotqm-sewers.x=64
+mark.cotqm-sewers.y=69
 mark.southentry.x=7
 mark.southentry.y=78
 
@@ -56,9 +58,11 @@ zone.12.type=event
 zone.12.adjacent=true
 zone.12.event=bk-onarmor
 zone.12.eventfile=books.events
+
 zone.13.type=event
 zone.13.adjacent=true
 zone.13.event=taziram-lafebre
+
 zone.14.type=event
 zone.14.adjacent=true
 zone.14.event=cotqm-totrial
@@ -66,4 +70,25 @@ zone.14.eventfile=cotqm.events
 zone.15.type=mapswitch
 zone.15.target=azrat-southbarracks
 zone.15.mark=taziramentry
+zone.16.type=mapswitch
+zone.16.target=sewers/taz-sewers
+zone.16.mark=cotqm
+zone.16.adjacent=true
 
+zone.17.type=notify
+zone.17.text=Moshtar: Taziram, the world's center of religion and magic. Tread carefully.
+
+zone.18.type=notify
+zone.18.text=Chris: I never quite understood these Question Mark folks. They're full of bogus if you ask me!
+
+zone.19.type=notify
+zone.19.text=Lace: The crossing of the Asoraya and Xeol river. I always loved reading books at this place!
+
+zone.20.type=notify
+zone.20.text=Chris: Great, more worshippers of dead gods...
+
+zone.21.type=notify
+zone.21.text=Chris: This is the house of Lafebre Ducati, one of the most talented bureaucrats in Azrat.
+
+zone.22.type=notify
+zone.22.text=Aeo: My favorite place in Taziram, the Market!

@@ -107,7 +107,8 @@ public class Stats {
     int move = Integer.parseInt(classfile.getProperty(charclass + ".move"));
     e.move = move + (e.speed - 5) / 4;
 
-    int spot = Integer.parseInt(classfile.getProperty(charclass + ".spot","0"));
+    int spot = Integer
+        .parseInt(classfile.getProperty(charclass + ".spot", "0"));
     e.spot = spot + e.precision + e.willpower;
 
     /* Levelling up to appopriate level */
@@ -159,12 +160,14 @@ public class Stats {
 
     int j = 0;
 
-    float hue = (float) Double.parseDouble(mf.getProperty(name + ".hue", "0.0"));
+    float hue = (float) Double
+        .parseDouble(mf.getProperty(name + ".hue", "0.0"));
     while (j >= 0) {
       String temp = mf.getProperty(name + ".atkimage[" + j + "]");
       if (temp != null) {
         es.addAtkImage(temp);
-        es.img_attack[j] = Lib_Image.ChangeHue(hue, Lib_Image.toBufferedImage(es.img_attack[j]));
+        es.img_attack[j] = Lib_Image.ChangeHue(hue,
+            Lib_Image.toBufferedImage(es.img_attack[j]));
         // System.out.println(temp+" added!");
       } else {
         break;
@@ -257,7 +260,7 @@ public class Stats {
 
       inc = genIncrease(e.precision + e.willpower);
       e.spot += inc;
-          
+
       int mp_score = Integer
           .parseInt(cf.getProperty(e.classname + ".mp_score"));
       if (mp_score > 0) {
@@ -428,20 +431,22 @@ public class Stats {
 
   private static String[] LEList = { "Plain", "Forest", "Hills", "Road",
       "Desert", "Solid", "Ruins", "Mountain", "Roof", "Water", "Bridge",
-      "Indoor", "IndoorRough", "IndoorObs", "IndoorWall", "Wall", "Block", "Sticky" };
+      "Indoor", "IndoorRough", "IndoorObs", "IndoorWall", "Wall", "Block",
+      "Sticky", "Mud" };
   /* TODO: make this part editable! */
   private static String[] LEBGs = { "images/BGplains.png",
       "images/BGforest.png", "images/BGhill.png", "images/BGroad.png",
       "images/BGhill.png", "images/BGwall.png", "images/BGruins.png",
-      "images/BGmountain.png", "images/BGplains.png", "images/BGplains.png",
+      "images/BGmountain.png", "images/BGplains.png", "images/BGriver.png",
       "images/BGplains.png", "images/BGindoor.png", "images/BGindoor.png",
-      "images/BGindoor.png", "images/BGindoor.png", "images/BGwall.png", "images/BGwall.png", "images/BGindoor.png" };
+      "images/BGindoor.png", "images/BGindoor.png", "images/BGwall.png",
+      "images/BGwall.png", "images/BGindoor.png", "images/BGhill.png" };
   private static int[] LEMeleeMiss = { 0, 5, 10, -5, 10, 0, 0, 20, 20, 5, 5, 0,
-      5, 10, 30, 30, 0, -10 };
+      5, 10, 30, 30, 0, -10, 25 };
   private static int[] LEMissileMiss = { 0, 15, 5, 0, 5, 0, 10, 20, 20, 50, 5,
-      -10, 0, 20, 0, 0, 0, -10 };
+      -10, 0, 20, 0, 0, 0, -10, 75 };
   private static int[] LandMoveCost = { 11, 13, 18, 10, 18, 1000, 13, 25, 20,
-      30, 13, 10, 15, 25, 100, 100, 10, 20 };
+      30, 13, 10, 15, 25, 100, 100, 10, 20, 40 };
 
   /* Getters */
   public static int getTileMeleeMiss(int x, int y) {

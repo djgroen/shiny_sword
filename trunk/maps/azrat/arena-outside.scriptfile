@@ -1,13 +1,24 @@
 general.nextmap=zigguratdistrict
 general.maptype=walkabout
 general.music=music/1man.mid
-general.startx=1
+general.startx=7
 general.starty=29
 general.linkedtileset=kalavia.tiles
 
 mark.westentry.x=1
 mark.westentry.y=29
+mark.dezemer.x=5
+mark.dezemer.y=20
 
 zone.1.type=mapswitch
 zone.1.target=zigguratdistrict
 zone.1.mark=arena
+
+zone.2.type=notify
+zone.2.adjacent=true
+zone.2.text=Azrat Gladiatorial Training School. 
+
+zone.3.type=chest
+zone.3.id=14
+zone.3.adjacent=true
+zone.3.contents=IronShortSword

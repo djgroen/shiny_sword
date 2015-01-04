@@ -7,6 +7,10 @@ general.linkedtileset=kalavia.tiles
 
 mark.crossing.x=46
 mark.crossing.y=23
+mark.cotqm.x=24
+mark.cotqm.y=18
+mark.voidcloakers.x=3
+mark.voidcloakers.y=23
 
 zone.1.type=mapswitch
 zone.1.target=sewers/gold-sewers
@@ -18,7 +22,7 @@ zone.2.mark=taz
 
 zone.3.type=mapswitch
 zone.3.target=taziram
-zone.3.mark=cotqm
+zone.3.mark=cotqm-sewers
 
 zone.4.type=mapswitch
 zone.4.target=taziram

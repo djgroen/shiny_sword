@@ -35,6 +35,7 @@
 5.text.2=[tell] this town?>>paxontom3
 5.text.3=[tell] the sewers?>>paxontom4
 5.text.4=[tell] what's below?>>paxontom5
+5.text.5=[tell] ~pc-~that idiot Czar who lives above.>>paxontom6
 
 6.name=paxontom2
 6.type=text
@@ -57,3 +58,8 @@
 10.name=paxongelgorius1
 10.type=text
 10.text.0=[hi] I am Gelgorius, the Leader of Skythia. Be humbled by my magnificence!
+
+11.name=paxontom6
+11.type=text
+11.text.0=Taureo Taza may be evil, but he is also powerful. We benefit from his protective enchantments around Azrat.
+11.text.1= To be honest, as much as I dislike him, I don't think we would've been able to survive here.

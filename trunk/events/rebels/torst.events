@@ -1,0 +1,67 @@
+#This is an events file specific for the South Barracks 
+
+0.name=torst00
+0.type=switch
+0.text.0={if oRebels==0 say}
+0.next.0=torsthi
+0.text.1={if oRebels<0 say}
+0.next.1=torstdislike
+0.text.2={if oRebels>0 say}
+0.next.2=torst01
+
+1.name=torsthi
+1.type=text
+1.text.0=[hifriend] I hope all goes well with you in life.>>torsthi2
+
+2.name=torst01
+2.type=switch
+2.text.0={if f300==0 say}
+2.next.0=torstquest1
+2.text.1={if f300==1 say}
+2.next.1=torsthowgoes
+2.text.2={if f300==2 say}
+2.next.2=torstquest1done
+2.text.3={if f300>2 say}
+2.next.3=torsthi
+
+3.name=torstdislike
+3.type=text
+3.text.0=[dislikehi]
+
+4.name=torstquest1
+4.type=text
+4.text.0=[hi] I see that you are one of us now. I need your help on a rather straightforward but important matter. 
+4.text.1=I know that the Azrat Legion maintains documents describing the guard rotation schemes somewhere in this district. They may reside in the Mess Hall, for example.
+4.text.2=These documents are helpful to us because they allow us to circumvent the guard inspections when trying to liberate some of our peers.
+4.next.0=torstquest1b
+
+5.name=torstquest1b
+5.type=prompt
+5.text.0=Would you be willing to look around and deliver me these rotation documents?
+5.text.1=[yes]
+5.next.1=torstgreat
+5.text.2=[no]
+5.next.2=torsttoobad
+
+6.name=torstgreat
+6.text.0={set f300=1}[thanks] Good luck with your search.
+
+7.name=torsttoobad
+7.text.0=[toobad]
+
+8.name=torsthowgoes
+8.text.0=Any luck finding the guard rotation documents yet?
+
+9.name=torstquest1done
+9.text.0={set f300=3}I see you have found the documents! [thanks]
+9.text.1={give 40G}Here is 40 gold to compensate you for the trouble.
+
+10.name=torsthi2
+10.type=prompt
+10.text.0=Would you like to leave town?
+10.text.1=[yes]>>torstleave
+10.text.2=[no]
+
+11.name=torstleave
+11.type=mapswitch
+11.text.0=auria

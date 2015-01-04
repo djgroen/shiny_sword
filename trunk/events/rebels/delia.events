@@ -1,0 +1,49 @@
+#This is an events file specific for the South Barracks 
+
+0.name=delia00
+0.type=switch
+0.text.0={if oRebels==0 if oAzratLegion>0 say}
+0.next.0=deliaDislike
+0.text.1={if oRebels==0 if oAzratLegion<1 say}
+0.next.1=deliaCheckEligibility
+0.text.2={if oRebels<0 say}
+0.next.2=deliaRepatriate
+0.text.3={if oRebels>0 say}
+0.next.3=deliaRebels
+
+1.name=deliaRebels
+1.text.0=If you're interested in helping us, then go and find Torst! He usually hangs out somewhere near the South Barracks.
+
+2.name=deliaCheckEligibility
+2.type=switch
+2.text.0={if pc<500 say}
+2.next.0=deliaInvites
+2.text.1={if pc>499 say}
+2.next.1=deliaHi
+
+3.name=deliaDislike
+3.type=text
+3.text.0=[dislikehi]
+
+4.name=deliaHi
+4.type=text
+4.text.0=[hi]
+
+5.name=deliaInvites
+5.type=text
+5.text.0=[hi] I'm not sure what you think of the Czar, but surely you wouldn't end up here if you were his biggest fan?
+5.text.1=We are banding together as the Freedom Force to try and overthrow the Czar.
+5.next.0=deliaAsksToJoin
+
+6.name=deliaAsksToJoin
+6.type=prompt
+6.text.0=Would you like to join the Freedom Force?
+6.text.1=[yes]>>deliaWelcome
+6.text.2=[no]>>deliaTooBad
+
+7.name=deliaWelcome
+7.text.0={set oRebels=1}[thanks] And welcome on board! May we rapidly bring freedom to Azrat!
+
+8.name=deliaTooBad
+8.text.0=[toobad]
+

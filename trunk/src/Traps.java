@@ -74,7 +74,7 @@ public class Traps {
       }
       
       if(!Effect(id).equals("none")) {
-        resolveEffect(id, Effect(id), es);
+        EntityEffects.resolveStatusEffect(id, Effect(id), es);
       }
 
       return true;
@@ -82,15 +82,5 @@ public class Traps {
     return false;
   }
   
-  public static void resolveEffect(int id, String effect, EntityStatsBlock es) {
-    if(effect.equals("poison")) {
-      if(es.status.containsKey("Poisoned")) {
-        es.status.put("Poisoned", new Integer(es.status.get("Poisoned")+1)); 
-      }
-      else {
-        es.status.put("Poisoned", new Integer(1));
-      }
-      interface_elements.Notification.Add(es.name+" is Poisoned. Severity: "+es.status.get("Poisoned").intValue());
-    }
-  }
+  
 }

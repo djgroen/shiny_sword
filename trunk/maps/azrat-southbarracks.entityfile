@@ -19,7 +19,7 @@
 1.source=sprites/father.gif
 1.ty=8
 1.responsive=smart
-1.eventfile=rebels.events
+1.eventfile=rebels/torst.events
 1.event=torst00
 
 2.charname=Zzorin

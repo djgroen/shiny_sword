@@ -18,7 +18,6 @@
 1.tx=11
 1.source=sprites/paxon.png
 1.ty=25
-1.type=1
 1.responsive=smart
 1.eventfile=skythia.events
 1.event=paxonmemet1
@@ -44,7 +43,6 @@
 4.tx=27
 4.source=sprites/paxon.png
 4.ty=21
-4.type=1
 4.responsive=smart
 4.eventfile=skythia.events
 4.event=paxonadrila1
@@ -53,7 +51,14 @@
 5.tx=23
 5.source=sprites/paxon.png
 5.ty=19
-5.type=1
 5.responsive=smart
 5.eventfile=skythia.events
 5.event=paxontom1
+
+6.charname=Delia
+6.tx=23
+6.source=sprites/lucy.gif
+6.ty=22
+6.responsive=smart
+6.eventfile=rebels/delia.events
+6.event=delia00

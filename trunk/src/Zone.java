@@ -18,6 +18,15 @@ public class Zone {
     return target;
   }
 
+  public static void noKey(WalkFrame f, String item, String key) {
+    GameEvent e = new GameEvent();
+    e.type = "text";
+    e.event_text.add("This " + item + " is locked. It requires a " + key
+        + " Key to open.");
+    e.next_event.add("-1");
+    f.ResolveEvent(e);
+  }
+
   /* Execute Zones */
   public static void WalkFrameExecZone(int zonenum, WalkFrame f,
       boolean adjacent) {
@@ -105,6 +114,23 @@ public class Zone {
       e.next_event.add("-1");
       f.ResolveEvent(e);
       return;
+    } else if (type.equals("door")) {
+      String key = Buffer.cur_script
+          .getProperty("zone." + zonenum + ".key", "");
+
+      if (key.length() > 0) {
+        if (!EventScriptEngine.hasKey(key)) {
+          noKey(f, "door", key);
+          return;
+        }
+      }
+
+      GameEvent e = new GameEvent();
+      e.type = "open_door";
+      e.event_text.add("" + zonenum);
+      e.next_event.add("-1");
+      f.ResolveEvent(e);
+      return;
     } else if (type.equals("chest")) {
       /* Chest handling code. */
 
@@ -112,9 +138,17 @@ public class Zone {
           + ".contents");
       String chest_flag = Buffer.cur_script.getProperty("zone." + zonenum
           + ".id");
+      String key = Buffer.cur_script
+          .getProperty("zone." + zonenum + ".key", "");
 
       if (EventScriptEngine.getChestVar(chest_flag) == true) {
         return;
+      }
+      if (key.length() > 0) {
+        if (!EventScriptEngine.hasKey(key)) {
+          noKey(f, "chest", key);
+          return;
+        }
       }
       String[] itemList = chest_contents.split(",");
       int item_count = 0;

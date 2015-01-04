@@ -1,0 +1,57 @@
+0.name=dezemer00
+0.type=switch
+0.text.0={if oArena==0 if bdezemer1==0 say}
+0.next.0=dezemerhi
+0.text.1={if oArena==1 say}
+0.next.1=dezemerfirstbattle
+0.text.2={if oArena>1 say}
+0.next.2=dezemerbattle2
+0.text.3={if oArena==0 if bdezemer1==1 say}
+0.next.3=dezemerwelldone1
+
+1.name=dezemerhi
+1.type=text
+1.text.0=[hifriend] Welcome to the Arena District. This is where the real champions of Azrat compete once a year! 
+1.text.1=You look like a pretty good suit yourself actually!
+1.next.0=dezemertrain
+
+2.name=dezemertrain
+2.type=prompt
+2.text.0=Would you like to practise, to help become a great fighter someday?
+2.text.1=[yes]>>dezemerbattle1
+2.text.2=[no]>>dezemeroh
+2.text.3=~pf-~With you? You look pathetically weak!>>dezemeroh
+2.text.4=~pd+~I'd be happy to vent my rage on you!>>dezemerbattle1
+2.text.5=~pd-~No. Can't we just get along in peace?>>dezemerok
+
+3.name=dezemerok
+3.type=text
+3.text.0=Fair enough friend, of course we can! I wish you all the best on your journeys!
+
+4.name=dezemeroh
+4.type=text
+4.text.0=[toobad]
+
+5.name=dezemerbattle1
+5.type=text
+5.text.0={set oArena=1}Great! I look forward to our trials!
+5.next.0=dezemerfirstbattle
+
+6.name=dezemerfirstbattle
+6.type=mapswitch
+6.text.0=azrat/dezemer1
+
+7.name=dezemerbattle2
+7.type=prompt
+7.text.0=Would you like to fight another practise battle?
+7.text.1=[yes]>>dezemerlaterbattle
+7.text.2=[no]>>dezemerlaterbattle
+7.text.3=~pd+~I'm ready to spill your guts!>>dezemerlaterbattle
+
+8.name=dezemerwelldone1
+8.type=text
+8.text.0={set oArena=2}Well done <player>! I am impressed with your skills!
+
+9.name=dezemerlaterbattle
+9.type=mapswitch
+9.text.0=azrat/dezemer2

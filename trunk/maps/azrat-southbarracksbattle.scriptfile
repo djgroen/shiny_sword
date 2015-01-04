@@ -28,4 +28,5 @@ zone.4.eventfile=azrat-southbarracks.events
 zone.5.type=chest
 zone.5.adjacent=true
 zone.5.contents=10G
+zone.5.id=11
 

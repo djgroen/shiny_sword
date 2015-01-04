@@ -28,7 +28,7 @@
 
 4.name=mephosjoining
 4.type=text
-4.text.0={set oRedeemers=1} In that case, welcome onboard!
+4.text.0={set oRedeemers=1}{give WoodenKey} In that case, welcome onboard! Here's a Wooden Key as a small gesture of goodwill from our side.
 
 5.name=mephos1a
 5.type=text

@@ -138,14 +138,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     stopAnimation();
     JukeBox.StopAll();
     this.setVisible(false);
-    
+
     Buffer.firstPlayer();
 
     c.remove(screen);
     c.remove(prompt);
 
-    Buffer.cur_script.clear(); //TODO: build a better script caching system using Hashtables?
-    
+    Buffer.cur_script.clear(); // TODO: build a better script caching system
+                               // using Hashtables?
+
     Lib_Map.initMap(1, this, mapname);
 
   }
@@ -268,8 +269,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
               if (Buffer.Player().s.curhp < 1) {
                 Buffer.Player().s.curhp = 1;
               } else {
-                interface_elements.Notification.Add(this.getGraphics(), Buffer.Player().s.name
-                    + " received 1 poison damage.");
+                interface_elements.Notification.Add(this.getGraphics(),
+                    Buffer.Player().s.name + " received 1 poison damage.");
               }
             }
           }
@@ -473,7 +474,19 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     if (e.type.equals("end")) {
       resetEventState();
       return null;
-    } else if (e.type.equals("remove_obs") || e.type.equals("removeobs")) {
+    } else if (e.type.equals("open_door") || e.type.equals("opendoor")) {
+      int zonenum = Integer.parseInt(e.event_text.elementAt(0));
+      Buffer.getCurMap().setObsInZone(zonenum, 0);
+      Buffer.getCurMap().setTileInZone(zonenum, 2, 0);
+      //open_door removes the tile in the third layer (hopefully a door!)
+      if (NextEvent(e) != null) {
+        return ResolveEvent(NextEvent(e));
+      } else {
+        mode = 0;
+        return null;
+      }
+    }
+    else if (e.type.equals("remove_obs") || e.type.equals("removeobs")) {
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       Buffer.getCurMap().setObsInZone(zonenum, 0);
       if (NextEvent(e) != null) {

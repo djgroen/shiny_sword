@@ -35,6 +35,14 @@
 6.type=bigtext
 6.text.0=houses2.txt
 
+# This event helps open doors, but is now obsolete.
+# I leave it in just to show how the event system can also be used.
+# Note that text.0 here is the original 
+# zone number where the obs are removed.
+7.name=opendoor
+7.type=remove_obs
+7.text.0=5
+
 8.name=basinredeemers
 8.type=text
 8.text.0=<Player> looks into the basin.
@@ -44,8 +52,6 @@
 9.type=text
 9.text.0=Welcome to the Simpleton Education Program.
 
-7.name=opendoor
-7.type=remove_obs
-7.text.0=5
+
 
 

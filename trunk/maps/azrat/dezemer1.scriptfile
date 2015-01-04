@@ -1,0 +1,12 @@
+general.nextmap=azrat/arena-outside
+general.maptype=battle
+general.music=music/marching.mid
+general.startx=8
+general.starty=20
+general.repeating=no
+general.linkedtileset=kalavia.tiles
+
+zone.1.type=chest
+zone.1.contents=25G
+zone.1.id=12
+zone.1.adjacent=true

@@ -13,6 +13,9 @@ public class GameState implements Serializable {
   public boolean c[] = new boolean[size];
   public Globals g = new Globals();
   
+  /* Keys */
+  public Hashtable<String,Integer> keys = new Hashtable<String,Integer>();
+  
   /* Battle status flags */
   public Hashtable<String,Integer> battles = new Hashtable<String,Integer>();
   
