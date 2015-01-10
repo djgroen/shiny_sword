@@ -8,3 +8,7 @@ general.repeating=no
 zone.1.type=mapswitch
 zone.1.target=auria
 zone.1.mark=palunaentry
+zone.2.type=auria
+zone.2.mark=palunaentry
+zone.3.type=paluna
+zone.3.mark=auriaentry

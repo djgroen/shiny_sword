@@ -66,6 +66,9 @@ public class EntityStatsBlock implements Serializable{
    * 3+ = other groups?
    */
   
+  
   public Hashtable<String,Integer> status = new Hashtable<String,Integer>();
+  
+  public Hashtable<String,String> abilities = new Hashtable<String,String>();
 
 }

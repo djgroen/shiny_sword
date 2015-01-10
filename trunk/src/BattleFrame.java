@@ -150,6 +150,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   /* Switch to a different map! */
   public void SwitchMap(String mapname) {
+    Buffer.lastMapName = Buffer.curMapName;
+    Buffer.curMapName = mapname;
     stopAnimation();
     JukeBox.StopAll();
     this.setVisible(false);
@@ -669,6 +671,13 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       this.paint(this.getGraphics());
     }
 
+    else if (key == KeyEvent.VK_W) {
+      SwitchMap(Buffer.nextMap);
+    }
+    else if (key == KeyEvent.VK_R) {
+      SwitchMap(Buffer.lastMapName);
+    }
+    
     else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
       if (mode == 0) { // this triggers zones and events, causing players to
                        // skip their turn...

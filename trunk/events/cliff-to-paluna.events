@@ -49,8 +49,14 @@
 
 7.name=dolcikbuilding
 7.type=text
-7.text.0={set f103+=1}Thank you for your contributions! I'll start building straight away. It will be done as soon as you will visit again.
+7.text.0={set f103+=1}Thank you for your contributions! I'll build straight away!
+7.next.0=dolcikbuilds
 
 8.name=dolcikdone
 8.type=text
 8.text.0=And how do you like the end result?
+
+9.name=dolcikbuilds
+9.type=open_door
+9.text.0=2
+

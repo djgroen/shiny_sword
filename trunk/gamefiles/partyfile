@@ -242,7 +242,7 @@ goldstart=200
 
 8.charname=Kyra
 8.charclass=Channeler
-8.level=6
+8.level=3
 8.source=sprites/kyra.png
 8.portrait=portraits/a_kyra.png
 8.type=0

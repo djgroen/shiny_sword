@@ -2,9 +2,9 @@
 
 0.name=kyra00
 0.type=switch
-0.text.0={if pc<=600 say}
+0.text.0={if pc<=500 say}
 0.next.0=kyrajointest
-0.text.1={if pc>600 say}
+0.text.1={if pc>500 say}
 0.next.1=kyrahi
 
 1.name=kyrahi
@@ -27,12 +27,12 @@
 
 4.name=kyrawantstojoin
 4.type=prompt
-4.text.0=You've got quite the crew here already. Would you like me to join?
+4.text.0=That's good enough for me! Shall we fight tyrants together then?
 4.text.1=[yes]
 4.next.1=kyrajoins
 4.text.2=[no]
 4.next.2=kyranevermind
-4.text.3=~ps+~Yes, this appears to be our Destiny.
+4.text.3=~ps+~This must to be our Destiny!
 4.next.3=kyrajoins
 
 5.name=kyranevermind
@@ -45,14 +45,14 @@
 6.text.1=~pc+~Foolish, no. Follower, yes!
 6.next.1=kyranevermind
 6.text.2=~pc-~[idontlikehim]
-6.next.2=kyrajoins
+6.next.2=kyrawantstojoin
 6.text.3=~pc-~~pf-~[ihatehim]
-6.next.3=kyrajoins
+6.next.3=kyrawantstojoin
 
 7.name=kyrajoins
 7.type=join
 7.joinname=Kyra
-7.text.0={set f5=1}You're a man of my liking! (Kyra joins the squad)
+7.text.0={set f5=1}<player>, you're a man of my liking! (Kyra joins the squad)
 
 8.name=kyrapissedoff
 8.type=text
@@ -64,3 +64,14 @@
 9.next.0=kyranew
 9.text.1={if f5>0 say}
 9.next.1=kyrabattleblurb
+
+10.name=kyrataz
+10.type=switch
+10.text.0={if pc<=500 say}
+10.next.0=kyrajointest
+10.text.1={if pc>500 say}
+10.next.1=kyrahitaz
+
+11.name=kyrahitaz
+11.type=text
+11.text.0=[hifriend] I'm Kyra, an innocent traveller who is marvelling at the, *smirks*, architectural excellence of this little shrine.

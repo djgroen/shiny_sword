@@ -51,7 +51,7 @@ public class TileDialog extends JDialog implements ActionListener,
 
 		int tps = 672; // tilepanelsize
 		int gy = 420; // button grid y offset
-        int[] col = {tps+20, tps+120};
+        int[] col = {tps+20, tps+120, tps+220};
         int[] row = {gy+10, gy+40, gy+70, gy+100, gy+130, gy+160};
 		
 		CreateButton("Paint", "P", col[0], row[0], 80, 20);
@@ -60,6 +60,7 @@ public class TileDialog extends JDialog implements ActionListener,
 
 		CreateButton("blur", "TTBlur", col[0], row[1], 80, 20);
 		CreateButton("hue", "TTHue", col[1], row[1], 80, 20);
+		CreateButton("drop", "TTDrop", col[2], row[1], 80, 20);
 		
 		CreateButton("Dither 5%", "TTDith5", col[0], row[2], 100, 20);
 		CreateButton("Dither 20%", "TTDith20", col[1], row[2], 100, 20);
@@ -192,7 +193,9 @@ public class TileDialog extends JDialog implements ActionListener,
 				tile.Blur(1);
 			} else if (se.endsWith("Hue")) {
 				tile.Hue(0.05f);
-			} else if (se.endsWith("Noise5")) {
+			} else if (se.endsWith("Drop")) {
+        tile.Drop(0.01f);
+      }	else if (se.endsWith("Noise5")) {
 				tile.Noise(5);
 			} else if (se.endsWith("Noise20")) {
 				tile.Noise(20);

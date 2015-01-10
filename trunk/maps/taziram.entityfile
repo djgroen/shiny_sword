@@ -78,3 +78,12 @@
 8.responsive=smart
 8.event=lafebre00
 8.eventfile=lafebre.events
+
+9.charname=Kyra
+9.tx=44
+9.source=sprites/kyra.png
+9.ty=55
+9.responsive=smart
+9.eventfile=kyra.events
+9.event=kyra-taz
+9.probability=0.05

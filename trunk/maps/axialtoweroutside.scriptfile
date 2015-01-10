@@ -2,6 +2,7 @@ general.nextmap=cliff-to-paluna2
 general.mark=northentry
 general.maptype=walkabout
 general.music=music/1man.mid
+general.linkedtileset=kalavia.tiles
 general.startx=11
 general.starty=28
 general.repeating=no

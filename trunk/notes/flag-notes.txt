@@ -18,4 +18,4 @@ Quest flags
 300: Rebels quest 1: Copy guard rotation documents.
 301: Rebels quest 1 - is the guard watching?
 
-Chest ID offset = 15 (nm)
+Chest ID offset = 16 (azrat crossing)

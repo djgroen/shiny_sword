@@ -61,3 +61,18 @@
 6.responsive=smart
 6.event=acvillager00
 6.eventfile=azrat-crossing.events
+
+7.charname=Broke Merchant
+7.tx=9
+7.source=sprites/merchant.gif
+7.ty=42
+7.responsive=true
+7.text=Welcome to my shop. Unfortunately, I have nothing to sell at the moment though...
+
+8.charname=Teacher Tortimus
+8.tx=34
+8.source=sprites/mayor.gif
+8.ty=26
+8.responsive=true
+8.text=No lessons here today, but thank you for dropping by!
+

@@ -135,6 +135,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   /* Switch to a different map! */
   public void SwitchMap(String mapname) {
+    Buffer.lastMapName = Buffer.curMapName;
+    Buffer.curMapName = mapname;
     stopAnimation();
     JukeBox.StopAll();
     this.setVisible(false);

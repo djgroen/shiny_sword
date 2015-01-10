@@ -78,6 +78,8 @@ public class Buffer {
 
   // scripting
   public static String nextMap;
+  public static String lastMapName;
+  public static String curMapName;
   public static String currentMusic;
   public static String entityFile;
   public static String mapFile;

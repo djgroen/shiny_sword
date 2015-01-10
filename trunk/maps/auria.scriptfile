@@ -3,6 +3,7 @@ general.maptype=walkabout
 general.music=music/TMP1.mid
 general.startx=32
 general.starty=33
+general.linkedtileset=overland.tiles
 mark.azrat-south.x=32
 mark.azrat-south.y=33
 mark.cliffcaverns-north.x=29

@@ -1,6 +1,6 @@
 general.nextmap=start
 general.maptype=walkabout
-general.music=music/strings2.mid
+general.music=music/1man.mid
 general.startx=43
 general.starty=34
 general.linkedtileset=kalavia.tiles
@@ -40,3 +40,36 @@ zone.9.text=Chris: Ahead is the Shimbazi District. Non-Shimbazi are only allowed
 
 zone.10.type=notify
 zone.10.text=Shimbazi District.
+zone.10.adjacent=true
+
+zone.11.type=chest
+zone.11.contents=5G
+zone.11.id=16
+
+zone.12.type=door
+
+zone.13.type=notify
+zone.13.text=A shelf with basic books on mathematics.
+zone.13.adjacent=true
+
+zone.14.type=notify
+zone.14.text=A shelf with children's reading books.
+zone.14.adjacent=true
+
+zone.15.type=notify
+zone.15.text=A shelf with picture books of the different Houses.
+zone.15.adjacent=true
+
+zone.16.type=notify
+zone.16.text=School for the Shimbazi.
+zone.16.adjacent=true
+
+zone.17.type=notify
+zone.17.text=A bucket of dirty water...
+zone.17.adjacent=true
+
+zone.18.type=notify
+zone.18.text=Aeo: The river here has treacherous currents. Definitely unsuited for boating!
+
+zone.19.type=notify
+zone.19.text=Chris: Barracks to the South, God-stuff to the West. Glad to be of service!
