@@ -187,7 +187,7 @@ public class TileViewPanel extends JPanel implements MouseListener,
     UpdateTileOnMap();
   }
 
-  public void Drop(float intensity) {
+  public void Drop(float intensity, boolean top) {
     for (int i = 0; i < Buffer.tilesize; i++) {
       for (int j = 0; j < Buffer.tilesize; j++) {
 
@@ -196,6 +196,12 @@ public class TileViewPanel extends JPanel implements MouseListener,
         float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
         float b_local =  hsb[2] + (float) (-j+23.5) * intensity;
+        if(top && j>23) {
+          b_local = hsb[2];
+        }
+        if(!top && j<24) {
+          b_local = hsb[2];
+        }
         if(b_local < 0.001) { b_local = (float) 0.001; }
         if(b_local > 0.999) { b_local = (float) 0.999; }
         int colorHue = Color.HSBtoRGB((float) (hsb[0]),
@@ -217,6 +223,37 @@ public class TileViewPanel extends JPanel implements MouseListener,
     UpdateTileOnMap();
   }
 
+  public void Lighten(float intensity) {
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
+
+        Color c = new Color(getCurTile().getRGB(i, j));
+
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+            null);
+        float b_local =  hsb[2] + intensity;
+
+        if(b_local < 0.001) { b_local = (float) 0.001; }
+        if(b_local > 0.999) { b_local = (float) 0.999; }
+        int colorHue = Color.HSBtoRGB(hsb[0], hsb[1], b_local);
+        Color c2 = new Color(colorHue);
+
+        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
+                                                                            // this
+                                                                            // for
+                                                                            // hot
+                                                                            // pink!
+          Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
+              c2.getAlpha());
+
+          getCurTile().setRGB(i, j, d.getRGB());
+        }
+      }
+    }
+    UpdateTileOnMap();
+  }
+
+  
   
   public void Noise(int intensity) {
     for (int i = 0; i < Buffer.tilesize; i++) {

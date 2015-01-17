@@ -60,16 +60,19 @@ public class TileDialog extends JDialog implements ActionListener,
 
 		CreateButton("blur", "TTBlur", col[0], row[1], 80, 20);
 		CreateButton("hue", "TTHue", col[1], row[1], 80, 20);
-		CreateButton("drop", "TTDrop", col[2], row[1], 80, 20);
+		CreateButton("Tdrop", "TTTDrop", col[2], row[1], 80, 20);
 		
 		CreateButton("Dither 5%", "TTDith5", col[0], row[2], 100, 20);
 		CreateButton("Dither 20%", "TTDith20", col[1], row[2], 100, 20);
+    CreateButton("Bdrop", "TTBDrop", col[2], row[2], 80, 20);
 		
 		CreateButton("Noise 5", "TTNoise5", col[0], row[3], 100, 20);
 		CreateButton("Noise 20", "TTNoise20", col[1], row[3], 100, 20);
+    CreateButton("Lighten", "TTLighten", col[2], row[3], 80, 20);
 		
 		CreateButton("Rotate", "TTRotate", col[0], row[4], 80, 20);
 		CreateButton("mirror", "TTMirror", col[1], row[4], 80, 20);
+    CreateButton("Darken", "TTDarken", col[2], row[4], 80, 20);
 		
 		CreateButton("Copy", "TTCopy", col[0], row[5], 80, 20);
 		CreateButton("Paste", "TTPaste", col[1], row[5], 80, 20);
@@ -193,9 +196,15 @@ public class TileDialog extends JDialog implements ActionListener,
 				tile.Blur(1);
 			} else if (se.endsWith("Hue")) {
 				tile.Hue(0.05f);
-			} else if (se.endsWith("Drop")) {
-        tile.Drop(0.01f);
-      }	else if (se.endsWith("Noise5")) {
+			} else if (se.endsWith("TDrop")) {
+        tile.Drop(0.005f,true);
+      }	else if (se.endsWith("Lighten")) {
+        tile.Lighten(0.05f);
+      } else if (se.endsWith("Darken")) {
+        tile.Lighten(-0.05f);
+      } else if (se.endsWith("BDrop")) {
+        tile.Drop(0.005f,false);
+      } else if (se.endsWith("Noise5")) {
 				tile.Noise(5);
 			} else if (se.endsWith("Noise20")) {
 				tile.Noise(20);

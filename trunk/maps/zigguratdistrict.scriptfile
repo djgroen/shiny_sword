@@ -105,4 +105,7 @@ zone.27.type=notify
 zone.27.text=There's something weird about this little pond...
 zone.27.probability=0.01
 
+zone.28.type=bigtext
+zone.28.adjacent=true
+zone.28.textfile=houseslesson3.txt
 

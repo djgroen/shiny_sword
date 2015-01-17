@@ -1,0 +1,16 @@
+Lesson 3: The Districts
+
+Azrat is the bustling capital of Auria, and one of the largest 
+settlements in the World of Kalavia. It consists of several major
+districts.
+
+Councillary: The royal district where the Czar and his entourage is 
+based.
+Taziram: The trading and guild district, home to many magic-users and 
+priests.
+Ziggurat District: A mostly residential district that also features the
+Arena and a very large Ziggurat in dedication to Czar Taureo Taza.
+Shimbazi (Grey) District: A residential area for the Shimbazi.
+The Red Districts: Two areas primarily dedicated to industries.
+Gold District: a highly luxurious region inhabited by the Chosen.
+Black District: a separate shadow district for those punished by the Czar.
