@@ -60,3 +60,9 @@
 9.type=open_door
 9.text.0=2
 
+10.name=setcliffstairs
+10.type=switch
+10.text.0={if f103>3 say}
+10.next.0=dolcikbuilds
+
+

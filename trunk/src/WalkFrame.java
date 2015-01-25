@@ -131,6 +131,16 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     startAnimation();
     System.out.println("Set Player location: " + Buffer.Player().s.x + " "
         + Buffer.Player().s.y);
+    
+    
+    String start_file = Buffer.cur_script.getProperty("start.eventfile", "none");
+    if(!(start_file.equals("none"))) {
+      Lib_Util.initGameEventFile(start_file);
+    }
+    String start_event = Buffer.cur_script.getProperty("start.event", "none");
+    if(!(start_event.equals("none"))) {
+      ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(start_event)));
+    }
   }
 
   /* Switch to a different map! */
@@ -257,7 +267,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         /* Zone handling */
         if (ptx != last_zone_x || pty != last_zone_y) {
           System.out.println(ptx + " " + pty + " " + zonenum);
-          Zone.WalkFrameExecZone(zonenum, this, false);
+          Zone.WalkFrameExecZone(zonenum, ptx, pty, this, false);
           interface_elements.Notification.Expire();
 
           last_zone_x = ptx;
@@ -735,7 +745,20 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
           }
         } else if (mode == 0 && Buffer.DetectTalk() < -10) {
           // if DetectTalk returns -10 or less, a zone is triggered.
-          Zone.WalkFrameExecZone((Buffer.DetectTalk() + 10) * -1, this, true);
+          int zone_x = Buffer.Player().s.x / Buffer.tilesize; // player tx
+          int zone_y = Buffer.Player().s.y / Buffer.tilesize; // player ty
+          
+          if (Buffer.Player().s.f/2 == 0) {
+            zone_y -= 1;
+          } else if (Buffer.Player().s.f/2 == 1) {
+            zone_x += 1;
+          } else if (Buffer.Player().s.f/2 == 2) {
+            zone_y += 1;
+          } else {
+            zone_x -= 1;
+          }
+          
+          Zone.WalkFrameExecZone((Buffer.DetectTalk() + 10) * -1, zone_x, zone_y, this, true);
         }
       }
     } else if (key == KeyEvent.VK_S) // Cancel button

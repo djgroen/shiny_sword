@@ -4,6 +4,7 @@ general.music=music/1man.mid
 general.startx=43
 general.starty=34
 general.linkedtileset=kalavia.tiles
+
 mark.westentry.x=1
 mark.westentry.y=30
 mark.shackentry.x=23

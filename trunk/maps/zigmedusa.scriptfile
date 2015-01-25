@@ -4,6 +4,7 @@ general.music=music/tmpshort1.mid
 general.startx=30
 general.starty=25
 general.repeating=no
+general.linkedtileset=kalavia.tiles
 
 zone.1.type=chest
 zone.1.contents=100G

@@ -28,7 +28,7 @@ public class Zone {
   }
 
   /* Execute Zones */
-  public static void WalkFrameExecZone(int zonenum, WalkFrame f,
+  public static void WalkFrameExecZone(int zonenum, int zone_x, int zone_y, WalkFrame f,
       boolean adjacent) {
 
     if (zonenum < 1)
@@ -42,13 +42,17 @@ public class Zone {
     String adj_zone = Buffer.cur_script.getProperty("zone." + zonenum
         + ".adjacent", "false");
     
-    /* Chests and doors are always adjacent activated. */
+    /* Chests, doors and levers are always adjacent activated. */
     if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
         "chest")) {
       adj_zone = "true";
     }
     else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
         "door")) {
+      adj_zone = "true";
+    }
+    else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
+        "lever")) {
       adj_zone = "true";
     }
     
@@ -212,6 +216,27 @@ public class Zone {
         f.resolveTrap(tname);
         f.repaint();
         return;
+      }
+    } else if (type.equals("lever")) {
+      int lever_off = Integer.parseInt(Buffer.cur_script.getProperty("lever.off"));
+      int lever_on = Integer.parseInt(Buffer.cur_script.getProperty("lever.on"));
+      
+      int cur_tile_value = Buffer.getCurMap().getValue(zone_x, zone_y, 1);
+      boolean toggle_lever = false;
+      
+      if(cur_tile_value == lever_off) {
+        toggle_lever = true;  
+        Buffer.getCurMap().setValue(zone_x,  zone_y,  1, lever_on);
+      }
+      else if(cur_tile_value == lever_on) {
+        toggle_lever = true; 
+        Buffer.getCurMap().setValue(zone_x,  zone_y,  1, lever_off);
+      }
+      if(toggle_lever) {
+        Buffer.getCurMap().setObsInZone(zonenum, -1);
+        Buffer.getCurMap().setTileInZone(zonenum, 6, -Integer.parseInt(Buffer.cur_script.getProperty("lever.covertile")));
+        Buffer.getCurMap().setValue(zone_x,  zone_y,  3, 1);
+        Buffer.getCurMap().setValue(zone_x,  zone_y,  6, 0);
       }
     }
 

@@ -3,11 +3,11 @@
 0.name=paxonmemet1
 0.type=switch
 0.text.0={if f100>2 say}
-0.next.0=paxon4
+0.next.0=paxonmemet4
 0.text.1={if iSimpleWeddingRing>0 say}
-0.next.1=paxon2
+0.next.1=paxonmemet2
 0.text.2={if iSimpleWeddingRing==0 say}
-0.next.2=paxon3
+0.next.2=paxonmemet3
 
 1.name=paxonmemet2
 1.type=text

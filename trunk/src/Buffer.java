@@ -341,6 +341,10 @@ public class Buffer {
           "door")) {
         return (-zone - 10);
       }
+      else if (Buffer.cur_script.getProperty("zone." + zone + ".type").equals(
+          "lever")) {
+        return (-zone - 10);
+      }
       else if (Buffer.cur_script.getProperty("zone." + zone + ".adjacent").equals(
           "true")) {
         return (-zone - 10);

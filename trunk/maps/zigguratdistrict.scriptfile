@@ -18,6 +18,10 @@ mark.ruins.y=8
 zone.1.type=door
 zone.1.adjacent=true
 zone.1.key=Wooden
+#zone.1.type=mapswitch
+#zone.1.target=zigtunnels
+#zone.1.mark=up
+#zone.1.adjacent=true
 
 zone.2.type=toggleroof
 zone.3.type=event

@@ -17,3 +17,6 @@ zone.3.type=chest
 zone.3.contents=50G,SimpleWeddingRing
 zone.3.id=1
 zone.3.adjacent=true
+zone.4.adjacent=true
+zone.4.type=notify
+zone.4.text=The Rat Hole.

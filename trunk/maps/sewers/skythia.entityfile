@@ -36,7 +36,7 @@
 3.ty=7
 3.responsive=smart
 3.eventfile=cleric.events
-3.event=cleric
+3.event=flimsy-cleric
 3.probability=1.0
 
 4.charname=Adrila

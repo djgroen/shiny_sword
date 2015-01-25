@@ -16,6 +16,9 @@ public class GameState implements Serializable {
   /* Keys */
   public Hashtable<String,Integer> keys = new Hashtable<String,Integer>();
   
+  /* Supplies, such as crafting resources. */
+  public Hashtable<String,Integer> supplies = new Hashtable<String,Integer>();
+  
   /* Battle status flags */
   public Hashtable<String,Integer> battles = new Hashtable<String,Integer>();
   

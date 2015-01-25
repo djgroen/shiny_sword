@@ -66,17 +66,33 @@ public class WalkMap implements Serializable {
     for (int i = 0; i < width; i++) {
       for (int j = 0; j < height; j++) {
         if(tiles[i][j][4] == zone_num) {
-          tiles[i][j][3] = obs_value;
+          if(obs_value == -1) {
+            tiles[i][j][3] = 1 - tiles[i][j][3];
+          } else {
+            tiles[i][j][3] = obs_value;
+          }
         }
       }
     }
   }
   
   public void setTileInZone(int zone_num, int layer, int tile_num) {
+    //System.out.println(zone_num+" "+layer+" "+tile_num);
     for (int i = 0; i < width; i++) {
       for (int j = 0; j < height; j++) {
         if(tiles[i][j][4] == zone_num) {
-          tiles[i][j][layer] = tile_num;
+          if(tile_num < 0) {
+            if(tiles[i][j][layer] == -tile_num) {
+              //System.out.println(i+" "+j+" "+layer+" 0");
+              tiles[i][j][layer] = 0;
+            }
+            else if(tiles[i][j][layer] == 0) {
+              //System.out.println(i+" "+j+" "+layer+" "+-tile_num);
+              tiles[i][j][layer] = -tile_num;
+            }
+          } else {
+            tiles[i][j][layer] = tile_num;
+          }
         }
       }
     }
