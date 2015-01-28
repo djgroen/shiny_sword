@@ -21,3 +21,7 @@ zone.3.type=lever
 zone.4.type=lever
 zone.5.type=lever
 zone.6.type=lever
+zone.7.type=notify
+zone.7.text=Chris: I've never been in here. This is mighty exciting...and dangerous!
+zone.8.type=notify
+zone.8.text=He: The unmistakeable stench of reptile flesh and rotten corpses...I sense a big battle ahead. We can still turn back if we want to... 
