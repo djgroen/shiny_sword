@@ -79,8 +79,8 @@ public class Lib_Image {
   }
   
   public static BufferedImage ChangeHue(float intensity, BufferedImage b) {
-    for (int i = 0; i < Buffer.tilesize; i++) {
-      for (int j = 0; j < Buffer.tilesize; j++) {
+    for (int i = 0; i < b.getWidth(); i++) {
+      for (int j = 0; j < b.getHeight(); j++) {
 
         Color c = new Color(b.getRGB(i, j), true);
 

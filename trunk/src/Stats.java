@@ -37,8 +37,8 @@ public class Stats {
         if (level > 0) {
           es.spell[es.s.numspells] = new Spell(sp_name, level);
           es.s.numspells++;
-        }
-        System.out.println(sp_name + " " + level);
+          System.out.println(es.s.name+" "+sp_name + " " + level);
+        }  
       }
 
       i++;
@@ -63,11 +63,11 @@ public class Stats {
       if (sp_name.equals("none")) {
         spells_exist = false;
       }
-      if (level > 0) {
+      else if (level > 0) {
         e.spell[e.s.numspells] = new Spell(sp_name, level);
         e.s.numspells++;
+        System.out.println("Monster spell: "+e.s.name+" "+sp_name + " " + level);
       }
-      System.out.println("Loading spell: "+sp_name + " " + level);
 
       i++;
     }

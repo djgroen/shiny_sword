@@ -206,9 +206,32 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     /* Check whether spell is actually offensive?? */
     for (int i = 0; i < Buffer.Player().s.numspells; i++) {
       Spell sp = Buffer.Player().spell[i];
-      int [] temp_targets = Buffer.getAdjacentEnts(sp);
-      if (Buffer.Player().s.curmp > sp.mp_cost && temp_targets.length>0) {
-        return i;
+      int[] temp_targets = Buffer.getAdjacentEnts(sp);
+      /*
+       * Criterium for ALL spells. Spell must be affordable and there must be a
+       * target...
+       */
+      System.out.println("Probing spell "+i+" "+Buffer.Player().s.numspells);
+      if (Buffer.Player().s.curmp > sp.mp_cost && temp_targets.length > 0) {
+        if (!sp.offensive) {
+          /* Criterium to select a Healing Spell */
+          if (sp.effect == "Heal") {
+            if (Buffer.getEnt(temp_targets[0]).s.maxhp
+                - Buffer.getEnt(temp_targets[0]).s.curhp > (sp.power / 2)) {
+              System.out.println("Healing target: "+Buffer.getEnt(i).s.name);
+              return i;
+            }
+
+          }
+          /* Criterium to cast a different buff spell. */
+          else {
+            return i;
+          }
+        }
+        /* Criterium to casy any offensive spell. */
+        else {
+          return i;
+        }
       }
     }
     return -1;
@@ -350,8 +373,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
             }
 
           } else if (eligibleForOffensiveSpells() > -1) {
-            System.out.println("Offensive spell!");
             selected_spell_index_number = eligibleForOffensiveSpells();
+            System.out.println("Aiming to cast a spell! Number: "+selected_spell_index_number);
             targets = Buffer
                 .getAdjacentEnts(Buffer.Player().spell[selected_spell_index_number]);
             mode = 2;
