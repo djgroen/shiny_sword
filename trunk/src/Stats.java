@@ -20,7 +20,7 @@ public class Stats {
     es.s.numspells = 0;
     while (spells_exist) {
       // spell name
-      String sp_name = classfile.getProperty(charclass + ".s" + i + "_name",
+      String sp_name = classfile.getProperty(charclass + ".s" + i + ".name",
           "none");
       if (sp_name.equals("none")) {
         spells_exist = false;
@@ -44,6 +44,34 @@ public class Stats {
       i++;
     }
     return es;
+  }
+
+  /* Generates spells for monsters named in the monsterfile */
+  public static Entity genMonsterSpells(Properties monsterfile,
+      String monstername, Entity e) {
+    boolean spells_exist = true;
+    int i = 0;
+    // System.out.println("name = "+es.s.name+" class = "+es.s.classname+" level = "+es.s.level);
+
+    e.s.numspells = 0;
+    while (spells_exist) {
+      // spell name
+      String sp_name = monsterfile.getProperty(
+          monstername + ".s" + i + ".name", "none");
+      int level = Integer.parseInt(monsterfile.getProperty(monstername + ".s"
+          + i + ".level", "1"));
+      if (sp_name.equals("none")) {
+        spells_exist = false;
+      }
+      if (level > 0) {
+        e.spell[e.s.numspells] = new Spell(sp_name, level);
+        e.s.numspells++;
+      }
+      System.out.println("Loading spell: "+sp_name + " " + level);
+
+      i++;
+    }
+    return e;
   }
 
   public static Entity genCharStats(Entity es, String name, String charclass,
@@ -130,33 +158,33 @@ public class Stats {
   }
 
   /* Quick Statistics function for fixed monsters */
-  public static Entity genMonster(Entity es, String name) {
+  public static Entity genMonster(Entity e, String name) {
     // lizardman & cyclops!
-    EntityStatsBlock e = es.s;
+    EntityStatsBlock es = e.s;
 
     Properties mf = Lib_Util.ReadProperties(System.getProperty("user.dir")
         + "/gamefiles/monsterfile");
 
-    e.name = name;
-    e.faction = 2; // for now all monsters are on the evil side
+    es.name = name;
+    es.faction = 2; // for now all monsters are on the evil side
 
-    e.level = Integer.parseInt(mf.getProperty(name + ".level"));
+    es.level = Integer.parseInt(mf.getProperty(name + ".level"));
 
-    e.exp = e.level * 49;
+    es.exp = es.level * 49;
 
-    e.maxhp = Integer.parseInt(mf.getProperty(name + ".hp"));
-    e.curhp = e.maxhp;
-    e.att = Integer.parseInt(mf.getProperty(name + ".att"));
-    e.mindam = Integer.parseInt(mf.getProperty(name + ".mindam"));
-    e.damran = Integer.parseInt(mf.getProperty(name + ".damran"));
-    e.dod = Integer.parseInt(mf.getProperty(name + ".dodge"));
-    e.spellres = Integer.parseInt(mf.getProperty(name + ".spellres"));
-    e.maxmp = Integer.parseInt(mf.getProperty(name + ".mp"));
-    e.curmp = e.maxmp;
-    e.armor = Integer.parseInt(mf.getProperty(name + ".armor"));
-    e.range = Integer.parseInt(mf.getProperty(name + ".range"));
-    e.move = Integer.parseInt(mf.getProperty(name + ".move"));
-    e.ai_style = mf.getProperty(name + ".ai_style", "");
+    es.maxhp = Integer.parseInt(mf.getProperty(name + ".hp"));
+    es.curhp = es.maxhp;
+    es.att = Integer.parseInt(mf.getProperty(name + ".att"));
+    es.mindam = Integer.parseInt(mf.getProperty(name + ".mindam"));
+    es.damran = Integer.parseInt(mf.getProperty(name + ".damran"));
+    es.dod = Integer.parseInt(mf.getProperty(name + ".dodge"));
+    es.spellres = Integer.parseInt(mf.getProperty(name + ".spellres"));
+    es.maxmp = Integer.parseInt(mf.getProperty(name + ".mp"));
+    es.curmp = es.maxmp;
+    es.armor = Integer.parseInt(mf.getProperty(name + ".armor"));
+    es.range = Integer.parseInt(mf.getProperty(name + ".range"));
+    es.move = Integer.parseInt(mf.getProperty(name + ".move"));
+    es.ai_style = mf.getProperty(name + ".ai_style", "");
 
     int j = 0;
 
@@ -165,9 +193,9 @@ public class Stats {
     while (j >= 0) {
       String temp = mf.getProperty(name + ".atkimage[" + j + "]");
       if (temp != null) {
-        es.addAtkImage(temp);
-        es.img_attack[j] = Lib_Image.ChangeHue(hue,
-            Lib_Image.toBufferedImage(es.img_attack[j]));
+        e.addAtkImage(temp);
+        e.img_attack[j] = Lib_Image.ChangeHue(hue,
+            Lib_Image.toBufferedImage(e.img_attack[j]));
         // System.out.println(temp+" added!");
       } else {
         break;
@@ -175,17 +203,9 @@ public class Stats {
       j++;
     }
 
-    /* One attack animation for all at the moment */
-    // String[] temp = {"images/lizardman.gif","images/lizardman2.gif"};
-    // e.addAtkImages(temp);
+    e = genMonsterSpells(mf, name, e);
 
-    // if(name.equals("Cyclops")) {
-    // String[] blae =
-    // {"images/cyclops1.gif","images/cyclops2.gif","images/cyclops3.gif"};
-    // e.addAtkImages(blae);
-    // }
-
-    return (es);
+    return (e);
   }
 
   public static int genIncrease(double s) {
@@ -301,7 +321,7 @@ public class Stats {
     int hit_score = (int) (a.att + (5 * hitback) - tile_miss - (Math.random() * 100));
     int dodge = (int) (d.dod - ((hitback * d.dod) / 2.0));
 
-    System.out.println("Hit score: "+hit_score+", tile miss: "+tile_miss);
+    System.out.println("Hit score: " + hit_score + ", tile miss: " + tile_miss);
 
     if (hit_score < 0) {
       return ('m');

@@ -102,6 +102,8 @@ public class SpriteDialog extends JDialog implements ActionListener,
     CreateButton("Blur All", "TTBlurAll", tps + 245, byo + 35, 170, 20);
     CreateButton("Hue Frame", "TTHue", tps + 245, byo + 60, 170, 20);
     CreateButton("Hue All", "TTHueAll", tps + 245, byo + 85, 170, 20);
+    CreateButton("Widen", "TTWiden", tps + 245, byo + 110, 170, 20);
+    CreateButton("Narrow", "TTNarrow", tps + 245, byo + 135, 170, 20);
     
 
     fill = new JButton("Paint");
@@ -285,6 +287,10 @@ public class SpriteDialog extends JDialog implements ActionListener,
           tile.ColorReplace(chooser.current_color[0],chooser.current_color[1]);
         } else if (se.endsWith("ColorReplAll")) {
           tile.ColorReplaceAll(chooser.current_color[0],chooser.current_color[1]);
+        } else if (se.endsWith("Widen")) {
+          tile.Widen(1);
+        } else if (se.endsWith("Narrow")) {
+          tile.Widen(-1);
         }
         tile.repaint();
       }

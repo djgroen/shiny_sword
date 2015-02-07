@@ -1,5 +1,8 @@
 * Shiny Sword - TODO
 
+** TODO Fix hue in combat anim.
+** TODO: Heal only when damage is done.
+
 ** TODO Debug switch in cotqm trial.
 
 ** DONE Getting SMEE and ShinySword to run under Linux.

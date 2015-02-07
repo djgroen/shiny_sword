@@ -159,10 +159,11 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     c.remove(screen);
     c.remove(prompt);
 
-    Buffer.cur_script.clear(); //TODO: build a better script caching system using Hashtables?
+    Buffer.cur_script.clear(); // TODO: build a better script caching system
+                               // using Hashtables?
 
     Buffer.getCurMap().restoreObs();
-    
+
     Lib_Map.initMap(0, this, mapname);
 
     Buffer.firstPlayer();
@@ -201,6 +202,20 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   int wait_counter = 0; // wait counter for end of AI movement.
 
+  int eligibleForOffensiveSpells() {
+    /* Check whether spell is actually offensive?? */
+    for (int i = 0; i < Buffer.Player().s.numspells; i++) {
+      Spell sp = Buffer.Player().spell[i];
+      int [] temp_targets = Buffer.getAdjacentEnts(sp);
+      if (Buffer.Player().s.curmp > sp.mp_cost && temp_targets.length>0) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
+  int selected_spell_index_number = -1;
+
   public void actionPerformed(ActionEvent e) {
 
     int newdirection = 0;
@@ -217,6 +232,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         if (atk_type == 0) {
           battle_anim = new MeleeSequencePanel(Buffer.Player(),
               Buffer.getEnt(targets[0]));
+          System.out.println("Target: " + targets[0]);
           battle_anim.setBounds(0, 0,
               (int) (Buffer.screenx * Buffer.ScaleRatio),
               (int) (Buffer.screeny * Buffer.ScaleRatio));
@@ -235,23 +251,26 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
           /* TODO: Stop local animation loop? */
           c.add(ranged_anim);
         } else if (atk_type == 2) {
-          
-          //TODO: Engine for spell selection
-          Spell s = Buffer.Player().spell[0];
-          
-          //TODO: Engine for getting the targets of a spell.
+
+          // TODO: Engine for spell selection
+          System.out.println("About to cast spell #"
+              + selected_spell_index_number + ".");
+          System.out.println("With name "
+              + Buffer.Player().spell[selected_spell_index_number].name + ".");
+          Spell s = Buffer.Player().spell[selected_spell_index_number];
+
+          // TODO: Engine for getting the targets of a spell.
           Entity[] t = new Entity[1];
           t[0] = Buffer.getEnt(targets[0]);
 
-          spell_anim = new SpellSequencePanel(Buffer.Player(),
-              t, s);
-          spell_anim.setBounds(0, 0, Buffer.screenx
-              * (int) (Buffer.ScaleRatio),
+          spell_anim = new SpellSequencePanel(Buffer.Player(), t, s);
+          spell_anim.setBounds(0, 0,
+              Buffer.screenx * (int) (Buffer.ScaleRatio),
               (int) (Buffer.screeny * Buffer.ScaleRatio));
           cur_panel = spell_anim;
 
           /* TODO: Stop local animation loop? */
-          c.add(ranged_anim);
+          c.add(spell_anim);
         }
         this.paint(this.getGraphics());
         mode = 5;
@@ -314,16 +333,33 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
           // System.out.println("l:"+movestring);
         } else {
           /* Attempt an attack sequence! */
-
+          System.out.println("Initial targeting.");
           targets = Buffer.getAdjacentEnts(true);
-          if(Buffer.Player().s.ai_style.contains("heal")) {
-            int[] ftargets = Buffer.getAdjacentEnts(false);
+          System.out.println("Initial targeting done.");
+
+          /* Only works when Heal is spell #0. */
+          if (Buffer.Player().s.ai_style.contains("heal")
+              && Buffer.Player().spell[0].mp_cost < Buffer.Player().s.curmp) {
+            System.out.println("Healing!");
+            int[] ftargets = Buffer.getAdjacentEnts(Buffer.Player().spell[0]);
+            selected_spell_index_number = 0;
             if (ftargets.length > 0) {
               mode = 2;
-              atk_type = 0;
+              atk_type = 2;
+              targets = ftargets;
             }
-          }
-          else if (targets.length > 0) {
+
+          } else if (eligibleForOffensiveSpells() > -1) {
+            System.out.println("Offensive spell!");
+            selected_spell_index_number = eligibleForOffensiveSpells();
+            targets = Buffer
+                .getAdjacentEnts(Buffer.Player().spell[selected_spell_index_number]);
+            mode = 2;
+            atk_type = 2;
+          } else if (targets.length > 0) {
+            System.out.println("Regular attack! " + Buffer.Player().s.faction);
+            System.out.println("Target: " + Buffer.getEnt(targets[0]).s.name
+                + ", faction: " + Buffer.getEnt(targets[0]).s.faction);
             mode = 2;
             atk_type = 0;
           } // to targeting mode
@@ -673,11 +709,10 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     else if (key == KeyEvent.VK_W) {
       SwitchMap(Buffer.nextMap);
-    }
-    else if (key == KeyEvent.VK_R) {
+    } else if (key == KeyEvent.VK_R) {
       SwitchMap(Buffer.lastMapName);
     }
-    
+
     else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
       if (mode == 0) { // this triggers zones and events, causing players to
                        // skip their turn...
@@ -921,9 +956,9 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     // cycle through team members, make hp and mp = max.
     for (int i = 0; i < Buffer.Party.size(); i++) {
       int hp_heal_limit = 7;
-      if(Buffer.Party.get(i).s.curhp < hp_heal_limit) {
+      if (Buffer.Party.get(i).s.curhp < hp_heal_limit) {
         Buffer.Party.get(i).s.curhp = hp_heal_limit;
-        if(Buffer.Party.elementAt(i).s.maxhp < hp_heal_limit) {
+        if (Buffer.Party.elementAt(i).s.maxhp < hp_heal_limit) {
           Buffer.Party.get(i).s.curhp = Buffer.Party.elementAt(i).s.maxhp;
         }
       }

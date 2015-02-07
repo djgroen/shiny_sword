@@ -56,3 +56,7 @@
 
 10.name=dis-guard1
 10.text.0=*the guard is still in contemplation*
+
+11.name=vulgar00
+11.type=text
+11.text.0=Please mind your own business.

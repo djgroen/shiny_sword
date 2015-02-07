@@ -33,7 +33,7 @@
 3.charname=Vulgar the City Guard
 3.tx=19
 3.ty=24
-3.source=sprites/azrat-guard.png
+3.source=sprites/vulgar.png
 3.responsive=smart
 3.event=vulgar00
 3.eventfile=azrat-southbarracks.events
@@ -49,7 +49,7 @@
 5.charname=Kolm the City Guard
 5.tx=14
 5.ty=27
-5.source=sprites/azrat-guard.png
+5.source=sprites/azrat-guard-wide.png
 5.responsive=smart
 5.event=kolm00
 5.eventfile=azrat-southbarracks.events

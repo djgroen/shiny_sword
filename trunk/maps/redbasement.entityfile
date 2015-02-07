@@ -1,7 +1,7 @@
-1.charclass=Rat
+1.charclass=Bonemancer
 1.tx=12
 1.ty=22
-1.source=sprites/rat.png
+1.source=sprites/llamar.gif
 1.type=1
 1.ai=1
 1.ai_style=aggressive

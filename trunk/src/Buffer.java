@@ -450,8 +450,8 @@ public class Buffer {
 
   // Gets adjacent Sprites
   public static int[] getAdjacentEnts(boolean offensive) {
-    Entity e = Player();
-    return (getAdjacentEnts(e, e.s.range / 3, e.s.range, offensive));
+    System.out.println("Player is: "+Player().s.name+", faction: "+Player().s.faction+", offensive = "+offensive);
+    return (getAdjacentEnts(Player(), Player().s.range / 3, Player().s.range, offensive));
   }
 
   // Determine range for spells
@@ -477,16 +477,20 @@ public class Buffer {
 
       if (dist <= maxrange && dist > minrange) {
         if (offensive == true && getEnt(i).s.faction != e.s.faction) {
+          System.out.println("GetEnt: "+getEnt(i).s.faction+" "+e.s.faction);
           targets[count] = i;
           count++;
         } else if (offensive == false
             && (getEnt(i).s.faction == 0 || getEnt(i).s.faction == e.s.faction)) {
+          System.out.println("GetEnt Friendly: "+getEnt(i).s.faction+" "+e.s.faction);
           targets[count] = i;
           count++;
         }
       }
     }
 
+    System.out.println("getEnt Loop done: "+offensive);
+    
     int[] selected = new int[count];
     for (int i = 0; i < count; i++) {
       selected[i] = targets[i];
@@ -523,10 +527,9 @@ public class Buffer {
 
     return (selected);
   }
-
+  
   public static int[] getAdjacentEnts(int x, int y, boolean offensive) {
-    return getAdjacentEnts(x, y, Player().s.range / 3, Player().s.range,
-        offensive);
+    return getAdjacentEnts(x, y, Player().s.range / 3, Player().s.range, offensive);
   }
 
   /*

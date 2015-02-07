@@ -132,8 +132,9 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
         double a = Math.random();
         if (a < factor) {
           Color c = new Color(getCurFrame().getRGB(i, j), true);
-          if (c.getAlpha() == 0) continue;
-          //ignore transparent colors
+          if (c.getAlpha() == 0)
+            continue;
+          // ignore transparent colors
           if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) {
             getCurFrame().setRGB(i, j, palette.current_color[0].getRGB());
           }
@@ -158,13 +159,13 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
     }
 
   }
-  
+
   public void Hue(float intensity) {
     Lib_Image.ChangeHue(intensity, getCurFrame());
   }
-  
+
   public void HueAll(float intensity) {
-    for(int i=0; i<SpriteImage.length; i++) {
+    for (int i = 0; i < SpriteImage.length; i++) {
       Lib_Image.ChangeHue(intensity, SpriteImage[i]);
     }
   }
@@ -177,7 +178,7 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
     Color d[] = new Color[9];
     int e[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     double numexcluded = 0.0;
-    
+
     d[0] = c[Lib_Util.dect(i)][Lib_Util.dect(j)];
     d[1] = c[Lib_Util.dect(i)][j];
     d[2] = c[Lib_Util.dect(i)][Lib_Util.inct(j)];
@@ -202,24 +203,22 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
       }
     }
 
-    for(int p=0; p<9; p++) {
-    /* This ensures exclusion of transparent (hot pink) colors in the blur. */
-      if (d[p].getRed() == 255 && d[p].getGreen() == 0
-          && d[p].getBlue() == 255) {
-        if(p%2 == 1) {
+    for (int p = 0; p < 9; p++) {
+      /* This ensures exclusion of transparent (hot pink) colors in the blur. */
+      if (d[p].getRed() == 255 && d[p].getGreen() == 0 && d[p].getBlue() == 255) {
+        if (p % 2 == 1) {
           e[p] = 0;
           numexcluded += 1.0;
-        }
-        else if (p != 4) {
+        } else if (p != 4) {
           e[p] = 0;
           numexcluded += 0.5;
-        }
-        else {
-          return e[4]; //color itself is a transparent, so we return the existing color.
+        } else {
+          return e[4]; // color itself is a transparent, so we return the
+                       // existing color.
         }
       }
     }
-    
+
     int k = 10 * e[4];
     k += intensity * (e[1] + e[3] + e[5] + e[7]);
     k += intensity * (e[0] + e[2] + e[6] + e[8]) / 2;
@@ -243,35 +242,35 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
         int g = PixelBlend(c, i, j, intensity, "green");
         int b = PixelBlend(c, i, j, intensity, "blue");
 
-        System.out.println(c[i][j].getRed()+" "+c[i][j].getGreen()+" "+c[i][j].getBlue()+" "+c[i][j].getAlpha());
-        
+        System.out.println(c[i][j].getRed() + " " + c[i][j].getGreen() + " "
+            + c[i][j].getBlue() + " " + c[i][j].getAlpha());
+
         if (c[i][j].getRed() == 255 && c[i][j].getGreen() == 0
-            && c[i][j].getBlue() == 255) { 
+            && c[i][j].getBlue() == 255) {
           continue;
         }// ignore this for hot pink
-        if (c[i][j].getAlpha() == 0) continue;
-        //ignore transparent colors
-        
-        
-        
+        if (c[i][j].getAlpha() == 0)
+          continue;
+        // ignore transparent colors
+
         Color d = new Color(r, g, b, c[i][j].getAlpha());
 
         bi.setRGB(i, j, d.getRGB());
-        
+
       }
     }
   }
-  
+
   public void Blur(int intensity) {
     Blur(intensity, getCurFrame());
   }
-  
+
   public void BlurAll(int intensity) {
-    for(int i=0; i<SpriteImage.length; i++) {
+    for (int i = 0; i < SpriteImage.length; i++) {
       Blur(intensity, SpriteImage[i]);
     }
   }
-  
+
   public void Noise(int intensity) {
     for (int i = 0; i < Buffer.tilesize; i++) {
       for (int j = 0; j < Buffer.tilesize; j++) {
@@ -286,8 +285,9 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
         if (g == 0) {
           g = 1;
         } // prevent colors from noising into transparency.
-        if (c.getAlpha() == 0) continue;
-        //ignore transparent colors
+        if (c.getAlpha() == 0)
+          continue;
+        // ignore transparent colors
         if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
                                                                             // this
                                                                             // for
@@ -302,7 +302,7 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   private void ColorReplace(Color c_old, Color c_new, int frame_num) {
-    //System.out.println(c_old.getRGB()+" "+c_new.getRGB()+" "+frame_num);
+    // System.out.println(c_old.getRGB()+" "+c_new.getRGB()+" "+frame_num);
     for (int i = 0; i < Buffer.tilesize; i++) {
       for (int j = 0; j < Buffer.tilesize; j++) {
         Color c = new Color(SpriteImage[frame_num].getRGB(i, j));
@@ -312,13 +312,13 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
       }
     }
   }
-  
+
   public void ColorReplace(Color c_old, Color c_new) {
     ColorReplace(c_old, c_new, frame_number);
   }
-  
+
   public void ColorReplaceAll(Color c_old, Color c_new) {
-    for(int f=0; f<SpriteImage.length; f++) {
+    for (int f = 0; f < SpriteImage.length; f++) {
       ColorReplace(c_old, c_new, f);
     }
   }
@@ -357,6 +357,26 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
         getCurFrame().setRGB(x_new, y_new, c);
       }
     }
+  }
+
+  public void Widen(int x) {
+    int s = Buffer.tilesize;
+    int[] rotbuf = new int[s * s];
+    getCurFrame().getRGB(0, 0, s, s, rotbuf, 0, s);
+
+      for (int j = 0; j < s; j++) {
+        for (int i = 1; i < s / 2; i++) {
+          int i1 = (s/2) - i;
+          int x_new = Math.max(0, Math.min(s - 1, i1 + x));
+          int c = rotbuf[j * s + x_new];
+          getCurFrame().setRGB(i1, j, c);
+
+          int i2 = i + (s / 2);
+          int x2_new = Math.max(0, Math.min(s - 1, i2 - x));
+          int c2 = rotbuf[j * s + x2_new];
+          getCurFrame().setRGB(i2, j, c2);
+        }
+      }
   }
 
   public void Mirror() {
