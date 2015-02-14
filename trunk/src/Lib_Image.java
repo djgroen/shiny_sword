@@ -77,32 +77,80 @@ public class Lib_Image {
     int b2 = Math.abs(Math.min(255, c.getBlue() + m3));
     return new Color(r2, g2, b2, c.getAlpha());
   }
-  
+
   public static BufferedImage ChangeHue(float intensity, BufferedImage b) {
     for (int i = 0; i < b.getWidth(); i++) {
       for (int j = 0; j < b.getHeight(); j++) {
 
         Color c = new Color(b.getRGB(i, j), true);
 
-        float[] hsb = Color.RGBtoHSB(c.getRed(),c.getGreen(),c.getBlue(),null);
-        int colorHue = Color.HSBtoRGB((float) ((hsb[0]+intensity)%1.0), hsb[1], hsb[2]);
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+            null);
+        int colorHue = Color.HSBtoRGB((float) ((hsb[0] + intensity) % 1.0),
+            hsb[1], hsb[2]);
         Color c2 = new Color(colorHue);
-        if (c.getAlpha() == 0) continue;
-        //ignore transparent colors
-        
+        if (c.getAlpha() == 0)
+          continue;
+        // ignore transparent colors
+
         if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
                                                                             // this
                                                                             // for
                                                                             // hot
                                                                             // pink!
-          Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(), c2.getAlpha());
+          Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
+              c2.getAlpha());
 
           b.setRGB(i, j, d.getRGB());
         }
       }
     }
     return b;
-  }  
+  }
+
+  public static boolean isTransparent(BufferedImage b, int x, int y) {
+    int pixel = b.getRGB(x, y);
+    if ((pixel >> 24) == 0x00) {
+      return true;
+    }
+    return false;
+  }
+
+  public static BufferedImage Lighten(float intensity, BufferedImage b) {
+    for (int i = 0; i < b.getWidth(); i++) {
+      for (int j = 0; j < b.getHeight(); j++) {
+
+        Color c = new Color(b.getRGB(i, j));
+
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+            null);
+        float b_local = hsb[2] + intensity;
+
+        if (b_local < 0.001) {
+          b_local = (float) 0.001;
+        }
+        if (b_local > 0.999) {
+          b_local = (float) 0.999;
+        }
+        int colorHue = Color.HSBtoRGB(hsb[0], hsb[1], b_local);
+        Color c2 = new Color(colorHue);
+
+        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
+                                                                            // this
+                                                                            // for
+                                                                            // hot
+                                                                            // pink!
+          if (!isTransparent(b, i, j)) {
+            Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
+                c2.getAlpha());
+
+            b.setRGB(i, j, d.getRGB());
+          }
+        }
+      }
+    }
+    return b;
+  }
 
   public static BufferedImage cropImage(Image source, int x, int y, int w, int h) {
     // I commented out the deprecated version. Code might still be handy for
@@ -194,7 +242,7 @@ public class Lib_Image {
     if (image instanceof BufferedImage) {
       BufferedImage bimage = (BufferedImage) image;
       return bimage.getColorModel().hasAlpha();
-    } 
+    }
 
     // Use a pixel grabber to retrieve the image's color model;
     // grabbing a single pixel is usually sufficient
@@ -330,6 +378,14 @@ public class Lib_Image {
 
   public static void battleBox(Graphics g, String a, String b, String c) {
     TextPanel.textBox(g, a, b, c);
+  }
+  
+  public static void reportSpoils(Graphics g, String attacker_name, int expGained, int goldGained) {
+    if(goldGained == 0) {
+      Lib_Image.battleBox(g, attacker_name+" gains "+expGained+" exp.","","");
+    } else {
+      Lib_Image.battleBox(g, attacker_name+" gains "+expGained+" exp.","and "+goldGained+" gold coins.","");
+    }
   }
 
   public static void textBox(Graphics g, String text) {
@@ -613,18 +669,18 @@ public class Lib_Image {
     Graphics g = b.getGraphics();
     for (int i = x; i < x + w; i++) {
       for (int j = y; j < y + h; j++) {
-        
-    	System.out.println(i+" "+j+" "+w+" "+h+" "+tilegroup_tiles.length+" "+tilegroup_tiles[0].length);
 
-    	System.out.println(tilegroup_tiles[i][j][0]);
-    	
-        //always paint layer 0
-        g.drawImage(
-            map.getTileset().getTileContents(tilegroup_tiles[i][j][0]),
+        System.out.println(i + " " + j + " " + w + " " + h + " "
+            + tilegroup_tiles.length + " " + tilegroup_tiles[0].length);
+
+        System.out.println(tilegroup_tiles[i][j][0]);
+
+        // always paint layer 0
+        g.drawImage(map.getTileset().getTileContents(tilegroup_tiles[i][j][0]),
             Buffer.tilesize * (i - x), Buffer.tilesize * (j - y), null);
-        
+
         for (int l = 1; l < layers; l++) {
-          if (l != 3 && l != 5 && tilegroup_tiles[i][j][l]>0) {
+          if (l != 3 && l != 5 && tilegroup_tiles[i][j][l] > 0) {
             g.drawImage(
                 map.getTileset().getTileContents(tilegroup_tiles[i][j][l]),
                 Buffer.tilesize * (i - x), Buffer.tilesize * (j - y), null);

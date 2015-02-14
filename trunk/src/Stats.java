@@ -190,13 +190,19 @@ public class Stats {
 
     float hue = (float) Double
         .parseDouble(mf.getProperty(name + ".hue", "0.0"));
+    float darken = (float) Double
+        .parseDouble(mf.getProperty(name + ".darken", "0.0"));
     while (j >= 0) {
       String temp = mf.getProperty(name + ".atkimage[" + j + "]");
       if (temp != null) {
         e.addAtkImage(temp);
-        e.img_attack[j] = Lib_Image.ChangeHue(hue,
-            Lib_Image.toBufferedImage(e.img_attack[j]));
-        // System.out.println(temp+" added!");
+        e.img_attack[j] = Lib_Image.Lighten(-darken, Lib_Image.ChangeHue(hue,
+            Lib_Image.toBufferedImage(e.img_attack[j])));
+        
+        /* This routine is relatively slow... */
+        for(int i=0; i<8; i++) {
+          e.getSprite().setFrame(i, Lib_Image.Lighten(-darken/2.0f, Lib_Image.ChangeHue(hue,e.getSprite().getFrame(i))));
+        }
       } else {
         break;
       }
@@ -302,7 +308,7 @@ public class Stats {
    */
 
   /* TODO: implement fumbles and criticals! */
-  public static char checkHit(Entity as, Entity ds, char attack_mode) {
+  public static String checkHit(Entity as, Entity ds, char attack_mode) {
     EntityStatsBlock a = as.s;
     EntityStatsBlock d = ds.s;
     int hitback = isBackStab(a, d);
@@ -323,19 +329,29 @@ public class Stats {
 
     System.out.println("Hit score: " + hit_score + ", tile miss: " + tile_miss);
 
-    if (hit_score < 0) {
-      return ('m');
-    } // Miss
-    if (hit_score < dodge) {
-      return ('d');
-    }
+    String hit_type = "";
+    
+    /* Prefix construction! */
     if (hitback == 1) {
-      return ('b');
+      hit_type = "backstab";
     }
-    if (hit_score > 100 + dodge) {
-      return ('h');
+    
+    /* Suffix construction! */
+    if (hit_score < 0) {
+      hit_type = hit_type+"miss";
+    } // Miss
+    else if (hit_score < dodge) {
+      hit_type = hit_type+"dodge";
     }
-    return ('h');
+    else if (hit_score > 100 + dodge) {
+      hit_type = hit_type+"criticalhit";
+    }
+    else {
+      hit_type = hit_type+"hit";
+    }
+    
+    
+    return hit_type;
   }
 
   /* TODO: implement special damage modifiers */
@@ -372,17 +388,23 @@ public class Stats {
   }
 
   /* Calculate exp gained for appopriate attack */
-  public static int calcExp(EntityStatsBlock d, int damage, char type) {
-    if (type == 'h' || type == 'b') {
+  public static int calcExp(EntityStatsBlock d, int damage, String type) {
+    if (type.contains("kill")) {
+      return d.level * 49;
+    }
+    if (type.contains("hit")) {
       return (int) Math.max(Math.round((d.level * 49.0 * damage) / (d.maxhp)),
           1);
     }
-    if (type == 'k') {
-      return d.level * 49;
-    } else {
-      return (1);
+    if (type.contains("dodge")) {
+      return 2;
     }
-
+    return 1;
+  }
+  
+  /* Calculate exp gained for appropriate kill */
+  public static int calcGold(EntityStatsBlock d) {
+    return d.level;
   }
 
   public static boolean checkLevelUp(EntityStatsBlock e) {
@@ -392,7 +414,10 @@ public class Stats {
     return (false);
   }
 
-  /* Item handling code */
+  /* Item handling code 
+   * 
+   * */
+  
   public static void GiveItem(Entity e, Item i, int itemslot) {
     e.s.item[itemslot] = i;
   }

@@ -277,12 +277,18 @@ public class WalkMap implements Serializable {
 
   public int getValue(int x, int y, int layer) {
 
-    // System.out.println("XYL: "+x+" "+y+" "+layer);
+    
 
     if (x >= 0 && y >= 0 && x < width && y < height) {
+      //if(tiles[x][y][layer] >= this.tileset.getLength()) {
+      //  System.out.println("XYL: "+x+" "+y+" "+layer+" "+tiles[x][y][layer]);
+      //}
       return tiles[x][y][layer];
     }
-    return -1; // error output
+    else {
+      //System.out.println("ERROR: invalid tile value (-1) at "+x+" "+y+", layer: "+layer);
+      return -1; // error output
+    }
   }
 
   public int getLE(int x, int y) {

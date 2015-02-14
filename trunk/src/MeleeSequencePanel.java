@@ -1,4 +1,6 @@
-import java.awt.*; import javax.swing.*; import java.io.*; 
+import java.awt.*; 
+import javax.swing.*; 
+import java.io.*; 
 import java.awt.event.*; import java.awt.geom.*;
 import java.awt.image.*;
 
@@ -27,9 +29,10 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
   
   Timer timer = new Timer(Buffer.TimerDelay, this); //Timer delay.TWEAKABLE
   
-  char checkHit;
+  String checkHit;
   int damage = 0;
   int expGained = 0;
+  int goldGained = 0;
   int levelGained = 0;
   int oldmaxhp = 0;
   int oldavdam = 0;
@@ -81,10 +84,13 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
     //this.paint(this.getGraphics()); 
     
     if(frame == 1) {
-      if(checkHit == 'h' || checkHit == 'b') {
+      if(checkHit.contains("critical")) {
+        damage *= 2;
+      }
+      if(checkHit.contains("hit")) {
         d.s.curhp -= damage;
         if(d.s.curhp < 1) { //Opponent dies? Then we have a KILL!
-          checkHit = 'k';
+          checkHit = checkHit+"kill";
           d.s.curhp=0;
         }
         this.repaint(3,3,150,68);
@@ -96,6 +102,10 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
       //if(a.classname != null) {
         expGained = Stats.calcExp(d.s,damage,checkHit);
         a.s.exp += expGained;
+        if(checkHit.contains("kill")) {
+          goldGained = Stats.calcGold(d.s);
+          Buffer.gold += goldGained;
+        }
       //}
       this.repaint(0,80,Buffer.ScrW(),Buffer.ScrH()-80);
     }
@@ -163,24 +173,25 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
       Lib_Image.battleBox(g,a.s.name+" attacks...","","");
     }
     else if(frame == 1) {
-      if(checkHit == 'h') {
-        Lib_Image.battleBox(g,a.s.name+" attacks...","...and inflicts "+damage+" damage!","");
-      }  
-      else if(checkHit == 'b') {
-        Lib_Image.battleBox(g,a.s.name+" attacks...from the back!","...and inflicts "+damage+" damage!","");
+      String line1 = a.s.name+" attacks...";
+      String line2 = "...and inflicts "+damage+" damage!";
+      String line3 = "";
+      if(checkHit.contains("backstab")) {
+        line1 = line1 + "from the back!";
       }
-      else if(checkHit == 'm') {
-        Lib_Image.battleBox(g,a.s.name+" attacks...","...but misses the opponent.","");
+      else if(checkHit.contains("miss")) {
+        line2 = "...but misses the opponent.";
       }
-      else if(checkHit == 'd') {
-        Lib_Image.battleBox(g,a.s.name+" attacks...","...but "+d.s.name+" dodges the attack!","");
+      else if(checkHit.contains("dodge")) {
+        line2 = "...but "+d.s.name+" dodges the attack!";
       }
-      else if(checkHit == 'k') {
-        Lib_Image.battleBox(g,a.s.name+" attacks...","...and inflicts "+damage+" damage!",d.s.name+" dies in honor...");
+      else if(checkHit.contains("kill")) {
+        line3 = d.s.name+" dies in honor...";
       }
+      Lib_Image.battleBox(g,line1,line2,line3);
     }  
     else if(frame == 2) {
-      Lib_Image.battleBox(g,a.s.name+" gains "+expGained+" exp.","","");
+      Lib_Image.reportSpoils(g, a.s.name, expGained, goldGained);
     }  
     else if(frame == 3) {
       if(levelGained == 0) {

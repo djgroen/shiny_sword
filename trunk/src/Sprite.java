@@ -28,10 +28,10 @@ public class Sprite {
 
     if (sourceheight < 50) {
       System.out
-          .println("Error loading spritefile: The sourcefile has height < 50!\n");
+          .println("Error loading spritefile: "+sourcefile+". The sourcefile has height < 50!\n");
     } else if (sourcewidth < 25) {
       System.out
-          .println("Error loading spritefile: The sourcefile has height < 25!\n");
+          .println("Error loading spritefile: "+sourcefile+". The sourcefile has height < 25!\n");
     } else {
 
       int sx = (sourcewidth - width) / width;
@@ -55,7 +55,7 @@ public class Sprite {
    */
 
   /* Returns a specific frame graphic */
-  public Image getFrame(int number) {
+  public BufferedImage getFrame(int number) {
     if (number <= frames.size()) {
       return ((BufferedImage) frames.elementAt(number));
     }
@@ -63,6 +63,10 @@ public class Sprite {
     System.out.println("Error returning frame #" + number
         + " from Sprite: The frame does not exist.");
     return null;
+  }
+  
+  public void setFrame(int number, BufferedImage b) {
+    frames.set(number, b);
   }
 
 }

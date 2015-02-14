@@ -359,9 +359,10 @@ public class Lib_Util {
     int type = Integer.parseInt(entfile.getProperty(i + ".type"));
 
     float hue = (float) Double.parseDouble(entfile.getProperty(i + ".hue", "0.0"));
+    float darken = (float) Double.parseDouble(entfile.getProperty(i + ".darken", "0.0"));
     Sprite a = new Sprite(source);
     for(int j=0; j<a.frames.size(); j++) {
-      a.frames.setElementAt(Lib_Image.ChangeHue(hue, Lib_Image.toBufferedImage(a.frames.get(j))), j);
+      a.frames.setElementAt(Lib_Image.Lighten(-darken, Lib_Image.ChangeHue(hue, Lib_Image.toBufferedImage(a.frames.get(j)))), j);
     }
     Entity e = new Entity(a, 0, 0);
     
