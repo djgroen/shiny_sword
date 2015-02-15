@@ -1,9 +1,12 @@
 
 
+import graphics.ConvertImage;
+
 import java.util.*;
 import java.awt.*;
 import java.io.*;
 import java.awt.image.*;
+
 import javax.swing.*;
 
 /*
@@ -42,10 +45,10 @@ public class Tileset implements Serializable {
     // For loop to scan tiles from gif file
     for (int j = 0; j < height; j++) {
       for (int i = 0; i < width; i++) {
-        t = Lib_Image.cropImage(tileset, i * (ssize_padded), j
+        t = ConvertImage.cropImage(tileset, i * (ssize_padded), j
             * (ssize_padded), sourcesize, sourcesize);
         if(sourcesize != destsize) {
-          u = Lib_Image.scaleImage(t, sourcesize, sourcesize, destsize, destsize);
+          u = ConvertImage.scaleImage(t, sourcesize, sourcesize, destsize, destsize);
         } else { u = t; }
         tiles.addElement(new Tile(u, destsize));
       }

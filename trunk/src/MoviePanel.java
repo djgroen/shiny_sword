@@ -1,5 +1,11 @@
 
-import java.awt.*; import javax.swing.*; import java.io.*; import java.util.*;
+import graphics.LoadImage;
+
+import java.awt.*; 
+
+import javax.swing.*; 
+
+import java.io.*; import java.util.*;
 
 
 /*
@@ -27,7 +33,7 @@ public class MoviePanel extends JPanel
     mFrames=new Image[movieFrames.length];
 
     for(int i=0;i<movieFrames.length;i++){
-		mFrames[i]=Lib_Image.getImage(movieFrames[i]);
+		mFrames[i]=LoadImage.getImage(movieFrames[i]);
 	}
 
 

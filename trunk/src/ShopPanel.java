@@ -1,4 +1,7 @@
+import graphics.LoadImage;
+
 import java.awt.*;
+
 import javax.swing.*;
 
 import state.Item;
@@ -205,16 +208,16 @@ public class ShopPanel extends JPanel {
     Image interImage;
 
     if (selected == "BUY") {
-      buyImage = Lib_Image.getImage("interface\\i_buy1.gif");
-      sellImage = Lib_Image.getImage("interface\\i_sell2.gif");
+      buyImage = LoadImage.getImage("interface\\i_buy1.gif");
+      sellImage = LoadImage.getImage("interface\\i_sell2.gif");
     } else {
-      buyImage = Lib_Image.getImage("interface\\i_buy2.gif");
-      sellImage = Lib_Image.getImage("interface\\i_sell1.gif");
+      buyImage = LoadImage.getImage("interface\\i_buy2.gif");
+      sellImage = LoadImage.getImage("interface\\i_sell1.gif");
     }
 
-    repairImage = Lib_Image.getImage("interface\\i_repair2.gif");
-    dealsImage = Lib_Image.getImage("interface\\i_deals2.gif");
-    interImage = Lib_Image.getImage("interface\\b_menuback.gif");
+    repairImage = LoadImage.getImage("interface\\i_repair2.gif");
+    dealsImage = LoadImage.getImage("interface\\i_deals2.gif");
+    interImage = LoadImage.getImage("interface\\b_menuback.gif");
 
     g.drawImage(buyImage, 180, 176, null);
     g.drawImage(sellImage, 180, 200, null);
@@ -235,11 +238,11 @@ public class ShopPanel extends JPanel {
     Image noImage;
 
     if (selected == "Yes") {
-      yesImage = Lib_Image.getImage("interface/i_yes1.gif");
-      noImage = Lib_Image.getImage("interface/i_no2.gif");
+      yesImage = LoadImage.getImage("interface/i_yes1.gif");
+      noImage = LoadImage.getImage("interface/i_no2.gif");
     } else {
-      yesImage = Lib_Image.getImage("interface/i_yes2.gif");
-      noImage = Lib_Image.getImage("interface/i_no1.gif");
+      yesImage = LoadImage.getImage("interface/i_yes2.gif");
+      noImage = LoadImage.getImage("interface/i_no1.gif");
     }
 
     g.drawImage(yesImage, 160, 150, null);
@@ -257,11 +260,8 @@ public class ShopPanel extends JPanel {
 
     wep = new Item[weaponcount];
 
-    int findthisitem;
-
     for (int i = 0; i < weaponcount; i++) {
-      findthisitem = Buffer.findItem(Buffer.getShop(snum).product[i]);
-      wep[i] = Buffer.getItem(findthisitem);
+      wep[i] = Buffer.findItem(Buffer.getShop(snum).product[i]);
     }
 
     int counter;
@@ -272,8 +272,7 @@ public class ShopPanel extends JPanel {
     
     while (counter < weaponcount) {
       xpos = (counter + 1) * scroll_increment;
-      Image theimage;
-      theimage = Lib_Image.getImage(wep[counter].wimage);
+      Image theimage = item.ItemConstruction.createItemImage(wep[counter]);
       g.drawImage(theimage, xpos, 28, null);
       counter++;
     }
@@ -308,7 +307,7 @@ public class ShopPanel extends JPanel {
     Lib_Image.drawWindow(g, 10*s, 125*s, 340*s, 105*s); // member list box
 
     // need a function that changes the portrait as you move
-    Image myPortrait = Lib_Image.getImage("portraits/a_seolean.gif");
+    Image myPortrait = LoadImage.getImage("portraits/a_seolean.gif");
     g.drawImage(myPortrait, 15*s, 15*s, null);
 
     int counts;
@@ -354,29 +353,29 @@ public class ShopPanel extends JPanel {
     g.drawString(Buffer.Party.elementAt(selectedMemb).s.classname, 80*s, 25*s);
     g.drawString(Buffer.Party.elementAt(selectedMemb).s.name, 140*s, 25*s);
 
-    int itemInt[] = new int[Buffer.Party.elementAt(selectedMemb).s.item.length];
+    Item items[] = new Item[Buffer.Party.elementAt(selectedMemb).s.item.length];
     Image itemImage[] = new Image[Buffer.Party.elementAt(selectedMemb).s.item.length];
     
     for(int k=0; k<Buffer.Party.elementAt(selectedMemb).s.item.length; k++) {
       if (Buffer.Party.elementAt(selectedMemb).s.item[k] != null) {
-        itemInt[k] = Buffer.findItem(Buffer.Party.elementAt(selectedMemb).s.item[k].wcallname);
+        items[k] = Buffer.findItem(Buffer.Party.elementAt(selectedMemb).s.item[k].wcallname);
       } else {
-        itemInt[k] = 0;
+        items[k] = null;
       }
-      itemImage[k] = Lib_Image.getImage(Buffer.getItem(itemInt[k]).wimage);
+      itemImage[k] = LoadImage.getImage(items[k].wimage);
     }
 
     g.setColor(Color.white);
     g.setFont(smallFont);
 
     g.drawImage(itemImage[0], 140*s, 35*s, null);
-    g.drawString(Buffer.getItem(itemInt[0]).wname, 205*s, 40*s);
+    g.drawString(items[0].wname, 205*s, 40*s);
     g.drawImage(itemImage[1], 115*s, 46*s, null);
-    g.drawString(Buffer.getItem(itemInt[1]).wname, 205*s, 55*s);
+    g.drawString(items[1].wname, 205*s, 55*s);
     g.drawImage(itemImage[2], 165*s, 46*s, null);
-    g.drawString(Buffer.getItem(itemInt[2]).wname, 205*s, 70*s);
+    g.drawString(items[2].wname, 205*s, 70*s);
     g.drawImage(itemImage[3], 140*s, 63*s, null);
-    g.drawString(Buffer.getItem(itemInt[3]).wname, 205*s, 85*s);
+    g.drawString(items[3].wname, 205*s, 85*s);
     
     return s; //returns the scaling factor; useful for other drawing functions
   }

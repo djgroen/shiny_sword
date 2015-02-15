@@ -1,3 +1,6 @@
+import graphics.ConvertImage;
+import graphics.LoadImage;
+
 import java.util.*;
 import java.awt.*;
 import java.io.*;
@@ -6,7 +9,6 @@ import java.awt.image.*;
 import javax.swing.*;
 
 import state.EntityStatsBlock;
-import state.Item;
 
 /*
  Lib_Util.java
@@ -250,39 +252,6 @@ public class Lib_Util {
   }
 
   /* initItemFile is called by Shiny_Sword.class at the beginning of the game. */
-  public static void initItemFile() {
-    Properties itemfile = Lib_Util.ReadProperties(System
-        .getProperty("user.dir") + "/gamefiles/itemfile");
-
-    boolean stop = false;
-    int i = 0;
-    while (!stop) {
-      String wcallname = itemfile.getProperty(i + ".wcallname", "none");
-
-      if (wcallname.equals("none")) {
-        stop = true;
-      } else {
-
-        Item h = new Item();
-        h.wcallname = wcallname;
-        h.wname = itemfile.getProperty(i + ".wname", "none");
-        h.wtype = itemfile.getProperty(i + ".wtype", "Miscellaneous");
-        h.wprice = Integer
-            .parseInt(itemfile.getProperty(i + ".wprice", "0"));
-        h.wimage = itemfile.getProperty(i + ".wimage", "none");
-        h.damage = Integer
-            .parseInt(itemfile.getProperty(i + ".damage", "0"));
-        h.range = Integer.parseInt(itemfile.getProperty(i + ".range", "0"));
-
-        Buffer.items.addElement(h);
-
-        i++;
-
-      }
-    }
-  }
-
-  /* initItemFile is called by Shiny_Sword.class at the beginning of the game. */
   public static void initOrganisationFile() {
     Properties itemfile = Lib_Util.ReadProperties(System
         .getProperty("user.dir") + "/gamefiles/organisationfile");
@@ -362,7 +331,7 @@ public class Lib_Util {
     float darken = (float) Double.parseDouble(entfile.getProperty(i + ".darken", "0.0"));
     Sprite a = new Sprite(source);
     for(int j=0; j<a.frames.size(); j++) {
-      a.frames.setElementAt(Lib_Image.Lighten(-darken, Lib_Image.ChangeHue(hue, Lib_Image.toBufferedImage(a.frames.get(j)))), j);
+      a.frames.setElementAt(ConvertImage.Lighten(-darken, ConvertImage.ChangeHue(hue, ConvertImage.toBufferedImage(a.frames.get(j)))), j);
     }
     Entity e = new Entity(a, 0, 0);
     
@@ -375,13 +344,13 @@ public class Lib_Util {
       String temp = entfile.getProperty(i + ".atkimage[" + j + "]");
       if (temp != null) {
         e.addAtkImage(temp);
-        e.img_attack[j] = Lib_Image.ChangeHue(hue, Lib_Image.toBufferedImage(e.img_attack[j]));
+        e.img_attack[j] = ConvertImage.ChangeHue(hue, ConvertImage.toBufferedImage(e.img_attack[j]));
       } else {
         j = -2;
       }
       j++;
     }
-    e.portrait = Lib_Image.getImage(entfile.getProperty(i + ".portrait"));
+    e.portrait = LoadImage.getImage(entfile.getProperty(i + ".portrait"));
 
     es.strength = Integer.parseInt(entfile.getProperty(i + ".strength", "0"));
     es.precision = Integer.parseInt(entfile.getProperty(i + ".precision", "0"));
@@ -408,8 +377,7 @@ public class Lib_Util {
         if (iname.equals("empty")) {
           Buffer.Party.lastElement().s.item[k] = null;
         } else {
-          Buffer.Party.lastElement().s.item[k] = Buffer.getItem(Buffer
-              .findItem(iname));
+          Buffer.Party.lastElement().s.item[k] = Buffer.findItem(iname);
         }
       }
 

@@ -33,7 +33,7 @@
 5.type=1
 5.ai=1
 5.ai_style=
-6.charclass=BanditArcher
+6.charclass=SiegeArcher
 6.tx=24
 6.ty=4
 6.source=sprites/archer.png

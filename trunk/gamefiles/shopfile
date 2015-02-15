@@ -5,8 +5,8 @@
 0.sname=zigguratdistrict
 0.totalitems=5
 0.shoptype=weapons
-0.product[0]=IronShortSword
-0.product[1]=IronAx
+0.product[0]=IronSword
+0.product[1]=IronAxe
 0.product[2]=Arrows
 0.product[3]=Staff
 0.product[4]=IronArrows
@@ -20,7 +20,7 @@
 
 #============================
 
-2.sname=skythia
+2.sname=sewers/skythia
 2.totalitems=2
 2.shoptype=weapons
 2.product[0]=SilverArrows
@@ -31,7 +31,7 @@
 3.sname=taziram
 3.totalitems=4
 3.shoptype=weapons
-3.product[0]=IronShortSword
+3.product[0]=IronSword
 3.product[1]=SilverAxe
 3.product[2]=IronStaff
 3.product[3]=Medicine

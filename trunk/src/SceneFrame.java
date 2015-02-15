@@ -1,6 +1,10 @@
+import graphics.LoadImage;
+
 import java.awt.*; 
 import java.awt.event.*; 
+
 import javax.swing.*;
+
 import java.util.*;
 
 /*
@@ -30,14 +34,14 @@ public abstract class SceneFrame extends JFrame
     
     String frame = scenefile.getProperty("frame."+i,"none");
     if(!frame.equals("none")) {
-      frames.addElement(Lib_Image.getImage(frame));
+      frames.addElement(LoadImage.getImage(frame));
     }  
     
     while(!frame.equals("none")) {
      
       frame = scenefile.getProperty("frame."+i,"none");
       if(!frame.equals("none")) {
-        frames.addElement(Lib_Image.getImage(frame));
+        frames.addElement(LoadImage.getImage(frame));
       }  
       
     }

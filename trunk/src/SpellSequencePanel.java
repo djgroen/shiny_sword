@@ -1,4 +1,8 @@
+import graphics.ConvertImage;
+import graphics.LoadImage;
+
 import java.awt.*;
+
 import javax.swing.*;
 
 import java.awt.event.*;
@@ -61,7 +65,7 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
 
     this.d = def;
 
-    bg = Lib_Image.getImage(Stats.getTileBattleBackground(d[0].s.x
+    bg = LoadImage.getImage(Stats.getTileBattleBackground(d[0].s.x
         / Buffer.tilesize, d[0].s.y / Buffer.tilesize));
     int color = Buffer.getCurMap().getTileColor(d[0].s.x / Buffer.tilesize,
         d[0].s.y / Buffer.tilesize, 0);
@@ -98,7 +102,7 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
       AffineTransformOp op = new AffineTransformOp(tx,
           AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
 
-      def_frames[i] = op.filter(Lib_Image.toBufferedImage(def_frames[i]), null);
+      def_frames[i] = op.filter(ConvertImage.toBufferedImage(def_frames[i]), null);
     }
     // Dirty !
     while (def_frames[d.length - 1].getWidth(null) < 0) {

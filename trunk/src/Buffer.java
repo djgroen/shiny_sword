@@ -6,6 +6,7 @@ import javax.swing.JFrame;
 
 import state.Item;
 import state.GameState;
+import item.ItemConstruction;
 
 /*
  Buffer.java
@@ -123,7 +124,6 @@ public class Buffer {
   public static Vector<Entity> Party = new Vector<Entity>();
 
   /* Item Composition */
-  public static Vector<Item> items = new Vector<Item>();
   public static int gold; // have to put it somewhere.
 
   /* GameEvents */
@@ -144,7 +144,7 @@ public class Buffer {
     for (int i = 0; i < Party.size(); i++) {
       for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
         if (Buffer.Party.elementAt(i).s.item[k] == null) {
-          Buffer.Party.elementAt(i).s.item[k] = getItem(findItem(item_name));
+          Buffer.Party.elementAt(i).s.item[k] = item.ItemConstruction.createItem(item_name);
           return true;
         }
       }
@@ -742,17 +742,8 @@ public class Buffer {
     tiles.addElement(new Tile(Buffer.tilesize).getSource(Buffer.tilesize));
   }
 
-  public static int findItem(String name) {
-    for (int i = 0; i < items.size(); i++) {
-      if (items.elementAt(i).wcallname.equals(name) == true) {
-        return i;
-      }
-    }
-    return (1);
-  }
-
-  public static Item getItem(int index) {
-    return (Item) items.elementAt(index);
+  public static Item findItem(String name) {
+    return item.ItemConstruction.createItem(name);
   }
 
   public static int findShop(String name, String type) {

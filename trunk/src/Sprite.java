@@ -1,7 +1,11 @@
+import graphics.ConvertImage;
+
 import java.awt.*;
 import java.io.*;
 import java.awt.image.*;
+
 import javax.swing.*;
+
 import java.util.*;
 
 /*
@@ -41,7 +45,7 @@ public class Sprite {
       
       for (int j = 0; j < height; j++) {
         for (int i = 0; i < width; i++) {
-          frames.addElement(Lib_Image.scaleImage(Lib_Image.cropImage(sourceimg,
+          frames.addElement(ConvertImage.scaleImage(ConvertImage.cropImage(sourceimg,
               i * (sx + 1), j * (sy + 1), sx, sy), sx, sy, Buffer.tilesize,
               Buffer.tilesize));
         }

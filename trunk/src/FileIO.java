@@ -1,3 +1,4 @@
+import graphics.ConvertImage;
 import io.*;
 
 import java.awt.FileDialog;
@@ -335,10 +336,10 @@ public class FileIO {
     for (int i = 0; i < 8; i++) {
 
       if (scaleup) {
-        t = Lib_Image.cropImage(sprite, 25 * (i % 2), 25 * (i / 2), 24, 24);
-        t = Lib_Image.scaleImage(t, 24, 24, 48, 48);
+        t = ConvertImage.cropImage(sprite, 25 * (i % 2), 25 * (i / 2), 24, 24);
+        t = ConvertImage.scaleImage(t, 24, 24, 48, 48);
       } else {
-        t = Lib_Image.cropImage(sprite, 50 * (i % 2), 50 * (i / 2), 48, 48);
+        t = ConvertImage.cropImage(sprite, 50 * (i % 2), 50 * (i / 2), 48, 48);
       }
       sprite_frames[i] = t;
     }

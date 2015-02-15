@@ -1,3 +1,8 @@
+
+import graphics.ConvertImage;
+import graphics.LoadImage;
+import item.ItemConstruction;
+
 import java.awt.*;
 
 import javax.swing.*;
@@ -14,23 +19,6 @@ import java.awt.image.*;
  */
 
 public class Lib_Image {
-  public static Image getImage(String filename) {
-    /*
-     * try { return ImageIO.read(new File(filename)); } catch (IOException e) {
-     * } return(null);
-     */
-    return new ImageIcon(filename).getImage();
-    // return Toolkit.getDefaultToolkit().createImage(file name);
-  }
-
-  public static Image getImage(ImageProducer fis) {
-    return Toolkit.getDefaultToolkit().createImage(fis);
-  }
-
-  public static BufferedImage loadBufferedImage(String source) {
-    return toBufferedImage(new ImageIcon(source).getImage());
-  }
-
   public static BufferedImage[] AddSprites(BufferedImage[] a, BufferedImage[] b)
   // Adds the contents of sprite b to sprite a, respecting transparencies.
   {
@@ -51,7 +39,7 @@ public class Lib_Image {
     Color c2 = new Color(wall_color);
     // System.out.println("Inserting texture: "+color+" "+a+" "+r+" "+g+" "+b+
     // ", hot pink = "+hot_pink);
-    BufferedImage source2 = toBufferedImage(source);
+    BufferedImage source2 = ConvertImage.toBufferedImage(source);
     for (int x = 0; x < 720; x++) {
       for (int y = 0; y < 314; y++) {
         // System.out.println("Inserting texture? "+source2.getRGB(x,y));
@@ -76,186 +64,6 @@ public class Lib_Image {
     int g2 = Math.abs(Math.min(255, c.getGreen() + m2));
     int b2 = Math.abs(Math.min(255, c.getBlue() + m3));
     return new Color(r2, g2, b2, c.getAlpha());
-  }
-
-  public static BufferedImage ChangeHue(float intensity, BufferedImage b) {
-    for (int i = 0; i < b.getWidth(); i++) {
-      for (int j = 0; j < b.getHeight(); j++) {
-
-        Color c = new Color(b.getRGB(i, j), true);
-
-        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
-            null);
-        int colorHue = Color.HSBtoRGB((float) ((hsb[0] + intensity) % 1.0),
-            hsb[1], hsb[2]);
-        Color c2 = new Color(colorHue);
-        if (c.getAlpha() == 0)
-          continue;
-        // ignore transparent colors
-
-        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
-                                                                            // this
-                                                                            // for
-                                                                            // hot
-                                                                            // pink!
-          Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
-              c2.getAlpha());
-
-          b.setRGB(i, j, d.getRGB());
-        }
-      }
-    }
-    return b;
-  }
-
-  public static boolean isTransparent(BufferedImage b, int x, int y) {
-    int pixel = b.getRGB(x, y);
-    if ((pixel >> 24) == 0x00) {
-      return true;
-    }
-    return false;
-  }
-
-  public static BufferedImage Lighten(float intensity, BufferedImage b) {
-    for (int i = 0; i < b.getWidth(); i++) {
-      for (int j = 0; j < b.getHeight(); j++) {
-
-        Color c = new Color(b.getRGB(i, j));
-
-        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
-            null);
-        float b_local = hsb[2] + intensity;
-
-        if (b_local < 0.001) {
-          b_local = (float) 0.001;
-        }
-        if (b_local > 0.999) {
-          b_local = (float) 0.999;
-        }
-        int colorHue = Color.HSBtoRGB(hsb[0], hsb[1], b_local);
-        Color c2 = new Color(colorHue);
-
-        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
-                                                                            // this
-                                                                            // for
-                                                                            // hot
-                                                                            // pink!
-          if (!isTransparent(b, i, j)) {
-            Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
-                c2.getAlpha());
-
-            b.setRGB(i, j, d.getRGB());
-          }
-        }
-      }
-    }
-    return b;
-  }
-
-  public static BufferedImage cropImage(Image source, int x, int y, int w, int h) {
-    // I commented out the deprecated version. Code might still be handy for
-    // other stuff though
-    // ImageFilter filter = new CropImageFilter(x, y, w, h);
-    // FilteredImageSource fis = new
-    // FilteredImageSource(source.getSource(),filter);
-    // return getImage(fis);
-    // /System.out.println(x + " " + y + " " + w + " " + h);
-    BufferedImage source2 = toBufferedImage(source);
-    return (source2.getSubimage(x, y, w, h));
-  }
-
-  public static BufferedImage scaleImage(BufferedImage source, int wold,
-      int hold, int w, int h) {
-    // Create new (blank) image of required (scaled) size
-
-    BufferedImage scaledImage = new BufferedImage(w, h,
-        BufferedImage.TYPE_INT_ARGB);
-
-    // Paint scaled version of image to new image
-
-    Graphics2D graphics2D = scaledImage.createGraphics();
-    graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
-        RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-    graphics2D.drawImage(source, 0, 0, w, h, null);
-
-    // clean up
-
-    graphics2D.dispose();
-    return scaledImage;
-  }
-
-  // Converts Image to BufferedImage
-  public static BufferedImage toBufferedImage(Image image) {
-    if (image instanceof BufferedImage) {
-      return (BufferedImage) image;
-    }
-
-    // This code ensures that all the pixels in the image are loaded
-    image = new ImageIcon(image).getImage();
-
-    // Determine if the image has transparent pixels; for this method's
-    // implementation, see e665 Determining If an Image Has Transparent Pixels
-    boolean hasAlpha = hasAlpha(image);
-
-    // Create a buffered image with a format that's compatible with the screen
-    BufferedImage bimage = null;
-    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-    try {
-      // Determine the type of transparency of the new buffered image
-      int transparency = Transparency.OPAQUE;
-      if (hasAlpha) {
-        transparency = Transparency.BITMASK;
-      }
-
-      // Create the buffered image
-      GraphicsDevice gs = ge.getDefaultScreenDevice();
-      GraphicsConfiguration gc = gs.getDefaultConfiguration();
-      bimage = gc.createCompatibleImage(image.getWidth(null),
-          image.getHeight(null), transparency);
-    } catch (HeadlessException e) {
-      // The system does not have a screen
-    }
-
-    if (bimage == null) {
-      // Create a buffered image using the default color model
-      int type = BufferedImage.TYPE_INT_RGB;
-      if (hasAlpha) {
-        type = BufferedImage.TYPE_INT_ARGB;
-      }
-      bimage = new BufferedImage(image.getWidth(null), image.getHeight(null),
-          type);
-    }
-
-    // Copy image to buffered image
-    Graphics g = bimage.createGraphics();
-
-    // Paint the image onto the buffered image
-    g.drawImage(image, 0, 0, null);
-    g.dispose();
-
-    return bimage;
-  }
-
-  // This method returns true if the specified image has transparent pixels
-  private static boolean hasAlpha(Image image) {
-    // If buffered image, the color model is readily available
-    if (image instanceof BufferedImage) {
-      BufferedImage bimage = (BufferedImage) image;
-      return bimage.getColorModel().hasAlpha();
-    }
-
-    // Use a pixel grabber to retrieve the image's color model;
-    // grabbing a single pixel is usually sufficient
-    PixelGrabber pg = new PixelGrabber(image, 0, 0, 1, 1, false);
-    try {
-      pg.grabPixels();
-    } catch (InterruptedException e) {
-      System.out.println("Interrupted.");
-    }
-
-    // Get the image's color model
-    ColorModel cm = pg.getColorModel();
-    return cm.hasAlpha();
   }
 
   public static VolatileImage fastDraw(Graphics2D g, VolatileImage img, int x,
@@ -353,11 +161,6 @@ public class Lib_Image {
     // draw with the non-accelerated image
     g.drawImage(orig, x, y, null);
     return img;
-  }
-
-  /* Creates an ImageIcon. */
-  protected static ImageIcon getIcon(String path) {
-    return new ImageIcon(path);
   }
 
   /* Generic box drawing function */
@@ -589,9 +392,9 @@ public class Lib_Image {
     Image itemImage[] = new Image[e.item.length];
     for (int k = 0; k < e.item.length; k++) {
       if (e.item[k] == null) {
-        itemImage[k] = Lib_Image.getImage("items/empty.gif");
+        itemImage[k] = LoadImage.getImage("items/empty.gif");
       } else {
-        itemImage[k] = Lib_Image.getImage(e.item[k].wimage);
+        itemImage[k] = ItemConstruction.createItemImage(e.item[k]);
       }
       g.drawImage(itemImage[k], bx + (3 * xinc / 2) + (k % 4) * 40, by + 5 + 7
           * yinc + (k / 4) * 50, null);
@@ -688,7 +491,7 @@ public class Lib_Image {
         }
       }
     }
-    return scaleImage(b, w * Buffer.tilesize, h * Buffer.tilesize,
+    return ConvertImage.scaleImage(b, w * Buffer.tilesize, h * Buffer.tilesize,
         2 * Buffer.tilesize, 2 * Buffer.tilesize);
   }
 

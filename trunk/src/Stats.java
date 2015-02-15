@@ -1,3 +1,5 @@
+import graphics.ConvertImage;
+
 import java.util.*;
 
 import state.EntityStatsBlock;
@@ -119,6 +121,7 @@ public class Stats {
       e.curmp = e.maxmp;
     }
 
+    /* Add spells! */
     genSpells(classfile, charclass, es);
 
     int range = Integer.parseInt(classfile.getProperty(charclass + ".range"));
@@ -196,12 +199,12 @@ public class Stats {
       String temp = mf.getProperty(name + ".atkimage[" + j + "]");
       if (temp != null) {
         e.addAtkImage(temp);
-        e.img_attack[j] = Lib_Image.Lighten(-darken, Lib_Image.ChangeHue(hue,
-            Lib_Image.toBufferedImage(e.img_attack[j])));
+        e.img_attack[j] = ConvertImage.Lighten(-darken, ConvertImage.ChangeHue(hue,
+            ConvertImage.toBufferedImage(e.img_attack[j])));
         
         /* This routine is relatively slow... */
         for(int i=0; i<8; i++) {
-          e.getSprite().setFrame(i, Lib_Image.Lighten(-darken/2.0f, Lib_Image.ChangeHue(hue,e.getSprite().getFrame(i))));
+          e.getSprite().setFrame(i, ConvertImage.Lighten(-darken/2.0f, ConvertImage.ChangeHue(hue,e.getSprite().getFrame(i))));
         }
       } else {
         break;

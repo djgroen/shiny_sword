@@ -1,6 +1,14 @@
-import java.awt.*; import javax.swing.*; import java.io.*;
+import graphics.LoadImage;
+
+import java.awt.*; 
+
+import javax.swing.*; 
+
+import java.io.*;
 import java.awt.event.*; import java.awt.geom.*;
-import java.awt.image.*; import javax.imageio.*;
+import java.awt.image.*; 
+
+import javax.imageio.*;
 
 /*
   Priest.java
@@ -163,18 +171,18 @@ public static void saveMenu(Graphics g, String selected)
 
   if(selected=="RAISE")
   {
-   raiseImage=Lib_Image.getImage("interface\\i_raise1.gif");
-   saveImage=Lib_Image.getImage("interface\\i_save2.gif");
+   raiseImage=LoadImage.getImage("interface\\i_raise1.gif");
+   saveImage=LoadImage.getImage("interface\\i_save2.gif");
   }
   else
   {
-   raiseImage=Lib_Image.getImage("interface\\i_raise2.gif");
-   saveImage=Lib_Image.getImage("interface\\i_save1.gif");
+   raiseImage=LoadImage.getImage("interface\\i_raise2.gif");
+   saveImage=LoadImage.getImage("interface\\i_save1.gif");
   }
 
-   cureImage=Lib_Image.getImage("interface\\i_cure2.gif");
-   promoteImage=Lib_Image.getImage("interface\\i_promote2.gif");
-   interImage=Lib_Image.getImage("interface\\b_menuback.gif");
+   cureImage=LoadImage.getImage("interface\\i_cure2.gif");
+   promoteImage=LoadImage.getImage("interface\\i_promote2.gif");
+   interImage=LoadImage.getImage("interface\\b_menuback.gif");
 
   g.drawImage(raiseImage, 180, 176, null);
   g.drawImage(saveImage, 180, 200, null);
@@ -197,13 +205,13 @@ public static void yesnoMenu(Graphics g, String selected)
 
   if(selected=="Yes")
   {
-   yesImage=Lib_Image.getImage( "interface/i_yes1.gif" );
-   noImage=Lib_Image.getImage( "interface/i_no2.gif" );
+   yesImage=LoadImage.getImage( "interface/i_yes1.gif" );
+   noImage=LoadImage.getImage( "interface/i_no2.gif" );
   }
   else
   {
-   yesImage=Lib_Image.getImage( "interface/i_yes2.gif" );
-   noImage=Lib_Image.getImage( "interface/i_no1.gif" );
+   yesImage=LoadImage.getImage( "interface/i_yes2.gif" );
+   noImage=LoadImage.getImage( "interface/i_no1.gif" );
   }
 
   g.drawImage(yesImage, 160, 150, null);

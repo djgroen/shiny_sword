@@ -1,4 +1,8 @@
+import graphics.ConvertImage;
+import graphics.LoadImage;
+
 import java.awt.image.*;
+
 import state.EntityStatsBlock;
 
 import java.util.*;
@@ -28,7 +32,7 @@ public Vector<BufferedImage> spellImage = new Vector<BufferedImage>();
 public String animation_type;
 
 public BufferedImage lbi(String source) {
-  return Lib_Image.loadBufferedImage(source);
+  return LoadImage.loadBufferedImage(source);
 }
 
 public Spell(String name, int level) {
@@ -85,9 +89,9 @@ public Spell(String name, int level) {
       this.range = 2;
       this.area_size = 1;
       this.mp_cost = 2;
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball1.png"),400,400,100,100));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball2.png"),400,400,100,100));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball3.png"),400,400,100,100));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball1.png"),400,400,100,100));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball2.png"),400,400,100,100));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball3.png"),400,400,100,100));
       this.animation_type = "Three-Frame Launch";
     }    
     if(level == 2) {
@@ -96,9 +100,9 @@ public Spell(String name, int level) {
       this.range = 3;
       this.area_size = 1;
       this.mp_cost = 7;
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball1.png"),400,400,150,150));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball2.png"),400,400,150,150));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball3.png"),400,400,150,150));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball1.png"),400,400,150,150));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball2.png"),400,400,150,150));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball3.png"),400,400,150,150));
       this.animation_type = "Three-Frame Launch";
     }    
     if(level == 3) {
@@ -107,9 +111,9 @@ public Spell(String name, int level) {
       this.range = 3;
       this.area_size = 2;
       this.mp_cost = 12;
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball1.png"),400,400,200,200));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball2.png"),400,400,200,200));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball3.png"),400,400,200,200));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball1.png"),400,400,200,200));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball2.png"),400,400,200,200));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball3.png"),400,400,200,200));
       this.animation_type = "Three-Frame Launch";
     }  
     if(level == 3) {
@@ -118,9 +122,9 @@ public Spell(String name, int level) {
       this.range = 3;
       this.area_size = 2;
       this.mp_cost = 21;
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball1.png"),400,400,300,300));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball2.png"),400,400,300,300));
-      this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/fireball3.png"),400,400,300,300));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball1.png"),400,400,300,300));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball2.png"),400,400,300,300));
+      this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball3.png"),400,400,300,300));
       this.animation_type = "Three-Frame Launch";
     }  
   }
@@ -135,9 +139,9 @@ public Spell(String name, int level) {
     this.area_size = 1 + level/2;
     this.mp_cost = 1 + level*level;
     int size = 100 + 30*level;
-    this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/silverstorm1.gif"),55,100,size,size));
-    this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/silverstorm2.gif"),55,100,size,size));
-    this.spellImage.addElement(Lib_Image.scaleImage(lbi("images/spells/silverstorm3.gif"),55,100,size,size));
+    this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/silverstorm1.gif"),55,100,size,size));
+    this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/silverstorm2.gif"),55,100,size,size));
+    this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/silverstorm3.gif"),55,100,size,size));
     this.animation_type = "Three-Frame Launch";
     
   }

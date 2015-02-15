@@ -1,5 +1,10 @@
+import graphics.ConvertImage;
+import graphics.LoadImage;
+
 import java.awt.*; 
+
 import javax.swing.*; 
+
 import java.io.*; 
 import java.awt.event.*; import java.awt.geom.*;
 import java.awt.image.*;
@@ -42,7 +47,7 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
   {
     super(true);
     
-    bg = Lib_Image.getImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
+    bg = LoadImage.getImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
     int color = Buffer.getCurMap().getTileColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize, 0);
     int color2 = Buffer.getCurMap().getWallColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize);
     bg = Lib_Image.insertTileTextures(bg, color, color2);
@@ -60,7 +65,7 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
     tx.translate(-def_frame.getWidth(null), 0);
     AffineTransformOp op = new AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
     
-    def_frame = op.filter(Lib_Image.toBufferedImage(def_frame), null);
+    def_frame = op.filter(ConvertImage.toBufferedImage(def_frame), null);
     
     
     this.a = a;

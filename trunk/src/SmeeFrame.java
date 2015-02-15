@@ -1,3 +1,5 @@
+import graphics.ConvertImage;
+import graphics.LoadImage;
 import io.TileGroup;
 
 import java.awt.Color;
@@ -76,31 +78,31 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /*
      * IMAGE PRELOAD
      */
-    save = Lib_Image.getImage("interface/Buttons/save_map_A.gif");
-    load = Lib_Image.getImage("interface/Buttons/open_map_A.gif");
-    tile = Lib_Image.getImage("interface/Buttons/tile_edit_A.gif");
-    resize = Lib_Image.getImage("interface/Buttons/map_size_A.gif");
-    to_png = Lib_Image.getImage("interface/Buttons/map_to_png_A.gif");
-    ts_save = Lib_Image.getImage("interface/Buttons/save_tileset_A.gif");
-    ts_load = Lib_Image.getImage("interface/Buttons/load_tileset_A.gif");
-    tog_roof = Lib_Image.getImage("interface/Buttons/toggle_roof_A.gif");
-    sprite = Lib_Image.getImage("interface/Buttons/sprite_edit_A.gif");
+    save = LoadImage.getImage("interface/Buttons/save_map_A.gif");
+    load = LoadImage.getImage("interface/Buttons/open_map_A.gif");
+    tile = LoadImage.getImage("interface/Buttons/tile_edit_A.gif");
+    resize = LoadImage.getImage("interface/Buttons/map_size_A.gif");
+    to_png = LoadImage.getImage("interface/Buttons/map_to_png_A.gif");
+    ts_save = LoadImage.getImage("interface/Buttons/save_tileset_A.gif");
+    ts_load = LoadImage.getImage("interface/Buttons/load_tileset_A.gif");
+    tog_roof = LoadImage.getImage("interface/Buttons/toggle_roof_A.gif");
+    sprite = LoadImage.getImage("interface/Buttons/sprite_edit_A.gif");
 
-    newmap = Lib_Image.getImage("interface/Buttons/new_map_A.gif");
-    uparrow = Lib_Image.getImage("interface/Scrollbar/up_A.gif");
-    downarrow = Lib_Image.getImage("interface/Scrollbar/down_A.gif");
-    b1A = Lib_Image.getImage("interface/Layers/1A.gif");
-    b1B = Lib_Image.getImage("interface/Layers/1B.gif");
-    b2A = Lib_Image.getImage("interface/Layers/2A.gif");
-    b2B = Lib_Image.getImage("interface/Layers/2B.gif");
-    b3A = Lib_Image.getImage("interface/Layers/3A.gif");
-    b3B = Lib_Image.getImage("interface/Layers/3B.gif");
-    b4A = Lib_Image.getImage("interface/Layers/4A.gif");
-    b4B = Lib_Image.getImage("interface/Layers/4B.gif");
-    b5A = Lib_Image.getImage("interface/Layers/5A.gif");
-    b5B = Lib_Image.getImage("interface/Layers/5B.gif");
-    b6A = Lib_Image.getImage("interface/Layers/6A.gif");
-    b6B = Lib_Image.getImage("interface/Layers/6B.gif");
+    newmap = LoadImage.getImage("interface/Buttons/new_map_A.gif");
+    uparrow = LoadImage.getImage("interface/Scrollbar/up_A.gif");
+    downarrow = LoadImage.getImage("interface/Scrollbar/down_A.gif");
+    b1A = LoadImage.getImage("interface/Layers/1A.gif");
+    b1B = LoadImage.getImage("interface/Layers/1B.gif");
+    b2A = LoadImage.getImage("interface/Layers/2A.gif");
+    b2B = LoadImage.getImage("interface/Layers/2B.gif");
+    b3A = LoadImage.getImage("interface/Layers/3A.gif");
+    b3B = LoadImage.getImage("interface/Layers/3B.gif");
+    b4A = LoadImage.getImage("interface/Layers/4A.gif");
+    b4B = LoadImage.getImage("interface/Layers/4B.gif");
+    b5A = LoadImage.getImage("interface/Layers/5A.gif");
+    b5B = LoadImage.getImage("interface/Layers/5B.gif");
+    b6A = LoadImage.getImage("interface/Layers/6A.gif");
+    b6B = LoadImage.getImage("interface/Layers/6B.gif");
     button1 = b1B;
     button2 = b2A;
     button3 = b3A;
@@ -197,7 +199,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         BufferedImage y = Lib_Image.renderTileGroup(Buffer.getCurMap(), t,
             Tile_Groups.get(i).w(), Tile_Groups.get(i).h(), Tile_Groups.get(i)
                 .layers());
-        y = Lib_Image.scaleImage(y, Tile_Groups.get(i).w(), Tile_Groups.get(i)
+        y = ConvertImage.scaleImage(y, Tile_Groups.get(i).w(), Tile_Groups.get(i)
             .h(), 48, 48);
         f.drawImage(y, scrx + scrwidth + 10, scry + scrheight + 24, scrx
             + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, new Color(0),
@@ -206,7 +208,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         BufferedImage z = Lib_Image.renderTileGroup(Buffer.getCurMap(), u,
             Tile_Groups.get(j).w(), Tile_Groups.get(j).h(), Tile_Groups.get(j)
                 .layers());
-        z = Lib_Image.scaleImage(z, Tile_Groups.get(j).w(), Tile_Groups.get(j)
+        z = ConvertImage.scaleImage(z, Tile_Groups.get(j).w(), Tile_Groups.get(j)
             .h(), 48, 48);
         f.drawImage(z, scrx + scrwidth + 60, scry + scrheight + 24, scrx
             + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47,

@@ -1,3 +1,5 @@
+import graphics.ConvertImage;
+
 import java.awt.*;
 
 import javax.swing.*;
@@ -161,12 +163,12 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Hue(float intensity) {
-    Lib_Image.ChangeHue(intensity, getCurFrame());
+    ConvertImage.ChangeHue(intensity, getCurFrame());
   }
 
   public void HueAll(float intensity) {
     for (int i = 0; i < SpriteImage.length; i++) {
-      Lib_Image.ChangeHue(intensity, SpriteImage[i]);
+      ConvertImage.ChangeHue(intensity, SpriteImage[i]);
     }
   }
 

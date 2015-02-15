@@ -1,4 +1,7 @@
+import graphics.LoadImage;
+
 import java.awt.*;
+
 import javax.swing.*;
 
 import java.io.*;
@@ -19,10 +22,10 @@ public class BattlePanel extends JPanel {
   public BattlePanel(WalkMap cur_map, int x, int y) {
 
     battle_menu = new Image[4];
-    battle_menu[0] = Lib_Image.getImage("interface/new/attack.png");
-    battle_menu[2] = Lib_Image.getImage("interface/new/item.png");
-    battle_menu[3] = Lib_Image.getImage("interface/new/stay.png");
-    battle_menu[1] = Lib_Image.getImage("interface/new/spells.png");
+    battle_menu[0] = LoadImage.getImage("interface/new/attack.png");
+    battle_menu[2] = LoadImage.getImage("interface/new/item.png");
+    battle_menu[3] = LoadImage.getImage("interface/new/stay.png");
+    battle_menu[1] = LoadImage.getImage("interface/new/spells.png");
 
     // X and Y are left in so that a initial camerapoint can be picked!
     this.cur_map = cur_map;

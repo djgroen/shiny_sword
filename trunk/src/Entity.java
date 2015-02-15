@@ -1,3 +1,5 @@
+import graphics.LoadImage;
+
 import java.awt.Image;
 
 import state.EntityStatsBlock;
@@ -34,7 +36,7 @@ public class Entity {
     img_attack = new Image[imgs.length];
 
     for (int i = 0; i < imgs.length; i++) {
-      img_attack[i] = Lib_Image.getImage(imgs[i]);
+      img_attack[i] = LoadImage.getImage(imgs[i]);
     }
 
   }
@@ -60,7 +62,7 @@ public class Entity {
     }
 
     System.out.println(img);
-    temp[temp.length - 1] = Lib_Image.loadBufferedImage(img);
+    temp[temp.length - 1] = LoadImage.loadBufferedImage(img);
     this.img_attack = temp;
     // System.out.println(this.name+": "+temp.length+" :"+img+":");
   }

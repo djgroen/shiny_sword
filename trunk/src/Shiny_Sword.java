@@ -1,4 +1,7 @@
+import item.ItemConstruction;
+
 import javax.swing.*;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
@@ -60,8 +63,8 @@ class Shiny_Sword {
     Lib_Util.initGameEventFile();
     Lib_Util.initOrganisationFile();
     
-    System.out.println("Parsing your itemfile. . .");
-    Lib_Util.initItemFile();
+    System.out.println("Parsing your itemfile and trapfile. . .");
+    ItemConstruction.initItemFile();
     Traps.initTraps();
 
     System.out.println("Parsing your shopfile. . .");
