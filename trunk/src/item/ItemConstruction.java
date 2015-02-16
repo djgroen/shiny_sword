@@ -72,6 +72,14 @@ public class ItemConstruction {
     }*/
   }
 
+  public static int getItemIntProperty(String BaseName, String name) {
+    return Integer.parseInt(itemfile.getProperty(BaseName + "." +name, "0"));
+  }
+  
+  public static int getPrefixIntProperty(String BaseName, String name) {
+    return Integer.parseInt(prefixfile.getProperty(BaseName + "." +name, "0"));
+  }
+  
   public static Item createItem(String ItemName) {
     Item h = new Item();
     h.wcallname = ItemName;
@@ -81,10 +89,14 @@ public class ItemConstruction {
 
     h.wname = itemfile.getProperty(BaseName + ".name", "none");
     h.wtype = itemfile.getProperty(BaseName + ".type", "Miscellaneous");
-    h.wprice = Integer.parseInt(itemfile.getProperty(BaseName + ".price", "0"));
+    h.wprice = getItemIntProperty(BaseName, "price");
     h.wimage = itemfile.getProperty(BaseName + ".image", "none");
-    h.damage = Integer.parseInt(itemfile.getProperty(BaseName + ".damage", "0"));
-    h.range = Integer.parseInt(itemfile.getProperty(BaseName + ".range", "0"));
+    h.damage = getItemIntProperty(BaseName, "damage");
+    h.range = getItemIntProperty(BaseName, "range");
+    h.setAbility("Parry", getItemIntProperty(BaseName, "parry"));
+    h.setAbility("Backstab", getItemIntProperty(BaseName, "backstab"));
+    h.setAbility("Armor", getItemIntProperty(BaseName, "armor"));
+    h.setAbility("Spell Resistance", getItemIntProperty(BaseName, "spellres"));
     
     for (int i = 0; i < (names.length - 1); i++) {
       h.wname = names[i] + " " + h.wname;
@@ -92,9 +104,14 @@ public class ItemConstruction {
       h.wprice += Integer.parseInt(prefixfile.getProperty(BaseName + ".priceadd", "0"));
       h.damage += Integer.parseInt(prefixfile.getProperty(BaseName + ".damage", "0"));
       h.range += Integer.parseInt(prefixfile.getProperty(BaseName + ".range", "0"));
+      h.increaseAbility("Backstab", getPrefixIntProperty(BaseName, "backstab"));
+      h.increaseAbility("Parry", getPrefixIntProperty(BaseName, "parry"));
+      h.increaseAbility("Armor",  getPrefixIntProperty(BaseName, "armor"));
+      h.increaseAbility("Spell Resistance", getPrefixIntProperty(BaseName, "spelleres"));
     }
     return h;
   }
+  
   
   /* TODO: Create cache HashTable for this to improve the performance. */
   public static BufferedImage createItemImage(Item k) {

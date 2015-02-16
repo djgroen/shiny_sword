@@ -290,7 +290,7 @@ public class ShopPanel extends JPanel {
     Lib_Image.drawWindow(g, sx, (sy + 62), 140, 60);
     g.setColor(Color.white);
     g.setFont(boldFont);
-    g.drawString(wep[selectedWep].wname, (sx + 10), (sy + 84));
+    g.drawString(wep[selectedWep].wcallname, (sx + 10), (sy + 84));
     String theprice;
     theprice = "" + wep[selectedWep].wprice + "";
     g.drawString(theprice, (sx + 104), (sy + 114));
@@ -466,8 +466,8 @@ public class ShopPanel extends JPanel {
       }
       if (!handsFull) {
         // if so, then check if it's equippable
-        if (Buffer.Party.elementAt(memberPlace).s.weptype
-            .equals(wep[(squarePlace)].wtype)) {
+        if (Stats.isItemEquipable(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace]))
+        {
           yesno = "Yes";
           menuplace = 12;
         } else {

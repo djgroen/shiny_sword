@@ -10,9 +10,26 @@ public class Item implements Serializable
  public String wimage;
  public int damage;
  public int range;
- Hashtable<String, Integer> abilities;
+ private Hashtable<String, Integer> abilities;
  
  
+ public int getAbility(String name) {
+   Integer a = abilities.get(name);
+   if(a == null) {
+     return 0;
+   }
+   else {
+     return a.intValue();
+   }
+ }
+ 
+ public void setAbility(String name, int value) {
+   abilities.put(name, new Integer(value));
+ }
+ 
+ public void increaseAbility(String name, int value) {
+   setAbility(name, getAbility(name) + value);
+ }
 }  // end of class Items
 
 
