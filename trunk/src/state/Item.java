@@ -8,10 +8,14 @@ public class Item implements Serializable
  public String wtype;
  public int wprice;
  public String wimage;
- public int damage;
+ public int damage; //increases the damage range.
+ public int mass; //mass reduces opponent armor, but does not beoost damage in any way.
  public int range;
  private Hashtable<String, Integer> abilities;
  
+ public Item() {
+   abilities = new Hashtable<String, Integer>();
+ }
  
  public int getAbility(String name) {
    Integer a = abilities.get(name);

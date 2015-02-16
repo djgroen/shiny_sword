@@ -118,12 +118,14 @@ public class WalkPanel extends JPanel {
     interface_elements.Notification.Draw(g, Buffer.screenx, Buffer.screeny);
     
     if (WalkFrame.Mode() == 1) {
-      String temp = (WalkFrame.TempResp());
-      if (WalkFrame.Shopping() == 1 || temp.equals("shop") == true) {
+      String[] temp = WalkFrame.TempResp().split(",");
+      
+      if (WalkFrame.Shopping() == 1 || temp[0].equals("shop") == true) {
         // this.cur_map = cur_map;
-        ShopPanel.showshop(g, Buffer.mapname); // current map parsed with it to
+        System.out.println(WalkFrame.TempResp());
+        ShopPanel.showshop(g, Buffer.mapname, "weapons"); // current map parsed with it to
                                                // get the shop.
-      } else if (temp.equals("priest") == true) {
+      } else if (temp[0].equals("priest") == true) {
         Priest.showpriest(g);
       }
       /*

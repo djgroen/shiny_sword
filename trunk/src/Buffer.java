@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 
 import state.Item;
 import state.GameState;
-import item.ItemConstruction;
+import item.Construction;
 
 /*
  Buffer.java
@@ -144,7 +144,7 @@ public class Buffer {
     for (int i = 0; i < Party.size(); i++) {
       for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
         if (Buffer.Party.elementAt(i).s.item[k] == null) {
-          Buffer.Party.elementAt(i).s.item[k] = item.ItemConstruction.createItem(item_name);
+          Buffer.Party.elementAt(i).s.item[k] = item.Construction.createItem(item_name);
           return true;
         }
       }
@@ -743,13 +743,14 @@ public class Buffer {
   }
 
   public static Item findItem(String name) {
-    return item.ItemConstruction.createItem(name);
+    return item.Construction.createItem(name);
   }
 
   public static int findShop(String name, String type) {
     for (int i = 0; i < shop.size(); i++) {
       if (shop.elementAt(i).shopformap.equals(name) == true
           && shop.elementAt(i).shoptype.equals(type) == true) {
+        //System.out.println("Shop found: "+i+", name: "+name+", type: "+type);
         return i;
       }
     }

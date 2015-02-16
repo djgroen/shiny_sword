@@ -15,14 +15,14 @@
 #==============================
 Sword.name=Sword
 Sword.type=Sword,1Handed
-Sword.price=20
+Sword.price=100
 Sword.image=items/sword.gif
 Sword.damage=4
 Sword.range=0
 #=============================
 Longsword.name=Longsword
 Longsword.type=Sword,1Handed
-Longsword.price=25
+Longsword.price=125
 Longsword.image=items/longsword.gif
 Longsword.damage=5
 Longsword.backstab=-10
@@ -31,7 +31,7 @@ Longsword.range=0
 #=============================
 Twohandedsword.name=Twohandedsword
 Twohandedsword.type=2Handed
-Twohandedsword.price=30
+Twohandedsword.price=150
 Twohandedsword.image=items/2hsword.gif
 Twohandedsword.damage=6
 Twohandedsword.parry=5
@@ -40,7 +40,7 @@ Twohandedsword.range=0
 #=============================
 Shortsword.name=Shortsword
 Shortsword.type=Sword,1Handed
-Shortsword.price=15
+Shortsword.price=75
 Shortsword.image=items/shortsword.gif
 Shortsword.damage=3
 Shortsword.backstab=5
@@ -49,7 +49,7 @@ Shortsword.range=0
 #=============================
 Dagger.name=Dagger
 Dagger.type=Light
-Dagger.price=12
+Dagger.price=60
 Dagger.image=items/dagger.gif
 Dagger.damage=2
 Dagger.parry=10
@@ -58,11 +58,24 @@ Dagger.range=0
 #=============================
 Arrows.name=Arrows
 Arrows.type=Arrows
-Arrows.price=60
+Arrows.price=80
 Arrows.image=items/arrow.gif
 Arrows.damage=3
 Arrows.range=1
-#=============================
+
+# Axes (and Maces and Hammers?)
+Axe.name=Axe
+Axe.type=Axe,1Handed
+Axe.price=95
+Axe.image=items/axe.gif
+Axe.damage=3
+Axe.range=0
+Axe.mass=1
+# "mass" means the weapon works with mass, and more easily penetrates an opponent's armor.
+Axe.parry=-5
+# A normal Axe is about as unwieldy for parrying as a Longsword.
+
+# Staffs and Clubs
 Staff.name=Staff
 Staff.type=Staff,Simple
 Staff.price=50
@@ -70,17 +83,27 @@ Staff.image=items/staff.gif
 Staff.damage=3
 Staff.parry=5
 Staff.range=0
+
+Club.name=Staff
+Club.type=Staff,Simple
+Club.price=35
+Club.image=items/club.gif
+Club.damage=2
+Club.mass=1
+Club.parry=0
+Club.range=0
+
 #=============================
 Lance.name=Lance
 Lance.type=Pike
-Lance.price=70
+Lance.price=130
 Lance.image=items/lance.gif
 Lance.damage=5
 Lance.range=0
 #=============================
 Spear.name=Spear
 Spear.type=Pike
-Spear.price=70
+Spear.price=110
 Spear.image=items/spear.gif
 Spear.damage=5
 Spear.range=1
@@ -108,7 +131,7 @@ VodkaBottle.range=0
 #=============================
 Ore.name=Ore
 Ore.type=Material
-Ore.price=8
+Ore.price=10
 Ore.image=items/materials/ironore.png
 #=============================
 Book.name=Book

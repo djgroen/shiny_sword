@@ -176,7 +176,8 @@
 19.source=sprites/merchant.gif
 19.responsive=true
 19.text=shop
-19.probability=0.5
+19.shoptype=items
+#19.probability=0.5
 
 20.charname=Tarsha
 20.tx=19

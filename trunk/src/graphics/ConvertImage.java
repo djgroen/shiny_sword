@@ -18,7 +18,7 @@ import javax.swing.ImageIcon;
 
 public class ConvertImage {
 
-  public static BufferedImage ChangeHue(float intensity, BufferedImage b) {
+  public static BufferedImage ChangeHSV(float h, float s, float v, BufferedImage b) {
     for (int i = 0; i < b.getWidth(); i++) {
       for (int j = 0; j < b.getHeight(); j++) {
   
@@ -26,8 +26,8 @@ public class ConvertImage {
   
         float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
-        int colorHue = Color.HSBtoRGB((float) ((hsb[0] + intensity) % 1.0),
-            hsb[1], hsb[2]);
+        int colorHue = Color.HSBtoRGB(hsb[0]+h,
+            hsb[1]+s, hsb[2]+v);
         Color c2 = new Color(colorHue);
         if (c.getAlpha() == 0)
           continue;
@@ -43,7 +43,7 @@ public class ConvertImage {
     }
     return b;
   }
-
+  
   public static BufferedImage SetHue(float hue, BufferedImage b) {
     for (int i = 0; i < b.getWidth(); i++) {
       for (int j = 0; j < b.getHeight(); j++) {
@@ -71,39 +71,15 @@ public class ConvertImage {
   }
   
   public static BufferedImage Lighten(float intensity, BufferedImage b) {
-    for (int i = 0; i < b.getWidth(); i++) {
-      for (int j = 0; j < b.getHeight(); j++) {
+    return ChangeHSV(0.0f, 0.0f, intensity, b);
+  }
   
-        Color c = new Color(b.getRGB(i, j));
+  public static BufferedImage ChangeHue(float intensity, BufferedImage b) {
+    return ChangeHSV(intensity, 0.0f, 0.0f, b);
+  }
   
-        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
-            null);
-        float b_local = hsb[2] + intensity;
-  
-        if (b_local < 0.001) {
-          b_local = (float) 0.001;
-        }
-        if (b_local > 0.999) {
-          b_local = (float) 0.999;
-        }
-        int colorHue = Color.HSBtoRGB(hsb[0], hsb[1], b_local);
-        Color c2 = new Color(colorHue);
-  
-        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
-                                                                            // this
-                                                                            // for
-                                                                            // hot
-                                                                            // pink!
-          if (!isTransparent(b, i, j)) {
-            Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
-                c2.getAlpha());
-  
-            b.setRGB(i, j, d.getRGB());
-          }
-        }
-      }
-    }
-    return b;
+  public static BufferedImage Saturate(float intensity, BufferedImage b) {
+    return ChangeHSV(0.0f, intensity, 0.0f, b);
   }
 
   public static BufferedImage cropImage(Image source, int x, int y, int w, int h) {
@@ -209,6 +185,9 @@ public class ConvertImage {
   
     // Get the image's color model
     ColorModel cm = pg.getColorModel();
+    if(cm == null) {
+      return false;
+    }
     return cm.hasAlpha();
   }
 

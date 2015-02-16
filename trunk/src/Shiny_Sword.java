@@ -1,4 +1,4 @@
-import item.ItemConstruction;
+import item.Construction;
 
 import javax.swing.*;
 
@@ -64,7 +64,7 @@ class Shiny_Sword {
     Lib_Util.initOrganisationFile();
     
     System.out.println("Parsing your itemfile and trapfile. . .");
-    ItemConstruction.initItemFile();
+    Construction.initItemFile();
     Traps.initTraps();
 
     System.out.println("Parsing your shopfile. . .");

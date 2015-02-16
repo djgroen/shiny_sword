@@ -1,4 +1,5 @@
 import graphics.LoadImage;
+import item.Equip;
 
 import java.awt.*;
 
@@ -48,12 +49,11 @@ public class ShopPanel extends JPanel {
 
   public static int chosenPrice;
 
-  public static void showshop(Graphics g, String theTown) {
+  public static String shoptype;
+  
+  public static void showshop(Graphics g, String theTown, String shoptype) {
 
     while (doonce2 == 0) {
-     
-      // memb[x]=Buffer.Party.elementAt(i);
-
       squareColor = Color.red;
 
       boldFont = new Font("Arial", Font.BOLD, 16);
@@ -62,7 +62,7 @@ public class ShopPanel extends JPanel {
     }
 
     if (menuplace == 2) {
-      TextPanel.textBox(g, "Hi there, what can I do you for?");
+      TextPanel.textBox(g, "Hi there, what can I do for you?");
       nextplace = 3;
     } else if (menuplace == 3) {
       buyMenu(g, buysell);
@@ -112,7 +112,7 @@ public class ShopPanel extends JPanel {
             if (Buffer.Party.elementAt(memberPlace).s.item[k] == null) {
               Stats.GiveItem(Buffer.Party.elementAt(memberPlace), wep[squarePlace], k);
               if(pleaseEquip) {
-                Stats.EquipItem(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace], k);
+                Equip.EquipItem(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace], k);
               }
               break;
             }
@@ -253,7 +253,7 @@ public class ShopPanel extends JPanel {
   public static void wepMenu(Graphics g, int selectedWep, String theTown) {
 
     Lib_Image.drawWindow(g, 10, 10, Buffer.screenx-20, 80);
-    snum = Buffer.findShop(theTown, "weapons");
+    snum = Buffer.findShop(theTown, shoptype);
     //TODO: change this to enable other shop types.
     
     weaponcount = Buffer.getShop(snum).totalitems;
@@ -272,7 +272,7 @@ public class ShopPanel extends JPanel {
     
     while (counter < weaponcount) {
       xpos = (counter + 1) * scroll_increment;
-      Image theimage = item.ItemConstruction.createItemImage(wep[counter]);
+      Image theimage = item.Construction.createItemImage(wep[counter]);
       g.drawImage(theimage, xpos, 28, null);
       counter++;
     }
@@ -310,7 +310,6 @@ public class ShopPanel extends JPanel {
     Image myPortrait = LoadImage.getImage("portraits/a_seolean.gif");
     g.drawImage(myPortrait, 15*s, 15*s, null);
 
-    int counts;
     int ypos;
     g.setColor(Color.white);
     g.setFont(boldFont);
@@ -466,7 +465,7 @@ public class ShopPanel extends JPanel {
       }
       if (!handsFull) {
         // if so, then check if it's equippable
-        if (Stats.isItemEquipable(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace]))
+        if (Equip.isItemEquipable(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace]))
         {
           yesno = "Yes";
           menuplace = 12;

@@ -25,6 +25,9 @@ public class EntityStatsBlock implements Serializable{
   public int mindam; /* Total min damage   (1+) */
   public int damran; /* Total damage range (0+) */
   public int armor;  /* Damage reduction   (0+) */
+  
+  public int impact; /* Total impact (reduces opponents armor), */
+  /* base always 0, but items can increase it. */
 
   /* Talents: all rated from 1-10 */
   public int strength;

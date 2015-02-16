@@ -423,9 +423,10 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
   }
 
   /* Launch a shop on this panel. */
-  private void StartShop() {
+  private void StartShop(String shoptype) {
     shopping = 1;
     ShopPanel.menuplace = 2;
+    ShopPanel.shoptype = shoptype;
   }
 
   private void StartText(String entitytext) {
@@ -528,7 +529,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         return null;
       }
     } else if (e.type.equals("shop")) {
-      StartShop();
+      StartShop(e.event_text.get(0));
       System.out.println("shop started: " + shopping);
       return NextEvent(e);
     } else if (e.type.equals("prompt")) {
@@ -733,8 +734,13 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             System.out.println("next event will be event " + nextEvent);
           } else {
             String entitytext = ent.s.resptext;
-            if (entitytext.equals("shop") == true) {
-              StartShop();
+            if (entitytext.startsWith("shop")) {
+              String[] chunks = entitytext.split(",");
+              if(chunks.length>1) {
+                StartShop(chunks[1]);
+              } else {
+                StartShop("weapons");
+              }
             }
             /* Adjusted Flags Adder */
             else {

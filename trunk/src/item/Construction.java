@@ -10,7 +10,7 @@ import java.util.Vector;
 
 import state.Item;
 
-public class ItemConstruction {
+public class Construction {
 
   private static Properties prefixfile;
   private static Properties itemfile;
@@ -92,6 +92,7 @@ public class ItemConstruction {
     h.wprice = getItemIntProperty(BaseName, "price");
     h.wimage = itemfile.getProperty(BaseName + ".image", "none");
     h.damage = getItemIntProperty(BaseName, "damage");
+    h.mass = getItemIntProperty(BaseName, "mass");
     h.range = getItemIntProperty(BaseName, "range");
     h.setAbility("Parry", getItemIntProperty(BaseName, "parry"));
     h.setAbility("Backstab", getItemIntProperty(BaseName, "backstab"));
@@ -100,14 +101,15 @@ public class ItemConstruction {
     
     for (int i = 0; i < (names.length - 1); i++) {
       h.wname = names[i] + " " + h.wname;
-      h.wprice *= Double.parseDouble(prefixfile.getProperty(BaseName + ".pricemul", "1.0"));
-      h.wprice += Integer.parseInt(prefixfile.getProperty(BaseName + ".priceadd", "0"));
-      h.damage += Integer.parseInt(prefixfile.getProperty(BaseName + ".damage", "0"));
-      h.range += Integer.parseInt(prefixfile.getProperty(BaseName + ".range", "0"));
-      h.increaseAbility("Backstab", getPrefixIntProperty(BaseName, "backstab"));
-      h.increaseAbility("Parry", getPrefixIntProperty(BaseName, "parry"));
-      h.increaseAbility("Armor",  getPrefixIntProperty(BaseName, "armor"));
-      h.increaseAbility("Spell Resistance", getPrefixIntProperty(BaseName, "spelleres"));
+      h.wprice = (int) (h.wprice * Double.parseDouble(prefixfile.getProperty(names[i] + ".pricemul", "1.0")));
+      h.wprice += Integer.parseInt(prefixfile.getProperty(names[i] + ".priceadd", "0"));
+      h.damage += Integer.parseInt(prefixfile.getProperty(names[i] + ".damage", "0"));
+      h.range += Integer.parseInt(prefixfile.getProperty(names[i] + ".range", "0"));
+      h.mass += getItemIntProperty(names[i], "mass");
+      h.increaseAbility("Backstab", getPrefixIntProperty(names[i], "backstab"));
+      h.increaseAbility("Parry", getPrefixIntProperty(names[i], "parry"));
+      h.increaseAbility("Armor",  getPrefixIntProperty(names[i], "armor"));
+      h.increaseAbility("Spell Resistance", getPrefixIntProperty(names[i], "spelleres"));
     }
     return h;
   }
@@ -120,6 +122,7 @@ public class ItemConstruction {
     
     BufferedImage background = new BufferedImage(32, 48,
         BufferedImage.TYPE_INT_ARGB);
+    //System.out.println("NAME: "+k.wcallname+", IMAGE: "+k.wimage);
     BufferedImage base = graphics.LoadImage.loadBufferedImage(k.wimage);
 
     BufferedImage item_image = graphics.ConvertImage.Paste(base, background);
@@ -133,12 +136,13 @@ public class ItemConstruction {
           + ".hue", "0.0"));
       float darken = (float) Double.parseDouble(prefixfile.getProperty(names[i]
           + ".darken", "0.0"));
+      float saturate = (float) Double.parseDouble(prefixfile.getProperty(names[i]
+          + ".saturate", "0.0"));
       String prefix_image = prefixfile.getProperty(names[i] + ".image", "");
 
-      item_image = ConvertImage.Lighten(-darken,
-          ConvertImage.ChangeHue(hue, item_image));
+      item_image = ConvertImage.ChangeHSV(hue, saturate, -darken, item_image);
 
-      if (prefixfile.getProperty(names[i] + ".sethue", "false").equals("true")) {
+      if (!prefixfile.getProperty(names[i] + ".sethue", "-0.1").equals("-0.1")) {
         //System.out.println("Setting hue.");
         item_image = ConvertImage.SetHue(hue, item_image);
       }

@@ -1,4 +1,5 @@
 import graphics.ConvertImage;
+import item.Equip;
 
 import java.util.*;
 
@@ -39,8 +40,8 @@ public class Stats {
         if (level > 0) {
           es.spell[es.s.numspells] = new Spell(sp_name, level);
           es.s.numspells++;
-          System.out.println(es.s.name+" "+sp_name + " " + level);
-        }  
+          System.out.println(es.s.name + " " + sp_name + " " + level);
+        }
       }
 
       i++;
@@ -64,11 +65,11 @@ public class Stats {
           + i + ".level", "1"));
       if (sp_name.equals("none")) {
         spells_exist = false;
-      }
-      else if (level > 0) {
+      } else if (level > 0) {
         e.spell[e.s.numspells] = new Spell(sp_name, level);
         e.s.numspells++;
-        System.out.println("Monster spell: "+e.s.name+" "+sp_name + " " + level);
+        System.out.println("Monster spell: " + e.s.name + " " + sp_name + " "
+            + level);
       }
 
       i++;
@@ -161,7 +162,7 @@ public class Stats {
   }
 
   /* Quick Statistics function for fixed monsters */
-  public static Entity genMonster(Entity e, String name) {
+  public static Entity genMonster(Entity e, String name, int map_type) {
     // lizardman & cyclops!
     EntityStatsBlock es = e.s;
 
@@ -193,23 +194,30 @@ public class Stats {
 
     float hue = (float) Double
         .parseDouble(mf.getProperty(name + ".hue", "0.0"));
-    float darken = (float) Double
-        .parseDouble(mf.getProperty(name + ".darken", "0.0"));
-    while (j >= 0) {
-      String temp = mf.getProperty(name + ".atkimage[" + j + "]");
-      if (temp != null) {
-        e.addAtkImage(temp);
-        e.img_attack[j] = ConvertImage.Lighten(-darken, ConvertImage.ChangeHue(hue,
-            ConvertImage.toBufferedImage(e.img_attack[j])));
-        
-        /* This routine is relatively slow... */
-        for(int i=0; i<8; i++) {
-          e.getSprite().setFrame(i, ConvertImage.Lighten(-darken/2.0f, ConvertImage.ChangeHue(hue,e.getSprite().getFrame(i))));
+    float darken = (float) Double.parseDouble(mf.getProperty(name + ".darken",
+        "0.0"));
+    if (map_type == 0) { // battle map
+      while (j >= 0) {
+        String temp = mf.getProperty(name + ".atkimage[" + j + "]");
+        if (temp != null) {
+          e.addAtkImage(temp);
+          e.img_attack[j] = ConvertImage.Lighten(
+              -darken,
+              ConvertImage.ChangeHue(hue,
+                  ConvertImage.toBufferedImage(e.img_attack[j])));
+
+          /* This routine is relatively slow... */
+          for (int i = 0; i < 8; i++) {
+            e.getSprite().setFrame(
+                i,
+                ConvertImage.Lighten(-darken / 2.0f,
+                    ConvertImage.ChangeHue(hue, e.getSprite().getFrame(i))));
+          }
+        } else {
+          break;
         }
-      } else {
-        break;
+        j++;
       }
-      j++;
     }
 
     e = genMonsterSpells(mf, name, e);
@@ -333,33 +341,35 @@ public class Stats {
     System.out.println("Hit score: " + hit_score + ", tile miss: " + tile_miss);
 
     String hit_type = "";
-    
+
     /* Prefix construction! */
     if (hitback == 1) {
       hit_type = "backstab";
     }
-    
+
     /* Suffix construction! */
     if (hit_score < 0) {
-      hit_type = hit_type+"miss";
+      hit_type = hit_type + "miss";
     } // Miss
     else if (hit_score < dodge) {
-      hit_type = hit_type+"dodge";
+      hit_type = hit_type + "dodge";
+    } else if (hit_score > 100 + dodge) {
+      hit_type = hit_type + "criticalhit";
+    } else {
+      hit_type = hit_type + "hit";
     }
-    else if (hit_score > 100 + dodge) {
-      hit_type = hit_type+"criticalhit";
-    }
-    else {
-      hit_type = hit_type+"hit";
-    }
-    
-    
+
     return hit_type;
   }
 
   /* TODO: implement special damage modifiers */
   public static int genDmg(EntityStatsBlock a, EntityStatsBlock d) {
     int hitback = isBackStab(a, d);
+
+    int armor = d.armor - a.impact;
+    if (armor < 0) {
+      armor = 0;
+    }
 
     /* Normal damage */
     int damran = (int) (Math.round(Math.random() * ((float) a.damran)));
@@ -404,7 +414,7 @@ public class Stats {
     }
     return 1;
   }
-  
+
   /* Calculate exp gained for appropriate kill */
   public static int calcGold(EntityStatsBlock d) {
     return d.level;
@@ -417,10 +427,10 @@ public class Stats {
     return (false);
   }
 
-  /* Item handling code 
-   * 
-   * */
-  
+  /*
+   * Item handling code
+   */
+
   public static void GiveItem(Entity e, Item i, int itemslot) {
     e.s.item[itemslot] = i;
   }
@@ -436,68 +446,11 @@ public class Stats {
     return false;
   }
 
-  /* Equip Item Code */
-  
-  public static void applyItemEquipEffects(EntityStatsBlock e, Item i, int multiplier) {
-    e.damran += i.damage*multiplier;
-    e.range += i.range*multiplier;
-    e.dod += i.getAbility("Parry")*multiplier;
-    e.backstab += i.getAbility("Backstab")*multiplier;
-    e.armor += i.getAbility("Armor")*multiplier;
-    e.spellres += i.getAbility("Spell Resistance")*multiplier;
-  }
-  
-  public static boolean isItemEquipable(EntityStatsBlock es, Item i) {
-    /* Current system:
-     * weptype on Entities is excluding (e.g. "Sword,2Handed" means only 2Handed Swords. 
-     * wtype on Items is *including*, e.g. "Sword,2Handed" means it qualifies both for 
-     * characters with weptype "Sword" and characters with weptype "2Handed". 
-     * */
-    String[] types = es.weptype.split(",");
-    for(int j=0; j<types.length; j++) {
-      if(!i.wtype.contains(types[j])) {
-        return false;
-      }
-    }
-    return true;
-  }
-  
-  public static void EquipItem(EntityStatsBlock e, Item i, int itemslot) {
-    applyItemEquipEffects(e, i, 1);
-
-    for (int k = 0; k < e.item.length; k++) {
-      if (e.equipped[k]) {
-        if (e.item[k].wtype.equals(i.wtype)) {
-          UnEquipItem(e, k);
-          // System.out.println(e.item[k].wtype
-        }
-      }
-    }
-
-    e.equipped[itemslot] = true;
-    System.out.println("Handed out a " + i.wname + " and equipped it in slot "
-        + itemslot);
-    System.out.println("Items are now: " + e.item[0] + ", " + e.item[1] + ", "
-        + e.item[2] + ", " + e.item[3] + ", ");
-  }
-
-  public static void UnEquipItem(EntityStatsBlock e, int itemslot) {
-    if (e.equipped[itemslot]) {
-      e.equipped[itemslot] = false;
-      Item i = e.item[itemslot];
-      applyItemEquipEffects(e, i, -1);
-      System.out.println("Unequipped the item in slot " + itemslot
-          + " with name " + i.wname);
-    }
-  }
-
   public static void RemoveItem(EntityStatsBlock e, int itemslot) {
-    UnEquipItem(e, itemslot);
+    Equip.UnEquipItem(e, itemslot);
     e.item[itemslot] = null;
   }
 
-  
-  
   /*
    * LAND EFFECT CODE This section is all about land effect, and the definition
    * of the different land types

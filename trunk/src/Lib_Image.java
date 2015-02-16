@@ -1,7 +1,7 @@
 
 import graphics.ConvertImage;
 import graphics.LoadImage;
-import item.ItemConstruction;
+import item.Construction;
 
 import java.awt.*;
 
@@ -394,7 +394,7 @@ public class Lib_Image {
       if (e.item[k] == null) {
         itemImage[k] = LoadImage.getImage("items/empty.gif");
       } else {
-        itemImage[k] = ItemConstruction.createItemImage(e.item[k]);
+        itemImage[k] = Construction.createItemImage(e.item[k]);
       }
       g.drawImage(itemImage[k], bx + (3 * xinc / 2) + (k % 4) * 40, by + 5 + 7
           * yinc + (k / 4) * 50, null);

@@ -1,5 +1,6 @@
 import graphics.ConvertImage;
 import graphics.LoadImage;
+import item.Equip;
 
 import java.util.*;
 import java.awt.*;
@@ -34,7 +35,7 @@ public class Lib_Util {
     }
     return i;
   }
-  
+
   /*
    * Calculate obstacles to be placed for player move range using Devlyn's ugly
    * Bucketfill algorithm ;)
@@ -46,8 +47,8 @@ public class Lib_Util {
     int width = (e.move * 2) + 2;
     int movepoints = e.move * 10;
 
-    //System.out.println("width: "+Buffer.getCurMap().getWidth()+" height: "+Buffer.getCurMap().getHeight());
-    
+    // System.out.println("width: "+Buffer.getCurMap().getWidth()+" height: "+Buffer.getCurMap().getHeight());
+
     matrix[e.move + 1][e.move + 1] = 1;
 
     for (int i = 1; i < width; i++) {
@@ -58,12 +59,12 @@ public class Lib_Util {
             int rx = (e.x / Buffer.tilesize) - e.move - 1 + x;
             int ry = (e.y / Buffer.tilesize) - e.move - 1 + y;
 
-           // System.out.println(e.x+" "+e.y+" "+rx+" "+ry+" "+Buffer.getCurMap().getWidth()+" "+Buffer.getCurMap().getHeight());
-            if(rx>Buffer.getCurMap().getWidth()-1 || ry>Buffer.getCurMap().getHeight()-1) {
+            // System.out.println(e.x+" "+e.y+" "+rx+" "+ry+" "+Buffer.getCurMap().getWidth()+" "+Buffer.getCurMap().getHeight());
+            if (rx > Buffer.getCurMap().getWidth() - 1
+                || ry > Buffer.getCurMap().getHeight() - 1) {
               continue;
             }
-              
-            
+
             // System.out.println("x/y:"+rx+" "+ry+" mp:"+mp[x][y]);
 
             if (matrix[x - 1][y] == 0 && rx > 0) {
@@ -76,7 +77,7 @@ public class Lib_Util {
             }
 
             if (matrix[x + 1][y] == 0) {
-              if(rx < Buffer.getCurMap().getWidth() - 1) {
+              if (rx < Buffer.getCurMap().getWidth() - 1) {
                 mp[x + 1][y] = mp[x][y] + Stats.getTileMoveCost(rx + 1, ry);
                 if (mp[x + 1][y] > movepoints) {
                   matrix[x + 1][y] = -1;
@@ -121,7 +122,8 @@ public class Lib_Util {
   public static Tileset ImportIntoTileset(String filename, Tileset b) {
 
     // TODO:Check if file exists and if it's the right kind of image!
-    Tileset imported = new Tileset(filename, Buffer.tilesize, Buffer.tilesize, false);
+    Tileset imported = new Tileset(filename, Buffer.tilesize, Buffer.tilesize,
+        false);
     for (int i = 0; i < imported.getLength(); i++) {
       b.addTile();
       b.setTile(b.getLength() - 1, imported.getTile(i));
@@ -327,14 +329,20 @@ public class Lib_Util {
     String charclass = entfile.getProperty(i + ".charclass");
     int type = Integer.parseInt(entfile.getProperty(i + ".type"));
 
-    float hue = (float) Double.parseDouble(entfile.getProperty(i + ".hue", "0.0"));
-    float darken = (float) Double.parseDouble(entfile.getProperty(i + ".darken", "0.0"));
+    float hue = (float) Double.parseDouble(entfile.getProperty(i + ".hue",
+        "0.0"));
+    float darken = (float) Double.parseDouble(entfile.getProperty(
+        i + ".darken", "0.0"));
     Sprite a = new Sprite(source);
-    for(int j=0; j<a.frames.size(); j++) {
-      a.frames.setElementAt(ConvertImage.Lighten(-darken, ConvertImage.ChangeHue(hue, ConvertImage.toBufferedImage(a.frames.get(j)))), j);
+    for (int j = 0; j < a.frames.size(); j++) {
+      a.frames.setElementAt(
+          ConvertImage.Lighten(
+              -darken,
+              ConvertImage.ChangeHue(hue,
+                  ConvertImage.toBufferedImage(a.frames.get(j)))), j);
     }
     Entity e = new Entity(a, 0, 0);
-    
+
     EntityStatsBlock es = e.s;
     // place will set the right locations later on...
 
@@ -344,7 +352,8 @@ public class Lib_Util {
       String temp = entfile.getProperty(i + ".atkimage[" + j + "]");
       if (temp != null) {
         e.addAtkImage(temp);
-        e.img_attack[j] = ConvertImage.ChangeHue(hue, ConvertImage.toBufferedImage(e.img_attack[j]));
+        e.img_attack[j] = ConvertImage.ChangeHue(hue,
+            ConvertImage.toBufferedImage(e.img_attack[j]));
       } else {
         j = -2;
       }
@@ -368,7 +377,7 @@ public class Lib_Util {
 
     if (type == 0) {
       int level = Integer.parseInt(entfile.getProperty(i + ".level"));
-      //System.out.println("LEVEL READ is: "+level+" "+charclass+" "+charname);
+      // System.out.println("LEVEL READ is: "+level+" "+charclass+" "+charname);
       Buffer.Party.add(Stats.genCharStats(e, charname, charclass, level));
 
       // new stuff
@@ -403,7 +412,7 @@ public class Lib_Util {
         if (Buffer.Party.lastElement().s.item[k] != null) {
           if (Buffer.Party.lastElement().s.item[k].wtype.equals(Buffer.Party
               .lastElement().s.weptype)) {
-            Stats.EquipItem(Buffer.Party.lastElement().s,
+            Equip.EquipItem(Buffer.Party.lastElement().s,
                 Buffer.Party.lastElement().s.item[k], k);
             break;
           }
@@ -413,7 +422,7 @@ public class Lib_Util {
     }
     if (type == 1) {
 
-      Buffer.addEnt(Stats.genMonster(e, charclass));
+      Buffer.addEnt(Stats.genMonster(e, charclass, 0));
     }
 
     /* Adjustments that affect both characters and monsters */
@@ -495,7 +504,7 @@ public class Lib_Util {
       i++;
     }
   }
-  
+
   /* Initialize a entity file */
   private static void initEntityFile(String name, int map_type) {
     if (map_type == 0) {
@@ -514,30 +523,30 @@ public class Lib_Util {
     while (!stop) {
 
       /* Filters to check whether the entity exists here. */
-      double probability = Double.parseDouble(entfile.getProperty(i + ".probability", "1.0"));
-      if(Math.random() > probability) {
+      double probability = Double.parseDouble(entfile.getProperty(i
+          + ".probability", "1.0"));
+      if (Math.random() > probability) {
         i++;
         continue;
       }
-      
+
       String condition = entfile.getProperty(i + ".condition", "always");
-      if(condition.equals("InParty")) {
+      if (condition.equals("InParty")) {
         String charname = entfile.getProperty(i + ".charname", "none");
-        if(!Buffer.InParty(charname)) {
+        if (!Buffer.InParty(charname)) {
+          i++;
+          continue;
+        }
+      } else if (condition.equals("NotInParty")) {
+        String charname = entfile.getProperty(i + ".charname", "none");
+        if (Buffer.InParty(charname)) {
           i++;
           continue;
         }
       }
-      else if(condition.equals("NotInParty")) {
-        String charname = entfile.getProperty(i + ".charname", "none");
-        if(Buffer.InParty(charname)) {
-          i++;
-          continue;
-        }
-      }
-      
-      /* Code to create the entity (we assume it does exist here now). */    
-          
+
+      /* Code to create the entity (we assume it does exist here now). */
+
       String source = entfile.getProperty(i + ".source", "none");
 
       if (source.equals("none")) {
@@ -552,12 +561,12 @@ public class Lib_Util {
         Entity e = new Entity(new Sprite(source), tx, ty);
         EntityStatsBlock es = e.s;
 
-        es.strength = Integer
-            .parseInt(entfile.getProperty(i + ".strength", "0"));
+        es.strength = Integer.parseInt(entfile
+            .getProperty(i + ".strength", "0"));
         es.precision = Integer.parseInt(entfile.getProperty(i + ".precision",
             "0"));
-        es.reflexes = Integer
-            .parseInt(entfile.getProperty(i + ".reflexes", "0"));
+        es.reflexes = Integer.parseInt(entfile
+            .getProperty(i + ".reflexes", "0"));
         es.endurance = Integer.parseInt(entfile.getProperty(i + ".endurance",
             "0"));
         es.speed = Integer.parseInt(entfile.getProperty(i + ".speed", "0"));
@@ -570,13 +579,13 @@ public class Lib_Util {
         } else {
           es.ai = false;
         }
-        
+
         if (type == 0) {
           int level = Integer.parseInt(entfile.getProperty(i + ".level"));
           Buffer.addEnt(Stats.genCharStats(e, charname, charclass, level));
           String weapon = entfile.getProperty(i + ".weapon", "none");
-          Buffer.lastEnt().s.damran = 3; 
-          Buffer.lastEnt().s.range = 1; 
+          Buffer.lastEnt().s.damran = 3;
+          Buffer.lastEnt().s.range = 1;
 
           /*
            * //NEED TO APPLY THIS TO MONSTERS FOR ITEM DROPS
@@ -591,27 +600,27 @@ public class Lib_Util {
 
           /* Add in attack animations for player characters */
           int j = 0;
-
-          while (j >= 0) {
-            String temp = entfile.getProperty(i + ".atkimage[" + j + "]");
-            if (temp != null) {
-              e.addAtkImage(temp);
-            } else {
-              j = -2;
+          if (map_type == 0) {
+            while (j >= 0) {
+              String temp = entfile.getProperty(i + ".atkimage[" + j + "]");
+              if (temp != null) {
+                e.addAtkImage(temp);
+              } else {
+                j = -2;
+              }
+              j++;
             }
-            j++;
           }
-        }
-        if (type == 1) {
+        } else if (type == 1) {
 
-          Buffer.addEnt(Stats.genMonster(e, charclass));
+          Buffer.addEnt(Stats.genMonster(e, charclass, map_type));
         }
 
         String tmp_ai_style = entfile.getProperty(i + ".ai_style", "-1");
-        if(!tmp_ai_style.equals("-1")) {
+        if (!tmp_ai_style.equals("-1")) {
           e.s.ai_style = tmp_ai_style;
-        } 
-        
+        }
+
         /* Adjustments that affect both characters and monsters */
         String resp = entfile.getProperty(i + ".responsive");
         if (resp != null) {
@@ -620,7 +629,12 @@ public class Lib_Util {
             String rtext = entfile.getProperty(i + ".text");
             if (rtext != null) {
               Buffer.lastEnt().s.responsive = true;
-              Buffer.lastEnt().s.resptext = rtext;
+              if (rtext.equals("shop")) {
+                Buffer.lastEnt().s.resptext = rtext + ","
+                    + entfile.getProperty(i + ".shoptype", "weapons");
+              } else {
+                Buffer.lastEnt().s.resptext = rtext;
+              }
               Buffer.lastEnt().s.battleevent = entfile.getProperty(i
                   + ".textevent", "none");
               // System.out.println(i+" has text: "+rtext);
@@ -708,8 +722,9 @@ public class Lib_Util {
           + Buffer.mapMarker + ".y", "1"));
       Buffer.mapMarker = null;
     }
-    
-    System.out.println("startX: " + Buffer.StartX + " startY: " + Buffer.StartY);
+
+    System.out
+        .println("startX: " + Buffer.StartX + " startY: " + Buffer.StartY);
 
     if (scrfile.getProperty("general.maptype") == null) {
       System.out
@@ -769,7 +784,7 @@ public class Lib_Util {
           e.event_text.addElement(itemfile.getProperty(i + ".joinname", "-1"));
         }
 
-        /*TODO: make more scalable. */
+        /* TODO: make more scalable. */
         if (Buffer.findEvent(e.name) < 0) {
           Buffer.events.addElement(e);
         } else {
@@ -786,7 +801,9 @@ public class Lib_Util {
     try {
       p.load(new FileInputStream(name));
     } catch (IOException e) {
-      System.out.println("Error reading properties file! Attempted to read property: "+name);
+      System.out
+          .println("Error reading properties file! Attempted to read property: "
+              + name);
     }
     return (p);
   }
@@ -857,12 +874,12 @@ public class Lib_Util {
   }
 
   /* Converts Map to SMF1 Format */
-  public static SMF_WalkMap1 WalkMap2SMF_WalkMap1(WalkMap m, String linkedtileset) {
+  public static SMF_WalkMap1 WalkMap2SMF_WalkMap1(WalkMap m,
+      String linkedtileset) {
     SMF_WalkMap1 smf = new SMF_WalkMap1();
-    if(linkedtileset.equals("none")) {
-      smf.tileset = Tileset2SMF_Tileset1(m.getTileset());  
-    } 
-    else {
+    if (linkedtileset.equals("none")) {
+      smf.tileset = Tileset2SMF_Tileset1(m.getTileset());
+    } else {
       smf.tileset = Tileset2SMF_Tileset1(new Tileset());
     }
     smf.tiles = m.getTiles();
