@@ -12,10 +12,12 @@ mark.southentry.x=11
 mark.southentry.y=35
 mark.sewers.x=25
 mark.sewers.y=27
+mark.eastentry.x=28
+mark.eastentry.y=11
 
 zone.1.type=mapswitch
 zone.1.target=azrat-crossing
-zone.1.mark=southentry
+zone.1.mark=swentry
 zone.2.type=mapswitch
 zone.2.target=taziram
 zone.2.mark=southentry
@@ -47,4 +49,7 @@ zone.11.text=Here lies Tazir (2858-2925). Honored Warrior-Dentist of the Czar. H
 zone.12.type=notify
 zone.12.adjacent=true
 zone.12.text=A small pool of crystal clear water.
+zone.13.type=mapswitch
+zone.13.target=azrat/red-district
+zone.13.mark=swentry
 

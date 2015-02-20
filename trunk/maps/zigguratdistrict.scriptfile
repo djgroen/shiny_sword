@@ -14,6 +14,8 @@ mark.sewers.x=4
 mark.sewers.y=11
 mark.ruins.x=27
 mark.ruins.y=8
+mark.southentry.x=5
+mark.southentry.y=43
 
 zone.1.type=door
 zone.1.adjacent=true
@@ -31,7 +33,7 @@ zone.3.adjacent=true
 zone.4.type=mapswitch
 zone.4.target=azrat-crossing
 zone.5.type=mapswitch
-zone.5.target=ziggurat
+zone.5.target=azrat/battles/ziggurat
 zone.6.type=event
 zone.6.adjacent=true
 zone.6.event=idiotschoolsign
@@ -42,7 +44,7 @@ zone.8.type=event
 zone.8.adjacent=true
 zone.8.event=houseslesson2
 zone.9.type=mapswitch
-zone.9.target=upstairs
+zone.9.target=azrat/battles/upstairs
 
 zone.10.type=notify
 zone.10.text=Lace: The Downstairs Tavern...boiling hot and dusty as always.
@@ -112,4 +114,8 @@ zone.27.probability=0.01
 zone.28.type=bigtext
 zone.28.adjacent=true
 zone.28.textfile=houseslesson3.txt
+
+zone.29.type=mapswitch
+zone.29.target=azrat/red-district
+zone.29.mark=zigentry
 

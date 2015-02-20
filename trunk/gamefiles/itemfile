@@ -138,3 +138,12 @@ Book.name=Book
 Book.type=Book
 Book.price=50
 Book.image=items/book.png
+#=============================
+Gloves.name=Gloves
+Gloves.type=Glove
+Gloves.price=50
+Gloves.image=items/glove.gif
+Gloves.damage=1
+Gloves.parry=5
+Gloves.backstab=-10
+Gloves.range=0

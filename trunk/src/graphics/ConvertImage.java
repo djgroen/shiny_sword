@@ -26,8 +26,8 @@ public class ConvertImage {
   
         float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
-        int colorHue = Color.HSBtoRGB(hsb[0]+h,
-            hsb[1]+s, hsb[2]+v);
+        int colorHue = Color.HSBtoRGB((hsb[0]+h)%1.0f,
+            Math.min(0.99f,Math.max(0.01f, hsb[1]+s)), Math.min(0.99f,Math.max(0.01f, hsb[2]+v)));
         Color c2 = new Color(colorHue);
         if (c.getAlpha() == 0)
           continue;

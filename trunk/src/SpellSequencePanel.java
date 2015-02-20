@@ -173,11 +173,12 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
 
     }
 
-    if (frame == maxframe - 1 && a.s.classname != null) {
+    if (frame == maxframe - 1) {
+      System.out.println("Intensity measured is: "+intensity);
       expGained += Stats.calcExp(d[curdef].s, intensity, "hit");
       a.s.exp += expGained;
       intensity = 0;
-      if (type == 'k') {
+      if (type == 'k' && a.s.classname != null) {
         goldGained = Stats.calcGold(d[curdef].s);
         Buffer.gold += goldGained;
       }
@@ -249,7 +250,7 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
 
         g.drawImage(s.spellImage.elementAt(0), xdef, (Buffer.ScrH() / 3) + 5
             * mathequations.Motions.UpDown(anim_iterator / sp, 10), this);
-        System.out.println(anim_iterator + " " + sp);
+        //System.out.println(anim_iterator + " " + sp);
       }
     }
     if (s.animation_type.equals("Two-Frame Base")) {

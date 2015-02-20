@@ -69,12 +69,28 @@ public Spell(String name, int level) {
       this.spellImage.addElement(lbi("images/spells/heal1.gif"));
       this.animation_type = "Flashing Above";
     }
-    if(level == 2) {
+    if(level == 4) {
       this.power = 60;
       this.range = 3;
       this.area_size = 1;
       this.mp_cost = 16;
       this.spellImage.addElement(lbi("images/spells/heal1.gif"));
+      this.animation_type = "Flashing Above";
+    }
+  }
+  
+  if(name.equals("Drain")) {
+    this.offensive = true;
+    this.effect = "Drain Damage";
+    
+    this.name = "Drain level "+level;
+    
+    if(level == 1) { 
+      this.power = 6;
+      this.range = 1;
+      this.area_size = 1;
+      this.mp_cost = 4;
+      this.spellImage.addElement(lbi("images/spells/drain1.png"));
       this.animation_type = "Flashing Above";
     }
   }
@@ -116,7 +132,7 @@ public Spell(String name, int level) {
       this.spellImage.addElement(ConvertImage.scaleImage(lbi("images/spells/fireball3.png"),400,400,200,200));
       this.animation_type = "Three-Frame Launch";
     }  
-    if(level == 3) {
+    if(level == 4) {
       this.name = "Fireball level 4";
       this.power = 36;
       this.range = 3;
@@ -134,7 +150,7 @@ public Spell(String name, int level) {
     this.effect = "Blast Damage";
         
     this.name = "Tornado level "+level;
-    this.power = 5 + level*5;
+    this.power = 2 + level*5;
     this.range = 1 + (level+1)/3;
     this.area_size = 1 + level/2;
     this.mp_cost = 1 + level*level;
@@ -214,13 +230,19 @@ public Entity doEffect(Entity a, Entity d)
     ds.curhp -= power;
   }
   if(effect.equals("Fire Damage")) {
-    ds.curhp -= (power*(75.0-ds.spellres+Math.random()*50.0)/100);
+    ds.curhp -= (power*((100.0-ds.spellres)/100.0)*(75.0+Math.random()*50.0)/100);
   }
   if(effect.equals("Lightning Damage")) {
-    ds.curhp -= (power*(70.0-ds.spellres+Math.random()*60.0)/100);
+    ds.curhp -= (power*((100.0-ds.spellres)/100.0)*(70.0+Math.random()*60.0)/100);
   }
   if(effect.equals("Blast Damage")) {
-    ds.curhp -= (power*(80.0-ds.spellres+Math.random()*40.0)/100);
+    ds.curhp -= (power*((100.0-ds.spellres)/100.0)*(80.0+Math.random()*40.0)/100);
+  }
+  if(effect.equals("Drain Damage")) {
+    int damage = (int) (power*((100.0-ds.spellres)/100.0)*(80.0+Math.random()*40.0)/100);
+    ds.curhp -= damage;
+    a.s.curhp += damage;
+    if(a.s.curhp>a.s.maxhp) { a.s.curhp = a.s.maxhp; }
   }
   if(ds.curhp<0) { ds.curhp = 0; }
   return(d);

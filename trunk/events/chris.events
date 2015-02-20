@@ -14,8 +14,10 @@
 1.text.0=[hifriend] I'm Chris the City Guard.
 
 2.name=chrisbattleblurb
-2.type=text
+2.type=prompt
 2.text.0=[hifriend] I'm sharpening my axe for the next challenging battle!
+2.text.1=Shouldn't you be guarding the city?>>chrissuspended
+2.text.2=[tell] battle skills?>>chrisbattletips
 
 3.name=chrisnew
 3.type=prompt
@@ -45,3 +47,13 @@
 6.type=join
 6.joinname=Chris
 6.text.0={set f2=1}Super! (Chris joins the squad)
+
+7.name=chrissuspended
+7.type=text
+7.text.0=No, I've been relieved of my duties for a while actually...
+7.text.1=But isn't that all the better-faring? Now I can spend all my effort to help the Redeemers!
+
+8.name=chrisbattletips
+8.type=text
+8.text.0=I'm an Axe wielder myself. I prefer the Axe because it cuts through armor much more easily than a sword!
+8.text.1=Put me up front against the infantries. I'll keep the mages safe for you!

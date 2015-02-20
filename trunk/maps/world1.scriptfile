@@ -1,9 +1,0 @@
-general.nextmap=battle1
-general.maptype=walkabout
-general.music=music/walk01.mid
-general.startx=9
-general.starty=23
-zone.1.type=mapswitch
-zone.1.target=starta
-zone.2.type=mapswitch
-zone.2.target=battle1

@@ -373,10 +373,16 @@ public class Stats {
 
     /* Normal damage */
     int damran = (int) (Math.round(Math.random() * ((float) a.damran)));
-    int damage = a.mindam - d.armor + damran;
+    int damage = a.mindam - armor + damran;
 
+    int backstabfactor = a.backstab;
+    if(backstabfactor < 100) {
+      backstabfactor = 100;
+    }
+    
+    
     if (hitback == 1) {
-      damage = (int) Math.round((a.backstab * damage) / 100.0);
+      damage = (int) Math.round((backstabfactor * damage) / 100.0);
     }
 
     if (damage < 1) {
@@ -402,17 +408,23 @@ public class Stats {
 
   /* Calculate exp gained for appopriate attack */
   public static int calcExp(EntityStatsBlock d, int damage, String type) {
+    int expGained = 1;
     if (type.contains("kill")) {
-      return d.level * 49;
+      expGained = d.level * 49;
     }
-    if (type.contains("hit")) {
-      return (int) Math.max(Math.round((d.level * 49.0 * damage) / (d.maxhp)),
+    else if (type.contains("hit")) {
+      expGained = (int) Math.max(Math.round((d.level * 49.0 * damage) / (d.maxhp)),
           1);
     }
-    if (type.contains("dodge")) {
-      return 2;
+    else if (type.contains("dodge")) {
+      expGained = 2;
     }
-    return 1;
+
+    if (expGained < 1) {
+      expGained = 1;
+    }
+    
+    return expGained;
   }
 
   /* Calculate exp gained for appropriate kill */

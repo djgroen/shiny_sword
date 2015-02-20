@@ -98,10 +98,10 @@ public class RangedSequencePanel extends JPanel implements ActionListener
       }
     }
     
-    if(frame == 4 && a.s.classname != null) {
+    if(frame == 4) {
       expGained = Stats.calcExp(d.s,damage,checkHit);
       a.s.exp += expGained;
-      if(checkHit.contains("kill")) {
+      if(checkHit.contains("kill") && a.s.classname != null) {
         goldGained = Stats.calcGold(d.s);
         Buffer.gold += goldGained;
       }

@@ -211,14 +211,16 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
        * Criterium for ALL spells. Spell must be affordable and there must be a
        * target...
        */
-      System.out.println("Probing spell "+i+" "+Buffer.Player().s.numspells);
+      System.out.println("Probing spell " + i + " "
+          + Buffer.Player().s.numspells);
       if (Buffer.Player().s.curmp > sp.mp_cost && temp_targets.length > 0) {
         if (!sp.offensive) {
           /* Criterium to select a Healing Spell */
           if (sp.effect == "Heal") {
             if (Buffer.getEnt(temp_targets[0]).s.maxhp
                 - Buffer.getEnt(temp_targets[0]).s.curhp > (sp.power / 2)) {
-              System.out.println("Healing target: "+Buffer.getEnt(i).s.name);
+              System.out.println("Healing target: " + Buffer.getEnt(i).s.name
+                  + "  " + sp.power);
               return i;
             }
 
@@ -362,50 +364,57 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
           /* Only works when Heal is spell #0. */
           if (Buffer.Player().s.ai_style.contains("heal")
-              && Buffer.Player().spell[0].mp_cost < Buffer.Player().s.curmp) {
+              && Buffer.Player().spell[0].mp_cost < Buffer.Player().s.curmp
+              && wait_counter == 0) {
             System.out.println("Healing!");
             int[] ftargets = Buffer.getAdjacentEnts(Buffer.Player().spell[0]);
             selected_spell_index_number = 0;
-            if (ftargets.length > 0) {
+            if (ftargets.length > 0
+                && Buffer.getEnt(ftargets[0]).s.maxhp
+                    - Buffer.getEnt(ftargets[0]).s.curhp > (Buffer.Player().spell[0].power / 4)) {
               mode = 2;
               atk_type = 2;
               targets = ftargets;
+              return;
             }
-
-          } else if (eligibleForOffensiveSpells() > -1) {
+          }
+          if (eligibleForOffensiveSpells() > -1) {
             selected_spell_index_number = eligibleForOffensiveSpells();
-            System.out.println("Aiming to cast a spell! Number: "+selected_spell_index_number);
+            System.out.println("Aiming to cast a spell! Number: "
+                + selected_spell_index_number);
             targets = Buffer
                 .getAdjacentEnts(Buffer.Player().spell[selected_spell_index_number]);
             mode = 2;
             atk_type = 2;
-          } else if (targets.length > 0) {
+            return;
+          }
+          if (targets.length > 0) {
             System.out.println("Regular attack! " + Buffer.Player().s.faction);
             System.out.println("Target: " + Buffer.getEnt(targets[0]).s.name
                 + ", faction: " + Buffer.getEnt(targets[0]).s.faction);
             mode = 2;
             atk_type = 0;
+            return;
           } // to targeting mode
-          else {
-            if (wait_counter < 20) {
-              wait_counter++;
-            } else {
-              wait_counter = 0;
-              // code for going to next player
-              Buffer.getCurMap().setValue(
-                  Buffer.Player().s.x / Buffer.tilesize,
-                  Buffer.Player().s.y / Buffer.tilesize, 5,
-                  (Buffer.playerIndex() + 1));
-              checkFactionsAlive();
 
+          if (wait_counter < 20) {
+            wait_counter++;
+          } else {
+            wait_counter = 0;
+            // code for going to next player
+            Buffer.getCurMap().setValue(Buffer.Player().s.x / Buffer.tilesize,
+                Buffer.Player().s.y / Buffer.tilesize, 5,
+                (Buffer.playerIndex() + 1));
+
+            if (checkFactionsAlive()) {
               movestring = Buffer.nextPlayer();
               resetMovement(); // is this causing the problem of continued
               // movement?
-
               screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
               mode = 0;
             }
           }
+
         }
       }
     }
@@ -577,7 +586,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   static boolean f1lives = true;
   static boolean f2lives = true;
 
-  private void checkFactionsAlive() {
+  private boolean checkFactionsAlive() {
     /* Checking if faction 1 and faction 2 both still have living members */
     f1lives = false;
     f2lives = false;
@@ -599,10 +608,13 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         EventScriptEngine.WonBattle(Buffer.mapname);
       }
       SwitchMap(Buffer.nextMap);
+      return false;
     } else if (!f1lives) { // lose
       rejuvenateAll(); // Change in the future to add penalties?
       SwitchMap("gameover");
+      return false;
     }
+    return true;
   }
 
   /*
@@ -618,15 +630,16 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     // code for going to next player
     Buffer.getCurMap().setValue(Buffer.Player().s.x / Buffer.tilesize,
         Buffer.Player().s.y / Buffer.tilesize, 5, (Buffer.playerIndex() + 1));
-    checkFactionsAlive();
+    if (checkFactionsAlive()) {
 
-    movestring = Buffer.nextPlayer();
-    resetMovement();
+      movestring = Buffer.nextPlayer();
+      resetMovement();
 
-    screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
-    mode = 0;
-    atk_type = 0;
-    JukeBox.PlayWalkTune();
+      screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+      mode = 0;
+      atk_type = 0;
+      JukeBox.PlayWalkTune();
+    }
   }
 
   public void keyPressed(KeyEvent e) {
@@ -878,13 +891,14 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
             Buffer.Player().s.y / Buffer.tilesize, 5,
             (Buffer.playerIndex() + 1));
 
-        checkFactionsAlive();
+        if (checkFactionsAlive()) {
 
-        /* Factions are there? Go to next turn! */
-        movestring = Buffer.nextPlayer();
-
-        screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
-        mode = 0;
+          /* Factions are there? Go to next turn! */
+          movestring = Buffer.nextPlayer();
+          resetMovement();
+          screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+          mode = 0;
+        }
       }
     } else if (key == KeyEvent.VK_S) {
       if (mode == 0) {

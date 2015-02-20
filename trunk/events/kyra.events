@@ -12,8 +12,10 @@
 1.text.0=[hifriend] I'm Kyra, an innocent traveller who is marvelling at the, *smirks*, architectural excellence of this Tower.
 
 2.name=kyrabattleblurb
-2.type=text
+2.type=prompt
 2.text.0=[hifriend] I'm testing my fireball spell for the next challenging battle!
+2.text.1=So who are you really?>>kyrainfo
+2.text.2=Do you have any advice for battle?>>kyrabattletips
 
 3.name=kyranew
 3.type=prompt
@@ -75,3 +77,12 @@
 11.name=kyrahitaz
 11.type=text
 11.text.0=[hifriend] I'm Kyra, an innocent traveller who is marvelling at the, *smirks*, architectural excellence of this little shrine.
+
+12.name=kyrainfo
+12.type=text
+12.text.0=I'm a fire mage, and I am very fond of travelling! Usually I travel alone, but I'm getting a bit bored of that now...
+12.text.1=I'm sure that with a big party like ours we'll get to visit amazing places!!
+
+13.name=kyrabattletips
+13.type=text
+13.text.0=Keep your fighters at the front and your mages at the back...*smiles*.

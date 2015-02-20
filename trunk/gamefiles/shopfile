@@ -31,12 +31,13 @@
 #============================
 
 3.sname=taziram
-3.totalitems=4
+3.totalitems=5
 3.shoptype=weapons
 3.product[0]=StoneSword
 3.product[1]=StoneAxe
 3.product[2]=StoneStaff
 3.product[3]=IronShortsword
+3.product[4]=CottonGloves
 
 4.sname=taziram
 4.totalitems=4

@@ -1,7 +1,7 @@
-1.charclass=Rat
+1.charclass=Bonedoctor
 1.tx=3
 1.ty=3
-1.source=sprites/rat.png
+1.source=sprites/llamar.gif
 1.type=1
 1.ai=1
 2.charclass=Rat
@@ -28,9 +28,9 @@
 5.source=sprites/lucy.gif
 5.type=1
 5.ai=1
-6.charclass=Bandit
+6.charclass=Cultist
 6.tx=15
 6.ty=6
-6.source=sprites/lucy.gif
+6.source=sprites/elfmage.gif
 6.type=1
 6.ai=1

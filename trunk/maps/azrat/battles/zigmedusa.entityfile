@@ -16,10 +16,10 @@
 3.source=sprites/greenooze.png
 3.type=1
 3.ai=1
-4.charclass=Bonewalker
+4.charclass=DarkApprentice
 4.tx=29
 4.ty=11
-4.source=sprites/bonewalker.gif
+4.source=sprites/elfmage.gif
 4.type=1
 4.ai=1
 5.charclass=Bonewalker
@@ -40,10 +40,10 @@
 7.source=sprites/bonewalker.gif
 7.type=1
 7.ai=1
-8.charclass=Bonewalker
+8.charclass=Bonedoctor
 8.tx=15
 8.ty=10
-8.source=sprites/bonewalker.gif
+8.source=sprites/llamar.gif
 8.type=1
 8.ai=1
 9.charclass=Bonewalker

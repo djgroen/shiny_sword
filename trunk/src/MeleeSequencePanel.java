@@ -88,6 +88,8 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
     frame++;    
     //this.paint(this.getGraphics()); 
     
+    System.out.println("Hit type = "+checkHit);
+    
     if(frame == 1) {
       if(checkHit.contains("critical")) {
         damage *= 2;
@@ -104,14 +106,12 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
     }
     
     if(frame == 2) {
-      //if(a.classname != null) {
         expGained = Stats.calcExp(d.s,damage,checkHit);
         a.s.exp += expGained;
-        if(checkHit.contains("kill")) {
+        if(checkHit.contains("kill") && a.s.classname != null) {
           goldGained = Stats.calcGold(d.s);
           Buffer.gold += goldGained;
         }
-      //}
       this.repaint(0,80,Buffer.ScrW(),Buffer.ScrH()-80);
     }
     

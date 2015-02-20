@@ -1,6 +1,6 @@
 0.name=cotqm-trial
 0.type=mapswitch
-0.text.0=cotqm-trial1
+0.text.0=cotqm/trial1
 
 1.name=cotqm-totrial
 1.type=switch

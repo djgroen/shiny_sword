@@ -80,13 +80,13 @@
 8.eventfile=lafebre.events
 
 9.charname=Kyra
-9.tx=44
+9.tx=42
 9.source=sprites/kyra.png
 9.ty=55
 9.responsive=smart
 9.eventfile=kyra.events
-9.event=kyra-taz
-9.probability=0.05
+9.event=kyrataz
+9.probability=0.5
 
 10.charname=Merchant
 10.tx=38

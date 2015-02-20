@@ -41,7 +41,7 @@ public class Construction {
     itemfile = ReadProperties(System.getProperty("user.dir")
         + "/gamefiles/itemfile");
     prefixfile = ReadProperties(System.getProperty("user.dir")
-        + "/gamefiles/prefixfile");
+        + "/gamefiles/materials");
 
     /*boolean stop = false;
     int i = 0;
