@@ -1,7 +1,7 @@
-1.charclass=Bonewalker
+1.charclass=Bonedoctor
 1.tx=13
 1.ty=8
-1.source=sprites/bonewalker.gif
+1.source=sprites/llamar.gif
 1.type=1
 1.ai=1
 2.charclass=Bonewalker

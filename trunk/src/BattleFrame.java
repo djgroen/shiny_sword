@@ -744,6 +744,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     else if (key == KeyEvent.VK_W) {
+      EventScriptEngine.WonBattle(Buffer.mapname);
       SwitchMap(Buffer.nextMap);
     } else if (key == KeyEvent.VK_R) {
       SwitchMap(Buffer.lastMapName);

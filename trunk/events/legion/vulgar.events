@@ -1,0 +1,49 @@
+#This is an events file specific for the South Barracks 
+
+0.name=vulgar00
+0.type=switch
+0.text.0={if oRebels==0 if oRebels>0 say}
+0.next.0=vulgarDislike
+0.text.1={if oAzratLegion==0 if oRebels<1 say}
+0.next.1=vulgarCheckEligibility
+0.text.2={if oAzratLegion<0 say}
+0.next.2=vulgarRepatriate
+0.text.3={if oAzratLegion>0 say}
+0.next.3=vulgarRebels
+
+1.name=vulgarRebels
+1.text.0=If you're interested in helping us, then go and find Torst! He usually hangs out somewhere near the South Barracks.
+
+2.name=vulgarCheckEligibility
+2.type=switch
+2.text.0={if pc>499 say}
+2.next.0=vulgarInvites
+2.text.1={if pc<500 say}
+2.next.1=vulgarHi
+
+3.name=vulgarDislike
+3.type=text
+3.text.0=[dislikehi]
+
+4.name=vulgarHi
+4.type=text
+4.text.0=[hi]
+
+5.name=vulgarInvites
+5.type=text
+5.text.0=[hi] The Azrat Legion is recruiting new blood to rid the streets of scum and scoundrels.
+5.text.1=We are fully backed by the Czar and we will give great rewards to those who perform well!
+5.next.0=vulgarAsksToJoin
+
+6.name=vulgarAsksToJoin
+6.type=prompt
+6.text.0=Would you like to join the Azrat Legion?
+6.text.1=[yes]>>vulgarWelcome
+6.text.2=[no]>>vulgarTooBad
+
+7.name=vulgarWelcome
+7.text.0={set oAzratLegion=1}[thanks] Please report to GuardMaster Kolm for your first assignment! 
+
+8.name=vulgarTooBad
+8.text.0=[toobad]
+

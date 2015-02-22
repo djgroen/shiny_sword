@@ -293,7 +293,12 @@ public class WalkMap implements Serializable {
 
   public int getLE(int x, int y) {
     if (x < width && y < height) {
-      return (tileset.getTile(tiles[x][y][0]).landEffect);
+      int le = tileset.getTile(tiles[x][y][0]).landEffect;
+      int le2 = tileset.getTile(tiles[x][y][1]).landEffect;
+      if(terrain.LandTypes.TypeActiveOnSecondLayer(le2)) {
+        return le2;
+      }
+      return le;
     } else {
       System.out
           .println("Error: the coordinates given to WalkMap.getLE are outside the map boundaries.");

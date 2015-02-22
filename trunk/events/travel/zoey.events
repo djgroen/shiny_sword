@@ -1,0 +1,27 @@
+#This is an events file specific for the South Barracks 
+
+0.name=zoey00
+0.type=switch
+0.text.0={if iG>50 say}
+0.next.0=zoeytravel
+0.text.1={else say}
+0.next.1=zoeyhi
+
+1.name=zoeyhi
+1.type=text
+1.text.0=[hifriend] I hope all goes well with you in life.
+
+2.name=zoeytravel
+2.type=prompt
+2.text.0=Would you like to travel to the Western Ruins? It costs only 50 gold.
+2.text.1=[yes]>>zoeyteleport
+2.text.2=[no]
+
+3.name=zoeyteleport
+3.type=text
+3.text.0={take 50G} Okay, here we go then!
+3.next.0=zoeyms
+
+4.name=zoeyms
+4.type=mapswitch
+4.text.0=auria/abandoned-fortress

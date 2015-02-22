@@ -92,3 +92,17 @@
 16.type=text
 16.text.0=To the West lie cliff faces and mountains. Rumour has it that there is a hidden pass located which leads to the legendary realm of Medusia!
 16.next.0=morak00
+
+17.name=banditswitch
+17.type=switch
+17.text.0={if f250<1 say}>>gotoshack
+17.text.1={if f250==1 say}>>gotoALshack
+17.text.2={if f250>1 say}>>gotoshack
+
+18.name=gotoshack
+18.type=mapswitch
+18.text.0=azrat/battles/banditshack
+
+19.name=gotoALshack
+19.type=mapswitch
+19.text.0=azrat/battles/banditshackAL

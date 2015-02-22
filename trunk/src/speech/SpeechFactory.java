@@ -185,6 +185,18 @@ public class SpeechFactory {
     
     return Choose(s);
   }
+
+  public static String speechThanksAgain(int[] p) {
+    Vector<String> s = new Vector<String>();
+    
+    s.addElement("Thanks again.");
+    s.addElement("Thank you once more.");
+    s.addElement("Well done again.");
+    if(p[1]<410) { s.addElement("I think I already thanked you?"); }
+    if(p[1]>610) { s.addElement("I can't thank you enough!"); }
+    
+    return Choose(s);
+  }
   
   public static String speechWhoAreYou(int[] p) {
     Vector<String> s = new Vector<String>();
@@ -209,7 +221,8 @@ public class SpeechFactory {
     s = s.replace("[noiamnot]", speechDeny(p,"am not")); //confirm/deny type
     s = s.replace("[yesihave]",speechConfirm(p,"have")); //confirm/deny type
     s = s.replace("[noihavenot]", speechDeny(p,"haven't")); //confirm/deny type
-    s = s.replace("[thanks]", speechThanks(p)); //confirm/deny type
+    s = s.replace("[thanks]", speechThanks(p)); 
+    s = s.replace("[thanksagain]", speechThanksAgain(p)); 
     s = s.replace("[ilovehim]", speechILoveHim(p)); //confirm/deny type
     s = s.replace("[ilikehim]", speechILikeHim(p)); //confirm/deny type
     s = s.replace("[idontlikehim]", speechIDontLikeHim(p)); //confirm/deny type

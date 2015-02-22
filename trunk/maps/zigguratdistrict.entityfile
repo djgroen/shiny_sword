@@ -223,3 +223,12 @@
 24.event=aeo00
 24.eventfile=aeo.events
 24.condition=InParty
+
+25.name=Zoey
+25.source=sprites/man1.gif
+25.tx=2
+25.ty=31
+25.responsive=smart
+25.hue=0.1
+25.event=zoey00
+25.eventfile=travel/zoey.events

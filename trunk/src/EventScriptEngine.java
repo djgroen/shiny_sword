@@ -1,4 +1,6 @@
+import java.util.Iterator;
 import java.util.Properties;
+import java.util.Set;
 import java.util.Vector;
 
 import state.GameState;
@@ -49,6 +51,7 @@ public class EventScriptEngine {
   }
 
   public static void WonBattle(String a) {
+    System.out.println("Won battle: "+a);
     g.battles.put(a, new Integer(1));
   }
 
@@ -134,7 +137,8 @@ public class EventScriptEngine {
     case 'o':
       var = (findOrg(code.substring(1))).rank;
       break; // set an organization flag
-    case 'b': // for battles!
+    case 'b': // for battles!     
+      System.out.println("comparing battle: "+code.substring(1));
       Object b = g.battles.get(code.substring(1));
       if (b == null) {
         var = 0;

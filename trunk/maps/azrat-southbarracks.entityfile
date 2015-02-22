@@ -36,7 +36,7 @@
 3.source=sprites/vulgar.png
 3.responsive=smart
 3.event=vulgar00
-3.eventfile=azrat-southbarracks.events
+3.eventfile=legion/vulgar.events
 
 4.charname=Skinny Villager
 4.tx=23
@@ -52,7 +52,7 @@
 5.source=sprites/azrat-guard-wide.png
 5.responsive=smart
 5.event=kolm00
-5.eventfile=azrat-southbarracks.events
+5.eventfile=legion/kolm.events
 
 6.charname=City Guard
 6.tx=9

@@ -468,49 +468,34 @@ public class Stats {
    * of the different land types
    */
 
-  private static String[] LEList = { "Plain", "Forest", "Hills", "Road",
-      "Desert", "Solid", "Ruins", "Mountain", "Roof", "Water", "Bridge",
-      "Indoor", "IndoorRough", "IndoorObs", "IndoorWall", "Wall", "Block",
-      "Sticky", "Mud" };
-  /* TODO: make this part editable! */
-  private static String[] LEBGs = { "images/BGplains.png",
-      "images/BGforest.png", "images/BGhill.png", "images/BGroad.png",
-      "images/BGhill.png", "images/BGwall.png", "images/BGruins.png",
-      "images/BGmountain.png", "images/BGplains.png", "images/BGriver.png",
-      "images/BGplains.png", "images/BGindoor.png", "images/BGindoor.png",
-      "images/BGindoor.png", "images/BGindoor.png", "images/BGwall.png",
-      "images/BGwall.png", "images/BGindoor.png", "images/BGhill.png" };
-  private static int[] LEMeleeMiss = { 0, 5, 10, -5, 10, 0, 0, 20, 20, 5, 5, 0,
-      5, 10, 30, 30, 20, -10, 25 };
-  private static int[] LEMissileMiss = { 0, 15, 5, 0, 5, 0, 10, 20, 20, 50, 5,
-      -10, 0, 20, 0, 0, 50, -10, 75 };
-  private static int[] LandMoveCost = { 11, 13, 18, 10, 18, 1000, 13, 25, 20,
-      30, 13, 10, 15, 25, 100, 100, 10, 20, 40 };
-
+  private static String TType(int id) {
+    return terrain.LandTypes.Name(id);
+  }
+  
   /* Getters */
   public static int getTileMeleeMiss(int x, int y) {
-    return (LEMeleeMiss[Buffer.getCurMap().getLE(x, y)]);
+    return terrain.LandTypes.Cover(TType(Buffer.getCurMap().getLE(x, y)));
   }
 
   public static int getTileMissileMiss(int x, int y) {
-    return (LEMissileMiss[Buffer.getCurMap().getLE(x, y)]);
+    return terrain.LandTypes.Obscure(TType(Buffer.getCurMap().getLE(x, y)));
   }
 
   public static int getTileMoveCost(int x, int y) {
-    return (LandMoveCost[Buffer.getCurMap().getLE(x, y)]);
+    return terrain.LandTypes.MoveCost(TType(Buffer.getCurMap().getLE(x, y)));
   }
 
   public static String getTileBattleBackground(int x, int y) {
-    return (LEBGs[Buffer.getCurMap().getLE(x, y)]);
+    return terrain.LandTypes.Background(TType(Buffer.getCurMap().getLE(x, y)));
   }
 
   public static String[] getLEList() {
-    return (LEList);
+    return terrain.LandTypes.List();
   }
 
-  public static String getLE(int a) // get LE String from the list
+  public static String getLE(int id) // get LE String from the list
   {
-    return (LEList[a]);
+    return TType(id);
   }
 
   public static String getTileLE(int x, int y) {
@@ -526,13 +511,6 @@ public class Stats {
   }
 
   public static int getLE(String a) {
-    int i = 0;
-    while (i < LEList.length) {
-      if (a.equals(LEList[i])) {
-        return (i);
-      }
-      i++;
-    }
-    return (0);
+    return terrain.LandTypes.Id(a);
   }
 }

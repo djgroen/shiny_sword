@@ -1,0 +1,64 @@
+#This is an events file specific for the South Barracks 
+
+0.name=kolm00
+0.type=switch
+0.text.0={if oAzratLegion==0 say}
+0.next.0=kolmhi
+0.text.1={if oAzratLegion<0 say}
+0.next.1=kolmdislike
+0.text.2={if oAzratLegion==1 say}
+0.next.2=kolmquest1
+0.text.3={if oAzratLegion>1 say}
+0.next.3=kolmexplains
+
+1.name=kolmhi
+1.type=text
+1.text.0=[hi] I am sorry, but I don't have time to chatter now, as we are preparing for a mission now.
+
+2.name=kolmexplains
+2.type=text
+2.text.0=[hi] We are preparing for a mission down south today. Rebels are roaming within the Cliff Caves there, but we'll be sure to change that!
+
+3.name=kolmdislike
+3.type=text
+3.text.0=[dislikehi]
+
+4.name=kolmq1
+4.type=text
+4.text.0=We have detected a disturbance to the North in a shack near the Shimbazi District. Apparently a scoundrel and several bandits are holed up there.
+4.text.1=You seem well-equipped to get rid of them once and for all.
+4.next.0=kolmq1a
+
+5.name=kolmq1a
+5.type=prompt
+5.text.0=Could you dispatch these criminals for us?
+5.text.1=[yes]>>kolmthanksgoodluck
+5.text.2=[no]>>kolmok
+
+6.name=kolmthanksgoodluck
+6.type=text
+6.text.0={set f250=1}[thanks] And good luck!
+
+7.name=kolmok
+7.type=text
+7.text.0=[toobad]
+
+8.name=kolmquest1
+8.type=switch
+8.text.0={if f250==2}>>kolmthanks
+8.text.1={if f250==0}>>kolmq1
+8.text.2={if bazrat/battles/banditshackAL==1}>>kolmq1b
+8.text.3={if bazrat/battles/banditshackAL==0}>>kolmq1c
+
+9.name=kolmthanks
+9.type=switch
+9.text.0=[thanksagain]
+
+10.name=kolmq1c
+10.type=text
+10.text.0=Any luck with finding and fighting those bandits yet?
+
+11.name=kolmq1b
+11.type=text
+11.text.0={set f250=2}{set oAzratLegion=2}I see you have defeated the Scoundrel. Very good!
+11.text.1={give 75G} Here is 75 Gold as a reward, and I look forward to seeing you again soon!

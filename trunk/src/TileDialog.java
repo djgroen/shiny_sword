@@ -10,8 +10,8 @@ import java.util.Vector;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JSpinner;
@@ -32,7 +32,9 @@ public class TileDialog extends JDialog implements ActionListener,
 	JButton fill; // this button is explicitly declared because it changes names
 					// as it is pressed.
 	JLabel current, ntlabel, lelabel, tgwlabel, tghlabel;
-	JSpinner nexttile, landeffect, tgheight, tgwidth;
+	JSpinner nexttile, tgheight, tgwidth;
+	//JSpinner landeffect;
+	JComboBox<String> landeffect;
 	// JTextField imptiles;
 	TileViewPanel tile;
 	Container c = this.getContentPane();
@@ -100,9 +102,12 @@ public class TileDialog extends JDialog implements ActionListener,
 
 		/* Land effect toggle */
 
-		landeffect = new JSpinner(new SpinnerListModel(Stats.getLEList()));
-		landeffect.setValue(Stats.getLE(Buffer.getCurMap().getTileset()
-				.getTile(Buffer.getCurTile(0)).landEffect));
+		//landeffect = new JSpinner(new SpinnerListModel(Stats.getLEList()));
+		landeffect = new JComboBox<String>(Stats.getLEList());
+		landeffect.setSelectedIndex(Buffer.getCurMap().getTileset()
+        .getTile(Buffer.getCurTile(0)).landEffect);
+		//landeffect.setValue(Stats.getLE(Buffer.getCurMap().getTileset()
+		//		.getTile(Buffer.getCurTile(0)).landEffect));
 
 		ntlabel = new JLabel("Next Frame");
 		lelabel = new JLabel("Land Type");
@@ -164,7 +169,8 @@ public class TileDialog extends JDialog implements ActionListener,
 		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0))
 				.setNextTile(j);
 
-		j = Stats.getLE((String) landeffect.getValue());
+		//j = Stats.getLE((String) landeffect.getValue());
+		j = landeffect.getSelectedIndex();
 		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0)).landEffect = j;
 
 		/* Change current tile */
@@ -174,8 +180,10 @@ public class TileDialog extends JDialog implements ActionListener,
 		current.setText("Current Tile = " + Buffer.getCurTile(0));
 		nexttile.setValue(new Integer(Buffer.getCurMap().getTileset()
 				.getTile(Buffer.getCurTile(0)).getNextTile()));
-		landeffect.setValue(Stats.getLE(Buffer.getCurMap().getTileset()
-				.getTile(Buffer.getCurTile(0)).landEffect));
+		//landeffect.setValue(Stats.getLE(Buffer.getCurMap().getTileset()
+		//		.getTile(Buffer.getCurTile(0)).landEffect));
+		landeffect.setSelectedIndex(Buffer.getCurMap().getTileset()
+        .getTile(Buffer.getCurTile(0)).landEffect);
 		tile.repaint();
 	}
 
@@ -294,7 +302,8 @@ public class TileDialog extends JDialog implements ActionListener,
 		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0))
 				.setNextTile(j);
 
-		j = Stats.getLE((String) landeffect.getValue());
+		//j = Stats.getLE((String) landeffect.getValue());
+		j = landeffect.getSelectedIndex();
 		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0)).landEffect = j;
 
 		this.dispose();

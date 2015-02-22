@@ -15,7 +15,11 @@ Quest flags
 
 200: CotQM trial 1
 
+250: Azrat Legion quest 1
+
 300: Rebels quest 1: Copy guard rotation documents.
 301: Rebels quest 1 - is the guard watching?
+
+
 
 Chest ID offset = 16 (azrat crossing)
