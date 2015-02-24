@@ -219,6 +219,11 @@ public Spell(String name, int level) {
   }  
 }
 
+public int dealSpellDamage(int power, int base_damage_fraction, int spellres) {
+  float range = (100.0f - (float) base_damage_fraction) * 2.0f;
+  return  (int) (power*((100.0-spellres)/100.0)*(base_damage_fraction+Math.random()*range)/100);
+}
+
 public Entity doEffect(Entity a, Entity d)  
 {
   EntityStatsBlock ds = d.s;
@@ -230,16 +235,16 @@ public Entity doEffect(Entity a, Entity d)
     ds.curhp -= power;
   }
   if(effect.equals("Fire Damage")) {
-    ds.curhp -= (power*((100.0-ds.spellres)/100.0)*(75.0+Math.random()*50.0)/100);
+    ds.curhp -= dealSpellDamage(power, 75, ds.spellres);
   }
   if(effect.equals("Lightning Damage")) {
-    ds.curhp -= (power*((100.0-ds.spellres)/100.0)*(70.0+Math.random()*60.0)/100);
+    ds.curhp -= dealSpellDamage(power, 70, ds.spellres);
   }
   if(effect.equals("Blast Damage")) {
-    ds.curhp -= (power*((100.0-ds.spellres)/100.0)*(80.0+Math.random()*40.0)/100);
+    ds.curhp -= dealSpellDamage(power, 80, ds.spellres);
   }
   if(effect.equals("Drain Damage")) {
-    int damage = (int) (power*((100.0-ds.spellres)/100.0)*(80.0+Math.random()*40.0)/100);
+    int damage = dealSpellDamage(power, 80, ds.spellres);
     ds.curhp -= damage;
     a.s.curhp += damage;
     if(a.s.curhp>a.s.maxhp) { a.s.curhp = a.s.maxhp; }

@@ -98,10 +98,11 @@ public class SpeechFactory {
   public static String speechHiFriend(int[] p) {
     Vector<String> s = new Vector<String>();
     
-    s.addElement("Hi there.");
-    s.addElement("It's good to see you again.");
-    s.addElement("Hello there.");
+    s.add("Hi there.");
+    s.add("It's good to see you again.");
+    s.addt("Hello there.");
     s.add("Greetings.");
+    s.add("Heya.");
     if(p[1]>550) { s.addElement("Oh great, you returned!"); }
     if(p[1]>500) { s.addElement("Greetings!"); }
     if(p[1]>600) { s.addElement("Oh hi, it's you!"); }
@@ -180,6 +181,7 @@ public class SpeechFactory {
     s.addElement("Thanks.");
     s.addElement("Thank you.");
     s.addElement("Well done.");
+    s.add("I'm grateful.")
     if(p[1]<410) { s.addElement("Finally."); }
     if(p[1]>610) { s.addElement("Excellent!"); }
     
