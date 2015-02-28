@@ -6,6 +6,7 @@ import java.awt.Image;
 import java.awt.event.KeyEvent;
 import java.util.Hashtable;
 
+import state.EntityStatsBlock;
 import state.Item;
 
 public class ContextMenu {
@@ -18,7 +19,9 @@ public class ContextMenu {
                                      // needs
                                      // to be saved to preserve context
                                      // information.
-
+  public static int item_action = 0;
+  // 0 = give, 1 = equip. Reset it periodically.
+  
   public static int temp_x = 0;
   public static int temp_y = 0; 
   
@@ -43,8 +46,10 @@ public class ContextMenu {
   public static void InitMenus() {
     menuMessage.put("Item", "Please select a character.");
     menuMessage.put("Item2", "Please select an item slot.");
-    menuMessage.put("Item3", "To whom do you want to give this item?");
-    menuMessage.put("Item4", "Item Given!");
+    menuMessage.put("ItemAction", "What shall we do with this item?");
+    menuMessage.put("Give3", "To whom do you want to give this item?");
+    menuMessage.put("Give4", "Item Given!");
+    menuMessage.put("Equip3", "Item (Un-)Equipped!");
   }
 
   public static void Display(Graphics g) {
@@ -86,10 +91,16 @@ public class ContextMenu {
       
     }
     else if (Screen.equals("Item") || Screen.equals("Item2")
-        || Screen.equals("Item3") || Screen.equals("Item4")) {
+        || Screen.startsWith("Give") || Screen.startsWith("Equip")) {
       Lib_Image.itemPage(g, Buffer.Party.elementAt(NumericalOption % 1000),
           NumericalOption / 1000);
       Lib_Image.drawMenuBox(g, menuMessage.get(Screen));
+    }
+    else if (Screen.equals("ItemAction")) {
+      Lib_Image.drawMenuBox(g, menuMessage.get(Screen));
+      /* Add options */
+      Lib_Image.drawOption(g, 0, "Give item", item_action);
+      Lib_Image.drawOption(g, 1, "Equip item", item_action);
     }
     else if (Screen.equals("Spells")) {
       Lib_Image.statsPage(g, Buffer.Party.elementAt(NumericalOption));
@@ -113,6 +124,18 @@ public class ContextMenu {
     }
   }
 
+  public static void ScrollBetweenItemActions(int key) {
+    int num_options = 2;
+    if (key == KeyEvent.VK_DOWN) {
+      item_action = (item_action + 1) % num_options;
+    } else if (key == KeyEvent.VK_UP) {
+      item_action = (item_action + num_options - 1)
+          % num_options;
+    } else if (key == KeyEvent.VK_S) {
+      MainMenu();
+    }
+  }
+  
   public static void ScrollBetweenAssets(int key, int SizeConstraint) {
     SizeConstraint *= 1000;
     if (key == KeyEvent.VK_RIGHT) {
@@ -170,12 +193,27 @@ public class ContextMenu {
           Buffer.Party.get(NumericalOption % 1000).s.item.length);
       if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
         if (Buffer.Party.get(NumericalOption % 1000).s.item[NumericalOption / 1000] != null) {
-          Screen = "Item3";
+          Screen = "ItemAction";
           SavedOption = NumericalOption;
           NumericalOption = 0;
+          item_action = 0;
         }
       }
-    } else if (Screen.equals("Item3")) { // (if give) select recipient.
+    } else if (Screen.equals("ItemAction")) {
+      ScrollBetweenItemActions(key);
+      if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+        if(item_action == 0) {
+          Screen = "Give3";
+        } else if (item_action == 1) {
+          Screen = "Equip3";
+          EntityStatsBlock es = Buffer.Party.get(SavedOption % 1000).s;
+          item.Equip.ToggleEquip(es, es.item[SavedOption / 1000], SavedOption / 1000);
+        }
+      }
+    }
+    else if (Screen.equals("Equip3")) {
+      MainMenu();
+    } else if (Screen.equals("Give3")) { // (if give) select recipient.
       ScrollBetweenCharacters(key);
       if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
         Item i = Buffer.Party.get(SavedOption % 1000).s.item[SavedOption / 1000];
@@ -186,7 +224,7 @@ public class ContextMenu {
           Screen = "Item4";
         }
       }
-    } else if (Screen.equals("Item4")) { // (if give) select recipient.
+    } else if (Screen.equals("Give4")) { // (if give) select recipient.
       if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
         MainMenu();
       }

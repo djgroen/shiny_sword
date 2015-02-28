@@ -1,5 +1,6 @@
 
 import graphics.ConvertImage;
+import graphics.DrawImage;
 import graphics.LoadImage;
 import item.Construction;
 
@@ -31,7 +32,7 @@ public class Lib_Image {
     return c;
   }
 
-  public static BufferedImage insertTileTextures(Image source, int color,
+  public static BufferedImage insertTileTextures(BufferedImage source, int color,
       int wall_color) {
     int hot_pink = -65281;
     int yellow = Color.YELLOW.getRGB();
@@ -39,7 +40,7 @@ public class Lib_Image {
     Color c2 = new Color(wall_color);
     // System.out.println("Inserting texture: "+color+" "+a+" "+r+" "+g+" "+b+
     // ", hot pink = "+hot_pink);
-    BufferedImage source2 = ConvertImage.toBufferedImage(source);
+    BufferedImage source2 = (BufferedImage) source;
     for (int x = 0; x < 720; x++) {
       for (int y = 0; y < 314; y++) {
         // System.out.println("Inserting texture? "+source2.getRGB(x,y));
@@ -66,106 +67,9 @@ public class Lib_Image {
     return new Color(r2, g2, b2, c.getAlpha());
   }
 
-  public static VolatileImage fastDraw(Graphics2D g, VolatileImage img, int x,
-      int y, Image orig) {
-    final int MAX_TRIES = 100;
-    for (int i = 0; i < MAX_TRIES; i++) {
-      if (img != null) {
-        // Draw the volatile image
-        g.drawImage(img, x, y, null);
-
-        // Check if it is still valid
-        if (!img.contentsLost()) {
-          return img;
-        }
-      } else {
-        // Create the volatile image
-        img = g.getDeviceConfiguration().createCompatibleVolatileImage(
-            orig.getWidth(null), orig.getHeight(null));
-      }
-
-      // Determine how to fix the volatile image
-      switch (img.validate(g.getDeviceConfiguration())) {
-      case VolatileImage.IMAGE_OK:
-        // This should not happen
-        break;
-      case VolatileImage.IMAGE_INCOMPATIBLE:
-        // Create a new volatile image object;
-        // this could happen if the component was moved to another device
-        img.flush();
-        img = g.getDeviceConfiguration().createCompatibleVolatileImage(
-            orig.getWidth(null), orig.getHeight(null));
-      case VolatileImage.IMAGE_RESTORED:
-        // Copy the original image to accelerated image memory
-        Graphics2D gc = (Graphics2D) img.createGraphics();
-        gc.drawImage(orig, 0, 0, null);
-        gc.dispose();
-        break;
-      }
-    }
-
-    // The image failed to be drawn after MAX_TRIES;
-    // draw with the non-accelerated image
-    g.drawImage(orig, x, y, null);
-    return img;
-  }
-
-  public static VolatileImage fastADraw(Graphics2D g, VolatileImage img, int x,
-      int y, float alpha, Image orig) {
-    final int MAX_TRIES = 100;
-    for (int i = 0; i < MAX_TRIES; i++) {
-      if (img != null) {
-        // Draw the volatile image
-
-        Graphics2D g2d = (Graphics2D) g;
-
-        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-            alpha));
-
-        g.drawImage(img, x, y, null);
-
-        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
-            1.0f));
-
-        // Check if it is still valid
-        if (!img.contentsLost()) {
-          return img;
-        }
-      } else {
-        // Create the volatile image
-        img = g.getDeviceConfiguration().createCompatibleVolatileImage(
-            orig.getWidth(null), orig.getHeight(null));
-      }
-
-      // Determine how to fix the volatile image
-      switch (img.validate(g.getDeviceConfiguration())) {
-      case VolatileImage.IMAGE_OK:
-        // This should not happen
-        break;
-      case VolatileImage.IMAGE_INCOMPATIBLE:
-        // Create a new volatile image object;
-        // this could happen if the component was moved to another device
-        img.flush();
-        img = g.getDeviceConfiguration().createCompatibleVolatileImage(
-            orig.getWidth(null), orig.getHeight(null));
-      case VolatileImage.IMAGE_RESTORED:
-        // Copy the original image to accelerated image memory
-        Graphics2D gc = (Graphics2D) img.createGraphics();
-        gc.drawImage(orig, 0, 0, null);
-        gc.dispose();
-        break;
-      }
-    }
-
-    // The image failed to be drawn after MAX_TRIES;
-    // draw with the non-accelerated image
-    g.drawImage(orig, x, y, null);
-    return img;
-  }
-
   /* Generic box drawing function */
-  public static void drawWindow(Graphics g, int x, int y, int h, int w) {
-    g.setColor(new Color(0, 36, 128));// blue fill
+  public static void drawWindow(Graphics g, int x, int y, int h, int w, Color c) {
+    g.setColor(c);// blue fill
     g.fillRoundRect(x, y, h, w, 4, 4);
     g.setColor(Color.black);// black outerborder
     g.drawRoundRect(x, y, h, w, 4, 4);
@@ -179,6 +83,10 @@ public class Lib_Image {
     g.drawRoundRect(x + 4, y + 4, h - 8, w - 8, 4, 4);
   }
 
+  public static void drawWindow(Graphics g, int x, int y, int h, int w) {
+    drawWindow(g, x, y, h, w, new Color(0, 36, 128));
+  }
+  
   public static void battleBox(Graphics g, String a, String b, String c) {
     TextPanel.textBox(g, a, b, c);
   }
@@ -411,9 +319,9 @@ public class Lib_Image {
     statsPage(g, es);
 
     /* temp: copied from statsPage */
-    int by = 200;
+    int by = 150;
     int yinc = 20;
-    int bx = 200;
+    int bx = 190;
     int xinc = 180;
 
     g.setColor(new Color(255, 128, 128));
@@ -451,6 +359,21 @@ public class Lib_Image {
     g.drawString(maintext, xpos + 10, ypos + 20);
   }
 
+  public static void drawOption(Graphics g, int option_number, String maintext, int selected) {
+    int xpos = 10;
+    int ypos = 150;
+
+    if(selected != option_number) {
+      drawWindow(g, xpos, ypos+(option_number+1)*40, 350, 30);
+    } else {
+      drawWindow(g, xpos, ypos+(option_number+1)*40, 350, 30, new Color(192,192,128));
+    }
+    g.setColor(new Color(255, 255, 192));
+    g.drawString(maintext, xpos + 10, ypos + 20 + (option_number+1)*40);
+  }  
+
+  
+  
   // TODO: Implement!
   // public static void renderSprites(Entities ent, Graphics g, JPanel m, int x,
   // int y, int w, int h)
@@ -550,7 +473,7 @@ public class Lib_Image {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           int p = map.getValue(i, j, 0);
-          tile_v[p] = Lib_Image.fastDraw((Graphics2D) g, tile_v[p],
+          tile_v[p] = DrawImage.fastDraw((Graphics2D) g, tile_v[p],
               Buffer.tilesize * i - ini_x, Buffer.tilesize * j - ini_y,
               map.getBlock(i, j, 0));
           // g.drawImage(map.getBlock(i,j,0), Buffer.tilesize*i-ini_x,

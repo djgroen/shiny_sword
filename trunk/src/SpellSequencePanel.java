@@ -21,7 +21,7 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
   Entity a; // Attacking entity
   Entity[] d; // Defending entities
   Spell s; // Spell being used
-  Image bg;
+  BufferedImage bg;
   Image[] att_frames;
   Image[] def_frames;
 
@@ -65,7 +65,7 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
 
     this.d = def;
 
-    bg = LoadImage.getImage(Stats.getTileBattleBackground(d[0].s.x
+    bg = LoadImage.loadBufferedImage(Stats.getTileBattleBackground(d[0].s.x
         / Buffer.tilesize, d[0].s.y / Buffer.tilesize));
     int color = Buffer.getCurMap().getTileColor(d[0].s.x / Buffer.tilesize,
         d[0].s.y / Buffer.tilesize, 0);

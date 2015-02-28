@@ -98,6 +98,7 @@ public class Construction {
     h.setAbility("Backstab", getItemIntProperty(BaseName, "backstab"));
     h.setAbility("Armor", getItemIntProperty(BaseName, "armor"));
     h.setAbility("Spell Resistance", getItemIntProperty(BaseName, "spellres"));
+    h.setAbility("Spell Power", getItemIntProperty(BaseName, "power"));
     
     for (int i = 0; i < (names.length - 1); i++) {
       h.wname = names[i] + " " + h.wname;
@@ -109,7 +110,8 @@ public class Construction {
       h.increaseAbility("Backstab", getPrefixIntProperty(names[i], "backstab"));
       h.increaseAbility("Parry", getPrefixIntProperty(names[i], "parry"));
       h.increaseAbility("Armor",  getPrefixIntProperty(names[i], "armor"));
-      h.increaseAbility("Spell Resistance", getPrefixIntProperty(names[i], "spelleres"));
+      h.increaseAbility("Spell Resistance", getPrefixIntProperty(names[i], "spellres"));
+      h.increaseAbility("Spell Power", getItemIntProperty(BaseName, "power"));
     }
     return h;
   }

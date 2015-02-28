@@ -10,7 +10,8 @@ import javax.swing.ImageIcon;
 public class LoadImage {
 
   public static BufferedImage loadBufferedImage(String source) {
-    return ConvertImage.toBufferedImage(new ImageIcon(source).getImage());
+    ImageIcon i = new ImageIcon(source);
+    return ConvertImage.toBufferedImage(i.getImage());
   }
 
   public static Image getImage(ImageProducer fis) {

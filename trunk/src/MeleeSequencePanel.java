@@ -21,7 +21,7 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
 {
   Entity a; //Attacking entity
   Entity d; //Defending entity
-  Image bg;
+  BufferedImage bg;
   Image[] att_frames;
   Image def_frame;
   
@@ -46,8 +46,8 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
   public MeleeSequencePanel(Entity a, Entity d) 
   {
     super(true);
-    
-    bg = LoadImage.getImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
+  
+    bg = LoadImage.loadBufferedImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
     int color = Buffer.getCurMap().getTileColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize, 0);
     int color2 = Buffer.getCurMap().getWallColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize);
     bg = Lib_Image.insertTileTextures(bg, color, color2);
@@ -184,7 +184,7 @@ public class MeleeSequencePanel extends JPanel implements ActionListener
       if(checkHit.contains("backstab")) {
         line1 = line1 + "from the back!";
       }
-      else if(checkHit.contains("miss")) {
+      if(checkHit.contains("miss")) {
         line2 = "...but misses the opponent.";
       }
       else if(checkHit.contains("dodge")) {

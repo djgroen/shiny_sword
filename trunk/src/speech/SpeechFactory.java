@@ -100,7 +100,7 @@ public class SpeechFactory {
     
     s.add("Hi there.");
     s.add("It's good to see you again.");
-    s.addt("Hello there.");
+    s.add("Hello there.");
     s.add("Greetings.");
     s.add("Heya.");
     if(p[1]>550) { s.addElement("Oh great, you returned!"); }
@@ -181,7 +181,7 @@ public class SpeechFactory {
     s.addElement("Thanks.");
     s.addElement("Thank you.");
     s.addElement("Well done.");
-    s.add("I'm grateful.")
+    s.add("I'm grateful.");
     if(p[1]<410) { s.addElement("Finally."); }
     if(p[1]>610) { s.addElement("Excellent!"); }
     

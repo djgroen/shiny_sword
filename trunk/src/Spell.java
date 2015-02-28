@@ -227,6 +227,14 @@ public int dealSpellDamage(int power, int base_damage_fraction, int spellres) {
 public Entity doEffect(Entity a, Entity d)  
 {
   EntityStatsBlock ds = d.s;
+  
+  int boost = Integer.parseInt(a.s.abilities.getOrDefault("Spell Boost", "0"));
+  for(int i=0; i<boost; i++) {
+    if(Math.random()<0.33) {
+      power++;
+    }
+  }
+  
   if(effect.equals("Heal")) {
     ds.curhp += power; //add variables?
     if(ds.curhp > ds.maxhp) { ds.curhp = ds.maxhp; }

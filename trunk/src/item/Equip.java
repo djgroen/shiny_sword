@@ -14,6 +14,15 @@ public class Equip {
           + " with name " + i.wname);
     }
   }
+  
+  public static void ToggleEquip(EntityStatsBlock e, Item i, int itemslot) {
+    if(e.equipped[itemslot]) {
+      UnEquipItem(e, itemslot);
+    } else {
+      EquipItem(e, i, itemslot);
+    }
+  }
+  
 
   /* Apply item effects. Multiplier is 1 when equipping, and -1 when unequipping. */
   public static void applyItemEquipEffects(EntityStatsBlock e, Item i, int multiplier) {
@@ -24,6 +33,7 @@ public class Equip {
     e.backstab += i.getAbility("Backstab")*multiplier;
     e.armor += i.getAbility("Armor")*multiplier;
     e.spellres += i.getAbility("Spell Resistance")*multiplier;
+    e.abilities.put("Spell Boost", ""+i.getAbility("Spell Power")*multiplier);
   }
 
   public static boolean isItemEquipable(EntityStatsBlock es, Item i) {

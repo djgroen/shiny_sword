@@ -335,7 +335,7 @@ public class Stats {
 
     // Backstab increases the effective attack chance by 5% and halves the dodge
     // chance.
-    int hit_score = (int) (a.att + (5 * hitback) - tile_miss - (Math.random() * 100));
+    int hit_score = (int) (a.att + (10 * hitback) - tile_miss - (Math.random() * 100));
     int dodge = (int) (d.dod - ((hitback * d.dod) / 2.0));
 
     System.out.println("Hit score: " + hit_score + ", tile miss: " + tile_miss);
@@ -486,7 +486,7 @@ public class Stats {
   }
 
   public static String getTileBattleBackground(int x, int y) {
-    return terrain.LandTypes.Background(TType(Buffer.getCurMap().getLE(x, y)));
+    return "images/"+terrain.LandTypes.Background(TType(Buffer.getCurMap().getLE(x, y)));
   }
 
   public static String[] getLEList() {

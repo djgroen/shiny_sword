@@ -1,4 +1,5 @@
 import graphics.ConvertImage;
+import graphics.DrawImage;
 import graphics.LoadImage;
 
 import java.awt.*; 
@@ -21,7 +22,7 @@ public class RangedSequencePanel extends JPanel implements ActionListener
 {
   Entity a; //Attacking entity
   Entity d; //Defending entity
-  Image bg;
+  BufferedImage bg;
   VolatileImage bg_v;
   Image[] att_frames;
   Image def_frame;
@@ -49,7 +50,7 @@ public class RangedSequencePanel extends JPanel implements ActionListener
   {
     super(true);
     
-    bg = LoadImage.getImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
+    bg = LoadImage.loadBufferedImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
     int color = Buffer.getCurMap().getTileColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize, 0);
     int color2 = Buffer.getCurMap().getWallColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize);
     bg = Lib_Image.insertTileTextures(bg, color, color2);
@@ -140,7 +141,7 @@ public class RangedSequencePanel extends JPanel implements ActionListener
     g.fillRect(0,0,Buffer.screenx,Buffer.screeny);
     
     if(frame != 2) {
-      bg_v = Lib_Image.fastDraw((Graphics2D) g, bg_v, 0, 40, bg);
+      bg_v = DrawImage.fastDraw((Graphics2D) g, bg_v, 0, 40, bg);
       //g.drawImage(bg,0,40,this);
     }
     else {
