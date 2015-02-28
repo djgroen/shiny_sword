@@ -51,6 +51,11 @@ public class Lib_Util {
 
     matrix[e.move + 1][e.move + 1] = 1;
 
+    int[] xoff = { -1, 1, 0, 0 };
+    int[] yoff = { 0, 0, -1, 1 };
+    int maxx = Buffer.getCurMap().getWidth() - 1;
+    int maxy = Buffer.getCurMap().getHeight() - 1;
+
     for (int i = 1; i < width; i++) {
       for (int x = 1; x < width; x++) {
         for (int y = 1; y < width; y++) {
@@ -60,54 +65,29 @@ public class Lib_Util {
             int ry = (e.y / Buffer.tilesize) - e.move - 1 + y;
 
             // System.out.println(e.x+" "+e.y+" "+rx+" "+ry+" "+Buffer.getCurMap().getWidth()+" "+Buffer.getCurMap().getHeight());
-            if (rx > Buffer.getCurMap().getWidth() - 1
-                || ry > Buffer.getCurMap().getHeight() - 1) {
+            if (rx > maxx || ry > maxy) {
               continue;
             }
 
             // System.out.println("x/y:"+rx+" "+ry+" mp:"+mp[x][y]);
 
-            if (matrix[x - 1][y] == 0 && rx > 0) {
-              mp[x - 1][y] = mp[x][y] + Stats.getTileMoveCost(rx - 1, ry);
-              if (mp[x - 1][y] > movepoints) {
-                matrix[x - 1][y] = -1;
-              } else {
-                matrix[x - 1][y] = i + 1;
-              }
-            }
+            for (int j = 0; j < 4; j++) {
+              int adjx = x + xoff[j];
+              int adjy = y + yoff[j];
+              if (matrix[adjx][adjy] == 0) {
 
-            if (matrix[x + 1][y] == 0) {
-              if (rx < Buffer.getCurMap().getWidth() - 1) {
-                mp[x + 1][y] = mp[x][y] + Stats.getTileMoveCost(rx + 1, ry);
-                if (mp[x + 1][y] > movepoints) {
-                  matrix[x + 1][y] = -1;
+                mp[adjx][adjy] = mp[x][y]
+                    + Stats.getTileMoveCost(rx + xoff[j], ry + yoff[j]);
+
+                if (mp[adjx][adjy] <= movepoints) {
+                  if (rx > 0 && ry > 0 && rx < maxx && ry < maxy) {
+                    matrix[adjx][adjy] = i + 1;
+                  } else {
+                    matrix[adjx][adjy] = -1;
+                  }
                 } else {
-                  matrix[x + 1][y] = i + 1;
+                  matrix[adjx][adjy] = -1;
                 }
-              } else {
-                matrix[x + 1][y] = -1;
-              }
-            }
-
-            if (matrix[x][y - 1] == 0 && ry > 0) {
-              mp[x][y - 1] = mp[x][y] + Stats.getTileMoveCost(rx, ry - 1);
-              if (mp[x][y - 1] > movepoints) {
-                matrix[x][y - 1] = -1;
-              } else {
-                matrix[x][y - 1] = i + 1;
-              }
-            }
-
-            if (matrix[x][y + 1] == 0) {
-              if (ry < Buffer.getCurMap().getHeight() - 1) {
-                mp[x][y + 1] = mp[x][y] + Stats.getTileMoveCost(rx, ry + 1);
-                if (mp[x][y + 1] > movepoints) {
-                  matrix[x][y + 1] = -1;
-                } else {
-                  matrix[x][y + 1] = i + 1;
-                }
-              } else {
-                matrix[x][y + 1] = -1;
               }
             }
           }
