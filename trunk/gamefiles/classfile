@@ -149,5 +149,26 @@ VoidCloaker.s1.lv2.at=8
 VoidCloaker.s1.lv3.at=15
 VoidCloaker.s2.name=Bolt
 VoidCloaker.s2.lv1.at=9
+#===============================
+Mentalist.hp_base=12
+Mentalist.hp_score=12
+Mentalist.att_base=83
+Mentalist.att_score=13
+Mentalist.mindam_base=1
+Mentalist.mindam_score=5
+Mentalist.dodge_base=6
+Mentalist.dodge_score=6
+Mentalist.spellres_base=3
+Mentalist.spellres_score=6
+Mentalist.mp_base=0
+Mentalist.mp_score=10
+Mentalist.range=1
+Mentalist.move=6
+Mentalist.spot=15
+Mentalist.s0.name=Tornado
+Mentalist.s0.lv1.at=11
+Mentalist.s0.lv2.at=15
+Mentalist.s0.lv3.at=22
+Mentalist.s0.lv4.at=30
 
 

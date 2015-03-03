@@ -1,0 +1,48 @@
+#This is an events file specific for Aeo the Gladiatorial Archer
+
+0.name=slv66start
+0.type=switch
+0.text.0={if pc>700 say}>>slv66hi
+0.text.1={if f6==0 say}
+0.next.1=slv66hi
+0.text.2={if f6>0 say}
+0.next.2=slv66blurb
+
+1.name=slv66hi
+1.type=text
+1.text.0=[hifriend] I am SLV-66, and I welcome you to the village of Free Azrat.>>slv66new
+
+2.name=slv66blurb
+2.type=text
+2.text.0=[hifriend] I am always at your side.
+
+3.name=slv66new
+3.type=prompt
+3.text.0=It's a small place, but I hope it is to your liking.
+3.text.1=Would you like to join my new search party?
+3.next.1=slv66wantstojoin
+3.text.2=[tell] Free Azrat.
+3.next.2=slv66freeazrat
+3.text.3=I don't speak to Shimbazi.
+3.next.3=slv66annoyed
+
+4.name=slv66wantstojoin
+4.type=prompt
+4.text.0=You seem like you're cut out of the right stone. Are you sure?
+4.text.1=[yes]
+4.next.1=slv66-joins
+4.text.2=[no]
+4.next.2=slv66isee
+
+5.name=slv66isee
+5.type=text
+5.text.0=Fair enough.
+
+6.name=slv66-joins
+6.type=join
+6.joinname=SLV-66
+6.text.0={set f6=1}Then join I will. (SLV-66 joins the squad)
+
+7.name=slv66annoyed
+7.type=text
+7.text.0=~pf-~Phark off.

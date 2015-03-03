@@ -152,7 +152,7 @@ public class Zone {
       String chest_contents = Buffer.cur_script.getProperty("zone." + zonenum
           + ".contents");
       String chest_flag = Buffer.cur_script.getProperty("zone." + zonenum
-          + ".id");
+          + ".id", Buffer.curMapName+"."+zonenum);
       String key = Buffer.cur_script
           .getProperty("zone." + zonenum + ".key", "");
 

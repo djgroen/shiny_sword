@@ -4,6 +4,7 @@ Party join flags
 3: Moshtar
 4: Aeo
 5: Kyra
+6: SLV-66
 
 
 Quest flags
@@ -19,6 +20,8 @@ Quest flags
 
 300: Rebels quest 1: Copy guard rotation documents.
 301: Rebels quest 1 - is the guard watching?
+
+350: abandoned fortress quest 1 - liberation
 
 
 

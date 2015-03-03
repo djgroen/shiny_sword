@@ -1,0 +1,105 @@
+#This is an events file specific for Mephos
+
+0.name=evram00
+0.type=switch
+0.text.0={if f350==0 say}>>evramnew
+0.text.1={if f350>0 say}>>evramquest
+
+1.name=evramnew
+1.type=prompt
+1.text.0=[hifriend] Welcome to Free Azrat. We are seeking to recapture the main stronghold. Would you like to help?
+1.text.1=[yes]
+1.next.1=evramjoining
+1.text.2=[no]
+1.text.3=Why should I help?
+1.next.3=evrammotiv
+
+2.name=evrammotiv
+2.type=text
+2.text.0=The deser is searing hot and we won't be able to hold out in these tents for very long. Capturing the fortress allows us to truly establish Free Azrat!
+2.next.0=evramasksagain
+
+3.name=evramasksagain
+3.type=prompt
+3.text.0=So, are you convinced and willing to join now?
+3.text.1=[yes]
+3.next.1=evramjoining
+3.text.2=[no]
+
+4.name=evramjoining
+4.type=text
+4.text.0={set f350=1}In that case, welcome onboard! Be sure to check the barrels here for supplies before you set off.
+
+5.name=evram1a
+5.type=text
+5.text.0=You are now in charge of Search Party Beta. And actually, I already have a quest for you!
+5.next.0=evram1a2
+
+6.name=evram1a2
+6.type=prompt
+6.text.0=You see, Jozias the cobbler was due to marry his wife Martha, but she mysteriously disappeared last night! Would you be able to track her down?
+6.text.1=[yes]
+6.next.1=evram1a3
+6.text.2=[no]
+
+
+7.name=evramquest
+7.type=switch
+7.text.0={if f350==1 say}{if bauria/abandoned-fortress>0}
+7.next.0=evram1b
+7.text.1={if f350==1 say}
+7.next.1=evram1a
+7.text.2={if f350>1 say}
+7.next.2=evram1c
+
+8.name=evram1a3
+8.type=text
+8.text.0={set f100=1} Good! You can find Jozias in the Downstairs bar across the road.
+
+9.name=evram1b
+9.type=text
+9.text.0=I think Jozias is still in the Downstairs bar. You can ask him if you wonder where his wife could be.
+
+10.name=evram1c
+10.type=text
+10.text.0={set f100=4}{give 50G} Well done! Here is 50 gold as a reward.
+
+11.name=evramnoquest
+11.type=text
+11.text.0=[hifriend] Thank you for all your efforts so far. I have no quests for you at the moment.
+
+#----------SECOND QUEST---------
+
+12.name=evramquest2
+12.type=switch
+12.text.0={if f104==1 say}
+12.next.0=evram2b
+12.text.1={if f104==0 say}
+12.next.1=evram2a
+12.text.2={if f104==2 say}
+12.next.2=evram2c
+12.text.3={if f104>3 say}
+12.next.3=evramnoquest
+
+13.name=evram2a
+13.text.0=This quest is trickier. Lafebre Ducati, a famous archaeological explorer here in Azrat, has gone missing.
+13.next.1=He has supposedly been last sighted at the entrance of the Ziggurat. If this is true, then you'll be facing some tough opposition.
+13.next.2=The Ziggurat is home to many ReAssembled, those who have woken up from the dead. And there are rumours of even more sinister creatures residing there.
+13.next.0=evram2a2
+
+14.name=evram2a2
+14.type=prompt
+14.text.0=Are you willing to rescue Lafebre Ducati for us? Of course I will reward you appropriately.
+14.text.1=[yes]
+14.next.1=evram2a3
+14.text.2=[no]
+
+15.name=evram2a3
+15.text.0={set f104=1}Great! You will find the Ziggurat to the northeast of here.
+
+16.name=evram2b
+16.text.0=You will find the Ziggurat to the northeast of here. I surely hope Lafebre will still be alive when you find him...
+
+17.name=evram2c
+17.type=text
+17.text.0={set f104=4}{give 200G}{set oRedeemers=2} I am impressed! Here is 200 gold as a reward.

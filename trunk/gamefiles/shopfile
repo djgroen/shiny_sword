@@ -46,3 +46,12 @@
 4.product[1]=BoneArrows
 4.product[2]=StoneArrows
 4.product[3]=Medicine
+
+5.sname=taziram
+5.totalitems=5
+5.shoptype=materials
+5.product[0]=WoodenPlank
+5.product[1]=BoneStrip
+5.product[2]=ObsidianOre
+5.product[3]=StoneOre
+5.product[4]=IronOre

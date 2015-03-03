@@ -21,6 +21,7 @@
 1.responsive=smart
 1.eventfile=chris.events
 1.event=chris00
+1.condition=NotInParty
 
 2.charname=Suldra
 2.tx=9

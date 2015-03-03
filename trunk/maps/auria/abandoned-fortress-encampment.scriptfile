@@ -1,0 +1,13 @@
+general.nextmap=azrat/arena-outside
+general.maptype=walkabout
+general.music=music/TMP1.mid
+general.startx=27
+general.starty=33
+general.repeating=no
+general.linkedtileset=kalavia.tiles
+
+zone.1.type=mapswitch
+zone.1.target=auria/abandoned-fortress
+zone.2.type=mapswitch
+zone.2.target=auria
+zone.2.mark=encampment

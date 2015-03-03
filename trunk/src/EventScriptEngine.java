@@ -89,12 +89,12 @@ public class EventScriptEngine {
   }
 
   public static boolean getChestVar(String code) {
-    return g.c[Integer.parseInt(code)];
+    return g.c.getOrDefault(code,false).booleanValue();
   }
 
   public static void setChestVar(String code, boolean value) {
     try {
-      g.c[Integer.parseInt(code)] = value;
+      g.c.put(code, value);
     } catch (NumberFormatException e) {
       System.out
           .println("Critical error. This treasure chest does not have an id value set!");
@@ -373,22 +373,22 @@ public class EventScriptEngine {
         }
       } else if (script.substring(0, 11).equals("reset_chest")) {
         int triggered_chest_count = 0;
-        for (int i = 0; i < g.c.length; i++) {
-          if (g.c[i] == true) {
-            triggered_chest_count++;
-          }
-        }
+        //for (int i = 0; i < g.c.length; i++) {
+        //  if (g.c.get(i) == true) {
+        //    triggered_chest_count++;
+        //  }
+        //}
         int chest_unlocked = (int) (Math.random() * triggered_chest_count);
         int chest_lookup = 0;
-        for (int i = 0; i < g.c.length; i++) {
-          if (g.c[i] == true) {
-            if (chest_lookup == chest_unlocked) {
-              g.c[i] = false;
-              break;
-            }
-            chest_lookup++;
-          }
-        }
+        //for (int i = 0; i < g.c.length; i++) {
+        //  if (g.c[i] == true) {
+        //    if (chest_lookup == chest_unlocked) {
+        //      g.c[i] = false;
+        //      break;
+        //    }
+        //    chest_lookup++;
+        //  }
+        //}
       }
     }
     return true;

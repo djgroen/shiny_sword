@@ -10,8 +10,10 @@ public class GameState implements Serializable {
   
   /* Flat entity flags */
   public int f[] = new int[size];
-  public boolean c[] = new boolean[size];
   public Globals g = new Globals();
+  
+  /* Chests */
+  public Hashtable<String,Boolean> c = new Hashtable<String,Boolean>();
   
   /* Keys */
   public Hashtable<String,Integer> keys = new Hashtable<String,Integer>();

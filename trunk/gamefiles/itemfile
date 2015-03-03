@@ -134,6 +134,16 @@ Ore.type=Material
 Ore.price=10
 Ore.image=items/materials/ironore.png
 #=============================
+Plank.name=Plank
+Plank.type=Material
+Plank.price=10
+Plank.image=items/materials/ironore.png
+#=============================
+Strip.name=Strip
+Strip.type=Material
+Strip.price=10
+Strip.image=items/materials/ironore.png
+#=============================
 Book.name=Book
 Book.type=Book
 Book.price=50

@@ -89,17 +89,25 @@
 9.probability=0.5
 
 10.charname=Merchant
-10.tx=38
-10.ty=64
+10.tx=58
+10.ty=30
 10.source=sprites/merchant.gif
 10.responsive=true
 10.text=shop
 10.shoptype=weapons
 
 11.charname=Merchant
-11.tx=33
-11.ty=65
+11.tx=60
+11.ty=33
 11.source=sprites/merchant.gif
 11.responsive=true
 11.text=shop
 11.shoptype=arrows
+
+12.charname=Merchant
+12.tx=59
+12.ty=38
+12.source=sprites/merchant.gif
+12.responsive=true
+12.text=shop
+12.shoptype=materials
