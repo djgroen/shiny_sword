@@ -511,17 +511,29 @@ public class Lib_Util {
       }
 
       String condition = entfile.getProperty(i + ".condition", "always");
-      if (condition.equals("InParty")) {
+      if (condition.equalsIgnoreCase("InParty")) {
         String charname = entfile.getProperty(i + ".charname", "none");
         if (!Buffer.InParty(charname)) {
           i++;
           continue;
         }
-      } else if (condition.equals("NotInParty")) {
+      } else if (condition.equalsIgnoreCase("NotInParty")) {
         String charname = entfile.getProperty(i + ".charname", "none");
         if (Buffer.InParty(charname)) {
           i++;
           continue;
+        }
+      } else if (!condition.equals("always")){
+        if(condition.startsWith("{")) {
+        if (!EventScriptEngine.SysParse(condition)) {
+          i++;
+          continue;
+        }
+        } else {
+          if(!EventScriptEngine.compare(condition)) {
+            i++;
+            continue;
+          }
         }
       }
 

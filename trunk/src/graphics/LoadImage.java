@@ -11,6 +11,10 @@ public class LoadImage {
 
   public static BufferedImage loadBufferedImage(String source) {
     ImageIcon i = new ImageIcon(source);
+    if(i.getIconWidth() < 0) {
+      System.out.println("Could not find image from source: "+source);
+      return null;
+    }
     return ConvertImage.toBufferedImage(i.getImage());
   }
 

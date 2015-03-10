@@ -1,0 +1,44 @@
+#This is a Shiny Sword Entity File
+#Wed Dec 22 11:02:17 CET 2004
+
+#X.charname = referencing name I hope
+#X.charclass = Put type of character in here.  NEEDS TO BE VALID
+#X.tx = x-Position on the map
+#X.ty = y-Position on the map
+#X.source = sprite location
+#X.type = 0 = player, 1 = monster.  maybe for battles only?
+#X.level = their level.
+#X.weapon = their weapon (see items? i dunno)
+#X.responsive = if you press a button beside him does he say anything
+#X.text = the thing he says.  putting "shop" without quotes will run the shop system.
+
+
+#========================
+1.charname=WoodMerchant
+1.tx=12
+1.ty=22
+1.source=sprites/merchant.gif
+1.hue=-0.2
+1.responsive=true
+1.text=Let me know if you have any wooden planks!
+
+
+2.charname=BoneMerchant
+2.tx=28
+2.ty=11
+2.source=sprites/merchant.gif
+2.responsive=true
+2.text=Let me know if you have any strips of bone!
+2.darken=-0.3
+2.hue=0.5
+
+
+3.charname=Priest
+3.source=sprites/reassembledpriest.gif
+3.tx=37
+3.ty=13
+3.responsive=smart
+3.eventfile=cleric.events
+3.event=flimsy-cleric
+3.probability=1.0
+

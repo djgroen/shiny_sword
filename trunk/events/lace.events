@@ -2,8 +2,6 @@
 
 0.name=lace00
 0.type=switch
-0.text.0={if f1==0 say}
-0.next.0=lace01
 0.text.1={if bupstairs==0 say}
 0.next.1=lacequest1
 0.text.1={if bupstairs==1 say}
@@ -76,6 +74,7 @@
 
 11.name=lacequest2
 11.text.0={set f102=1}That was great fun! I'm sure Talaris will be very pleased!
+11.next.0=lace01
 
 12.name=lace01
 12.type=switch
