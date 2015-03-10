@@ -1,0 +1,56 @@
+#This is an events file specific for flimsy clerics.
+
+0.name=wood-smithy
+0.type=text
+0.text.0=[hi] I am a Carpenter, and I can produce Wood items for you if you deliver me some Wooden Planks!
+0.next.0=wood-test
+
+1.name=wood-test
+1.type=switch
+1.text.0={if iWoodenPlank>0 say}
+1.next.0=wood-yes
+1.text.1={if iWoodenPlank==0 say}
+1.next.1=wood-info
+
+2.name=wood-info
+2.type=text
+2.text.0=It appears that you don't have any Wooden Planks with you. Perhaps you can find a few in a Forest?
+
+3.name=wood-yes
+3.type=prompt
+3.text.0=It appears that you possess a Wood Plank. What can I make you?
+3.text.1=[make] a Sword.>>wood-sword
+3.text.2=[make] a Longsword.>>wood-longsword
+3.text.3=[make] a Staff.>>wood-staff
+3.text.4=[make] a Club.>>wood-club
+3.text.5=[make] a Axe.>>wood-axe
+3.text.6=Oh, nothing. Thank you.>>wood-ok
+
+4.name=wood-sword
+4.type=text
+4.text.0={give iWoodenSword} Here you go!
+4.text.1={take iWoodenPlank} Use it wisely!
+
+5.name=wood-longsword
+5.type=text
+5.text.0={give iWoodenLongsword} Here you go!
+5.text.1={take iWoodenPlank} Use it wisely!
+
+6.name=wood-staff
+6.type=text
+6.text.0={give iWoodenStaff} Here you go!
+6.text.1={take iWoodenPlank} Use it wisely!
+
+7.name=wood-club
+7.type=text
+7.text.0={give iWoodenClub} Here you go!
+7.text.1={take iWoodenPlank} Use it wisely!
+
+8.name=wood-axe
+8.type=text
+8.text.0={give iWoodenAxe} Here you go! Don't chop any trees with it though...
+8.text.1={take iWoodenPlank} Use it wisely!
+
+9.name=wood-ok
+9.type=text
+9.text.0=[toobad]

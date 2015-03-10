@@ -19,16 +19,18 @@
 1.ty=22
 1.source=sprites/merchant.gif
 1.hue=-0.2
-1.responsive=true
-1.text=Let me know if you have any wooden planks!
+1.responsive=smart
+1.event=wood-smithy
+1.eventfile=smithy/wood.events
 
 
 2.charname=BoneMerchant
 2.tx=28
 2.ty=11
 2.source=sprites/merchant.gif
-2.responsive=true
-2.text=Let me know if you have any strips of bone!
+2.responsive=smart
+2.event=bone-smithy
+2.eventfile=smithy/bone.events
 2.darken=-0.3
 2.hue=0.5
 

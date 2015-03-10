@@ -1,0 +1,56 @@
+#This is an events file specific for flimsy clerics.
+
+0.name=bone-smithy
+0.type=text
+0.text.0=[hi] I am a Bone Carver, and I can produce Bone items for you if you deliver me some Bone Strips!
+0.next.0=bone-test
+
+1.name=bone-test
+1.type=switch
+1.text.0={if iBoneStrip>0 say}
+1.next.0=bone-yes
+1.text.1={if iBoneStrip==0 say}
+1.next.1=bone-info
+
+2.name=bone-info
+2.type=text
+2.text.0=It appears that you don't have any Bone Strips with you. Perhaps you can find a few at a cemetary or a battle field?
+
+3.name=bone-yes
+3.type=prompt
+3.text.0=It appears that you possess a Bone Strip. What can I make you?
+3.text.1=[make] a Sword.>>bone-sword
+3.text.2=[make] a Dagger.>>bone-dagger
+3.text.3=[make] a Staff.>>bone-staff
+3.text.4=[make] a Club.>>bone-club
+3.text.5=[make] a Spear.>>bone-spear
+3.text.6=Oh, nothing. Thank you.>>bone-ok
+
+4.name=bone-sword
+4.type=text
+4.text.0={give iBoneSword} Here you go!
+4.text.1={take iBoneStrip} Use it wisely!
+
+5.name=bone-dagger
+5.type=text
+5.text.0={give iBoneDagger} Here you go!
+5.text.1={take iBoneStrip} Use it wisely!
+
+6.name=bone-staff
+6.type=text
+6.text.0={give iBoneStaff} Here you go!
+6.text.1={take iBoneStrip} Use it wisely!
+
+7.name=bone-club
+7.type=text
+7.text.0={give iBoneClub} Here you go!
+7.text.1={take iBoneStrip} Use it wisely!
+
+8.name=bone-spear
+8.type=text
+8.text.0={give iBoneSpear} Here you go!
+8.text.1={take iBoneStrip} Use it wisely!
+
+9.name=bone-ok
+9.type=text
+9.text.0=[toobad]

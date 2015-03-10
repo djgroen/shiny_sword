@@ -200,6 +200,18 @@ public class SpeechFactory {
     return Choose(s);
   }
   
+  public static String speechMake(int[] p) {
+    Vector<String> s = new Vector<String>();
+    
+    s.addElement("Could you make me");
+    s.addElement("I would like to have");
+    s.addElement("Can I have");
+    if(p[1]<450) { s.addElement("Make me"); }
+    if(p[1]>550) { s.addElement("Could you please make me"); }
+    
+    return Choose(s);
+  }
+  
   public static String speechWhoAreYou(int[] p) {
     Vector<String> s = new Vector<String>();
     
@@ -230,6 +242,7 @@ public class SpeechFactory {
     s = s.replace("[idontlikehim]", speechIDontLikeHim(p)); //confirm/deny type
     s = s.replace("[ihatehim]", speechIHateHim(p)); //confirm/deny type
     s = s.replace("[whoareyou]", speechWhoAreYou(p)); //ask people to introduce themselves.
+    s = s.replace("[make]", speechMake(p)); //ask people to make you something
     s = s.replace("[...]", speechTripleDot(p)); //don't know what to say
     //System.out.println(s+"..."+in);
     return s;

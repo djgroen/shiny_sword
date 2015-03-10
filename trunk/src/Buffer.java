@@ -158,6 +158,7 @@ public class Buffer {
       for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
 
         if (Buffer.Party.elementAt(i).s.item[k] != null) {
+          //System.out.println(Buffer.Party.elementAt(i).s.item[k].wcallname+" "+Buffer.Party.elementAt(i).s.item[k].wname+" "+item_name);
           if (Buffer.Party.elementAt(i).s.item[k].wcallname.equals(item_name)) {
             Buffer.Party.elementAt(i).s.item[k] = null;
             return true;

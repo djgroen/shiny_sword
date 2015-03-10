@@ -293,8 +293,12 @@ public class EventScriptEngine {
         return true;
       else
         return false;
-    }
+    } 
 
+    if(item.startsWith("i")) {
+      return Buffer.TakeItemFromParty(item.substring(1));
+    }
+    
     /* taking any other item */
     return Buffer.TakeItemFromParty(item);
   }
