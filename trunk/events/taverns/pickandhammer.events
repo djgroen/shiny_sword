@@ -1,0 +1,71 @@
+# Pick and Hammer, features Krez, Lorna and Carp.
+
+0.name=pickandhammer-warbanter
+0.type=random
+0.text.0=>>pickandhammer-warbanterS
+0.text.1=>>pickandhammer-warbanterN
+0.text.2=>>pickandhammer-warbanterW
+0.text.3=>>pickandhammer-warbanterE
+
+1.name=pickandhammer-warbanterS
+1.type=text
+1.text.0=Krez: I hear the Czar wants to expand his Kingdom, and that he is planning an invasion to the South..
+1.text.1=Lorna: The South? What a peculiar choice! How does he plan to conquer the Cliff Caverns? Those have been occupied by Thyzarites for centuries!
+1.text.2=Krez: I believe he is training special force units to go down the tunnels and clear them...
+1.text.3=Carp: An excellent choice. It's about time that we show those pseudolings what real civilization is made of!
+
+2.name=pickandhammer-warbanterN
+2.type=text
+2.text.0=Krez: I hear the Czar wants to expand his Kingdom, and that he is planning to invade Paluna.
+2.text.1=Lorna: The North? What a peculiar choice! How does he plan to defeat the Palunian Skyblitzers? Those aerial warriors make quick work of all his infantry!
+2.text.2=Krez: I believe he is training special Elementalist warriors to blast them out of the sky...
+2.text.3=Carp: An excellent choice. It's about time that we show those Yetis what real civilization is made of!
+
+3.name=pickandhammer-warbanterW
+3.type=text
+3.text.0=Krez: I hear the Czar wants to expand his Kingdom, and that he is planning to recapture the Western Outpost, and push through to Medusia.
+3.text.1=Carp: We have a score to settle with those Medusians, and rumour has it that they already are under siege by the Deeper Tribes.
+3.text.2=Lorna: But why now? He could have attacked years ago when the Outpost was empty! Isn't the Western Outpost full of ReAssembled these days?
+3.text.3=Krez: It is, but I am sure the Azrat Artillery Regiment will make quick work of them!
+
+4.name=pickandhammer-warbanterE
+4.type=text
+4.text.0=Krez: I hear the Czar wants to expand his Kingdom, and that he is planning to lead a conquest to the East.
+4.text.1=Lorna: The East? That seems just pointless! Why would he attack his own allies in Talakku?
+4.text.2=Carp: I'm with Lorna on this one, Krez. That seems just silly...
+4.text.3=Krez: Perhaps I misremembered...
+
+5.name=pickandhammer-barman
+5.type=text
+5.text.0=[hi] I bid you welcome in the Pick And Hammer. Our facilities are good, our beer is better and our patrons are the best!
+5.next.0=pickandhammer-options
+
+6.name=pickandhammer-options
+6.type=prompt
+6.text.0=Beer 1 Gold, Sleep 10 Gold. How can I help you today?
+6.text.1=Could I have a beer?>>pickandhammer-beer
+6.text.2=Could I have a room for the night?>>pickandhammer-stayover
+
+7.name=pickandhammer-beer
+7.type=switch
+7.text.0={if iG>0}>>getbeer
+7.text.1={if iG<1}>>notenoughgold
+
+8.name=getbeer
+8.type=text
+8.text.0={take 1G}Of course, here you go!
+8.text.1=~pd+~ <player> enjoys a delicious beer!
+
+9.name=notenoughgold
+9.type=text
+9.text.0=I'm sorry, but you don't have enough gold!
+
+10.name=pickandhammer-stayover
+10.type=switch
+10.text.0={if iG>0}>>stayover10
+10.text.1={if iG<1}>>notenoughgold
+
+11.name=stayover10
+11.type=text
+11.text.0={take 10G}Of course, here you go!
+11.text.1={heal 20} <player> enjoys a decent night of sleep! (the party is restored to at least 20 hit points)

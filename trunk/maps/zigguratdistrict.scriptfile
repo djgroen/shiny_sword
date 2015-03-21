@@ -17,6 +17,9 @@ mark.ruins.y=8
 mark.southentry.x=5
 mark.southentry.y=43
 
+start.event=gameintroduction
+start.eventfile=plotsequences/intro.events
+
 zone.1.type=door
 zone.1.adjacent=true
 zone.1.key=Wooden

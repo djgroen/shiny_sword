@@ -6,14 +6,14 @@ Wooden.break=0.01
 Bone.darken=-0.2
 Bone.saturate=-0.2
 Bone.damran=2
-Bone.pricemul=0.4
+Bone.pricemul=0.5
 Bone.break=0.005
 
 Obsidian.darken=0.3
 Obsidian.saturate=-0.5
 Obsidian.damran=4
 Obsidian.break=0.025
-Obsidian.price=0.6
+Obsidian.price=0.5
 
 Iron.mass=1
 Iron.damran=4

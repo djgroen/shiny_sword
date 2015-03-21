@@ -25,6 +25,7 @@
 3.text.4=[make] a Club.>>wood-club
 3.text.5=[make] a Axe.>>wood-axe
 3.text.6=Oh, nothing. Thank you.>>wood-ok
+3.text.7=I have a few questions.>>wood-ask
 
 4.name=wood-sword
 4.type=text
@@ -54,3 +55,18 @@
 9.name=wood-ok
 9.type=text
 9.text.0=[toobad]
+
+10.name=wood-ask
+10.type=prompt
+10.text.0=Sure thing. What would you like to know?
+10.text.1=What makes wood so special as a material?>>wood-desc
+10.text.2=How do you survive when you don't charge any money?>>wood-gold
+10.text.3=Nothing in particular anymore. Thank you.
+
+11.name=wood-desc
+11.type=text
+11.text.0=Wood is very cheap and relatively sturdy. It's a great way to stay equipped without wasting gold!
+
+12.name=wood-gold
+12.type=text
+12.text.0=I only use part of the material that you provide. The rest I reuse for industrial items, which I then sell for a profit.

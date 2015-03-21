@@ -1,0 +1,73 @@
+#This is an events file specific for flimsy clerics.
+
+0.name=iron-smithy
+0.type=text
+0.text.0=[hi] I am a Iron Carver, and I can produce Iron items for you if you deliver me some Iron Ores!
+0.next.0=iron-test
+
+1.name=iron-test
+1.type=switch
+1.text.0={if iIronOre>0 say}
+1.next.0=iron-yes
+1.text.1={if iIronOre==0 say}
+1.next.1=iron-info
+
+2.name=iron-info
+2.type=text
+2.text.0=It appears that you don't have any Iron Ores with you. Perhaps you can find a few in caves?
+
+3.name=iron-yes
+3.type=prompt
+3.text.0=It appears that you possess a Iron Ore. What can I make you?
+3.text.1=[make] a Sword.>>iron-sword
+3.text.2=[make] a Dagger.>>iron-dagger
+3.text.3=[make] a Shortsword.>>iron-shortsword
+3.text.4=[make] a Axe.>>iron-axe
+3.text.5=[make] a Spear.>>iron-spear
+3.text.6=Oh, nothing. Thank you.>>iron-ok
+3.text.7=I have a few questions.>>iron-ask
+
+4.name=iron-sword
+4.type=text
+4.text.0={give iIronSword} Here you go!
+4.text.1={take iIronOre} Use it wisely!
+
+5.name=iron-dagger
+5.type=text
+5.text.0={give iIronDagger} Here you go!
+5.text.1={take iIronOre} Use it wisely!
+
+6.name=iron-shortsword
+6.type=text
+6.text.0={give iIronShortsword} Here you go!
+6.text.1={take iIronOre} Use it wisely!
+
+7.name=iron-axe
+7.type=text
+7.text.0={give iIronAxe} Here you go!
+7.text.1={take iIronOre} Use it wisely!
+
+8.name=iron-spear
+8.type=text
+8.text.0={give iIronSpear} Here you go!
+8.text.1={take iIronOre} Use it wisely!
+
+9.name=iron-ok
+9.type=text
+9.text.0=[toobad]
+
+10.name=iron-ask
+10.type=prompt
+10.text.0=Sure thing. What would you like to know?
+10.text.1=What makes iron so special as a material?>>iron-desc
+10.text.2=How do you survive when you don't charge any money?>>iron-gold
+10.text.3=Nothing in particular anymore. Thank you.
+
+11.name=iron-desc
+11.type=text
+11.text.0=Iron is strong, reliable and not too expensive.
+
+12.name=iron-gold
+12.type=text
+12.text.0=I only use part of the material that you provide. The rest I reuse for industrial items, which I then sell for a profit.
+

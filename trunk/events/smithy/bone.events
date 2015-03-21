@@ -25,6 +25,7 @@
 3.text.4=[make] a Club.>>bone-club
 3.text.5=[make] a Spear.>>bone-spear
 3.text.6=Oh, nothing. Thank you.>>bone-ok
+3.text.7=I have a few questions.>>bone-ask
 
 4.name=bone-sword
 4.type=text
@@ -54,3 +55,19 @@
 9.name=bone-ok
 9.type=text
 9.text.0=[toobad]
+
+10.name=bone-ask
+10.type=prompt
+10.text.0=Sure thing. What would you like to know?
+10.text.1=What makes bone so special as a material?>>bone-desc
+10.text.2=How do you survive when you don't charge any money?>>bone-gold
+10.text.3=Nothing in particular anymore. Thank you.
+
+11.name=bone-desc
+11.type=text
+11.text.0=Bone is cheap and seldom breaks. It's slightly stronger than wood and still affordable.
+
+12.name=bone-gold
+12.type=text
+12.text.0=I only use part of the material that you provide. The rest I reuse for industrial items, which I then sell for a profit.
+

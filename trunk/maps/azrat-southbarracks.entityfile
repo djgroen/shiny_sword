@@ -173,3 +173,27 @@
 21.text=[hi] We are ready for battle!
 22.text=[hi] Actually, I'm almost ready... just a minute!
 23.text=[hi] We are ready for battle!
+
+24.name=Horse1
+24.source=sprites/horse.png
+24.tx=8
+24.ty=27
+24.f=2
+24.responsive=true
+24.text=(The horse glares quietly at you)
+
+25.name=Horse2
+25.source=sprites/horse.png
+25.tx=8
+25.ty=28
+25.f=2
+25.responsive=true
+25.text=(The horse glares quietly at you)
+
+26.name=Horse3
+26.source=sprites/horse.png
+26.tx=8
+26.ty=29
+26.f=2
+26.responsive=true
+26.text=(The horse glares quietly at you)

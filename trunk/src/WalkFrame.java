@@ -135,7 +135,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     
     String start_file = Buffer.cur_script.getProperty("start.eventfile", "none");
     if(!(start_file.equals("none"))) {
-      Lib_Util.initGameEventFile(start_file);
+      Lib_Util.initGameEventFile(System.getProperty("user.dir") + "/events/" + start_file);
     }
     String start_event = Buffer.cur_script.getProperty("start.event", "none");
     if(!(start_event.equals("none"))) {
@@ -567,6 +567,11 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
           }
         }
       }
+    } else if (e.type.equals("random")) {
+      double selected = Math.random()*e.event_text.size();
+      //System.out.println("Random gives: "+selected+", size="+e.event_text.size());
+      return ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(e.next_event
+                .elementAt((int) selected))));
     } else if (e.type.equals("bigtext")) {
       System.out.println("texts/" + e.event_text.elementAt(0));
       tempresp = FileIO.loadText("texts/" + e.event_text.elementAt(0));

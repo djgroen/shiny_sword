@@ -3,6 +3,7 @@ import graphics.LoadImage;
 import item.Equip;
 
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.awt.*;
 import java.io.*;
 import java.awt.image.*;
@@ -523,14 +524,14 @@ public class Lib_Util {
           i++;
           continue;
         }
-      } else if (!condition.equals("always")){
-        if(condition.startsWith("{")) {
-        if (!EventScriptEngine.SysParse(condition)) {
-          i++;
-          continue;
-        }
+      } else if (!condition.equals("always")) {
+        if (condition.startsWith("{")) {
+          if (!EventScriptEngine.SysParse(condition)) {
+            i++;
+            continue;
+          }
         } else {
-          if(!EventScriptEngine.compare(condition)) {
+          if (!EventScriptEngine.compare(condition)) {
             i++;
             continue;
           }
@@ -564,6 +565,8 @@ public class Lib_Util {
         es.speed = Integer.parseInt(entfile.getProperty(i + ".speed", "0"));
         es.willpower = Integer.parseInt(entfile.getProperty(i + ".willpower",
             "0"));
+
+        es.f = Integer.parseInt(entfile.getProperty(i + ".f", "4"));
 
         int ai = Integer.parseInt(entfile.getProperty(i + ".ai", "0"));
         if (ai > 0) {
@@ -796,6 +799,11 @@ public class Lib_Util {
       System.out
           .println("Error reading properties file! Attempted to read property: "
               + name);
+      try {
+        TimeUnit.MINUTES.sleep(1);
+      } catch (InterruptedException e1) {
+        System.out.println("Sleep interrupted");
+      }
     }
     return (p);
   }

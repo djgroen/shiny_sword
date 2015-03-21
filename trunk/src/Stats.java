@@ -240,7 +240,7 @@ public class Stats {
       i = 0;
     }
 
-    return (int) i;
+    return (int) Math.round(i);
   }
 
   public static Entity levelupEntity(Entity es) {
@@ -286,7 +286,7 @@ public class Stats {
       e.mindam += inc;
 
       int dodge_score = Integer.parseInt(cf.getProperty(e.classname
-          + ".dodge_score"));
+          + ".dodge_score")) - 10;
       inc = genIncrease(dodge_score + e.reflexes - 5);
       e.dod += inc;
 

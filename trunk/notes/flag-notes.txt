@@ -23,6 +23,7 @@ Quest flags
 
 350: abandoned fortress quest 1 - liberation
 
-
+Area plotline flags:
+800: Zigguratdistrict
 
 Chest ID offset = 16 (azrat crossing)

@@ -48,6 +48,11 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   private static int mode = 0;
 
+  private boolean start_script = false;
+  private GameEvent current_event = null;
+  private GameEvent next_event = null;
+  private int text_line = 0;
+  
   public static int Mode() {
     return (mode);
   }
@@ -118,6 +123,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
     startAnimation();
+    execStartEvent();
   }
 
   /* initialization after map switches */
@@ -146,6 +152,24 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     JukeBox.PlayWalkTune();
     startAnimation();
+    execStartEvent();
+
+  }
+
+  void execStartEvent() {
+    String start_file = Buffer.cur_script
+        .getProperty("start.eventfile", "none");
+    if (!(start_file.equals("none"))) {
+      Lib_Util.initGameEventFile(System.getProperty("user.dir") + "/events/"
+          + start_file);
+    }
+    String start_event = Buffer.cur_script.getProperty("start.event", "none");
+    if (!(start_event.equals("none"))) {
+      System.out.println("start_event");
+      current_event = Buffer.events.elementAt(Buffer.findEvent(start_event));
+      next_event = ResolveTextEvent(current_event);
+    }
+    start_script = true;
   }
 
   /* Switch to a different map! */
@@ -621,9 +645,11 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
    * KEYBOARD BUTTON HANDLING
    */
 
-  public void TransitionTurn() {
-    c.remove(cur_panel);
-    c.add(screen);
+  public void TransitionTurn(boolean coming_out_of_animation) {
+    if (coming_out_of_animation) {
+      c.remove(cur_panel);
+      c.add(screen);
+    }
 
     this.paint(this.getGraphics());
 
@@ -768,8 +794,19 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         }
       }
 
+      /* Conversation at the start of battle. TODO: Prompts are not implemented yet! */
+      if(start_script) {
+        if(next_event.event_text.size() > 0) {
+          next_event = ResolveTextEvent(current_event);
+        }
+        else if(!current_event.next_event.get(0).equals("-1")) {
+          current_event = Buffer.events.elementAt(Buffer.findEvent(current_event.next_event.get(0)));
+          next_event = ResolveTextEvent(current_event);
+        } else {
+          mode = 0;
+        }
+      }
       /* Mode 1 selection (Attack/Ability/Item/Stay menu) */
-
       else if (mode == 1 && bm_option == 0) { /* Select Attack */
         targets = Buffer.getAdjacentEnts(true);
         if (targets.length > 0) {
@@ -856,15 +893,15 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       else if (mode == 5) { // Attack animation is ongoing or ending
         if (atk_type == 0) {
           if (battle_anim.Force() == false) {
-            TransitionTurn();
+            TransitionTurn(true);
           }
         } else if (atk_type == 1) {
           if (ranged_anim.Force() == false) {
-            TransitionTurn();
+            TransitionTurn(true);
           }
         } else if (atk_type > 1 && atk_type < 6) {
           if (spell_anim.Force() == false) {
-            TransitionTurn();
+            TransitionTurn(true);
           }
         }
       } else if (mode == 6) {
@@ -885,21 +922,20 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
               .equals("end combat")) {
             SwitchMap(Buffer.nextMap);
           }
+        } else {
+          System.out
+              .println("Moving to the next turn... This is mode: " + mode);
+          TransitionTurn(false);
         }
+        /*
+         * // code for going to next player
+         * Buffer.getCurMap().setValue(Buffer.Player().s.x / Buffer.tilesize,
+         * Buffer.Player().s.y / Buffer.tilesize, 5, (Buffer.playerIndex() +
+         * 1)); if (checkFactionsAlive()) { movestring = Buffer.nextPlayer();
+         * resetMovement(); screen.Update(Buffer.Player().s.x,
+         * Buffer.Player().s.y); mode = 0; }
+         */
 
-        // code for going to next player
-        Buffer.getCurMap().setValue(Buffer.Player().s.x / Buffer.tilesize,
-            Buffer.Player().s.y / Buffer.tilesize, 5,
-            (Buffer.playerIndex() + 1));
-
-        if (checkFactionsAlive()) {
-
-          /* Factions are there? Go to next turn! */
-          movestring = Buffer.nextPlayer();
-          resetMovement();
-          screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
-          mode = 0;
-        }
       }
     } else if (key == KeyEvent.VK_S) {
       if (mode == 0) {

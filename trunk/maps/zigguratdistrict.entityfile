@@ -232,3 +232,19 @@
 25.hue=0.1
 25.event=zoey00
 25.eventfile=travel/zoey.events
+
+26.name=Horse1
+26.source=sprites/horse.png
+26.tx=2
+26.ty=30
+26.f=2
+26.responsive=true
+26.text=(The horse glares quietly at you)
+
+27.name=Horse2
+27.source=sprites/horse.png
+27.tx=3
+27.ty=30
+27.f=4
+27.responsive=true
+27.text=(The horse glares quietly at you)

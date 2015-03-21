@@ -41,10 +41,10 @@
 
 #==============================================
 
-goldstart=200
+goldstart=100
 #==============================================
 
-1.charname=He
+1.charname=Seolean
 1.hue=0.95
 1.charclass=Swashbuckler
 1.level=1

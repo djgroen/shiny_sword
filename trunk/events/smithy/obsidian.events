@@ -1,0 +1,73 @@
+#This is an events file specific for flimsy clerics.
+
+0.name=obsidian-smithy
+0.type=text
+0.text.0=[hi] I am a Obsidian Smithy, and I can produce Obsidian items for you if you deliver me some Obsidian Strips!
+0.next.0=obsidian-test
+
+1.name=obsidian-test
+1.type=switch
+1.text.0={if iObsidianStrip>0 say}
+1.next.0=obsidian-yes
+1.text.1={if iObsidianStrip==0 say}
+1.next.1=obsidian-info
+
+2.name=obsidian-info
+2.type=text
+2.text.0=It appears that you don't have any Obsidian Strips with you. Perhaps you can find a few at rocky outcroppings?
+
+3.name=obsidian-yes
+3.type=prompt
+3.text.0=It appears that you possess a Obsidian Strip. What can I make you?
+3.text.1=[make] a Shortsword.>>obsidian-shortsword
+3.text.2=[make] a Dagger.>>obsidian-dagger
+3.text.3=[make] a Axe.>>obsidian-axe
+3.text.4=[make] a Arrows.>>obsidian-arrows
+3.text.5=[make] a Spear.>>obsidian-spear
+3.text.6=Oh, nothing. Thank you.>>obsidian-ok
+3.text.7=I have a few questions.>>obsidian-ask
+
+4.name=obsidian-shortsword
+4.type=text
+4.text.0={give iObsidianShortword} Here you go!
+4.text.1={take iObsidianStrip} Use it wisely!
+
+5.name=obsidian-dagger
+5.type=text
+5.text.0={give iObsidianDagger} Here you go!
+5.text.1={take iObsidianStrip} Use it wisely!
+
+6.name=obsidian-axe
+6.type=text
+6.text.0={give iObsidianAxe} Here you go!
+6.text.1={take iObsidianStrip} Use it wisely!
+
+7.name=obsidian-arrows
+7.type=text
+7.text.0={give iObsidianArrows} Here you go!
+7.text.1={take iObsidianStrip} Use it wisely!
+
+8.name=obsidian-spear
+8.type=text
+8.text.0={give iObsidianSpear} Here you go!
+8.text.1={take iObsidianStrip} Use it wisely!
+
+9.name=obsidian-ok
+9.type=text
+9.text.0=[toobad]
+
+10.name=obsidian-ask
+10.type=prompt
+10.text.0=Sure thing. What would you like to know?
+10.text.1=What makes obsidian so special as a material?>>obsidian-desc
+10.text.2=How do you survive when you don't charge any money?>>obsidian-gold
+10.text.3=Nothing in particular anymore. Thank you.
+
+11.name=obsidian-desc
+11.type=text
+11.text.0=Obsidian is great! It gives you the sharpness of Iron at the cost of Bone. So what if it breaks at times...
+
+12.name=obsidian-gold
+12.type=text
+12.text.0=I only use part of the material that you provide. The rest I reuse for industrial items, which I then sell for a profit.
+

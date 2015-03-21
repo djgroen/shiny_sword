@@ -95,3 +95,6 @@ zone.22.text=Kyra: Behold, the Elementalists Tower. Yes, I was disappointed too 
 
 zone.23.type=notify
 zone.23.text=Aeo: My favorite place in Taziram, the Market!
+
+zone.24.type=chest
+zone.24.contents=15G

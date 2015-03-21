@@ -6,6 +6,9 @@ general.starty=18
 general.repeating=no
 general.linkedtileset=kalavia.tiles
 
+start.event=redbasement
+start.eventfile=plotsequences/intro.events
+
 zone.1.type=chest
 zone.1.contents=VodkaBottle
 zone.1.id=2

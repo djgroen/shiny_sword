@@ -4,19 +4,19 @@
 
 1.name=zyco-redeeminfo
 1.type=text
-1.text.0=The Redeemers are an organization which seek to rescue adventurers from perilous situations. We do not care about good or evil, but the value of human life!
+1.text.0=[hifriend] The Redeemers are an organization which seek to rescue adventurers from perilous situations. We do not care about good or evil, but the value of human life!
 
 2.name=zyco00
 2.type=switch
 2.text.0={if oRedeemers==0 say}>>zyco-blurb
 2.text.1={if f101==1 say}>>zyco02
-2.text.2={if f101!=1 say}>>zyco03
+2.text.2={if f101!=1 say}>>zyco-redeeminfo
 2.text.3={if oRedeemers==2 say}>>zyco-goodwork
 2.text.4={if oRedeemers>2 say}>>zyco-redeeminfo
 
 3.name=zyco02
 3.type=text
-3.text.0=So you're helping out Zyco with getting his vodka?
+3.text.0=So you're helping out SLV-66 with getting his vodka?
 3.text.1=He tends to store it in a battle chest in the corner of the basement. Make sure you don't kill all the rats before getting it though.
 3.text.2=If you do you'll disrupt The Ecosystem, and you'll have to try again to get that bottle...
 
