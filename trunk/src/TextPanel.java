@@ -52,6 +52,13 @@ public class TextPanel {
     //No Buffer.ScrW() here because the fonts get scaled by the Scale Ratio as well!
     //Buffer.screenx is the base size, before scaling is done.
 
+    String[] texts = source.split("::", 2);
+    source = texts[texts.length - 1];
+    //System.out.println(source);
+    if (texts.length > 1) {
+      Lib_Image.drawPortrait(g, texts[0]);
+    }
+    
     FontMetrics gfm = g.getFontMetrics();
     
     if (source == null) {

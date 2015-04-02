@@ -73,7 +73,7 @@ public class WalkPanel extends JPanel {
     Buffer.Player().s.y = y;
     //System.out.println("Set PlayerP location: "+Buffer.StartX+" "+Buffer.Player().s.x+" "+Buffer.Player().s.y);
   }
-
+  
   public void paintComponent(Graphics g) {
 
     super.paintComponent(g);

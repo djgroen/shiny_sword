@@ -1,4 +1,3 @@
-
 import graphics.ConvertImage;
 import graphics.DrawImage;
 import graphics.LoadImage;
@@ -32,8 +31,8 @@ public class Lib_Image {
     return c;
   }
 
-  public static BufferedImage insertTileTextures(BufferedImage source, int color,
-      int wall_color) {
+  public static BufferedImage insertTileTextures(BufferedImage source,
+      int color, int wall_color) {
     int hot_pink = -65281;
     int yellow = Color.YELLOW.getRGB();
     Color c = new Color(color);
@@ -86,16 +85,27 @@ public class Lib_Image {
   public static void drawWindow(Graphics g, int x, int y, int h, int w) {
     drawWindow(g, x, y, h, w, new Color(0, 36, 128));
   }
-  
+
   public static void battleBox(Graphics g, String a, String b, String c) {
     TextPanel.textBox(g, a, b, c);
   }
-  
-  public static void reportSpoils(Graphics g, String attacker_name, int expGained, int goldGained) {
-    if(goldGained == 0) {
-      Lib_Image.battleBox(g, attacker_name+" gains "+expGained+" exp.","","");
+
+  public static void reportSpoils(Graphics g, String attacker_name,
+      int expGained, int goldGained) {
+    if (goldGained == 0) {
+      Lib_Image.battleBox(g, attacker_name + " gains " + expGained + " exp.",
+          "", "");
     } else {
-      Lib_Image.battleBox(g, attacker_name+" gains "+expGained+" exp.","and "+goldGained+" gold coins.","");
+      Lib_Image.battleBox(g, attacker_name + " gains " + expGained + " exp.",
+          "and " + goldGained + " gold coins.", "");
+    }
+  }
+
+  public static void drawPortrait(Graphics g, String text) {
+    Entity e = Buffer.findEnt(text);
+    if (e != null) {
+      drawWindow(g,4, Buffer.ScrH() - 235, 100, 130);
+      g.drawImage(e.portrait, 9, Buffer.ScrH() - 230, null);
     }
   }
 
@@ -359,21 +369,21 @@ public class Lib_Image {
     g.drawString(maintext, xpos + 10, ypos + 20);
   }
 
-  public static void drawOption(Graphics g, int option_number, String maintext, int selected) {
+  public static void drawOption(Graphics g, int option_number, String maintext,
+      int selected) {
     int xpos = 10;
     int ypos = 150;
 
-    if(selected != option_number) {
-      drawWindow(g, xpos, ypos+(option_number+1)*40, 350, 30);
+    if (selected != option_number) {
+      drawWindow(g, xpos, ypos + (option_number + 1) * 40, 350, 30);
     } else {
-      drawWindow(g, xpos, ypos+(option_number+1)*40, 350, 30, new Color(192,192,128));
+      drawWindow(g, xpos, ypos + (option_number + 1) * 40, 350, 30, new Color(
+          192, 192, 128));
     }
     g.setColor(new Color(255, 255, 192));
-    g.drawString(maintext, xpos + 10, ypos + 20 + (option_number+1)*40);
-  }  
+    g.drawString(maintext, xpos + 10, ypos + 20 + (option_number + 1) * 40);
+  }
 
-  
-  
   // TODO: Implement!
   // public static void renderSprites(Entities ent, Graphics g, JPanel m, int x,
   // int y, int w, int h)

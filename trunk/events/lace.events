@@ -2,8 +2,8 @@
 
 0.name=lace00
 0.type=switch
-0.text.1={if bupstairs==0 say}
-0.next.1=lacequest1
+0.text.0={if bupstairs==0 say}
+0.next.0=lacequest1
 0.text.1={if bupstairs==1 say}
 0.next.1=lacequest2
 0.text.2={if f1>0 say}

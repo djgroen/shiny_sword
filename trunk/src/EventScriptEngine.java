@@ -139,7 +139,7 @@ public class EventScriptEngine {
       break; // set an organization flag
     case 'b': // for battles!     
       System.out.println("comparing battle: "+code.substring(1));
-      Object b = g.battles.get(code.substring(1));
+      Object b = g.battles.getOrDefault(code.substring(1), null);
       if (b == null) {
         var = 0;
       } else {
@@ -147,7 +147,7 @@ public class EventScriptEngine {
       }
       break;
     case 'k': // for keys!
-      Object k = g.keys.get(code.substring(1));
+      Object k = g.keys.getOrDefault(code.substring(1), null);
       if (k == null) {
         var = 0;
       } else {

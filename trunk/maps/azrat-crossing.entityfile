@@ -17,6 +17,7 @@
 1.charname=Chris the City Guard
 1.tx=39
 1.source=sprites/chris.gif
+1.portrait=chris.png
 1.ty=33
 1.responsive=smart
 1.eventfile=chris.events
@@ -26,6 +27,7 @@
 2.charname=Suldra
 2.tx=9
 2.source=sprites/questionpriestess.png
+2.portrait=questionpriestess.png
 2.ty=33
 2.responsive=smart
 2.event=qpriestess

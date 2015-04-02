@@ -23,6 +23,9 @@ public class LoadImage {
   }
 
   public static Image getImage(String filename) {
+    if(filename.equals("") || filename.endsWith("/")) {
+      return null;
+    }
     /*
      * try { return ImageIO.read(new File(filename)); } catch (IOException e) {
      * } return(null);

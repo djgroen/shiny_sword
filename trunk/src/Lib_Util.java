@@ -340,7 +340,8 @@ public class Lib_Util {
       }
       j++;
     }
-    e.portrait = LoadImage.getImage(entfile.getProperty(i + ".portrait"));
+    String prefix = "portraits/";
+    e.portrait = LoadImage.getImage(prefix+entfile.getProperty(i + ".portrait"));
 
     es.strength = Integer.parseInt(entfile.getProperty(i + ".strength", "0"));
     es.precision = Integer.parseInt(entfile.getProperty(i + ".precision", "0"));
@@ -513,13 +514,13 @@ public class Lib_Util {
 
       String condition = entfile.getProperty(i + ".condition", "always");
       if (condition.equalsIgnoreCase("InParty")) {
-        String charname = entfile.getProperty(i + ".charname", "none");
+        String charname = entfile.getProperty(i + ".name", "none");
         if (!Buffer.InParty(charname)) {
           i++;
           continue;
         }
       } else if (condition.equalsIgnoreCase("NotInParty")) {
-        String charname = entfile.getProperty(i + ".charname", "none");
+        String charname = entfile.getProperty(i + ".name", "none");
         if (Buffer.InParty(charname)) {
           i++;
           continue;
@@ -547,12 +548,13 @@ public class Lib_Util {
       } else {
         int tx = Integer.parseInt(entfile.getProperty(i + ".tx"));
         int ty = Integer.parseInt(entfile.getProperty(i + ".ty"));
-        String charname = entfile.getProperty(i + ".charname");
-        String charclass = entfile.getProperty(i + ".charclass", "NPC");
         int type = Integer.parseInt(entfile.getProperty(i + ".type", "1"));
 
         Entity e = new Entity(new Sprite(source), tx, ty);
         EntityStatsBlock es = e.s;
+        
+        e.s.name = entfile.getProperty(i + ".name");
+        e.s.classname = entfile.getProperty(i + ".charclass", "NPC");
 
         es.strength = Integer.parseInt(entfile
             .getProperty(i + ".strength", "0"));
@@ -577,7 +579,7 @@ public class Lib_Util {
 
         if (type == 0) {
           int level = Integer.parseInt(entfile.getProperty(i + ".level"));
-          Buffer.addEnt(Stats.genCharStats(e, charname, charclass, level));
+          Buffer.addEnt(Stats.genCharStats(e, e.s.name, e.s.classname, level));
           String weapon = entfile.getProperty(i + ".weapon", "none");
           Buffer.lastEnt().s.damran = 3;
           Buffer.lastEnt().s.range = 1;
@@ -608,13 +610,17 @@ public class Lib_Util {
           }
         } else if (type == 1) {
 
-          Buffer.addEnt(Stats.genMonster(e, charclass, map_type));
+          Buffer.addEnt(Stats.genMonster(e, e.s.classname, map_type));
         }
 
         String tmp_ai_style = entfile.getProperty(i + ".ai_style", "-1");
         if (!tmp_ai_style.equals("-1")) {
           e.s.ai_style = tmp_ai_style;
         }
+        
+        String prefix = "portraits/";
+        System.out.println("trying to load "+prefix + entfile.getProperty(i + ".portrait",""));
+        e.portrait = graphics.LoadImage.getImage(prefix + entfile.getProperty(i + ".portrait",""));
 
         /* Adjustments that affect both characters and monsters */
         String resp = entfile.getProperty(i + ".responsive");

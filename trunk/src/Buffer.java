@@ -216,6 +216,23 @@ public class Buffer {
   }
 
   /* Find a character in the party file by name */
+  public static Entity findEnt(String name) {
+    for (int i = 0; i < ents.size(); i++) {
+      if (ents.elementAt(i).s.name.equals(name)) {
+        return ents.elementAt(i);
+      }
+    }
+    
+    for (int i = 0; i < Party.size(); i++) {
+      if (Party.elementAt(i).s.name.equals(name)) {
+        return Party.elementAt(i);
+      }
+    }
+    
+    return null;
+  }
+  
+  /* Find a character in the party file by name */
   public static int findEvent(String name) {
     if (name.equals("none")) {
       return (-1);

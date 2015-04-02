@@ -46,10 +46,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
   private static String tempresp = "";
   private static boolean bigtext = false;
   private static int contextmenu = 0;
+  private static Entity activeEnt = null;
   public static int HighlightedEnt = 0;
 
   public static String TempResp() {
     return tempresp;
+  }
+
+  public static Entity activeEnt() {
+    return activeEnt;
   }
 
   public static boolean BigText() {
@@ -131,14 +136,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     startAnimation();
     System.out.println("Set Player location: " + Buffer.Player().s.x + " "
         + Buffer.Player().s.y);
-    
-    
-    String start_file = Buffer.cur_script.getProperty("start.eventfile", "none");
-    if(!(start_file.equals("none"))) {
-      Lib_Util.initGameEventFile(System.getProperty("user.dir") + "/events/" + start_file);
+
+    String start_file = Buffer.cur_script
+        .getProperty("start.eventfile", "none");
+    if (!(start_file.equals("none"))) {
+      Lib_Util.initGameEventFile(System.getProperty("user.dir") + "/events/"
+          + start_file);
     }
     String start_event = Buffer.cur_script.getProperty("start.event", "none");
-    if(!(start_event.equals("none"))) {
+    if (!(start_event.equals("none"))) {
       ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(start_event)));
     }
   }
@@ -470,6 +476,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     nextEvent = null;
     mode = 0;
     tempresp = "";
+    activeEnt = null;
   }
 
   public GameEvent NextEvent(GameEvent e) {
@@ -491,15 +498,14 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       Buffer.getCurMap().setObsInZone(zonenum, 0);
       Buffer.getCurMap().setTileInZone(zonenum, 2, 0);
-      //open_door removes the tile in the third layer (hopefully a door!)
+      // open_door removes the tile in the third layer (hopefully a door!)
       if (NextEvent(e) != null) {
         return ResolveEvent(NextEvent(e));
       } else {
         mode = 0;
         return null;
       }
-    }
-    else if (e.type.equals("remove_obs") || e.type.equals("removeobs")) {
+    } else if (e.type.equals("remove_obs") || e.type.equals("removeobs")) {
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       Buffer.getCurMap().setObsInZone(zonenum, 0);
       if (NextEvent(e) != null) {
@@ -533,10 +539,17 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       System.out.println("shop started: " + shopping);
       return NextEvent(e);
     } else if (e.type.equals("prompt")) {
+      if (!((e.event_text.get(0)).contains("::")) && activeEnt != null) {
+        e.event_text.set(0, activeEnt.s.name + "::" + e.event_text.get(0));
+        System.out.println(e.event_text.get(0));
+      }
       StartPrompt(e);
       System.out.println(e.name + " " + e.next_event.elementAt(0));
       return NextEvent(e);
     } else if (e.type.equals("text")) {
+      if (!((e.event_text.get(0)).contains("::")) && activeEnt != null) {
+        e.event_text.set(0, activeEnt.s.name + "::" + e.event_text.get(0));
+      }
       StartText(e.event_text.elementAt(0));
       System.out.println(e.name + " " + e.next_event.elementAt(0));
       if (e.event_text.size() < 2) {
@@ -568,10 +581,10 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         }
       }
     } else if (e.type.equals("random")) {
-      double selected = Math.random()*e.event_text.size();
-      //System.out.println("Random gives: "+selected+", size="+e.event_text.size());
+      double selected = Math.random() * e.event_text.size();
+      // System.out.println("Random gives: "+selected+", size="+e.event_text.size());
       return ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(e.next_event
-                .elementAt((int) selected))));
+          .elementAt((int) selected))));
     } else if (e.type.equals("bigtext")) {
       System.out.println("texts/" + e.event_text.elementAt(0));
       tempresp = FileIO.loadText("texts/" + e.event_text.elementAt(0));
@@ -730,18 +743,22 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         } else if (mode == 0 && Buffer.DetectTalk() >= 0) {
           mode = 1;
 
-          Entity ent = Buffer.getEnt(Buffer.DetectTalk());
+          activeEnt = Buffer.getEnt(Buffer.DetectTalk());
 
-          if (ent.interactevent != null) {
-            System.out.println("event triggered: " + ent.interactevent.type);
-            activeEvent = ent.interactevent;
+          if (activeEnt.interactevent != null) {
+            System.out.println("event triggered: "
+                + activeEnt.interactevent.type);
+            activeEvent = activeEnt.interactevent;
             nextEvent = ResolveEvent(activeEvent);
             System.out.println("next event will be event " + nextEvent);
           } else {
-            String entitytext = ent.s.resptext;
+            String entitytext = activeEnt.s.resptext;
+            if (!entitytext.contains("::")) {
+              entitytext = activeEnt.s.name + "::" + entitytext;
+            }
             if (entitytext.startsWith("shop")) {
               String[] chunks = entitytext.split(",");
-              if(chunks.length>1) {
+              if (chunks.length > 1) {
                 StartShop(chunks[1]);
               } else {
                 StartShop("weapons");
@@ -758,18 +775,19 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
           // if DetectTalk returns -10 or less, a zone is triggered.
           int zone_x = Buffer.Player().s.x / Buffer.tilesize; // player tx
           int zone_y = Buffer.Player().s.y / Buffer.tilesize; // player ty
-          
-          if (Buffer.Player().s.f/2 == 0) {
+
+          if (Buffer.Player().s.f / 2 == 0) {
             zone_y -= 1;
-          } else if (Buffer.Player().s.f/2 == 1) {
+          } else if (Buffer.Player().s.f / 2 == 1) {
             zone_x += 1;
-          } else if (Buffer.Player().s.f/2 == 2) {
+          } else if (Buffer.Player().s.f / 2 == 2) {
             zone_y += 1;
           } else {
             zone_x -= 1;
           }
-          
-          Zone.WalkFrameExecZone((Buffer.DetectTalk() + 10) * -1, zone_x, zone_y, this, true);
+
+          Zone.WalkFrameExecZone((Buffer.DetectTalk() + 10) * -1, zone_x,
+              zone_y, this, true);
         }
       }
     } else if (key == KeyEvent.VK_S) // Cancel button

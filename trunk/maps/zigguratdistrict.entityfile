@@ -1,7 +1,7 @@
 #This is a Shiny Sword Entity File
 #Wed Dec 22 11:02:17 CET 2004
 
-#X.charname = referencing name I hope
+#X.name = referencing name I hope
 #X.charclass = Put type of character in here.  NEEDS TO BE VALID
 #X.tx = x-Position on the map
 #X.ty = y-Position on the map
@@ -14,14 +14,14 @@
 
 
 #========================
-1.charname=Ziggurat Guard
+1.name=Ziggurat Guard
 1.tx=27
 1.source=sprites/warrior.gif
 1.ty=25
 1.responsive=smart
 1.event=zig-guard
 
-2.charname=Talaris
+2.name=Talaris
 2.tx=11
 2.ty=14
 2.source=sprites/elf1.gif
@@ -29,7 +29,7 @@
 2.event=zig-talaris
 2.eventfile=downstairs.events
 
-3.charname=Quirky Cleric
+3.name=Quirky Cleric
 3.tx=11
 3.source=sprites/reassembledpriest.gif
 3.ty=10
@@ -39,7 +39,7 @@
 3.eventfile=cleric.events
 3.probability=1.0
 
-4.charname=Mother
+4.name=Mother
 4.tx=10
 4.ty=17
 4.source=sprites/mother.gif
@@ -47,14 +47,14 @@
 4.text={if f0==1 say}I'm so sad. . .{if f0==0 set f0=1}I'm so sad. . .Oh yes you can talk to my son.
 4.probability=0.2
 
-5.charname=Child
+5.name=Child
 5.tx=6
 5.ty=18
 5.source=sprites/thin.gif
 5.responsive=true
 5.text={if f0==1 say}[hi] you can talk to me now, but you seem boring...{if f0==0 say}I can't talk to strangers! Please talk to Mommy first!
 
-6.charname=Sewer Guard
+6.name=Sewer Guard
 6.tx=6
 6.source=sprites/warrior.gif
 6.ty=10
@@ -62,8 +62,9 @@
 6.event=zig-sewguard
 6.eventfile=downstairs.events
 
-7.charname=Lace
+7.name=Lace
 7.source=sprites/lace.png
+7.portrait=lace.png
 7.tx=4
 7.ty=15
 7.responsive=smart
@@ -71,14 +72,14 @@
 7.eventfile=lace.events
 7.condition=NotInParty
 
-8.charname=Merchant
+8.name=Merchant
 8.tx=21
 8.ty=17
 8.source=sprites/merchant.gif
 8.responsive=true
 8.text=shop
 
-9.charname=Phas
+9.name=Phas
 9.source=sprites/father.gif
 9.tx=4
 9.ty=18
@@ -138,8 +139,9 @@
 
 #-- REDEEMERS --
 
-16.charname=Zyco
+16.name=Zyco
 16.charclass=NPC
+16.portrait=zyco.png
 16.tx=18
 16.source=sprites/zyco.png
 16.ty=40
@@ -147,10 +149,11 @@
 16.responsive=smart
 16.event=zyco00
 16.eventfile=zyco.events
-16.probability=0.25
+16.probability=0.75
 
 
-17.charname=Mephos
+17.name=Mephos
+17.portrait=mephos.png
 17.charclass=NPC
 17.tx=16
 17.source=sprites/llamar.gif
@@ -161,7 +164,7 @@
 17.eventfile=mephos.events
 17.level=1
 
-18.charname=SLV-99
+18.name=SLV-99
 18.charclass=NPC
 18.source=sprites/slv99.png
 18.responsive=smart
@@ -170,7 +173,7 @@
 18.tx=12
 18.ty=31
 
-19.charname=Merchant
+19.name=Merchant
 19.tx=16
 19.ty=37
 19.source=sprites/merchant.gif
@@ -179,7 +182,7 @@
 19.shoptype=items
 #19.probability=0.5
 
-20.charname=Tarsha
+20.name=Tarsha
 20.tx=19
 20.ty=31
 20.source=sprites/lucy.gif
@@ -188,7 +191,7 @@
 20.event=tarsha-start
 20.probability=0.9
 
-21.charname=Lace
+21.name=Lace
 21.tx=11
 21.ty=31
 21.source=sprites/lace.png
@@ -197,7 +200,7 @@
 21.event=lace00
 21.condition=InParty
 
-22.charname=Moshtar
+22.name=Moshtar
 22.tx=10
 22.ty=32
 22.source=sprites/benedict.gif
@@ -206,7 +209,7 @@
 22.event=moshtar00
 22.condition=InParty
 
-23.charname=Chris
+23.name=Chris
 23.tx=10
 23.ty=33
 23.source=sprites/chris.gif
@@ -215,7 +218,7 @@
 23.event=chris00
 23.condition=InParty
 
-24.charname=Aeo
+24.name=Aeo
 24.source=sprites/archer.png
 24.tx=10
 24.ty=34

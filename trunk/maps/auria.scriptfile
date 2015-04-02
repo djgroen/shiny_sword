@@ -36,3 +36,6 @@ zone.6.target=auria/cliff-to-paluna
 zone.6.mark=N
 zone.7.type=mapswitch
 zone.7.target=auria/abandoned-fortress-encampment
+zone.8.type=mapswitch
+zone.8.target=talakku
+zone.8.mark=S

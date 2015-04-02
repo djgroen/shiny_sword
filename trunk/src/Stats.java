@@ -162,14 +162,21 @@ public class Stats {
   }
 
   /* Quick Statistics function for fixed monsters */
-  public static Entity genMonster(Entity e, String name, int map_type) {
+  public static Entity genMonster(Entity e, String classname, int map_type) {
     // lizardman & cyclops!
     EntityStatsBlock es = e.s;
 
     Properties mf = Lib_Util.ReadProperties(System.getProperty("user.dir")
         + "/gamefiles/monsterfile");
 
-    es.name = name;
+    if(es.name == null) {
+      es.name = classname;
+    }
+    else if(es.name.equals("")) {
+      es.name = classname;
+    }
+    String name = classname;
+    
     es.faction = 2; // for now all monsters are on the evil side
 
     es.level = Integer.parseInt(mf.getProperty(name + ".level"));

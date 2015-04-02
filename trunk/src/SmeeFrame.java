@@ -649,10 +649,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         selected = ((e.getX() - tsx) / (Buffer.tilesize + 1))
             + (((e.getY() - tsy) / (Buffer.tilesize + 1)) * tswidth_t)
             + this.start;
-
       } else { // select tile groups, which have double-sized panels.
         selected = ((e.getX() - tsx) / (Buffer.tilesize * 2 + 2))
-            + (((e.getY() - tsy) / (Buffer.tilesize * 2 + 2)) * tswidth_t)
+            + (((e.getY() - tsy) / (Buffer.tilesize * 2 + 2)) * (tswidth_t/2))
             + this.start;
       }
       if (selected < tile_len) {

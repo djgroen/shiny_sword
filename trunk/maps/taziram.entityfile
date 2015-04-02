@@ -1,7 +1,7 @@
 #This is a Shiny Sword Entity File
 #Wed Dec 22 11:02:17 CET 2004
 
-#X.charname = referencing name I hope
+#X.name = referencing name I hope
 #X.charclass = Put type of character in here.  NEEDS TO BE VALID
 #X.tx = x-Position on the map
 #X.ty = y-Position on the map
@@ -14,24 +14,26 @@
 
 
 #========================
-1.charname=Tamara
+1.name=Tamara
 1.tx=70
 1.source=sprites/questionpriestess2.png
+1.portrait=questionpriestess.png
 1.ty=68
 1.responsive=smart
 1.eventfile=taziram.events
 1.event=tamara00
 
-2.charname=Moshtar
+2.name=Moshtar
 2.tx=73
 2.source=sprites/benedict.gif
+2.portrait=moshtar.png
 2.ty=73
 2.responsive=smart
 2.eventfile=moshtar.events
 2.event=moshtar00
 2.condition=NotInParty
 
-3.charname=Guard
+3.name=Guard
 3.tx=78
 3.source=sprites/swordman4.gif
 3.ty=73
@@ -39,7 +41,7 @@
 3.event=tazguard00
 3.eventfile=taziram.events
 
-4.charname=Mazrik
+4.name=Mazrik
 4.tx=63
 4.source=sprites/questionpriest.gif
 4.ty=66
@@ -47,7 +49,7 @@
 4.event=mazrik00
 4.eventfile=taziram.events
 
-5.charname=Sulara
+5.name=Sulara
 5.tx=59
 5.source=sprites/questionpriestess.png
 5.ty=70
@@ -55,7 +57,7 @@
 5.event=sulara00
 5.eventfile=sulara.events
 
-6.charname=Dohan
+6.name=Dohan
 6.tx=21
 6.source=sprites/happymage.png
 6.ty=68
@@ -63,7 +65,7 @@
 6.event=dohan00
 6.eventfile=taziram.events
 
-7.charname=Grezk
+7.name=Grezk
 7.tx=7
 7.source=sprites/pointy.gif
 7.ty=59
@@ -71,7 +73,7 @@
 7.event=grezk00
 7.eventfile=taziram.events
 
-8.charname=Lafebre
+8.name=Lafebre
 8.tx=19
 8.ty=50
 8.source=sprites/merchant.gif
@@ -79,7 +81,7 @@
 8.event=lafebre00
 8.eventfile=lafebre.events
 
-9.charname=Kyra
+9.name=Kyra
 9.tx=42
 9.source=sprites/kyra.png
 9.ty=55
@@ -88,7 +90,7 @@
 9.event=kyrataz
 9.probability=0.5
 
-10.charname=Merchant
+10.name=Merchant
 10.tx=58
 10.ty=30
 10.source=sprites/merchant.gif
@@ -96,7 +98,7 @@
 10.text=shop
 10.shoptype=weapons
 
-11.charname=Merchant
+11.name=Merchant
 11.tx=60
 11.ty=33
 11.source=sprites/merchant.gif
@@ -104,7 +106,7 @@
 11.text=shop
 11.shoptype=arrows
 
-12.charname=Merchant
+12.name=Merchant
 12.tx=59
 12.ty=38
 12.source=sprites/merchant.gif
