@@ -4,11 +4,7 @@ import item.Equip;
 
 import java.util.*;
 import java.util.concurrent.TimeUnit;
-import java.awt.*;
 import java.io.*;
-import java.awt.image.*;
-
-import javax.swing.*;
 
 import state.EntityStatsBlock;
 
@@ -372,18 +368,6 @@ public class Lib_Util {
         }
       }
 
-      String weapon = entfile.getProperty(i + ".weapon", "none");
-      // String findweapon;
-
-      // findweapon = entfile.getProperty(i + "." + weapon, "empty");
-
-      // int findWeapon = Buffer.findItem(findweapon);
-
-      // Buffer.Party.lastElement().damran =
-      // Buffer.items.elementAt(findWeapon).damage;
-      // Buffer.Party.lastElement().range =
-      // Buffer.items.elementAt(findWeapon).range;
-
       // need to change this so it gets it from the class, I'd say.
       Buffer.Party.lastElement().s.weptype = entfile.getProperty(
           i + ".weptype", "none");
@@ -392,8 +376,7 @@ public class Lib_Util {
       /* Equip suitable item(s). */
       for (int k = 0; k < Buffer.Party.lastElement().s.item.length; k++) {
         if (Buffer.Party.lastElement().s.item[k] != null) {
-          if (Buffer.Party.lastElement().s.item[k].wtype.equals(Buffer.Party
-              .lastElement().s.weptype)) {
+          if (Equip.isItemEquipable(Buffer.Party.lastElement().s, Buffer.Party.lastElement().s.item[k])) {
             Equip.EquipItem(Buffer.Party.lastElement().s,
                 Buffer.Party.lastElement().s.item[k], k);
             break;

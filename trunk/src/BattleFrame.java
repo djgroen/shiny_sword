@@ -52,7 +52,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   private GameEvent current_event = null;
   private GameEvent next_event = null;
   private int text_line = 0;
-  
+
   public static int Mode() {
     return (mode);
   }
@@ -168,8 +168,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       System.out.println("start_event");
       current_event = Buffer.events.elementAt(Buffer.findEvent(start_event));
       next_event = ResolveTextEvent(current_event);
+      start_script = true;
     }
-    start_script = true;
   }
 
   /* Switch to a different map! */
@@ -668,7 +668,41 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     }
   }
 
+  public void HandleStartScript(KeyEvent e) {
+    int key = e.getKeyCode();
+    /*
+     * Conversation at the start of battle. TODO: Prompts are not implemented
+     * yet!
+     */
+    if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+      System.out.println("Startup key pressed");
+      if (current_event == null) {
+        mode = 0;
+        start_script = false;
+        return;
+      }
+      if (current_event.type.equals("text")) {
+        next_event = ResolveTextEvent(current_event);
+        current_event = next_event;
+        return;
+      }
+      if (current_event.type.equals("end")) {
+        mode = 0;
+        start_script = false;
+        current_event = null;
+        return;
+      }
+      System.out.println("Error: Unsupported event type: " + current_event.type
+          + ", in scriptfile.");
+    }
+  }
+
   public void keyPressed(KeyEvent e) {
+
+    if (start_script) {
+      HandleStartScript(e);
+      return;
+    }
 
     if (Buffer.Player().s.ai == true && mode < 5) {
       return;
@@ -777,6 +811,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+
       if (mode == 0) { // this triggers zones and events, causing players to
                        // skip their turn...
         System.out.println("DetectTalk returns: " + Buffer.DetectTalk());
@@ -794,18 +829,6 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         }
       }
 
-      /* Conversation at the start of battle. TODO: Prompts are not implemented yet! */
-      if(start_script) {
-        if(next_event.event_text.size() > 0) {
-          next_event = ResolveTextEvent(current_event);
-        }
-        else if(!current_event.next_event.get(0).equals("-1")) {
-          current_event = Buffer.events.elementAt(Buffer.findEvent(current_event.next_event.get(0)));
-          next_event = ResolveTextEvent(current_event);
-        } else {
-          mode = 0;
-        }
-      }
       /* Mode 1 selection (Attack/Ability/Item/Stay menu) */
       else if (mode == 1 && bm_option == 0) { /* Select Attack */
         targets = Buffer.getAdjacentEnts(true);

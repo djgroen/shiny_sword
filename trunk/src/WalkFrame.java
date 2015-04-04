@@ -640,6 +640,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   public void keyPressed(KeyEvent e) {
 
+    //System.out.println("KeyPress: "+KeyEvent.getKeyText(e.getKeyCode())+", mode = "+mode);
+    
     /* key becomes "VK_<something>" */
     int key = e.getKeyCode();
 
@@ -647,6 +649,20 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
     if (mode == 0) {
       Interactions.WalkAroundKeyPress(e);
+
+      /* Shortcut buttons. */
+      if (key == KeyEvent.VK_F5) {
+        this.paint(this.getGraphics());
+      } else if (key == KeyEvent.VK_F4) {
+        EventScriptEngine.QuickSave();
+      } else if (key == KeyEvent.VK_F8) {
+        EventScriptEngine.QuickLoad();
+        int px = Buffer.Player().s.x;
+        int py = Buffer.Player().s.y;
+        SwitchMap(Buffer.mapname);
+        Buffer.Player().s.x = px;
+        Buffer.Player().s.y = py;
+      }
     }
 
     if (mode == 1) {
@@ -696,27 +712,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             resetEventState();
           }
         }
+        /*
+         * Return statement here, because only the numerical keys should work
+         * when prompting.
+         */
+        return;
       }
     }
 
-    /*
-     * SSC is not a browser, but F5 does invoke a screen refresh. Just in case
-     * really ;)
-     */
-    if (key == KeyEvent.VK_F5) {
-      this.paint(this.getGraphics());
-    } else if (key == KeyEvent.VK_F4) {
-      EventScriptEngine.QuickSave();
-    } else if (key == KeyEvent.VK_F8) {
-      EventScriptEngine.QuickLoad();
-      int px = Buffer.Player().s.x;
-      int py = Buffer.Player().s.y;
-      SwitchMap(Buffer.mapname);
-      Buffer.Player().s.x = px;
-      Buffer.Player().s.y = py;
-    }
-    // if(key == KeyEvent.VK_ENTER)
-    else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+    if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
 
       ContextMenu.Screen = "MainMenu"; // always remove the stats page and
                                        // ensure it doesn't
@@ -816,10 +820,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         }
       }
       // END ELVENS INSERTION
-    } else if (key == KeyEvent.VK_F && mode == 0) {
-      Buffer.Player().s.f = (Buffer.Player().s.f + 2) % 8;
-    }
-
+    } 
   }
 
   public void keyTyped(KeyEvent e) {

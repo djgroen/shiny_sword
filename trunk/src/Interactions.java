@@ -46,6 +46,12 @@ public class Interactions {
     
     boolean walking = IsWalking();
     
+    /* Simple: change facing of sprite. */
+    if (key == KeyEvent.VK_F) {
+      Buffer.Player().s.f = (Buffer.Player().s.f + 2) % 8;
+    }
+    
+    
     /* Overland walking controls */
     if (key == KeyEvent.VK_UP && !walking) {
       /*

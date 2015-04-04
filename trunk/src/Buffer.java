@@ -132,7 +132,7 @@ public class Buffer {
   /* Shop Composition */
   public static Vector<Shop> shop = new Vector<Shop>();
 
-  public static Font normaltxt, italictxt, smalltxt, tinytxt, tinyboldtxt;
+  public static Font normaltxt, italictxt, smalltxt, tinytxt, tinyboldtxt, smallfixedtxt;
 
   // resets the whole entity vector
   public static void clearAllEnts() {

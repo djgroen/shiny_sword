@@ -24,8 +24,9 @@ class Shiny_Sword {
     System.out.println("Starting Shiny_Sword: The Dark Dimension...");
 
     // Set in-game fonts
-    Buffer.tinyboldtxt = new Font("Dialog", Font.BOLD, 14);
+    Buffer.tinyboldtxt = new Font("Monospaced", Font.BOLD, 14);
     Buffer.smalltxt = new Font("Dialog", Font.PLAIN, 16);
+    Buffer.smallfixedtxt = new Font("Monospaced", Font.BOLD, 16);
     Buffer.normaltxt = new Font("Dialog", Font.PLAIN, 20);
     Buffer.italictxt = new Font("Dialog", Font.ITALIC, 24);
 

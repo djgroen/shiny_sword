@@ -68,6 +68,7 @@ public class Lib_Image {
 
   /* Generic box drawing function */
   public static void drawWindow(Graphics g, int x, int y, int h, int w, Color c) {
+    Color old = g.getColor();
     g.setColor(c);// blue fill
     g.fillRoundRect(x, y, h, w, 4, 4);
     g.setColor(Color.black);// black outerborder
@@ -80,6 +81,7 @@ public class Lib_Image {
     g.drawRoundRect(x + 3, y + 3, h - 6, w - 6, 4, 4);
     g.setColor(new Color(144, 72, 16)); // brown again
     g.drawRoundRect(x + 4, y + 4, h - 8, w - 8, 4, 4);
+    g.setColor(old);
   }
 
   public static void drawWindow(Graphics g, int x, int y, int h, int w) {
@@ -103,8 +105,8 @@ public class Lib_Image {
 
   public static void drawPortrait(Graphics g, String text) {
     Entity e = Buffer.findEnt(text);
-    if (e != null) {
-      drawWindow(g,4, Buffer.ScrH() - 235, 100, 130);
+    if (e.portrait != null) {
+      drawWindow(g, 4, Buffer.ScrH() - 235, 100, 130);
       g.drawImage(e.portrait, 9, Buffer.ScrH() - 230, null);
     }
   }
@@ -155,12 +157,12 @@ public class Lib_Image {
 
   public static void drawBar(Graphics g, int x, int y, int cur, int max,
       String tag) {
-    g.setFont(Buffer.smalltxt);
+    g.setFont(Buffer.smallfixedtxt);
     g.setColor(new Color(255, 255, 192));
     int mbl = Math.max(20, Math.min(100, max));
     mbl = mbl + 30;
 
-    g.drawString(tag, x, y + 14);
+    g.drawString(tag, x, y + 16);
     String t1 = "" + cur;
     if (cur > 99) {
       t1 = "??";
@@ -169,9 +171,9 @@ public class Lib_Image {
     if (max > 99) {
       t2 = "??";
     }
-    g.drawString(t1 + "/" + t2, x + 35 + mbl, y + 14);
+    g.drawString(t1 + "/" + t2, x + 35 + mbl, y + 16);
 
-    int barheight = 14;
+    int barheight = 16;
     if (max > 0) {
       int len = Math.min(cur, 100);
       g.setColor(new Color(192, 0, 0));
@@ -188,7 +190,7 @@ public class Lib_Image {
     EntityStatsBlock e = es.s;
     int mbl = Math.max(20, Math.min(100, Math.max(e.maxhp, e.maxmp)));
     mbl = mbl + 30; // new change (10/01/06) Elvenfyre
-    g.setFont(Buffer.smalltxt);
+    g.setFont(Buffer.smallfixedtxt);
 
     if (rightedge) {
       x = x - mbl - 97;
@@ -215,78 +217,115 @@ public class Lib_Image {
     statBox(g, Buffer.screenx - 3, 3, Buffer.Player(), true);
   }
 
+  public static void drawGoldBox(Graphics g, int x, int y) {
+    drawWindow(g, x, y, 100, 50); // gold box
+    g.setColor(Color.yellow);
+    g.setFont(Buffer.tinyboldtxt);
+    g.drawString("Gold: " + Buffer.gold, x+8, y+30);
+  }
+  
+  public static void drawPreviousNext(Graphics g, int x, int y) {
+    drawWindow(g, x, y, 100, 50); 
+    g.setColor(Color.white);
+    g.setFont(Buffer.tinyboldtxt);
+    g.drawString("«Prev Next»", x+8, y+30);
+  }
+  
+  public static void drawBaseInfo(Graphics g, EntityStatsBlock es, int x, int y) {
+    g.setFont(Buffer.smallfixedtxt);
+    g.setColor(Color.yellow);
+    g.drawString(es.name, x+5, y+30);
+    g.drawString(es.classname, x+105, y+30);
+    
+    g.drawString(" lv:" + es.level, x+255, y+30);
+    g.drawString(" exp:" + es.exp, x+355, y+30);
+
+    drawBar(g, x+5, y+40, es.curhp, es.maxhp, "hp:");
+    drawBar(g, x+265, y+40, es.curmp, es.maxmp, "mp:");
+  }
+  
+  public static void drawAttributes(Graphics g, EntityStatsBlock es, int x, int y) {
+  int yinc = 20;
+  g.setFont(Buffer.smallfixedtxt);
+  g.setColor(Color.orange);
+  g.drawString("Strength", x, y);
+  g.drawString("Precision", x, y + yinc);
+  g.drawString("Reflexes", x, y + 2 * yinc);
+  g.drawString("Endurance", x, y + 3 * yinc);
+  g.drawString("Speed", x, y + 4 * yinc);
+  g.drawString("Willpower", x, y + 5 * yinc);
+  
+  int val_offset=130;
+  
+  g.setColor(Color.yellow);
+  g.drawString(es.strength + "", x + val_offset, y);
+  g.drawString(es.precision + "", x + val_offset, y + yinc);
+  g.drawString(es.reflexes + "", x + val_offset, y + 2 * yinc);
+  g.drawString(es.endurance + "", x + val_offset, y + 3 * yinc);
+  g.drawString(es.speed + "", x + val_offset, y + 4 * yinc);
+  g.drawString(es.willpower + "", x + val_offset, y + 5 * yinc);
+  }
+  
+  public static void drawCombatStats(Graphics g, EntityStatsBlock es, int x, int y) {
+  int yinc = 20;
+  int xinc = 190;
+  int num_inc = 60;
+  
+  g.setColor(Color.green);
+  g.drawString("Atk chance", x, y);
+  g.drawString("Dodge chance", x, y + yinc);
+  g.drawString(es.att + "%", x + xinc - num_inc, y);
+  g.drawString(es.dod + "%", x + xinc - num_inc, y + yinc);
+
+  g.setColor(Color.red);
+  g.drawString("Damage", x, y + 2 * yinc);
+  g.drawString(es.mindam + "-" + (es.mindam + es.damran), x + xinc - num_inc, y
+      + 2 * yinc);
+
+  g.setColor(new Color(196, 196, 196));
+  g.drawString("Impact", x, y + 3 * yinc);
+  g.drawString(es.impact + "", x + xinc - num_inc, y + 3 * yinc);
+  g.drawString("Armor", x, y + 4 * yinc);
+  g.drawString(es.armor + "", x + xinc - num_inc, y + 4 * yinc);
+  g.drawString("Spell Res.", x, y + 5 * yinc);
+  g.drawString(es.spellres + "", x + xinc - num_inc, y + 5 * yinc);
+  
+  g.drawString("Movement", x + xinc, y);
+  g.drawString(es.move + "", x + 2*xinc - num_inc, y);
+  g.drawString("Backstab", x + xinc, y + yinc);
+  g.drawString(es.backstab + "", x + 2*xinc - num_inc, y + yinc);
+  g.drawString("Spot", x + xinc, y + 2*yinc);
+  g.drawString(es.spot + "", x + 2*xinc - num_inc, y + 2*yinc);
+  }
+  
   public static void statsPage(Graphics g, Entity es) {
     EntityStatsBlock e = es.s;
-    g.setFont(Buffer.normaltxt);
 
+    int margin = 10;
+    int portrait_w = 100; // this number is the portrait image width + 10 pixels
+                          // for the box around it.
+    int portrait_h = 130; // this number is the portrait image height + 10
+                          // pixels for the box around it.
     int by = 150;
     int yinc = 20;
     int bx = 190;
     int xinc = 180;
 
-    g.setColor(new Color(0, 0, 192));
-    drawWindow(g, 10, 10, 170, 120); // portrait box
-    drawWindow(g, 10, 135, 170, 170); // sprite and kills/deaths box
-    drawWindow(g, 10, 315, 170, 70); // gold box
-    drawWindow(g, 10, 400, 170, 50); // scroll box
-    drawWindow(g, 185, 10, 500, 440); // main stats box
-
-    g.setColor(new Color(255, 255, 192));
-    g.drawString(e.name, bx, 35);
-    g.drawString(" lv:" + e.level, bx + xinc, 35);
-    g.drawString(" exp:" + e.exp, bx + 2 * xinc, 35);
-
-    g.drawString("Gold: " + Buffer.gold, 20, 350);
-
-    g.drawString("«Previous  Next»", 20, 435);
-
-    drawBar(g, bx, 50, e.curhp, e.maxhp, "hp:");
-    drawBar(g, bx, 80, e.curmp, e.maxmp, "mp:");
+    drawWindow(g, margin, margin, portrait_w, portrait_h); // portrait box
+    drawWindow(g, margin, margin + portrait_h, portrait_w, portrait_h); 
+    drawGoldBox(g, margin, Buffer.screeny - 110); // gold box
+    drawPreviousNext(g, margin, Buffer.screeny - 60);   
+    drawWindow(g, margin + portrait_w, margin, Buffer.screenx - 2 * margin
+        - portrait_w, Buffer.screeny - 2 * margin); // main stats box
+    drawBaseInfo(g, e, 2*margin+portrait_w, margin);
+    drawAttributes(g, e, 2*margin+portrait_w, margin+80);
+    drawCombatStats(g, e, 2*margin+portrait_w+200, margin+80);
+    
     // draw portrait
     g.drawImage(es.portrait, 15, 15, null);
 
-    g.setColor(new Color(255, 255, 128));
-    g.drawString("Strength", bx, by);
-    g.drawString("Precision", bx, by + yinc);
-    g.drawString("Reflexes", bx, by + 2 * yinc);
-    g.drawString("Endurance", bx, by + 3 * yinc);
-    g.drawString("Speed", bx, by + 4 * yinc);
-    g.drawString("Willpower", bx, by + 5 * yinc);
 
-    g.setColor(new Color(128, 255, 145));
-    g.drawString("Attack chance", bx + xinc, by);
-    g.drawString("Dodge chance", bx + xinc, by + yinc);
 
-    g.setColor(new Color(255, 128, 128));
-    g.drawString("Damage", bx + xinc, by + 2 * yinc);
-
-    g.setColor(new Color(196, 196, 196));
-    g.drawString("Armor", bx + xinc, by + 3 * yinc);
-    g.drawString("Movement", bx + xinc, by + 4 * yinc);
-    g.drawString("Spell Resistance", bx + xinc, by + 5 * yinc);
-    g.drawString("Spot", bx + xinc, by + 6 * yinc);
-
-    g.setColor(new Color(255, 255, 128));
-    g.drawString(e.strength + "", bx - 40 + xinc, by);
-    g.drawString(e.precision + "", bx - 40 + xinc, by + yinc);
-    g.drawString(e.reflexes + "", bx - 40 + xinc, by + 2 * yinc);
-    g.drawString(e.endurance + "", bx - 40 + xinc, by + 3 * yinc);
-    g.drawString(e.speed + "", bx - 40 + xinc, by + 4 * yinc);
-    g.drawString(e.willpower + "", bx - 40 + xinc, by + 5 * yinc);
-
-    g.setColor(new Color(128, 255, 145));
-    g.drawString(e.att + "%", bx + 2 * xinc - 40, by);
-    g.drawString(e.dod + "%", bx + 2 * xinc - 40, by + yinc);
-
-    g.setColor(new Color(255, 128, 128));
-    g.drawString(e.mindam + "-" + (e.mindam + e.damran), bx + 2 * xinc - 40, by
-        + 2 * yinc);
-
-    g.setColor(new Color(196, 196, 185));
-    g.drawString(e.armor + "", bx + 2 * xinc - 40, by + 3 * yinc);
-    g.drawString(e.move + "", bx + 2 * xinc - 40, by + 4 * yinc);
-    g.drawString(e.spellres + "", bx + 2 * xinc - 40, by + 5 * yinc);
-    g.drawString(e.spot + "", bx + 2 * xinc - 40, by + 6 * yinc);
 
     // do magic
     g.setColor(new Color(255, 255, 192));
@@ -340,7 +379,7 @@ public class Lib_Image {
   }
 
   public static void terrainStatBox(Graphics g) {
-    g.setFont(Buffer.smalltxt);
+    g.setFont(Buffer.smallfixedtxt);
 
     g.setColor(new Color(0, 0, 192));
     drawWindow(g, 3, 4, 284, 60);

@@ -39,7 +39,7 @@ Twohandedsword.backstab=-10
 Twohandedsword.range=0
 #=============================
 Shortsword.name=Shortsword
-Shortsword.type=Sword,1Handed
+Shortsword.type=Sword,1Handed,Light
 Shortsword.price=75
 Shortsword.image=items/shortsword.gif
 Shortsword.damage=3
@@ -151,7 +151,7 @@ Book.price=50
 Book.image=items/book.png
 #=============================
 Gloves.name=Gloves
-Gloves.type=Glove
+Gloves.type=Gloves
 Gloves.price=50
 Gloves.image=items/glove.gif
 Gloves.damage=1
