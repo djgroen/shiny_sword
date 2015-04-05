@@ -105,6 +105,9 @@ public class Lib_Image {
 
   public static void drawPortrait(Graphics g, String text) {
     Entity e = Buffer.findEnt(text);
+    if(text.equals("<Player>")) {
+      e = Buffer.Player();
+    }
     if (e.portrait != null) {
       drawWindow(g, 4, Buffer.ScrH() - 235, 100, 130);
       g.drawImage(e.portrait, 9, Buffer.ScrH() - 230, null);

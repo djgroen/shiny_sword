@@ -1,7 +1,7 @@
 #This is a Shiny Sword Entity File
 #Wed Dec 22 11:02:17 CET 2004
 
-#X.charname = referencing name I hope
+#X.name = referencing name I hope
 #X.charclass = Put type of character in here.  NEEDS TO BE VALID
 #X.tx = x-Position on the map
 #X.ty = y-Position on the map
@@ -14,7 +14,7 @@
 
 
 #========================
-1.charname=Chris the City Guard
+1.name=Chris
 1.tx=39
 1.source=sprites/chris.gif
 1.portrait=chris.png
@@ -24,7 +24,7 @@
 1.event=chris00
 1.condition=NotInParty
 
-2.charname=Suldra
+2.name=Suldra
 2.tx=9
 2.source=sprites/questionpriestess.png
 2.portrait=questionpriestess.png
@@ -33,7 +33,7 @@
 2.event=qpriestess
 2.eventfile=azrat-crossing.events
 
-3.charname=Zzilvor
+3.name=Zzilvor
 3.tx=23
 3.source=sprites/swordman4.gif
 3.ty=33
@@ -41,7 +41,7 @@
 3.event=zzilvor00
 3.eventfile=azrat-crossing.events
 
-4.charname=Zorig
+4.name=Zorig
 4.tx=8
 4.source=sprites/questionpriest.gif
 4.ty=33
@@ -49,7 +49,7 @@
 4.event=qpriest
 4.eventfile=azrat-crossing.events
 
-5.charname=Morak the City Guard
+5.name=Morak the City Guard
 5.tx=38
 5.ty=42
 5.source=sprites/warrior.gif
@@ -57,7 +57,7 @@
 5.event=morak00
 5.eventfile=azrat-crossing.events
 
-6.charname=Skinny Villager
+6.name=Skinny Villager
 6.tx=24
 6.ty=29
 6.source=sprites/thin.gif
@@ -65,14 +65,14 @@
 6.event=acvillager00
 6.eventfile=azrat-crossing.events
 
-7.charname=Broke Merchant
+7.name=Broke Merchant
 7.tx=9
 7.source=sprites/merchant.gif
 7.ty=42
 7.responsive=true
 7.text=Welcome to my shop. Unfortunately, I have nothing to sell at the moment though...
 
-8.charname=Teacher Tortimus
+8.name=Teacher Tortimus
 8.tx=34
 8.source=sprites/mayor.gif
 8.ty=26

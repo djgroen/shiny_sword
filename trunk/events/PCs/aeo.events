@@ -15,12 +15,14 @@
 1.text.1=However, I'll probably need to clear out the monster infestation at the Ziggurat before any tournaments will take place again.
 
 2.name=aeoblurb
-2.type=text
+2.type=prompt
 2.text.0=[hifriend] Always ready to launch a salvo!
+2.text.1=[tell] Arena.>>aeoarena
+2.text.2=[tell] your past.>>aeopast
 
 3.name=aeonew
 3.type=prompt
-3.text.0=Ah, it is you, <player>. I heard you're with the Redeemers. I've had quite the adventures myself as well.
+3.text.0=Ah, it is you, <player>. I heard you're with the Redeemers. I've faced my own struggles as well.
 3.text.1=[yesihave] Would you like to join my new search party?
 3.next.1=aeowantstojoin
 3.text.2=[yesihave] But I'm not interested in having the likes of you joining!
@@ -43,4 +45,16 @@
 6.name=aeo-joins
 6.type=join
 6.joinname=Aeo
-6.text.0={set f4=1}You've made a solid decision you won't regret. (Aeo joins the squad)
+6.text.0={set f4=1}You've made a decision you won't regret. (Aeo joins the squad)
+
+7.name=aeoarena
+7.type=text
+7.text.0=Born a fighter, and I live to compete. The Arena is my home, my place to show and hone my skills. You really should pay it a visit.
+7.text.1=I would prefer to fight in the Arena all the time, but joining up with the likes of you is the next best thing in between tournaments I suppose.
+
+8.name=aeopast
+8.type=text
+8.text.0=Born and bred in Azrat, House of Gabriaz. My ancestors were unmatched in archery, and my skills are a mere hint of their prowess.
+8.text.1=My father is a woodworker in the Red District, I haven't seen him much since I have been working in the Arena.
+8.text.2=<Player>::How long have you been working in the Arena?
+8.text.3=As long as I can remember...

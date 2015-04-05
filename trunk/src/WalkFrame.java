@@ -540,6 +540,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       return NextEvent(e);
     } else if (e.type.equals("prompt")) {
       if (!((e.event_text.get(0)).contains("::")) && activeEnt != null) {
+        System.out.println("Appending "+activeEnt.s.name+" to prompt eventtext.");
         e.event_text.set(0, activeEnt.s.name + "::" + e.event_text.get(0));
         System.out.println(e.event_text.get(0));
       }
@@ -547,7 +548,9 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       System.out.println(e.name + " " + e.next_event.elementAt(0));
       return NextEvent(e);
     } else if (e.type.equals("text")) {
+      System.out.println("trying to append to "+e.event_text.get(0));
       if (!((e.event_text.get(0)).contains("::")) && activeEnt != null) {
+        System.out.println("Appending "+activeEnt.s.name+" to text eventtext.");
         e.event_text.set(0, activeEnt.s.name + "::" + e.event_text.get(0));
       }
       StartText(e.event_text.elementAt(0));
@@ -758,6 +761,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
           } else {
             String entitytext = activeEnt.s.resptext;
             if (!entitytext.contains("::")) {
+              System.out.println("Appending "+activeEnt.s.name+" to entitytext.");
               entitytext = activeEnt.s.name + "::" + entitytext;
             }
             if (entitytext.startsWith("shop")) {

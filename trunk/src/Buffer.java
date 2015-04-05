@@ -217,15 +217,15 @@ public class Buffer {
 
   /* Find a character in the party file by name */
   public static Entity findEnt(String name) {
-    for (int i = 0; i < ents.size(); i++) {
-      if (ents.elementAt(i).s.name.equals(name)) {
-        return ents.elementAt(i);
-      }
-    }
-    
     for (int i = 0; i < Party.size(); i++) {
       if (Party.elementAt(i).s.name.equals(name)) {
         return Party.elementAt(i);
+      }
+    }
+    
+    for (int i = 0; i < ents.size(); i++) {
+      if (ents.elementAt(i).s.name.equals(name)) {
+        return ents.elementAt(i);
       }
     }
     
@@ -592,7 +592,7 @@ public class Buffer {
       System.out.println("ERROR: Looking for a charname match in the Party, but one entity here has no .charname attribute!");
     }
     for(int j=0; j<Buffer.Party.size(); j++) {
-      //System.out.println("-"+Buffer.Party.get(j).s.name+"- -"+name+"-");
+      //System.out.println(j+": Matching character names: -"+Buffer.Party.get(j).s.name+"-, -"+name+"-");
       if(Buffer.Party.get(j).s.name.equals(name)) {
         return true;
       }

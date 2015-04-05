@@ -101,7 +101,7 @@
 11.ty=28
 11.responsive=smart
 11.event=aeo00
-11.eventfile=aeo.events
+11.eventfile=PCs/aeo.events
 11.condition=NotInParty
 
 12.name=Dulf
@@ -224,7 +224,7 @@
 24.ty=34
 24.responsive=smart
 24.event=aeo00
-24.eventfile=aeo.events
+24.eventfile=PCs/aeo.events
 24.condition=InParty
 
 25.name=Zoey
@@ -251,3 +251,21 @@
 27.f=4
 27.responsive=true
 27.text=(The horse glares quietly at you)
+
+28.name=Kyra
+28.source=sprites/kyra.png
+28.tx=19
+28.ty=34
+28.responsive=smart
+28.event=kyra00
+28.eventfile=kyra.events
+28.condition=InParty
+
+29.name=SLV-66
+29.source=sprites/slv99.png
+29.tx=18
+29.ty=34
+29.responsive=smart
+29.event=slv66start
+29.eventfile=PCs/slv-66.events
+29.condition=InParty
