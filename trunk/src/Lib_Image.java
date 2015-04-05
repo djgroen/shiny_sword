@@ -298,6 +298,67 @@ public class Lib_Image {
   g.drawString(es.spot + "", x + 2*xinc - num_inc, y + 2*yinc);
   }
   
+  public static void drawPicAndText(Graphics g, int x, int y, Image pic, String[] desc) {
+    g.drawImage(pic, x, y, null);
+    
+    g.setFont(Buffer.tinyboldtxt);
+    for(int i=0; i<desc.length; i++) {
+      g.drawString(desc[i], x+35, y+14*(i+1));
+    }
+  }
+  
+  public static void drawItems(Graphics g, EntityStatsBlock es, int x, int y) {
+  g.setColor(new Color(255, 255, 192));
+  g.setFont(Buffer.smallfixedtxt);
+  g.drawString("Items:", x, y+16);
+  
+  Image itemImage[] = new Image[es.item.length];
+  for (int k = 0; k < es.item.length; k++) {
+    int itemx = x;
+    int itemy = y+20+k*50;
+    
+    if (es.item[k] == null) {
+      itemImage[k] = LoadImage.getImage("items/empty.gif");
+      g.drawImage(itemImage[k], itemx, itemy, null);
+      continue;
+    } else {
+      itemImage[k] = Construction.createItemImage(es.item[k]);
+    } 
+    
+    String[] item_text = {es.item[k].wcallname, es.item[k].wtype, item.Describe.MakeOneLiner(es.item[k])};
+    
+    drawPicAndText(g, itemx, itemy, itemImage[k], item_text);
+    if (es.equipped[k]) {
+      g.setFont(Buffer.tinyboldtxt);
+      g.drawString("eq", itemx, itemy+9);
+    }
+  }
+}
+  
+  public static void drawSpells(Graphics g, Entity e, int x, int y) {
+  g.setColor(new Color(255, 255, 192));
+  g.setFont(Buffer.smallfixedtxt);
+  g.drawString("Talents/Magic:", x, y+16);
+  
+  Image spellImage[] = new Image[e.spell.length];
+  for (int k = 0; k < 4; k++) {
+    int spellx = x;
+    int spelly = y+20+k*50;
+    
+    if (e.spell[k] == null) {
+      spellImage[k] = LoadImage.getImage("items/empty.gif");
+      g.drawImage(spellImage[k], spellx, spelly, null);
+      continue;
+    } else {
+      spellImage[k] = e.spell[k].spellImage.firstElement().getScaledInstance(32, 48, 0);
+    } 
+    
+    String[] spell_text = {e.spell[k].name, e.spell[k].effect, "MP: "+e.spell[k].mp_cost+", Power: "+e.spell[k].power};
+    
+    drawPicAndText(g, spellx, spelly, spellImage[k], spell_text);
+  }
+}
+  
   public static void statsPage(Graphics g, Entity es) {
     EntityStatsBlock e = es.s;
 
@@ -309,7 +370,6 @@ public class Lib_Image {
     int by = 150;
     int yinc = 20;
     int bx = 190;
-    int xinc = 180;
 
     drawWindow(g, margin, margin, portrait_w, portrait_h); // portrait box
     drawWindow(g, margin, margin + portrait_h, portrait_w, portrait_h); 
@@ -324,43 +384,8 @@ public class Lib_Image {
     // draw portrait
     g.drawImage(es.portrait, 15, 15, null);
 
-
-
-
-    // do magic
-    g.setColor(new Color(255, 255, 192));
-    g.drawString("Talents/Magic:", bx, by + 7 * yinc);
-    if (es.spell[0] != null) {
-      g.drawString(es.spell[0].name, bx, by + 8 * yinc);
-    }
-    if (es.spell[1] != null) {
-      g.drawString(es.spell[1].name, bx, by + 9 * yinc);
-    }
-    if (es.spell[2] != null) {
-      g.drawString(es.spell[2].name, bx, by + 10 * yinc);
-    }
-    if (es.spell[3] != null) {
-      g.drawString(es.spell[3].name, bx, by + 11 * yinc);
-    }
-
-    // do items
-    g.setColor(new Color(255, 255, 192));
-    g.drawString("Items:", bx + (3 * xinc / 2), by + 7 * yinc);
-    Image itemImage[] = new Image[e.item.length];
-    for (int k = 0; k < e.item.length; k++) {
-      if (e.item[k] == null) {
-        itemImage[k] = LoadImage.getImage("items/empty.gif");
-      } else {
-        itemImage[k] = Construction.createItemImage(e.item[k]);
-      }
-      g.drawImage(itemImage[k], bx + (3 * xinc / 2) + (k % 4) * 40, by + 5 + 7
-          * yinc + (k / 4) * 50, null);
-      if (e.equipped[k]) {
-        g.setFont(Buffer.tinyboldtxt);
-        g.drawString("eq", bx + (3 * xinc / 2) + (k % 4) * 40, by + 16 + 7
-            * yinc + (k / 4) * 50);
-      }
-    }
+    drawItems(g, e, 2*margin+portrait_w+250, margin+200);
+    drawSpells(g, es, 2*margin+portrait_w, margin+200);
 
   }
 
