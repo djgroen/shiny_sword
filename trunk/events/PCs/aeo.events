@@ -17,8 +17,9 @@
 2.name=aeoblurb
 2.type=prompt
 2.text.0=[hifriend] Always ready to launch a salvo!
-2.text.1=[tell] Arena.>>aeoarena
-2.text.2=[tell] your past.>>aeopast
+2.text.1=[tell] Arena?>>aeoarena
+2.text.2=[tell] your past?>>aeopast
+2.text.3=[tell] Archers?>>aeoarcher
 
 3.name=aeonew
 3.type=prompt
@@ -58,3 +59,8 @@
 8.text.1=My father is a woodworker in the Red District, I haven't seen him much since I have been working in the Arena.
 8.text.2=<Player>::How long have you been working in the Arena?
 8.text.3=As long as I can remember...
+
+9.name=aeoarcher
+9.type=text
+9.text.0=As an Archer I'm specialized in fighting from short distances. We are very accurate, and can easily shoot arrows past our friends to hit enemies in tight spots.
+9.text.1=My accuracy is boosted in areas that are indoors or where the enemy can not move quickly. However, avoid sending me into the mountains, as the wind there makes my life difficult.

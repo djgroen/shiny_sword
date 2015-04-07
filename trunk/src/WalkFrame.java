@@ -624,6 +624,9 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       }
     } else {
       int num_targets = Integer.parseInt(targets);
+      if(num_targets > Buffer.Party.size()) {
+        num_targets = Buffer.Party.size();
+      }
       for (int i = 0; i < num_targets; i++) {
         Traps.applyTrap(trapname, Buffer.Party.get(i).s);
       }
@@ -759,11 +762,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             nextEvent = ResolveEvent(activeEvent);
             System.out.println("next event will be event " + nextEvent);
           } else {
-            String entitytext = activeEnt.s.resptext;
-            if (!entitytext.contains("::")) {
-              System.out.println("Appending "+activeEnt.s.name+" to entitytext.");
-              entitytext = activeEnt.s.name + "::" + entitytext;
-            }
+            String entitytext = activeEnt.s.resptext;     
             if (entitytext.startsWith("shop")) {
               String[] chunks = entitytext.split(",");
               if (chunks.length > 1) {
@@ -771,6 +770,10 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
               } else {
                 StartShop("weapons");
               }
+            }
+            if (!entitytext.contains("::")) {
+              System.out.println("Appending "+activeEnt.s.name+" to entitytext.");
+              entitytext = activeEnt.s.name + "::" + entitytext;
             }
             /* Adjusted Flags Adder */
             else {

@@ -1,5 +1,7 @@
 import java.util.Properties;
+import java.util.Vector;
 
+import damage.DamageTypes;
 import state.EntityStatsBlock;
 
 public class Traps {
@@ -12,6 +14,37 @@ public class Traps {
         + "/gamefiles/trapfile.txt");
   }
 
+  /*
+   * Fully resolves the trapname, converging to a specific trap if it is a trap randomizer...
+   */
+  public static String resolveTrapName(String trapname) {
+    String random = trap_list.getProperty(getTrapId(trapname) + ".random","false");
+    if(random.equalsIgnoreCase("true")) {
+      String[] commons = trap_list.getProperty(getTrapId(trapname) + ".common","").split(",");
+      String[] uncommons = trap_list.getProperty(getTrapId(trapname) + ".uncommon","").split(",");
+      String[] rares = trap_list.getProperty(getTrapId(trapname) + ".rare","").split(",");
+      
+      Vector<String> entries = new Vector<String>();
+      for(int i=0; i<commons.length; i++) {
+        for(int j=0; j<7; j++) {
+          entries.add(commons[i]);
+        }
+      }
+      for(int i=0; i<uncommons.length; i++) {
+        for(int j=0; j<3; j++) {
+          entries.add(uncommons[i]);
+        }
+      }
+      for(int i=0; i<rares.length; i++) {
+        entries.add(rares[i]);
+      }
+      int k = (int) (Math.random() * entries.size());
+      System.out.println("Trap generated is: "+entries.get(k)+", k="+k);
+      return entries.get(k);
+    }
+    return trapname;
+  }
+  
   public static int getTrapId(String name) {
     // TODO: write "name" and length traplist here.
     System.out.println(name);
@@ -62,14 +95,16 @@ public class Traps {
     System.out.println("Hit chance = " + hit_chance);
 
     if (hit_chance >= Math.random() * 100.0) {
-      int damage = MinDam(id) + (int) Math.round(Math.random() * DamRan(id));
-      if (damage > es.curhp - 1) {
-        damage = es.curhp - 1;
+      int dam = MinDam(id) + (int) Math.round(Math.random() * DamRan(id));
+      if (dam > es.curhp - 1) {
+        dam = es.curhp - 1;
       }
-      es.curhp -= damage;
+      dam = DamageTypes.applyDamage(dam, DamType(id), es, "Plain");
+      
+      es.curhp -= dam;
 
-      if (damage > 0) {
-        interface_elements.Notification.Add(es.name + " received " + damage
+      if (dam > 0) {
+        interface_elements.Notification.Add(es.name + " received " + dam
             + " damage from a " + trapname + "!");
       }
       

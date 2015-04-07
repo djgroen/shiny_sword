@@ -105,7 +105,7 @@ public class Lib_Image {
 
   public static void drawPortrait(Graphics g, String text) {
     Entity e = Buffer.findEnt(text);
-    if(text.equals("<Player>")) {
+    if (text.equals("<Player>")) {
       e = Buffer.Player();
     }
     if (e.portrait != null) {
@@ -224,145 +224,157 @@ public class Lib_Image {
     drawWindow(g, x, y, 100, 50); // gold box
     g.setColor(Color.yellow);
     g.setFont(Buffer.tinyboldtxt);
-    g.drawString("Gold: " + Buffer.gold, x+8, y+30);
+    g.drawString("Gold: " + Buffer.gold, x + 8, y + 30);
   }
-  
+
   public static void drawPreviousNext(Graphics g, int x, int y) {
-    drawWindow(g, x, y, 100, 50); 
+    drawWindow(g, x, y, 100, 50);
     g.setColor(Color.white);
     g.setFont(Buffer.tinyboldtxt);
-    g.drawString("«Prev Next»", x+8, y+30);
+    g.drawString("«Prev Next»", x + 8, y + 30);
   }
-  
+
   public static void drawBaseInfo(Graphics g, EntityStatsBlock es, int x, int y) {
     g.setFont(Buffer.smallfixedtxt);
     g.setColor(Color.yellow);
-    g.drawString(es.name, x+5, y+30);
-    g.drawString(es.classname, x+105, y+30);
-    
-    g.drawString(" lv:" + es.level, x+255, y+30);
-    g.drawString(" exp:" + es.exp, x+355, y+30);
+    g.drawString(es.name, x + 5, y + 30);
+    g.drawString(es.classname, x + 105, y + 30);
 
-    drawBar(g, x+5, y+40, es.curhp, es.maxhp, "hp:");
-    drawBar(g, x+265, y+40, es.curmp, es.maxmp, "mp:");
-  }
-  
-  public static void drawAttributes(Graphics g, EntityStatsBlock es, int x, int y) {
-  int yinc = 20;
-  g.setFont(Buffer.smallfixedtxt);
-  g.setColor(Color.orange);
-  g.drawString("Strength", x, y);
-  g.drawString("Precision", x, y + yinc);
-  g.drawString("Reflexes", x, y + 2 * yinc);
-  g.drawString("Endurance", x, y + 3 * yinc);
-  g.drawString("Speed", x, y + 4 * yinc);
-  g.drawString("Willpower", x, y + 5 * yinc);
-  
-  int val_offset=130;
-  
-  g.setColor(Color.yellow);
-  g.drawString(es.strength + "", x + val_offset, y);
-  g.drawString(es.precision + "", x + val_offset, y + yinc);
-  g.drawString(es.reflexes + "", x + val_offset, y + 2 * yinc);
-  g.drawString(es.endurance + "", x + val_offset, y + 3 * yinc);
-  g.drawString(es.speed + "", x + val_offset, y + 4 * yinc);
-  g.drawString(es.willpower + "", x + val_offset, y + 5 * yinc);
-  }
-  
-  public static void drawCombatStats(Graphics g, EntityStatsBlock es, int x, int y) {
-  int yinc = 20;
-  int xinc = 190;
-  int num_inc = 60;
-  
-  g.setColor(Color.green);
-  g.drawString("Atk chance", x, y);
-  g.drawString("Dodge chance", x, y + yinc);
-  g.drawString(es.att + "%", x + xinc - num_inc, y);
-  g.drawString(es.dod + "%", x + xinc - num_inc, y + yinc);
+    g.drawString(" lv:" + es.level, x + 255, y + 30);
+    g.drawString(" exp:" + es.exp, x + 355, y + 30);
 
-  g.setColor(Color.red);
-  g.drawString("Damage", x, y + 2 * yinc);
-  g.drawString(es.mindam + "-" + (es.mindam + es.damran), x + xinc - num_inc, y
-      + 2 * yinc);
-
-  g.setColor(new Color(196, 196, 196));
-  g.drawString("Impact", x, y + 3 * yinc);
-  g.drawString(es.impact + "", x + xinc - num_inc, y + 3 * yinc);
-  g.drawString("Armor", x, y + 4 * yinc);
-  g.drawString(es.armor + "", x + xinc - num_inc, y + 4 * yinc);
-  g.drawString("Spell Res.", x, y + 5 * yinc);
-  g.drawString(es.spellres + "", x + xinc - num_inc, y + 5 * yinc);
-  
-  g.drawString("Movement", x + xinc, y);
-  g.drawString(es.move + "", x + 2*xinc - num_inc, y);
-  g.drawString("Backstab", x + xinc, y + yinc);
-  g.drawString(es.backstab + "", x + 2*xinc - num_inc, y + yinc);
-  g.drawString("Spot", x + xinc, y + 2*yinc);
-  g.drawString(es.spot + "", x + 2*xinc - num_inc, y + 2*yinc);
+    drawBar(g, x + 5, y + 40, es.curhp, es.maxhp, "hp:");
+    drawBar(g, x + 265, y + 40, es.curmp, es.maxmp, "mp:");
   }
-  
-  public static void drawPicAndText(Graphics g, int x, int y, Image pic, String[] desc) {
+
+  public static void drawAttributes(Graphics g, EntityStatsBlock es, int x,
+      int y) {
+    int yinc = 20;
+    g.setFont(Buffer.smallfixedtxt);
+    g.setColor(Color.orange);
+    g.drawString("Strength", x, y);
+    g.drawString("Precision", x, y + yinc);
+    g.drawString("Reflexes", x, y + 2 * yinc);
+    g.drawString("Endurance", x, y + 3 * yinc);
+    g.drawString("Speed", x, y + 4 * yinc);
+    g.drawString("Willpower", x, y + 5 * yinc);
+
+    int val_offset = 130;
+
+    g.setColor(Color.yellow);
+    g.drawString(es.strength + "", x + val_offset, y);
+    g.drawString(es.precision + "", x + val_offset, y + yinc);
+    g.drawString(es.reflexes + "", x + val_offset, y + 2 * yinc);
+    g.drawString(es.endurance + "", x + val_offset, y + 3 * yinc);
+    g.drawString(es.speed + "", x + val_offset, y + 4 * yinc);
+    g.drawString(es.willpower + "", x + val_offset, y + 5 * yinc);
+  }
+
+  public static void drawCombatStats(Graphics g, EntityStatsBlock es, int x,
+      int y) {
+    int yinc = 20;
+    int xinc = 190;
+    int num_inc = 60;
+
+    g.setColor(Color.green);
+    g.drawString("Atk chance", x, y);
+    g.drawString("Dodge chance", x, y + yinc);
+    g.drawString(es.att + "%", x + xinc - num_inc, y);
+    g.drawString(es.dod + "%", x + xinc - num_inc, y + yinc);
+
+    g.setColor(Color.red);
+    g.drawString("Damage", x, y + 2 * yinc);
+    g.drawString(es.mindam + "-" + (es.mindam + es.damran), x + xinc - num_inc,
+        y + 2 * yinc);
+
+    g.setColor(new Color(196, 196, 196));
+    g.drawString("Impact", x, y + 3 * yinc);
+    g.drawString(es.impact + "", x + xinc - num_inc, y + 3 * yinc);
+    g.drawString("Armor", x, y + 4 * yinc);
+    g.drawString(es.armor + "", x + xinc - num_inc, y + 4 * yinc);
+    g.drawString("Spell Res.", x, y + 5 * yinc);
+    g.drawString(es.spellres + "", x + xinc - num_inc, y + 5 * yinc);
+
+    g.drawString("Movement", x + xinc, y);
+    g.drawString(es.move + "", x + 2 * xinc - num_inc, y);
+    g.drawString("Backstab", x + xinc, y + yinc);
+    g.drawString(es.backstab + "", x + 2 * xinc - num_inc, y + yinc);
+    g.drawString("Spot", x + xinc, y + 2 * yinc);
+    g.drawString(es.spot + "", x + 2 * xinc - num_inc, y + 2 * yinc);
+  }
+
+  public static void drawPicAndText(Graphics g, int x, int y, Image pic,
+      String[] desc) {
     g.drawImage(pic, x, y, null);
-    
+
     g.setFont(Buffer.tinyboldtxt);
-    for(int i=0; i<desc.length; i++) {
-      g.drawString(desc[i], x+35, y+14*(i+1));
+    for (int i = 0; i < desc.length; i++) {
+      g.drawString(desc[i], x + 35, y + 14 * (i + 1));
     }
   }
-  
-  public static void drawItems(Graphics g, EntityStatsBlock es, int x, int y) {
-  g.setColor(new Color(255, 255, 192));
-  g.setFont(Buffer.smallfixedtxt);
-  g.drawString("Items:", x, y+16);
-  
-  Image itemImage[] = new Image[es.item.length];
-  for (int k = 0; k < es.item.length; k++) {
-    int itemx = x;
-    int itemy = y+20+k*50;
-    
-    if (es.item[k] == null) {
-      itemImage[k] = LoadImage.getImage("items/empty.gif");
-      g.drawImage(itemImage[k], itemx, itemy, null);
-      continue;
-    } else {
-      itemImage[k] = Construction.createItemImage(es.item[k]);
-    } 
-    
-    String[] item_text = {es.item[k].wcallname, es.item[k].wtype, item.Describe.MakeOneLiner(es.item[k])};
-    
-    drawPicAndText(g, itemx, itemy, itemImage[k], item_text);
-    if (es.equipped[k]) {
-      g.setFont(Buffer.tinyboldtxt);
-      g.drawString("eq", itemx, itemy+9);
+
+  public static void drawItems(Graphics g, EntityStatsBlock es, int x, int y,
+      int selected) {
+    g.setColor(new Color(255, 255, 192));
+    g.setFont(Buffer.smallfixedtxt);
+    g.drawString("Items:", x, y + 16);
+
+    Image itemImage[] = new Image[es.item.length];
+    for (int k = 0; k < es.item.length; k++) {
+      int itemx = x;
+      int itemy = y + 20 + k * 50;
+
+      if (selected == k) {
+        g.setColor(new Color(255, 128, 128));
+        g.drawRect(itemx, itemy, 200, 48);
+      }
+
+      if (es.item[k] == null) {
+        itemImage[k] = LoadImage.getImage("items/empty.gif");
+        g.drawImage(itemImage[k], itemx, itemy, null);
+        continue;
+      } else {
+        itemImage[k] = Construction.createItemImage(es.item[k]);
+      }
+
+      String[] item_text = { es.item[k].wcallname, es.item[k].wtype,
+          item.Describe.MakeOneLiner(es.item[k]) };
+
+      drawPicAndText(g, itemx, itemy, itemImage[k], item_text);
+      if (es.equipped[k]) {
+        g.setFont(Buffer.tinyboldtxt);
+        g.drawString("eq", itemx, itemy + 9);
+      }
     }
   }
-}
-  
+
   public static void drawSpells(Graphics g, Entity e, int x, int y) {
-  g.setColor(new Color(255, 255, 192));
-  g.setFont(Buffer.smallfixedtxt);
-  g.drawString("Talents/Magic:", x, y+16);
-  
-  Image spellImage[] = new Image[e.spell.length];
-  for (int k = 0; k < 4; k++) {
-    int spellx = x;
-    int spelly = y+20+k*50;
-    
-    if (e.spell[k] == null) {
-      spellImage[k] = LoadImage.getImage("items/empty.gif");
-      g.drawImage(spellImage[k], spellx, spelly, null);
-      continue;
-    } else {
-      spellImage[k] = e.spell[k].spellImage.firstElement().getScaledInstance(32, 48, 0);
-    } 
-    
-    String[] spell_text = {e.spell[k].name, e.spell[k].effect, "MP: "+e.spell[k].mp_cost+", Power: "+e.spell[k].power};
-    
-    drawPicAndText(g, spellx, spelly, spellImage[k], spell_text);
+    g.setColor(new Color(255, 255, 192));
+    g.setFont(Buffer.smallfixedtxt);
+    g.drawString("Talents/Magic:", x, y + 16);
+
+    Image spellImage[] = new Image[e.spell.length];
+    for (int k = 0; k < 4; k++) {
+      int spellx = x;
+      int spelly = y + 20 + k * 50;
+
+      if (e.spell[k] == null) {
+        spellImage[k] = LoadImage.getImage("items/empty.gif");
+        g.drawImage(spellImage[k], spellx, spelly, null);
+        continue;
+      } else {
+        spellImage[k] = e.spell[k].spellImage.firstElement().getScaledInstance(
+            32, 48, 0);
+      }
+
+      String[] spell_text = { e.spell[k].name, e.spell[k].effect,
+          "MP: " + e.spell[k].mp_cost + ", Power: " + e.spell[k].power };
+
+      drawPicAndText(g, spellx, spelly, spellImage[k], spell_text);
+    }
   }
-}
-  
-  public static void statsPage(Graphics g, Entity es) {
+
+  public static void statsPage(Graphics g, Entity es, int k) {
     EntityStatsBlock e = es.s;
 
     int margin = 10;
@@ -375,35 +387,30 @@ public class Lib_Image {
     int bx = 190;
 
     drawWindow(g, margin, margin, portrait_w, portrait_h); // portrait box
-    drawWindow(g, margin, margin + portrait_h, portrait_w, portrait_h); 
+    drawWindow(g, margin, margin + portrait_h, portrait_w, portrait_h);
     drawGoldBox(g, margin, Buffer.screeny - 110); // gold box
-    drawPreviousNext(g, margin, Buffer.screeny - 60);   
+    drawPreviousNext(g, margin, Buffer.screeny - 60);
     drawWindow(g, margin + portrait_w, margin, Buffer.screenx - 2 * margin
         - portrait_w, Buffer.screeny - 2 * margin); // main stats box
-    drawBaseInfo(g, e, 2*margin+portrait_w, margin);
-    drawAttributes(g, e, 2*margin+portrait_w, margin+80);
-    drawCombatStats(g, e, 2*margin+portrait_w+200, margin+80);
-    
+    drawBaseInfo(g, e, 2 * margin + portrait_w, margin);
+    drawAttributes(g, e, 2 * margin + portrait_w, margin + 80);
+    drawCombatStats(g, e, 2 * margin + portrait_w + 200, margin + 80);
+
     // draw portrait
     g.drawImage(es.portrait, 15, 15, null);
 
-    drawItems(g, e, 2*margin+portrait_w+250, margin+200);
-    drawSpells(g, es, 2*margin+portrait_w, margin+200);
+    drawItems(g, e, 2 * margin + portrait_w + 250, margin + 200, k);
+    drawSpells(g, es, 2 * margin + portrait_w, margin + 200);
 
   }
 
+  /* Stats page without item selected. */
+  public static void statsPage(Graphics g, Entity es) {
+    statsPage(g, es, -1);
+  }
+
   public static void itemPage(Graphics g, Entity es, int k) {
-    statsPage(g, es);
-
-    /* temp: copied from statsPage */
-    int by = 150;
-    int yinc = 20;
-    int bx = 190;
-    int xinc = 180;
-
-    g.setColor(new Color(255, 128, 128));
-    g.drawRect(bx + (3 * xinc / 2) + (k % 4) * 40, by + 5 + 7 * yinc + (k / 4)
-        * 50, 32, 48);
+    statsPage(g, es, k);
   }
 
   public static void terrainStatBox(Graphics g) {
@@ -549,12 +556,16 @@ public class Lib_Image {
     if (layer == 0 && vol == 1) {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
-          int p = map.getValue(i, j, 0);
-          tile_v[p] = DrawImage.fastDraw((Graphics2D) g, tile_v[p],
-              Buffer.tilesize * i - ini_x, Buffer.tilesize * j - ini_y,
-              map.getBlock(i, j, 0));
-          // g.drawImage(map.getBlock(i,j,0), Buffer.tilesize*i-ini_x,
-          // Buffer.tilesize*j-ini_y, m);
+          try {
+            int p = map.getValue(i, j, 0);
+            tile_v[p] = DrawImage.fastDraw((Graphics2D) g, tile_v[p],
+                Buffer.tilesize * i - ini_x, Buffer.tilesize * j - ini_y,
+                map.getBlock(i, j, 0));
+          } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("ERROR: Tile located at x:" + i + ", y:" + j
+                + ", at layer " + layer + " has value " + map.getValue(i, j, 0)
+                + ", which is larger than the tileset size.");
+          }
         }
       }
     } else if (layer == 0 && vol == 0) {

@@ -62,16 +62,16 @@ public class ShopPanel extends JPanel {
     }
 
     if (menuplace == 2) {
-      TextPanel.textBox(g, "Hi there, what can I do for you?");
+      TextPanel.textBox(g, "Merchant::Hi there, what can I do for you?");
       nextplace = 3;
     } else if (menuplace == 3) {
       buyMenu(g, buysell);
       nextplace = 5;// check
       altnextplace = 50;
     } else if (menuplace == 4) {
-      TextPanel.textBox(g, "Nice doing business with you!");
+      TextPanel.textBox(g, "Merchant::Nice doing business with you!");
     } else if (menuplace == 5) {
-      TextPanel.textBox(g, "What exactly are you interested in?");
+      TextPanel.textBox(g, "Merchant::What exactly are you interested in?");
 
       Lib_Image.drawWindow(g, Buffer.screenx-130, Buffer.screeny-80, 120, 70);
       g.setColor(Color.white);
@@ -87,7 +87,7 @@ public class ShopPanel extends JPanel {
       nextplace = 6;
       lastplace = 3;
     } else if (menuplace == 6) {
-      TextPanel.textBox(g, "The " + wep[squarePlace].wname + " costs "
+      TextPanel.textBox(g, "Merchant::The " + wep[squarePlace].wname + " costs "
           + wep[squarePlace].wprice + " gold, do you want it?");
       yesnoMenu(g, yesno);
 
@@ -97,7 +97,7 @@ public class ShopPanel extends JPanel {
       altnextplace = 7;
       lastplace = 7;
     } else if (menuplace == 7) {
-      TextPanel.textBox(g, "Oh well, you're missing out.");
+      TextPanel.textBox(g, "Merchant::Oh well, you're missing out.");
     } else if (menuplace == 8) {
       // need to check to see if you have enough gold.
       while (doonce1 == 0) {
@@ -117,29 +117,29 @@ public class ShopPanel extends JPanel {
               break;
             }
           }
-          message1 = "Great, you'll love it!";
+          message1 = "Merchant::Great, you'll love it!";
         } else {
-          message1 = "Uh oh, it seems you don't have enough gold.";
+          message1 = "Merchant::Uh oh, it seems you don't have enough gold.";
         }
         doonce1 = 1;
       }
       TextPanel.textBox(g, message1);
     } else if (menuplace == 9) { // item chosen - text before member list.
-      TextPanel.textBox(g, "Who's it for?");
+      TextPanel.textBox(g, "Merchant::Who's it for?");
     } else if (menuplace == 10) { // list members to choose who should hold item
       membersMenu(g, memberPlace);
     } else if (menuplace == 11) { // if hands are full
       TextPanel.textBox(g,
-          "They're carrying too much already!  Let somebody else hold it?");
+          "Merchant::They're carrying too much already!  Let somebody else hold it?");
       yesnoMenu(g, yesno);
     } else if (menuplace == 12) { // else hands not full if equippable
-      TextPanel.textBox(g, "Want to equip it?");
+      TextPanel.textBox(g, "Merchant::Want to equip it?");
       yesnoMenu(g, yesno);
     } else if (menuplace == 13) { // else hands not full else - not equippable
-      TextPanel.textBox(g, "They can't equip it, should they still hold it?");
+      TextPanel.textBox(g, "Merchant::They can't equip it, should they still hold it?");
       yesnoMenu(g, yesno);
     } else if (menuplace == 50) { // sell menu start chit chat
-      TextPanel.textBox(g, "Whose and which item do you want to sell?");
+      TextPanel.textBox(g, "Merchant::Whose and which item do you want to sell?");
     } else if (menuplace == 51) {
       membersMenu(g, memberPlace);
     } else if (menuplace == 52) {
@@ -156,12 +156,12 @@ public class ShopPanel extends JPanel {
       chosenPrice = chosenItem.wprice / 2;
       thechosenPrice = "" + chosenPrice + "";
 
-      TextPanel.textBox(g, "I'll buy that " + thechosenItem + " for "
+      TextPanel.textBox(g, "Merchant::I'll buy that " + thechosenItem + " for "
           + thechosenPrice + " gold.");
       yesnoMenu(g, yesno);
       doonce1 = 0;
     } else if (menuplace == 54) {
-      TextPanel.textBox(g, "Oh well.");
+      TextPanel.textBox(g, "Merchant::Oh well.");
     } else if (menuplace == 55) {
       while (doonce1 == 0) {
         // change gold amount

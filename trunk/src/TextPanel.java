@@ -54,7 +54,7 @@ public class TextPanel {
 
     String[] texts = source.split("::", 2);
     source = texts[texts.length - 1];
-    System.out.println(texts[0]+" "+texts.length);
+    //System.out.println(texts[0]+" "+texts.length);
     if (texts.length > 1) {
       Lib_Image.drawPortrait(g, texts[0]);
     }

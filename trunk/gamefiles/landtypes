@@ -13,6 +13,7 @@ Plain.bg=BGplains.png
 Plain.cover=0
 Plain.obscure=0
 Plain.movecost=11
+Plain.damage.vortex=1.2
 
 1.name=Path
 Path.id=1
@@ -20,6 +21,7 @@ Path.bg=BGroad.png
 Path.cover=0
 Path.obscure=0
 Path.movecost=10
+Path.damage.vortex=1.2
 
 2.name=Grass
 Grass.id=2
@@ -27,6 +29,9 @@ Grass.bg=BGplains.png
 Grass.cover=5
 Grass.obscure=5
 Grass.movecost=13
+Grass.damage.fire=1.2
+Grass.damage.slashing=0.8
+Grass.damage.drain=1.2
 
 3.name=Foliage
 Foliage.id=3
@@ -34,6 +39,9 @@ Foliage.bg=BGforest.png
 Foliage.cover=20
 Foliage.obscure=5
 Foliage.movecost=20
+Foliage.damage.bludgeoning=0.5
+Foliage.damage.drain=2.0
+Foliage.damage.heal=1.1
 
 4.name=Rock
 Rock.id=4
@@ -41,6 +49,9 @@ Rock.bg=BGmountain.png
 Rock.cover=10
 Rock.obscure=20
 Rock.movecost=15
+Rock.damage.electricity=0.5
+Rock.damage.sonic=2.0
+Rock.damage.drain=0.5
 
 5.name=Sand
 Sand.id=5
@@ -48,6 +59,10 @@ Sand.bg=BGhill.png
 Sand.cover=5
 Sand.obscure=5
 Sand.movecost=15
+Sand.damage.blast=0.5
+Sand.damage.vortex=2.0
+Sand.damage.drain=1.2
+Sand.damage.heal=0.9
 
 6.name=Water
 Water.id=6
@@ -55,6 +70,13 @@ Water.bg=BGriver.png
 Water.cover=15
 Water.obscure=50
 Water.movecost=30
+Water.damage.electricity=2.0
+Water.damage.fire=0.5
+Water.damage.bludgeoning=0.5
+Water.damage.slashing=0.7
+Water.damage.piercing=0.8
+Water.damage.acid=0.5
+Water.damage.heal=0.5
 
 7.name=Mud
 Mud.id=7
@@ -62,6 +84,10 @@ Mud.bg=BGriver.png
 Mud.cover=-10
 Mud.obscure=-10
 Mud.movecost=20
+Mud.damage.blast=1.2
+Mud.damage.cold=1.2
+Mud.damage.fire=0.8
+Mud.damage.sonic=0.5
 
 8.name=Ruins
 Ruins.id=8
@@ -69,7 +95,10 @@ Ruins.bg=BGruins.png
 Ruins.cover=5
 Ruins.obscure=5
 Ruins.movecost=14
-
+Ruins.damage.drain=2.0
+Ruins.damage.bludgeoning=1.2
+Ruins.damage.sonic=1.1
+Ruins.damage.repair=1.2
 
 9.name=Snow
 Snow.id=9
@@ -77,6 +106,9 @@ Snow.bg=BGhill.png
 Snow.cover=0
 Snow.obscure=-5
 Snow.movecost=15
+Snow.damage.fire=0.5
+Snow.damage.frost=2.0
+Snow.damage.acid=0.8
 
 10.name=Ice
 Ice.id=10
@@ -84,6 +116,9 @@ Ice.bg=BGhill.png
 Ice.cover=0
 Ice.obscure=-20
 Ice.movecost=20
+Ice.damage.fire=0.7
+Ice.damage.sonic=2.0
+Ice.damage.frost=1.5
 
 # Outdoor obstacles:
 # Obstacle (layer 2), Slope, Barricade (layer 1 or 2), Wall, Impassable (Obs should do the same)
@@ -102,6 +137,8 @@ Slope.bg=BGwall.png
 Slope.cover=10
 Slope.obscure=0
 Slope.movecost=15
+Slope.damage.bludgeoning=1.2
+Slope.damage.piercing=0.8
 
 13.name=Barricade
 Barricade.id=13
@@ -142,6 +179,7 @@ Carpet.bg=BGindoor.png
 Carpet.cover=0
 Carpet.obscure=-10
 Carpet.movecost=11
+Carpet.damage.fire=1.2
 
 18.name=Rough
 Rough.id=18
@@ -166,6 +204,9 @@ Unstable.cover=-15
 Unstable.obscure=0
 Unstable.movepenalty=10
 Unstable.layer2=true
+Unstable.damage.blast=2.0
+Unstable.damage.sonic=1.2
+Unstable.damage.vortex=2.0
 
 21.name=Slippery
 Slippery.id=21

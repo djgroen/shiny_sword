@@ -13,8 +13,11 @@
 1.text.0=[hifriend] I am SLV-66, and I welcome you to the village of Free Azrat.>>slv66new
 
 2.name=slv66blurb
-2.type=text
+2.type=prompt
 2.text.0=[hifriend] I am always at your side.
+2.text.1=[tell] Free Azrat?>>slv66freeazrat
+2.text.2=[tell] your past?>>slv66past
+2.text.3=[tell] Mentalists?>>slv66mentalists
 
 3.name=slv66new
 3.type=prompt
@@ -46,3 +49,15 @@
 7.name=slv66annoyed
 7.type=text
 7.text.0=~pf-~Phark off.
+
+8.name=slv66freeazrat
+8.type=text
+8.text.0=Free Azrat is a dream of mine. A town ruled by the people, a town without slaves. With your help, I can make that dream happen!
+
+9.name=slv66past
+9.type=text
+9.text.0=I apologize. I prefer not to divulge about my past.
+
+10.name=slv66mentalists
+10.type=text
+10.text.0=I am a pugilist by heart, but I feel a stronger force inside of me. With sufficient training I hope I can show you my true potential.

@@ -76,6 +76,7 @@
 8.tx=21
 8.ty=17
 8.source=sprites/merchant.gif
+8.portrait=merchant.png
 8.responsive=true
 8.text=shop
 
@@ -177,6 +178,7 @@
 19.tx=16
 19.ty=37
 19.source=sprites/merchant.gif
+19.portrait=merchant.png
 19.responsive=true
 19.text=shop
 19.shoptype=items

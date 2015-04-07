@@ -71,6 +71,12 @@ public class LandTypes {
     return Integer.parseInt(landtypes.getProperty(name+".movecost", "0"));
   }
 
+  /* This function is used as part of DamageTypes.java in the damage package. */
+  public static double Damage(String name, String damagetype) {
+    if (!initialized) { init(); }
+    return Double.parseDouble(landtypes.getProperty(name+".damage."+damagetype, "1.0"));
+  }
+  
   public static boolean TypeActiveOnSecondLayer(int id) {
     String name = Name(id);
     if (landtypes.getProperty(name+".layer2", "false").equals("true")) {

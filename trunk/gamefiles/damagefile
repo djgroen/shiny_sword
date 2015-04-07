@@ -1,0 +1,29 @@
+# This file lists entity property modifiers to damage, as well as the types themselves.
+# Terrain modifiers are in the landtypes file.
+
+piercing.id=1
+
+slashing.id=2
+
+bludgeoning.id=3
+
+sonic.id=4
+
+fire.id=5
+
+electricity.id=6
+
+vortex.id=7
+
+#includes force damage
+blast.id=8
+
+drain.id=9
+
+acid.id=10
+
+frost.id=11
+
+heal.id=12
+
+repair.id=13

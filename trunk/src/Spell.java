@@ -7,6 +7,8 @@ import state.EntityStatsBlock;
 
 import java.util.*;
 
+import damage.DamageTypes;
+
 /*
   Spell.java
   (c)1999-2005 SSC Development Team
@@ -235,24 +237,26 @@ public Entity doEffect(Entity a, Entity d)
     }
   }
   
+  String land_type = "Plain";
+  
   if(effect.equals("Heal")) {
     ds.curhp += power; //add variables?
     if(ds.curhp > ds.maxhp) { ds.curhp = ds.maxhp; }
   }
-  if(effect.equals("Normal Damage")) {
-    ds.curhp -= power;
+  if(effect.equals("Force Damage")) {
+    ds.curhp -= DamageTypes.applyDamage(power, "blast", ds, land_type);
   }
   if(effect.equals("Fire Damage")) {
-    ds.curhp -= dealSpellDamage(power, 75, ds.spellres);
+    ds.curhp -= DamageTypes.applyDamage(dealSpellDamage(power, 75, ds.spellres), "fire", ds, land_type);
   }
   if(effect.equals("Lightning Damage")) {
-    ds.curhp -= dealSpellDamage(power, 70, ds.spellres);
+    ds.curhp -= DamageTypes.applyDamage(dealSpellDamage(power, 70, ds.spellres), "electricity", ds, land_type);
   }
   if(effect.equals("Blast Damage")) {
-    ds.curhp -= dealSpellDamage(power, 80, ds.spellres);
+    ds.curhp -= DamageTypes.applyDamage(dealSpellDamage(power, 80, ds.spellres), "blast", ds, land_type);
   }
   if(effect.equals("Drain Damage")) {
-    int damage = dealSpellDamage(power, 80, ds.spellres);
+    int damage = DamageTypes.applyDamage(dealSpellDamage(power, 75, ds.spellres), "drain", ds, land_type);
     ds.curhp -= damage;
     a.s.curhp += damage;
     if(a.s.curhp>a.s.maxhp) { a.s.curhp = a.s.maxhp; }

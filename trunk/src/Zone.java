@@ -207,13 +207,15 @@ public class Zone {
         System.out.println("ERROR: Field zone." + zonenum
             + ".trapname does not appear to exist in the map .scriptfile!");
       } else {
+        
+        String tname2 = Traps.resolveTrapName(tname);
 
         /* Remove the "trap" zone, so that it doesn't trigger multiple times. */
         Buffer.stripZone();
         Buffer.stripSpot();
 
         /* ...and now we resolve the trap */
-        f.resolveTrap(tname);
+        f.resolveTrap(tname2);
         f.repaint();
         return;
       }
