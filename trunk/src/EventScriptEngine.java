@@ -403,7 +403,7 @@ public class EventScriptEngine {
     return s.replace("<Player>", Buffer.Player().s.name);
   }
 
-  public static String Parse(String script, Entity e) {
+  public static String Parse(String script) {
 
     script = insertGlobals(script);
 
@@ -452,8 +452,8 @@ public class EventScriptEngine {
          */
         if (script.charAt(0) == '~') {
           mode = prevmode;
-          script = script.substring(1);
         }
+        script = script.substring(1);
       }
     }
     return response;

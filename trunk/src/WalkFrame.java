@@ -145,7 +145,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     }
     String start_event = Buffer.cur_script.getProperty("start.event", "none");
     if (!(start_event.equals("none"))) {
-      ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(start_event)));
+      nextEvent = ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(start_event)));
     }
   }
 
@@ -437,7 +437,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   private void StartText(String entitytext) {
     tempresp = SpeechFactory.makeSpeech(
-        EventScriptEngine.Parse(entitytext, Buffer.Player()),
+        EventScriptEngine.Parse(entitytext),
         EventScriptEngine.getP());
   }
 
@@ -445,7 +445,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   private void StartPrompt(GameEvent e) {
     tempresp = SpeechFactory.makeSpeech(
-        EventScriptEngine.Parse(e.event_text.elementAt(0), Buffer.Player()),
+        EventScriptEngine.Parse(e.event_text.elementAt(0)),
         EventScriptEngine.getP());
     Interactions.text = e.event_text;
     Interactions.dtext = SpeechFactory.makeSpeech(
@@ -457,12 +457,12 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
      * non-triggering if statement.
      */
     for (int i = 0; i < Interactions.dtext.size(); i++) {
-      if (EventScriptEngine.Parse(Interactions.dtext.get(i), Buffer.Player()) == "") {
-        System.out.println(e.event_text.get(i) + " " + e.next_event.get(i));
+      if (EventScriptEngine.Parse(Interactions.text.get(i)) == "") {
+        //System.out.println("removing: "+e.event_text.get(i) + " " + e.next_event.get(i));
         e.event_text.remove(i);
         e.next_event.remove(i);
         Interactions.dtext.remove(i);
-        Interactions.next.remove(i);
+        i--;
       }
     }
     Interactions.prompting = true;
@@ -575,6 +575,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       for (int i = 0; i < e.event_text.size(); i++) {
         if (EventScriptEngine.BranchParse(e.event_text.elementAt(i))) {
           if (e.next_event.elementAt(i).equals("-1")) {
+            mode = 0;
             return null;
           } else {
             activeEvent = Buffer.events.elementAt(Buffer.findEvent(e.next_event
@@ -583,6 +584,9 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
           }
         }
       }
+      /* No branch was triggered, so we end the sequence */
+      mode = 0;
+      return null;
     } else if (e.type.equals("random")) {
       double selected = Math.random() * e.event_text.size();
       // System.out.println("Random gives: "+selected+", size="+e.event_text.size());
@@ -778,7 +782,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             /* Adjusted Flags Adder */
             else {
               tempresp = SpeechFactory.makeSpeech(
-                  EventScriptEngine.Parse(entitytext, Buffer.Player()),
+                  EventScriptEngine.Parse(entitytext),
                   EventScriptEngine.getP());
             }
           }

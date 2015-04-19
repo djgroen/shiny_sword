@@ -122,6 +122,8 @@
 16.next.2=zig-talstory
 16.text.3=I'd like to give you some feedback about your tavern.
 16.next.3=zig-talfeedback
+16.text.4={if f102==0 say}Do you have any tasks of interest for me?
+16.next.4=zig-talquest
 
 17.name=zig-talfeedback
 17.type=prompt
@@ -147,3 +149,8 @@
 21.name=zig-sewguard2
 21.type=text
 21.text.0=Well, actually I'm here to watch this green pipe. Beyond lies the Azrat Sewers, which is full of dangers!
+
+22.name=zig-talquest
+22.type=text
+22.text.0=Well, actually we do have a monster infestation in the rooms upstairs, which prevents us from renting them out.
+22.text.1=I offer 40 gold for anyone who gets rid of them!

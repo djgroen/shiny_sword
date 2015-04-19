@@ -358,23 +358,32 @@ public class ShopPanel extends JPanel {
     for(int k=0; k<Buffer.Party.elementAt(selectedMemb).s.item.length; k++) {
       if (Buffer.Party.elementAt(selectedMemb).s.item[k] != null) {
         items[k] = Buffer.findItem(Buffer.Party.elementAt(selectedMemb).s.item[k].wcallname);
+        itemImage[k] = LoadImage.getImage(items[k].wimage);
       } else {
         items[k] = null;
       }
-      itemImage[k] = LoadImage.getImage(items[k].wimage);
+
     }
 
     g.setColor(Color.white);
     g.setFont(smallFont);
 
+    if(items[0] != null) {
     g.drawImage(itemImage[0], 140*s, 35*s, null);
     g.drawString(items[0].wname, 205*s, 40*s);
+    }
+    if(items[1] != null) {
     g.drawImage(itemImage[1], 115*s, 46*s, null);
     g.drawString(items[1].wname, 205*s, 55*s);
+    }
+    if(items[2] != null) {
     g.drawImage(itemImage[2], 165*s, 46*s, null);
     g.drawString(items[2].wname, 205*s, 70*s);
+    }
+    if(items[3] != null) {
     g.drawImage(itemImage[3], 140*s, 63*s, null);
     g.drawString(items[3].wname, 205*s, 85*s);
+    }
     
     return s; //returns the scaling factor; useful for other drawing functions
   }

@@ -52,17 +52,19 @@ public class Equip {
   }
 
   public static void EquipItem(EntityStatsBlock e, Item i, int itemslot) {
-    applyItemEquipEffects(e, i, 1);
-  
+
     for (int k = 0; k < e.item.length; k++) {
       if (e.equipped[k]) {
-        if (e.item[k].wtype.equals(i.wtype)) {
-          UnEquipItem(e, k);
-          // System.out.println(e.item[k].wtype
+        String[] types = i.wtype.split(",");
+        for(int j=0; j<types.length; j++) {
+          if(e.item[k].wtype.contains(types[j])) {
+            UnEquipItem(e, k);
+          }
         }
       }
     }
   
+    applyItemEquipEffects(e, i, itemslot);    
     e.equipped[itemslot] = true;
     System.out.println("Handed out a " + i.wname + " and equipped it in slot "
         + itemslot);

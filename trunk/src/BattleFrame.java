@@ -1087,7 +1087,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   private void StartText(String entitytext) {
     tempresp = SpeechFactory.makeSpeech(
-        EventScriptEngine.Parse(entitytext, Buffer.Player()),
+        EventScriptEngine.Parse(entitytext),
         EventScriptEngine.getP());
   }
 

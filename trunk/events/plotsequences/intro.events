@@ -7,7 +7,7 @@
 
 1.name=firsttext
 1.type=text
-1.text.0=You arrive in the Ziggurat District...
+1.text.0={set f800=1}You arrive in the Ziggurat District...
 
 2.name=redbasement
 2.type=text
