@@ -1,0 +1,8 @@
+birthplace=Azrat
+traits=aloof,brash,steadfast
+interests=Arena,Martha
+memberships=AzratLegion
+age=26y
+
+twist.0=Martha,SecretLove
+twist.1=AzratLegion,Desertion

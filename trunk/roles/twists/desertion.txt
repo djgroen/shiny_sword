@@ -1,0 +1,22 @@
+# Desertion Twist
+# Structure:
+# 1. Character expresses doubts about staying in organization, for a random reason that fits.
+# 2. Player gets to advice to go for it or not.
+# 3. Twist resolves: character stays or goes and a new twist arrives.
+
+intro=I am having doubts about staying with the <OrganizationName>.
+question=What would you recommend?
+answer.0=[encourage]
+answer.1=[discourage]
+answer.0.resolution=<flavour followup>
+answer.1.resolution=You're right, perhaps I should stay loyal...
+
+# Listing of flavours, or reasons.
+0.required=p:aloof,p:steadfast
+0.name=Obsession
+0.text=I do like what <OrganizationName> are doing, but my true passion lies in <Interest>!
+0.followup=
+0.followup.text=Excellent! I knew you would be on my side!
+1.required=p:aloof,p:steadfast
+1.name=Transgression
+1.text=I've rec

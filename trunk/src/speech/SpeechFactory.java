@@ -10,6 +10,24 @@ public class SpeechFactory {
     return s.elementAt(choice);
   }
   
+  public static String speechEncourage(int[] p) {
+    Vector<String> s = new Vector<String>();
+    
+    s.addElement("Go for it!");
+    s.addElement("Of course! Do it!");
+    
+    return Choose(s);
+  }
+  
+  public static String speechDiscourage(int[] p) {
+    Vector<String> s = new Vector<String>();
+    
+    s.addElement("Don't do it!");
+    s.addElement("I don't think that's a good idea.");
+    
+    return Choose(s);
+  }
+  
   public static String speechNo(int[] p) {
     Vector<String> s = new Vector<String>();
     
@@ -243,6 +261,8 @@ public class SpeechFactory {
     s = s.replace("[ihatehim]", speechIHateHim(p)); //confirm/deny type
     s = s.replace("[whoareyou]", speechWhoAreYou(p)); //ask people to introduce themselves.
     s = s.replace("[make]", speechMake(p)); //ask people to make you something
+    s = s.replace("[encourage]", speechEncourage(p)); //encourage person
+    s = s.replace("[discourage]", speechDiscourage(p)); //discourage person
     s = s.replace("[...]", speechTripleDot(p)); //don't know what to say
     //System.out.println(s+"..."+in);
     return s;

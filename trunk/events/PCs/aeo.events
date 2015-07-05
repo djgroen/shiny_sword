@@ -5,7 +5,7 @@
 0.text.0={if oRedeemers==0 say}
 0.next.0=aeohi
 0.text.1={if f4==0 say}
-0.next.1=aeonew
+0.next.1=aeointro
 0.text.2={if f4>0 say}
 0.next.2=aeoblurb
 
@@ -21,14 +21,14 @@
 2.text.2=[tell] your past?>>aeopast
 2.text.3=[tell] Archers?>>aeoarcher
 
-3.name=aeonew
+3.name=aeostruggles
 3.type=prompt
-3.text.0=Ah, it is you, <player>. I heard you're with the Redeemers. I've faced my own struggles as well.
-3.text.1=[yesihave] Would you like to join my new search party?
+3.text.0=I make a living as an Archer in the Arena. It's a touch life but I cherish the challenge.
+3.text.1=You sound like a capable warrior. Would you like to join my party?
 3.next.1=aeowantstojoin
-3.text.2=[yesihave] But I'm not interested in having the likes of you joining!
+3.text.2=~ps+~Fate is favouring us by sending us to you! Are you here to join us?
 3.next.2=aeoisee
-3.text.3=[noihavenot]
+3.text.3=Interesting.
 3.next.3=aeoisee
 
 4.name=aeowantstojoin
@@ -64,3 +64,16 @@
 9.type=text
 9.text.0=As an Archer I'm specialized in fighting from short distances. We are very accurate, and can easily shoot arrows past our friends to hit enemies in tight spots.
 9.text.1=My accuracy is boosted in areas that are indoors or where the enemy can not move quickly. However, avoid sending me into the mountains, as the wind there makes my life difficult.
+
+10.name=aeointro
+10.type=prompt
+10.text.0=Ah, it is you, <player>. I heard you're with the Redeemers. I've faced my own struggles as well.
+10.text.1=[tell] these struggles of yours.>>aeostruggles
+10.text.2=What makes you think that I have been struggling?>>aeoredeemerrant
+
+11.name=aeoredeemerrant
+11.type=text
+11.text.0=Oh, you don't know...?
+11.text.1=<Player>::No, what are you saying?
+11.text.2={set f150=1}You didn't hear about those two Redeemer search parties that have gone missing?
+11.text.3=<Player>::No... I think I need to have a word with Mephos.

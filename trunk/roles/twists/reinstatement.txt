@@ -1,0 +1,2 @@
+0.required=e:desertion,e:Transgression
+0.name=Apologies

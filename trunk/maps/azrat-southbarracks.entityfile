@@ -1,7 +1,7 @@
 #This is a Shiny Sword Entity File
 #Wed Dec 22 11:02:17 CET 2004
 
-#X.charname = referencing name I hope
+#X.name = referencing name I hope
 #X.charclass = Put type of character in here.  NEEDS TO BE VALID
 #X.tx = x-Position on the map
 #X.ty = y-Position on the map
@@ -14,7 +14,7 @@
 
 
 #========================
-1.charname=Torst the Rebel
+1.name=Torst the Rebel
 1.tx=1
 1.source=sprites/father.gif
 1.ty=8
@@ -22,7 +22,7 @@
 1.eventfile=rebels/torst.events
 1.event=torst00
 
-2.charname=Zzorin
+2.name=Zzorin
 2.tx=8
 2.source=sprites/swordman4.gif
 2.ty=10
@@ -30,7 +30,7 @@
 2.event=zzilvor00
 2.eventfile=azrat-crossing.events
 
-3.charname=Vulgar the City Guard
+3.name=Vulgar the City Guard
 3.tx=19
 3.ty=24
 3.source=sprites/vulgar.png
@@ -38,7 +38,7 @@
 3.event=vulgar00
 3.eventfile=legion/vulgar.events
 
-4.charname=Skinny Villager
+4.name=Skinny Villager
 4.tx=23
 4.ty=28
 4.source=sprites/thin.gif
@@ -46,7 +46,7 @@
 4.event=acvillager00
 4.eventfile=azrat-crossing.events
 
-5.charname=Kolm the City Guard
+5.name=Kolm the City Guard
 5.tx=14
 5.ty=27
 5.source=sprites/azrat-guard-wide.png
@@ -54,21 +54,21 @@
 5.event=kolm00
 5.eventfile=legion/kolm.events
 
-6.charname=City Guard
+6.name=City Guard
 6.tx=9
 6.ty=33
 6.source=sprites/azrat-guard-sword.png
 6.responsive=true
 6.text=[hi] Lawlessness will be punished by imprisonment, death or worse.
 
-7.charname=City Guard
+7.name=City Guard
 7.tx=25
 7.ty=15
 7.source=sprites/azrat-guard-sword.png
 7.responsive=true
 7.text=[hi] It is an honor to serve the Legion.
 
-8.charname=City Guard
+8.name=City Guard
 8.tx=6
 8.ty=27
 8.source=sprites/azrat-guard-sword.png
@@ -77,21 +77,21 @@
 8.eventfile=azrat-southbarracks.events
 #8.text=[hi] Members of the Legion get served food of excellent quality!
 
-9.charname=City Guard
+9.name=City Guard
 9.tx=25
 9.ty=27
 9.source=sprites/azrat-guard-sword.png
 9.responsive=true
 9.text=[hi] We, as Legionnaires, have the privilege to sleep in these incredibly comfortable beds!
 
-10.charname=City Guard
+10.name=City Guard
 10.tx=20
 10.ty=13
 10.source=sprites/azrat-guard-sword.png
 10.responsive=true
 10.text=[hi] We, as Legionnaires, have training facilities of unfathomable quality!
 
-11.charname=City Guard
+11.name=City Guard
 11.tx=18
 11.ty=13
 11.source=sprites/azrat-guard-sword.png
@@ -124,18 +124,18 @@
 20.ty=24
 21.ty=25
 
-12.charname=Soldier
-13.charname=Soldier
-14.charname=Soldier
-15.charname=Soldier
-16.charname=Soldier
-17.charname=Soldier
-18.charname=Soldier
-19.charname=Soldier
-20.charname=Soldier
-21.charname=Soldier
-22.charname=Soldier
-23.charname=Soldier
+12.name=Soldier
+13.name=Soldier
+14.name=Soldier
+15.name=Soldier
+16.name=Soldier
+17.name=Soldier
+18.name=Soldier
+19.name=Soldier
+20.name=Soldier
+21.name=Soldier
+22.name=Soldier
+23.name=Soldier
 
 12.source=sprites/azrat-guard-sword.png
 13.source=sprites/azrat-guard-sword.png

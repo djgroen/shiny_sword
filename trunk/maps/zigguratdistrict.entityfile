@@ -98,6 +98,7 @@
 
 11.name=Aeo
 11.source=sprites/archer.png
+11.portrait=aeo.png
 11.tx=26
 11.ty=28
 11.responsive=smart
@@ -168,6 +169,7 @@
 18.name=SLV-99
 18.charclass=NPC
 18.source=sprites/slv99.png
+18.portrait=slv-66.png
 18.responsive=smart
 18.eventfile=slv99.events
 18.event=slv01
@@ -216,8 +218,9 @@
 23.ty=33
 23.source=sprites/chris.gif
 23.responsive=smart
-23.eventfile=chris.events
-23.event=chris00
+23.role=chris.txt
+#23.eventfile=chris.events
+#23.event=chris00
 23.condition=InParty
 
 24.name=Aeo

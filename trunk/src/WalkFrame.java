@@ -145,7 +145,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     }
     String start_event = Buffer.cur_script.getProperty("start.event", "none");
     if (!(start_event.equals("none"))) {
-      nextEvent = ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(start_event)));
+      nextEvent = ResolveEvent(Buffer.events.elementAt(Buffer
+          .findEvent(start_event)));
     }
   }
 
@@ -436,8 +437,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
   }
 
   private void StartText(String entitytext) {
-    tempresp = SpeechFactory.makeSpeech(
-        EventScriptEngine.Parse(entitytext),
+    tempresp = SpeechFactory.makeSpeech(EventScriptEngine.Parse(entitytext),
         EventScriptEngine.getP());
   }
 
@@ -458,7 +458,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
      */
     for (int i = 0; i < Interactions.dtext.size(); i++) {
       if (EventScriptEngine.Parse(Interactions.text.get(i)) == "") {
-        //System.out.println("removing: "+e.event_text.get(i) + " " + e.next_event.get(i));
+        // System.out.println("removing: "+e.event_text.get(i) + " " +
+        // e.next_event.get(i));
         e.event_text.remove(i);
         e.next_event.remove(i);
         Interactions.dtext.remove(i);
@@ -540,7 +541,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       return NextEvent(e);
     } else if (e.type.equals("prompt")) {
       if (!((e.event_text.get(0)).contains("::")) && activeEnt != null) {
-        System.out.println("Appending "+activeEnt.s.name+" to prompt eventtext.");
+        System.out.println("Appending " + activeEnt.s.name
+            + " to prompt eventtext.");
         e.event_text.set(0, activeEnt.s.name + "::" + e.event_text.get(0));
         System.out.println(e.event_text.get(0));
       }
@@ -548,9 +550,10 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       System.out.println(e.name + " " + e.next_event.elementAt(0));
       return NextEvent(e);
     } else if (e.type.equals("text")) {
-      System.out.println("trying to append to "+e.event_text.get(0));
+      System.out.println("trying to append to " + e.event_text.get(0));
       if (!((e.event_text.get(0)).contains("::")) && activeEnt != null) {
-        System.out.println("Appending "+activeEnt.s.name+" to text eventtext.");
+        System.out.println("Appending " + activeEnt.s.name
+            + " to text eventtext.");
         e.event_text.set(0, activeEnt.s.name + "::" + e.event_text.get(0));
       }
       StartText(e.event_text.elementAt(0));
@@ -628,7 +631,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       }
     } else {
       int num_targets = Integer.parseInt(targets);
-      if(num_targets > Buffer.Party.size()) {
+      if (num_targets > Buffer.Party.size()) {
         num_targets = Buffer.Party.size();
       }
       for (int i = 0; i < num_targets; i++) {
@@ -650,8 +653,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   public void keyPressed(KeyEvent e) {
 
-    //System.out.println("KeyPress: "+KeyEvent.getKeyText(e.getKeyCode())+", mode = "+mode);
-    
+    // System.out.println("KeyPress: "+KeyEvent.getKeyText(e.getKeyCode())+", mode = "+mode);
+
     /* key becomes "VK_<something>" */
     int key = e.getKeyCode();
 
@@ -766,7 +769,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             nextEvent = ResolveEvent(activeEvent);
             System.out.println("next event will be event " + nextEvent);
           } else {
-            String entitytext = activeEnt.s.resptext;     
+            String entitytext = activeEnt.s.resptext;
             if (entitytext.startsWith("shop")) {
               String[] chunks = entitytext.split(",");
               if (chunks.length > 1) {
@@ -774,16 +777,17 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
               } else {
                 StartShop("weapons");
               }
-            }
-            if (!entitytext.contains("::")) {
-              System.out.println("Appending "+activeEnt.s.name+" to entitytext.");
-              entitytext = activeEnt.s.name + "::" + entitytext;
-            }
-            /* Adjusted Flags Adder */
-            else {
-              tempresp = SpeechFactory.makeSpeech(
-                  EventScriptEngine.Parse(entitytext),
-                  EventScriptEngine.getP());
+            } else {
+              if (!entitytext.contains("::")) {
+                System.out.println("Appending " + activeEnt.s.name
+                    + " to entitytext.");
+                entitytext = activeEnt.s.name + "::" + entitytext;
+              }
+              
+              /* Adjusted Flags Adder */
+              tempresp = SpeechFactory
+                  .makeSpeech(EventScriptEngine.Parse(entitytext),
+                      EventScriptEngine.getP());
             }
           }
         } else if (mode == 0 && Buffer.DetectTalk() < -10) {
@@ -831,7 +835,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         }
       }
       // END ELVENS INSERTION
-    } 
+    }
   }
 
   public void keyTyped(KeyEvent e) {

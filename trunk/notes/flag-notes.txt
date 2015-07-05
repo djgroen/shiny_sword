@@ -14,6 +14,8 @@ Quest flags
 103: Stairs to Paluna
 104: Rescuing Lafebre Ducati
 
+150: Mephos Drama 1 - Missing search parties
+
 200: CotQM trial 1
 
 250: Azrat Legion quest 1

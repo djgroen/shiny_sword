@@ -45,16 +45,18 @@
 
 7.name=mephosquest
 7.type=switch
-7.text.0={if f100==3 say}
-7.next.0=mephos1c
-7.text.1={if f100==1 say}
-7.next.1=mephos1b
-7.text.2={if f100==0 say}
-7.next.2=mephos1a
-7.text.3={if f100==2 say}
-7.next.3=mephos1b
-7.text.4={if f100>3 say}
-7.next.4=mephosquest2
+7.text.0={if f150==1 say}
+7.next.0=mephosdrama
+7.text.1={if f100==3 say}
+7.next.1=mephos1c
+7.text.2={if f100==1 say}
+7.next.2=mephos1b
+7.text.3={if f100==0 say}
+7.next.3=mephos1a
+7.text.4={if f100==2 say}
+7.next.4=mephos1b
+7.text.5={if f100>3 say}
+7.next.5=mephosquest2
 
 8.name=mephos1a3
 8.type=text
@@ -76,14 +78,16 @@
 
 12.name=mephosquest2
 12.type=switch
-12.text.0={if f104==1 say}
-12.next.0=mephos2b
-12.text.1={if f104==0 say}
-12.next.1=mephos2a
-12.text.2={if f104==2 say}
-12.next.2=mephos2c
-12.text.3={if f104>3 say}
-12.next.3=mephosnoquest
+12.text.0={if f150==1 say}
+12.next.0=mephosdrama
+12.text.1={if f104==1 say}
+12.next.1=mephos2b
+12.text.2={if f104==0 say}
+12.next.2=mephos2a
+12.text.3={if f104==2 say}
+12.next.3=mephos2c
+12.text.4={if f104>3 say}
+12.next.4=mephosnoquest
 
 13.name=mephos2a
 13.text.0=This quest is trickier. Lafebre Ducati, a famous archaeological explorer here in Azrat, has gone missing.
@@ -107,3 +111,10 @@
 17.name=mephos2c
 17.type=text
 17.text.0={set f104=4}{give 200G}{set oRedeemers=2} I am impressed! Here is 200 gold as a reward.
+
+18.name=mephosdrama
+18.type=text
+18.text.0=<Player>::Mephos, I've heard some disturbing rumours about the Redeemer search parties that have gone missing! Are the rumours true?
+18.text.1=Yes, they are.
+18.text.2=<Player>::And why did you not tell me that when I signed up?
+18.text.3={set f150=2}I did not deem it relevant. Being a Redeemer is both risky and dangerous. I assumed you fully realized that when you asked about us to begin with.

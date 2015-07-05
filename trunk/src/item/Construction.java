@@ -93,6 +93,7 @@ public class Construction {
     h.wimage = itemfile.getProperty(BaseName + ".image", "none");
     h.damage = getItemIntProperty(BaseName, "damage");
     h.mass = getItemIntProperty(BaseName, "mass");
+    
     h.range = getItemIntProperty(BaseName, "range");
     h.setAbility("Parry", getItemIntProperty(BaseName, "parry"));
     h.setAbility("Backstab", getItemIntProperty(BaseName, "backstab"));
@@ -106,13 +107,14 @@ public class Construction {
       h.wprice += Integer.parseInt(prefixfile.getProperty(names[i] + ".priceadd", "0"));
       h.damage += Integer.parseInt(prefixfile.getProperty(names[i] + ".damage", "0"));
       h.range += Integer.parseInt(prefixfile.getProperty(names[i] + ".range", "0"));
-      h.mass += getItemIntProperty(names[i], "mass");
+      h.mass += getPrefixIntProperty(names[i], "mass");
       h.increaseAbility("Backstab", getPrefixIntProperty(names[i], "backstab"));
       h.increaseAbility("Parry", getPrefixIntProperty(names[i], "parry"));
       h.increaseAbility("Armor",  getPrefixIntProperty(names[i], "armor"));
       h.increaseAbility("Spell Resistance", getPrefixIntProperty(names[i], "spellres"));
-      h.increaseAbility("Spell Power", getItemIntProperty(BaseName, "power"));
+      h.increaseAbility("Spell Power", getPrefixIntProperty(BaseName, "power"));
     }
+    
     return h;
   }
   
