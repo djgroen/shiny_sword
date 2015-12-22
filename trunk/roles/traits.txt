@@ -1,0 +1,1 @@
+traits=Aggressive,Quiet,Serious,Funny

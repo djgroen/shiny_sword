@@ -1,0 +1,18 @@
+unemployed.intro=I'm between jobs at the moment unfortunately.
+unemployed.service_type=none
+
+swordseller.intro=I buy and sell swords for a living.
+swordseller.service_type=shop
+swordseller.product_type=Sword
+
+axeseller.intro=I buy and sell axes for a living.
+axeseller.service_type=shop
+axeseller.product_type=Axe
+
+bowseller.intro=I buy and sell bows for a living.
+bowseller.service_type=shop
+bowseller.product_type=Bow
+
+student.intro=I'm studying at the moment.
+student.question=What are you studying?
+student.service_type=information

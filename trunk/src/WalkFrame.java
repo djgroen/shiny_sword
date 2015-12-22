@@ -7,6 +7,9 @@ import java.util.Vector;
 
 import javax.swing.*;
 
+import event.GameEvent;
+import generators.DialogueBuilder;
+import roles.Personality;
 import speech.SpeechFactory;
 
 /*
@@ -27,6 +30,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   WalkPanel screen;
 
+  private Personality activePersonality;
+  
   /*
    * Mode var: 0 = just walking around. 1 = talking to nearest entity
    */
@@ -431,9 +436,19 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   /* Launch a shop on this panel. */
   private void StartShop(String shoptype) {
+    ShopPanel.createShop(Buffer.curMapName, shoptype);
     shopping = 1;
-    ShopPanel.menuplace = 2;
-    ShopPanel.shoptype = shoptype;
+  }
+  
+  private void StartShop(Vector<String> shoptype) {
+    if(shoptype.size() == 1) {
+      StartShop(shoptype.get(0));
+    } 
+    
+    if(shoptype.size() > 1) {
+      ShopPanel.createShop(Buffer.curMapName, shoptype);
+      shopping = 1;
+    }
   }
 
   private void StartText(String entitytext) {
@@ -466,7 +481,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         i--;
       }
     }
-    Interactions.prompting = true;
+    Interactions.setMode("prompt");
   }
 
   GameEvent activeEvent;
@@ -491,7 +506,11 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     // set variables etc. accordingly for this event.
     mode = 1;
     bigtext = false;
-
+    if(e == null) {
+      resetEventState();
+      return null;
+    }
+    
     if (e.type.equals("end")) {
       resetEventState();
       return null;
@@ -536,7 +555,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         return null;
       }
     } else if (e.type.equals("shop")) {
-      StartShop(e.event_text.get(0));
+      StartShop(e.event_text);
       System.out.println("shop started: " + shopping);
       return NextEvent(e);
     } else if (e.type.equals("prompt")) {
@@ -694,7 +713,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         return;
       } else if (shopping == 1) {
         ShopPanel.ResolveShopNavigation(e);
-      } else if (Interactions.prompting) {
+      } else if (Interactions.getMode().equals("prompt")) {
         boolean triggered = false;
         int vklist[] = { KeyEvent.VK_1, KeyEvent.VK_2, KeyEvent.VK_3,
             KeyEvent.VK_4, KeyEvent.VK_5, KeyEvent.VK_6, KeyEvent.VK_7,
@@ -711,7 +730,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
                     .findEvent(Interactions.next.elementAt(i)));
               }
             }
-            Interactions.prompting = false;
+            Interactions.setMode("");
             triggered = true;
             EventScriptEngine.applyEffects(Interactions.text.elementAt(i));
             System.out.println("prompt trigger at " + i);
@@ -749,7 +768,11 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         }
       } else {
         if (mode == 1) {
-          System.out.println("next event is " + nextEvent);
+          if (activeEnt.p != null) {  
+            DialogueBuilder.ProcessInput(activeEnt.p);
+            activeEnt.loadEvent("personality");
+            ResolveEvent(activeEnt.interactevent);
+          }
           if (nextEvent != null) {
             System.out.println("next event triggered: " + nextEvent.name);
             activeEvent = nextEvent;
@@ -762,12 +785,27 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
           activeEnt = Buffer.getEnt(Buffer.DetectTalk());
 
-          if (activeEnt.interactevent != null) {
-            System.out.println("event triggered: "
+          System.out.println("talking...");
+
+          if (activeEnt.p != null) {  
+            activeEnt.loadEvent("personality"); //load a new interactevent
+          }
+          
+          if (activeEnt.interactevent != null) {            
+            System.out.println("ActiveEnt event triggered: "
                 + activeEnt.interactevent.type);
             activeEvent = activeEnt.interactevent;
-            nextEvent = ResolveEvent(activeEvent);
-            System.out.println("next event will be event " + nextEvent);
+            
+            if (activeEnt.interactevent != null) {
+              ResolveEvent(activeEnt.interactevent);
+              //ResolveEvent(DialogueBuilder.GenerateDialogueEvent(activeEnt.p));  
+            }
+            else {
+              nextEvent = ResolveEvent(activeEvent);
+              System.out.println("next event will be event " + nextEvent.name);
+            }
+
+
           } else {
             String entitytext = activeEnt.s.resptext;
             if (entitytext.startsWith("shop")) {
@@ -783,7 +821,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
                     + " to entitytext.");
                 entitytext = activeEnt.s.name + "::" + entitytext;
               }
-              
+
               /* Adjusted Flags Adder */
               tempresp = SpeechFactory
                   .makeSpeech(EventScriptEngine.Parse(entitytext),

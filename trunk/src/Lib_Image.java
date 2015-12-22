@@ -108,6 +108,11 @@ public class Lib_Image {
     if (text.equals("<Player>")) {
       e = Buffer.Player();
     }
+    
+    if(e == null) {
+      //Portrait requested of a character that doesn't exist.
+      return;
+    }
     if (e.portrait != null) {
       drawWindow(g, 4, Buffer.ScrH() - 235, 100, 130);
       g.drawImage(e.portrait, 9, Buffer.ScrH() - 230, null);

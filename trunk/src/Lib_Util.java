@@ -1,3 +1,4 @@
+import event.GameEvent;
 import graphics.ConvertImage;
 import graphics.LoadImage;
 import item.Equip;
@@ -6,6 +7,7 @@ import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.io.*;
 
+import roles.Personality;
 import state.EntityStatsBlock;
 
 /*
@@ -269,20 +271,30 @@ public class Lib_Util {
         Shop h = new Shop();
         h.shopformap = sname;
         h.shoptype = shopfile.getProperty(i + ".shoptype", "weapons");
-        h.totalitems = Integer
-            .parseInt(shopfile.getProperty(i + ".totalitems"));
-
+        
+        int totalitems = 0;
+        int j = 0;
+        while (true) {
+          String temp = shopfile.getProperty(i + ".product[" + j + "]","INVALID");
+          if (!temp.equals("INVALID")) {
+            totalitems++;
+          } else {
+            break;
+          }
+          j++;
+        }
+        
         // creates the new array of products
-        h.addProducts(h.totalitems);
+        h.addProducts(totalitems);
 
         // adds the values to the array of products
-        int j = 0;
-        while (j >= 0) {
+        j = 0;
+        while (true) {
           String temp = shopfile.getProperty(i + ".product[" + j + "]");
           if (temp != null) {
             h.product[j] = temp;
           } else {
-            j = -2;
+            break;
           }
           j++;
         }
@@ -337,7 +349,8 @@ public class Lib_Util {
       j++;
     }
     String prefix = "portraits/";
-    e.portrait = LoadImage.getImage(prefix+entfile.getProperty(i + ".portrait"));
+    e.portrait = LoadImage.getImage(prefix
+        + entfile.getProperty(i + ".portrait"));
 
     es.strength = Integer.parseInt(entfile.getProperty(i + ".strength", "0"));
     es.precision = Integer.parseInt(entfile.getProperty(i + ".precision", "0"));
@@ -376,7 +389,8 @@ public class Lib_Util {
       /* Equip suitable item(s). */
       for (int k = 0; k < Buffer.Party.lastElement().s.item.length; k++) {
         if (Buffer.Party.lastElement().s.item[k] != null) {
-          if (Equip.isItemEquipable(Buffer.Party.lastElement().s, Buffer.Party.lastElement().s.item[k])) {
+          if (Equip.isItemEquipable(Buffer.Party.lastElement().s,
+              Buffer.Party.lastElement().s.item[k])) {
             Equip.EquipItem(Buffer.Party.lastElement().s,
                 Buffer.Party.lastElement().s.item[k], k);
             break;
@@ -535,8 +549,11 @@ public class Lib_Util {
 
         Entity e = new Entity(new Sprite(source), tx, ty);
         EntityStatsBlock es = e.s;
-        
-        e.s.name = entfile.getProperty(i + ".name");
+
+        e.s.name = entfile.getProperty(i + ".name","none");
+        if(e.s.name.equals("none")) {
+          e.s.name = generators.WordBuilder.Name();
+        }
         e.s.classname = entfile.getProperty(i + ".charclass", "NPC");
 
         es.strength = Integer.parseInt(entfile
@@ -600,13 +617,17 @@ public class Lib_Util {
         if (!tmp_ai_style.equals("-1")) {
           e.s.ai_style = tmp_ai_style;
         }
-        
+
         String prefix = "portraits/";
-        System.out.println("trying to load "+prefix + entfile.getProperty(i + ".portrait",""));
-        e.portrait = graphics.LoadImage.getImage(prefix + entfile.getProperty(i + ".portrait",""));
+        System.out.println("trying to load " + prefix
+            + entfile.getProperty(i + ".portrait", ""));
+        e.portrait = graphics.LoadImage.getImage(prefix
+            + entfile.getProperty(i + ".portrait", ""));
 
         /* Adjustments that affect both characters and monsters */
-        String resp = entfile.getProperty(i + ".responsive");
+        String resp = (String) entfile.getOrDefault(".responsive",
+            "personality");
+
         if (resp != null) {
 
           if (resp.equals("true")) {
@@ -645,6 +666,23 @@ public class Lib_Util {
             } else {
               System.out
                   .println("Error in entityfile: responsive set to 'smart', but we did not find any .event property.");
+            }
+          }
+          if (resp.equals("personality")) {
+            String personalityfile = entfile.getProperty(
+                i + ".personalityfile", "none");
+            // TODO: parse personality file here.
+
+            if (e.p == null) {
+              Buffer.lastEnt().s.responsive = true;
+              int numpieces = name.split("[./]").length;
+              Buffer.lastEnt().p = new Personality(Buffer.lastEnt().s, name.split("[./]")[numpieces-2]);
+              Buffer.lastEnt().interactevent = generators.DialogueBuilder
+                  .GenerateDialogueEvent(Buffer.lastEnt().p);
+              System.out.println("Interactevent generated for "+Buffer.lastEnt().s.name);
+              if (Buffer.lastEnt().p == null) {
+                System.out.println("But personality is 0? ");
+              }
             }
           }
 

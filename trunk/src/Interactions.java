@@ -3,7 +3,16 @@ import java.util.Vector;
 
 public class Interactions {
 
-  public static boolean prompting = false;
+  //public static boolean prompting = false;
+  private static String mode = "";
+  public static String getMode() {
+    return mode;
+  }
+  
+  public static void setMode(String m) {
+    mode = m;
+  }
+  
   public static Vector<String> text;
   public static Vector<String> dtext; //displayed text (without ~-based operations)).
   public static Vector<String> next; //next event id.
@@ -39,6 +48,7 @@ public class Interactions {
     up = 0; down = 0; left = 0; right = 0;
     opup = 0; opdown = 0; opleft = 0; opright = 0;
   }
+  
   
   public static void WalkAroundKeyPress(KeyEvent e) {
     /* key becomes "VK_<something>" */

@@ -113,20 +113,35 @@ public class SpeechFactory {
     return Choose(s);
   }
   
-  public static String speechHiFriend(int[] p) {
+  public static String speechHi(int[] p) {
     Vector<String> s = new Vector<String>();
     
     s.add("Hi there.");
-    s.add("It's good to see you again.");
+    s.add("It's good to see you.");
     s.add("Hello there.");
     s.add("Greetings.");
     s.add("Heya.");
-    if(p[1]>550) { s.addElement("Oh great, you returned!"); }
     if(p[1]>500) { s.addElement("Greetings!"); }
     if(p[1]>600) { s.addElement("Oh hi, it's you!"); }
     if(p[1]<400) { s.addElement("Oh, it's you..."); }
     if(p[4]>550) { s.addElement("Howdidoo!"); }
     if(p[3]>600) { s.add("Hey..."); }
+    if(p[4]<350 || p[1]<350) { s.add("(not him again...)...oh hey!"); }
+    
+    return Choose(s);
+  }
+  
+  public static String speechHiAgain(int[] p) {
+    Vector<String> s = new Vector<String>();
+    
+    s.add("Hi again.");
+    s.add("It's good to see you again.");
+    s.add("Welcome back.");
+    s.add("Heya again.");
+    if(p[1]>550) { s.addElement("Oh great, you returned!"); }
+    if(p[1]>600) { s.addElement("Oh hi, it's you again!"); }
+    if(p[1]<400) { s.addElement("Oh, it's you again..."); }
+    if(p[3]>600) { s.add("Hey again..."); }
     if(p[4]<350 || p[1]<350) { s.add("(not him again...)...oh hey!"); }
     
     return Choose(s);
@@ -245,8 +260,9 @@ public class SpeechFactory {
     String s = in.replace("[tell]",speechTellAbout(p)); //inquire about...
     s = s.replace("[no]",speechNo(p)); //accept/reject
     s = s.replace("[yes]",speechYes(p)); //accept/reject type
-    s = s.replace("[hifriend]",speechHiFriend(p));
-    s = s.replace("[hi]",speechHiFriend(p));
+    s = s.replace("[hifriend]",speechHi(p));
+    s = s.replace("[hi]",speechHi(p));
+    s = s.replace("[hiagain]",speechHiAgain(p));
     s = s.replace("[toobad]",speechTooBad(p));
     s = s.replace("[dislikehi]",speechDislikeHi(p));
     s = s.replace("[yesiam]",speechConfirm(p,"am")); //confirm/deny type

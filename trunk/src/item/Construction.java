@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.util.Properties;
 import java.util.Vector;
 
+import properties.LibProperties;
 import state.Item;
 
 public class Construction {
@@ -33,9 +34,41 @@ public class Construction {
           .println("Error reading properties file! Attempted to read property: "
               + name);
     }
+    
     return (p);
   }
 
+  public static Vector<String> GenerateItemList(String filter) {
+    return LibProperties.GenerateNameList(itemfile, filter);
+  }
+  
+  public static Vector<String> GeneratePrefixList(String filter) {
+    return LibProperties.GenerateNameList(prefixfile, filter);
+  }
+  
+  public static String RandomName(Properties p, String filter, String property) {
+    Vector<String> names = LibProperties.GenerateFilteredList(p, filter, property);
+    
+    if(names.size() == 0) {
+      return "";
+    }
+    else {
+      int x = (int) (Math.random() *  ((double) names.size()));
+      return names.get(x);
+    }
+  }
+  
+  public static String RandomName(Properties p, String filter) {
+    return RandomName(p, filter, "name");
+  }
+  
+  public static String RandomItem(String filter, String prefixfilter) {
+    String suffix = RandomName(itemfile, filter);
+    String prefix = RandomName(prefixfile, prefixfilter,"type");
+    return prefix + suffix;
+  }
+  
+  
   /* initItemFile is called by Shiny_Sword.class at the beginning of the game. */
   public static void initItemFile() {
     itemfile = ReadProperties(System.getProperty("user.dir")
@@ -103,7 +136,7 @@ public class Construction {
     
     for (int i = 0; i < (names.length - 1); i++) {
       h.wname = names[i] + " " + h.wname;
-      h.wprice = (int) (h.wprice * Double.parseDouble(prefixfile.getProperty(names[i] + ".pricemul", "1.0")));
+      h.wprice = (int) (((double) h.wprice) * Double.parseDouble(prefixfile.getProperty(names[i] + ".price", "1.0")));
       h.wprice += Integer.parseInt(prefixfile.getProperty(names[i] + ".priceadd", "0"));
       h.damage += Integer.parseInt(prefixfile.getProperty(names[i] + ".damage", "0"));
       h.range += Integer.parseInt(prefixfile.getProperty(names[i] + ".range", "0"));

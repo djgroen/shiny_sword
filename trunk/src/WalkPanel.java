@@ -135,7 +135,7 @@ public class WalkPanel extends JPanel {
         ContextMenu.Display(g);
       } else if(!WalkFrame.BigText()) {
         TextPanel.textBox(g, WalkFrame.TempResp());
-        if (Interactions.prompting) {
+        if (Interactions.getMode().equals("prompt")) {
           TextPanel.showPromptChoices(g);
         }
       }

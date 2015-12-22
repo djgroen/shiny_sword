@@ -1,4 +1,6 @@
+import event.GameEvent;
 import graphics.LoadImage;
+import roles.Personality;
 
 import java.awt.Image;
 
@@ -16,7 +18,8 @@ import state.EntityStatsBlock;
 public class Entity {
   private Sprite sprite;
   public EntityStatsBlock s;
-  
+  public Personality p;
+
   public Sprite getSprite() {
     return sprite;
   }
@@ -68,10 +71,18 @@ public class Entity {
   }
 
   public void loadEvent(String eventname) {
-    try {
-      this.interactevent = Buffer.events.elementAt(Buffer.findEvent(eventname));
-    } catch (ArrayIndexOutOfBoundsException e) {
-      System.out.println("Critical error: Could not find event: " + eventname);
+    if (eventname.equals("personality")) { //(this.p != null) {
+      this.interactevent = generators.DialogueBuilder.GenerateDialogueEvent(this.p);
+      System.out.println("Load event based on personality.");
+      /* Not guaranteed to load an event. It may generate a null event once to finish a conversation. */
+    } else {
+      try {
+        this.interactevent = Buffer.events.elementAt(Buffer
+            .findEvent(eventname));
+      } catch (ArrayIndexOutOfBoundsException e) {
+        System.out
+            .println("Critical error: Could not find event: " + eventname);
+      }
     }
   }
 

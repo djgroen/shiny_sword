@@ -5,9 +5,9 @@
 0.text.0={if oRedeemers==0 say}>>mephosnew
 0.text.1={if oRedeemers>0 say}>>mephosquest
 
-1.name=mephosnew
+1.name=mephosnew2
 1.type=prompt
-1.text.0=[hifriend] The Redeemers are looking for fresh reinforcements! Would you like to join?
+1.text.0=In fact, the Redeemers are looking for fresh reinforcements! Would you like to join?
 1.text.1=[yes]
 1.next.1=mephosjoining
 1.text.2=[no]
@@ -118,3 +118,11 @@
 18.text.1=Yes, they are.
 18.text.2=<Player>::And why did you not tell me that when I signed up?
 18.text.3={set f150=2}I did not deem it relevant. Being a Redeemer is both risky and dangerous. I assumed you fully realized that when you asked about us to begin with.
+
+19.name=mephosnew
+19.type=text
+19.do_once=true
+19.text.0=Hi there. It's nice of you to pop in here! And yet, I have not seen you before at all. Do you hail from Azrat?
+19.text.1=<Player>::I don't think I do. I don't even know how I ended up here. Who are you? What is this place?
+19.text.2=I am Mephos Zratam, and I lead The Redeemers. The Redeemers are all about rescuing people who are stuck, and about saving lives!
+19.next.0=mephosnew2

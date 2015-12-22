@@ -4,6 +4,7 @@ import java.util.Vector;
 
 import javax.swing.*;
 
+import event.GameEvent;
 import speech.SpeechFactory;
 
 /*

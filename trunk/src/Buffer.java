@@ -4,6 +4,7 @@ import java.awt.*;
 
 import javax.swing.JFrame;
 
+import event.GameEvent;
 import state.Item;
 import state.GameState;
 import item.Construction;
@@ -289,7 +290,7 @@ public class Buffer {
   // gets adjacent Sprites who wish to talk ;)
   public static int DetectTalk() {
     int[] targets = new int[numEnts()];
-
+    System.out.println("DetectTalk() returns map type:"+map_type);
     Entity e = Player();
 
     /* In Battle */
@@ -328,11 +329,13 @@ public class Buffer {
         dist = 99;
       }
 
+      System.out.println("DetectTalk() dist returns:"+dist+". ent responsive? "+getEnt(i).s.responsive);
+      
       /* Walkabout only */
       if (dist < 2 && map_type == 1) {
-        if (getEnt(i).s.responsive == true
-            && getEnt(i).s.faction != e.s.faction) {
-          // System.out.println("DetectTalk() returns:"+i);
+        if (getEnt(i).s.responsive == true) {
+            //&& getEnt(i).s.faction != e.s.faction) {
+          System.out.println("DetectTalk() returns:"+i);
           return (i);
         }
       }

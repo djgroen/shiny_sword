@@ -1,0 +1,15 @@
+#This is a test map script file, which provides basic parameters for generating a random map.
+
+width=40
+height=40
+
+#these tile groups will be placed randomly on the map.
+tilegroups=house,house,flowerpatch,square
+
+#this is the tile group used to interconnect the various features.
+street=path
+
+1.feature=lake
+1.size=26
+
+outputfile=test.smf

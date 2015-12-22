@@ -1,3 +1,4 @@
+import event.GameEvent;
 import interface_elements.Notification;
 
 public class Zone {

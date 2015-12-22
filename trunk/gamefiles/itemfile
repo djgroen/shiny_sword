@@ -6,7 +6,7 @@
 
 
 #=============================
-.callname=Empty
+.name=Empty
 .type=Misc
 .price=0
 .image=items/empty.gif

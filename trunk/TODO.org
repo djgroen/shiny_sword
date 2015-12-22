@@ -1,11 +1,8 @@
 * Shiny Sword - TODO
 
-** TODO Fix hue in combat anim.
+** TODO implement random map generator
+** TODO implement personality/roleplaying engine.
 
-** TODO Debug switch in cotqm trial.
-
-** DONE Getting SMEE and ShinySword to run under Linux.
-** DONE Fix the shopping system and/or set up a character equipping system that works on the walk maps.
 ** TODO Higher resolution walkmap sprites for Chris and Moshtar.
 ** TODO Construct walkmap sprites and battle animations for new baddies. Relevant baddies for the near future may include:
 *** the Sork

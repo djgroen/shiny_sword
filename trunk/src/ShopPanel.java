@@ -8,6 +8,7 @@ import javax.swing.*;
 import state.Item;
 
 import java.awt.event.KeyEvent;
+import java.util.Vector;
 
 /*
  Shop.java
@@ -39,17 +40,26 @@ public class ShopPanel extends JPanel {
   static Font normalFont;
   static Font smallFont;
 
-  public static int snum;
-  public static Shop theshop;
+  public static Shop the_shop;
 
   public static Item[] wep;
-  public static int weaponcount;
+  public static int itemcount;
   public static String message1;
   public static boolean pleaseEquip = false;
 
   public static int chosenPrice;
 
-  public static String shoptype;
+  public static void createShop(String theTown, String type) {
+    //original method of constructing shops.
+    the_shop = Buffer.getShop(Buffer.findShop(theTown, type));
+    menuplace = 2;
+  }
+  
+  public static void createShop(String theTown, Vector<String> type_and_products) {
+    //original method of constructing shops.
+    the_shop = new Shop(theTown, type_and_products);
+    menuplace = 2;
+  }
   
   public static void showshop(Graphics g, String theTown, String shoptype) {
 
@@ -253,15 +263,13 @@ public class ShopPanel extends JPanel {
   public static void wepMenu(Graphics g, int selectedWep, String theTown) {
 
     Lib_Image.drawWindow(g, 10, 10, Buffer.screenx-20, 80);
-    snum = Buffer.findShop(theTown, shoptype);
-    //TODO: change this to enable other shop types.
     
-    weaponcount = Buffer.getShop(snum).totalitems;
+    itemcount = the_shop.totalitems();
 
-    wep = new Item[weaponcount];
+    wep = new Item[itemcount];
 
-    for (int i = 0; i < weaponcount; i++) {
-      wep[i] = Buffer.findItem(Buffer.getShop(snum).product[i]);
+    for (int i = 0; i < itemcount; i++) {
+      wep[i] = Buffer.findItem(the_shop.product[i]);
     }
 
     int counter;
@@ -270,7 +278,7 @@ public class ShopPanel extends JPanel {
 
     int scroll_increment = Buffer.tilesize + 1;
     
-    while (counter < weaponcount) {
+    while (counter < itemcount) {
       xpos = (counter + 1) * scroll_increment;
       Image theimage = item.Construction.createItemImage(wep[counter]);
       g.drawImage(theimage, xpos, 28, null);
@@ -619,8 +627,8 @@ public class ShopPanel extends JPanel {
     } else if (key == KeyEvent.VK_RIGHT) {
 
       if (menuplace == 5) {
-        if (squarePlace >= (weaponcount - 1)) {
-          squarePlace = (weaponcount - 1);
+        if (squarePlace >= (itemcount - 1)) {
+          squarePlace = (itemcount - 1);
         } else {
           squarePlace = (squarePlace + 1);
         }
