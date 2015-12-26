@@ -20,7 +20,7 @@ public class Conversations {
     e.next_event = ending_event;
     return e;
   }
-  
+
   public static GameEvent ProcessIntroduction(Personality p, boolean output) {
     GameEvent e = new GameEvent();
     if (output) {
@@ -42,85 +42,95 @@ public class Conversations {
     }
     return e;
   }
-  
+
   public static GameEvent ProcessJobTalk(Personality p, boolean output) {
-    Properties jobfile = LibProperties.ReadProperties(System.getProperty("user.dir")+"/gamefiles/jobfile.txt");
-    
+    Properties jobfile = LibProperties.ReadProperties(System
+        .getProperty("user.dir") + "/gamefiles/jobfile.txt");
+
     String jobname = p.occupation;
-    String job_intro_text = jobfile.getProperty(jobname+".intro");
-    
-    String service_type = jobfile.getProperty(jobname+".service_type");
-    /* service_type could be:
-     * - shop (sells stuff)
-     * - crafting (makes stuff) 
-     * - modifying (repairs or augments existing items) 
-     * - psychology (adjusts personality) 
-     * - consulting (provides information at a cost) 
-     * - teaching (provides a one-time benefit at a cost) 
-     * - info (doesn't provide any concrete info, just a blurb)
-     * - none (provides no relevant service. */
-    
-    
+    String job_intro_text = jobfile.getProperty(jobname + ".intro");
+
+    String service_type = jobfile.getProperty(jobname + ".service_type");
+    /*
+     * service_type could be: - shop (sells stuff) - crafting (makes stuff) -
+     * modifying (repairs or augments existing items) - psychology (adjusts
+     * personality) - consulting (provides information at a cost) - teaching
+     * (provides a one-time benefit at a cost) - info (doesn't provide any
+     * concrete info, just a blurb) - none (provides no relevant service.
+     */
+
     GameEvent e = new GameEvent();
     if (output) {
       if (p.active_stage().equals("start")) {
         e = buildOneTimeTextEvent(job_intro_text, p);
-      } if (p.active_stage().equals("shop")) {
-        String product_type = jobfile.getProperty(jobname+".product_type");
-        String prefix_type = jobfile.getProperty(jobname+".prefix_type","material");
+      }
+      if (p.active_stage().equals("shop")) {
+        String product_type = jobfile.getProperty(jobname + ".product_type");
+        String prefix_type = jobfile.getProperty(jobname + ".prefix_type",
+            "material");
         return BuildShopEvent(product_type, prefix_type, p);
       }
     } else {
       if (p.active_stage().equals("start")) {
-        if(service_type.equals("none")) {
+        if (service_type.equals("none")) {
           return null;
         }
         p.set_active_stage("shop");
         return null;
-      }
-      else if (p.active_stage().equals("shope")) {
+      } else if (p.active_stage().equals("shop")) {
+        System.out.println("Stage Restart");
         p.stage_restart();
       }
     }
     return e;
   }
-  
-  public static GameEvent BuildShopEvent(String product_type, String prefix_type, Personality p) {
+
+  public static GameEvent BuildShopEvent(String product_type,
+      String prefix_type, Personality p) {
     GameEvent e = new GameEvent();
-    e.type="shop";
+    e.type = "shop";
     e.event_text = new Vector<String>();
     e.next_event = new Vector<String>();
-    
-    e.event_text.add(product_type);
-    
-    
-    for(int i=0; i<6; i++) {
-      e.event_text.add(item.Construction.RandomItem(product_type, prefix_type));
-      e.next_event.add("-1");
+
+    if (p.shop != null) {
+      System.out.println("p.shop exists.");
+      e.event_text = p.shop;
+      for(int i=0; i<e.event_text.size(); i++) {
+        e.next_event.add("-1");
+      }
+    } else {
+      e.event_text.add(product_type);
+
+      for (int i = 0; i < 6; i++) {
+        e.event_text.add(item.Construction
+            .RandomItem(product_type, prefix_type));
+        e.next_event.add("-1");
+      }
+      p.shop = e.event_text;
     }
-    
     return e;
   }
-  
-  
-  //TODO: Finish this!
+
+  // TODO: Finish this!
   public static GameEvent ProcessRegionTalk(Personality p, boolean output) {
-    Properties scriptfile = LibProperties.ReadProperties(System.getProperty("user.dir")+"/maps/"+p.location+".scriptfile");
-    
-    String location_name = Character.toUpperCase(p.location.charAt(0)) + p.location.substring(1);;
-  
-    
+    Properties scriptfile = LibProperties.ReadProperties(System
+        .getProperty("user.dir") + "/maps/" + p.location + ".scriptfile");
+
+    String location_name = Character.toUpperCase(p.location.charAt(0))
+        + p.location.substring(1);
+
     GameEvent e = new GameEvent();
     if (output) {
       if (p.active_stage().equals("start")) {
-        e = buildOneTimeTextEvent("Welcome to "+location_name+"!", p);
+        e = buildOneTimeTextEvent("Welcome to " + location_name + "!", p);
+        return e;
       }
     } else {
       if (p.active_stage().equals("start")) {
-        p.stage_done();
+        p.stage_restart();
         return null;
       }
     }
-    return e;
+    return null;
   }
 }

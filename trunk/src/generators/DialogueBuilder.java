@@ -20,7 +20,6 @@ public class DialogueBuilder {
     if (p == null) {
       System.out.println("ERROR: This entity has no personality defined.");
     }
-    System.out.println("STAGE: " + p.active_stage());
 
     if (ending) {
       ending = false;
@@ -52,6 +51,8 @@ public class DialogueBuilder {
     
     if(e == null) { ending = true; }
     else { ending = false; }
+
+    System.out.println("TOPIC: "+p.active_topic()+", STAGE: " + p.active_stage());
     
     return e;
   }

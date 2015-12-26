@@ -104,8 +104,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     screen = new BattlePanel(cur_map, Buffer.Player().s.x, Buffer.Player().s.y);
 
-    Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
-
+    Buffer.MMorig = Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
+    
     timer = new Timer(Buffer.TimerDelay, this); // Timer delay.TWEAKABLE
     prompt = new JTextField("");
 
@@ -131,7 +131,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   public void init() {
     screen = new BattlePanel(Buffer.getCurMap(), Buffer.Player().s.x,
         Buffer.Player().s.y);
-    Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
+    Buffer.MMorig = Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
 
     Timer timer = new Timer(Buffer.TimerDelay, this); // Timer delay. TWEAKABLE
     JTextField prompt = new JTextField("");

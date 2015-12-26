@@ -767,7 +767,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /* New Map */
     if (checkButton("New Map")) {
       this.stopAnimation();
-      Buffer.setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35));
+      Buffer.setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35, Buffer.tilesize));
       Buffer.initializeTiles(Buffer.getCurMap());
       this.cur_map = Buffer.getCurMap();
       screen.Update(0, 0);

@@ -10,6 +10,7 @@ import state.EntityStatsBlock;
 public class Personality {
 
   public String next_event;
+  public Vector<String> shop = null;
   
   /* These two vectors are used to track what kind of conversations have been ongoing */
   public Vector<String> topics;
@@ -87,16 +88,18 @@ public class Personality {
    * Employer
    */
 
+  private void AddTopic(String label) {
+    this.topics.add(label);
+    this.stages.add("start");
+  }
+  
   public void GenerateTopics() {
     System.out.println("Topics generated.");
     this.topics = new Vector<String>();
     this.stages = new Vector<String>();
-    this.topics.add("occupation");
-    this.stages.add("start");
-    this.topics.add("introduction");
-    this.stages.add("start");
-    this.topics.add("region");
-    this.stages.add("start");
+    AddTopic("occupation");
+    AddTopic("introduction");
+    AddTopic("region");
     
     this.active_topic_index = random.Gen.range(this.topics.size());
   }

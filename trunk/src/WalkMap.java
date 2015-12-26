@@ -15,7 +15,8 @@ import java.io.*;
 public class WalkMap implements Serializable {
   private static int[][] oldobs;
   public static int[][] move_matrix;
-
+  private int tilesize;
+  
   // Tileset data structure containing the actual tile data
   private Tileset tileset;
 
@@ -154,7 +155,8 @@ public class WalkMap implements Serializable {
 
   }
 
-  public WalkMap(Tileset tileset, int width, int height) { // Constructor
+  public WalkMap(Tileset tileset, int width, int height, int tilesize) { // Constructor
+    this.tilesize = tilesize;
     this.tiles = new int[width][height][7];
     this.oldobs = new int[width][height];
     this.tileset = tileset;
@@ -177,13 +179,11 @@ public class WalkMap implements Serializable {
   }
 
   /* Placement of movement obstacles */
-  public void placeMoveObs(EntityStatsBlock e) {
+  public int[] placeMoveObs(EntityStatsBlock e) {
     move_matrix = Lib_Util.calcMoveArea(e);
     // mappings of relative matrix values to absolute tile coords
-    int rsx = (e.x / Buffer.tilesize) - e.move - 1;
-    Buffer.MMorigX = rsx;
-    int rsy = (e.y / Buffer.tilesize) - e.move - 1;
-    Buffer.MMorigY = rsy;
+    int rsx = (e.x / this.tilesize) - e.move - 1;
+    int rsy = (e.y / this.tilesize) - e.move - 1;
 
     int mm_len = (e.move * 2) + 2;
 
@@ -225,6 +225,9 @@ public class WalkMap implements Serializable {
         }
       }
     }
+    int[] mmorig = {rsx,rsy};
+    
+    return mmorig;
   }
 
   public void restoreObs() {
@@ -247,7 +250,7 @@ public class WalkMap implements Serializable {
     int r=0;
     int g=0;
     int b=0;
-    int tile_area = Buffer.tilesize*Buffer.tilesize;
+    int tile_area = this.tilesize*this.tilesize;
     for(int i=0; i<tile_area; i++) {
       a += (rgbs[i] >> 24) & 0xFF;
       r += (rgbs[i] >> 16) & 0xFF;

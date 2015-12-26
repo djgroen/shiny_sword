@@ -96,7 +96,7 @@ public class Buffer {
   public static String[] movieFrames;
 
   // movement range matrix offsets
-  public static int MMorigX, MMorigY;
+  public static int[] MMorig;
 
   private static int CX, CY; // Camera X and Y offset in pixels
 
@@ -568,7 +568,7 @@ public class Buffer {
 
     cur_map.setValue(Player().s.x / tilesize, Player().s.y / tilesize, 5, 0);
 
-    cur_map.placeMoveObs(Buffer.Player().s);
+    Buffer.MMorig = cur_map.placeMoveObs(Buffer.Player().s);
 
     if (Player().s.ai == true) {
       return (AIengine.makeMoveString(Player(), Buffer.tilesize));

@@ -1,5 +1,5 @@
-#general.nextmap=zigguratdistrict
-general.nextmap=new/toth
+general.nextmap=zigguratdistrict
+#general.nextmap=new/toth
 general.maptype=movie
 general.music=music/grotto1.mid
 general.startx=15

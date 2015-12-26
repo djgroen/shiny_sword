@@ -32,7 +32,7 @@ class Smee {
       cur_tileset = new Tileset("tiles.gif",48,Buffer.tilesize, true);
 		
 		  System.out.println("Initializing map array.");
-		  cur_map = new WalkMap(cur_tileset,40,30);
+		  cur_map = new WalkMap(cur_tileset,40,30,Buffer.tilesize);
       Buffer.initializeTiles(cur_map);
 		  Buffer.setObsImage(new ImageIcon("interface/tile_obstructed.gif").getImage());
       Buffer.setZoneImage(new ImageIcon("interface/tile_zoned.gif").getImage());

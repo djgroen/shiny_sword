@@ -31,7 +31,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
   WalkPanel screen;
 
   private Personality activePersonality;
-  
+
   /*
    * Mode var: 0 = just walking around. 1 = talking to nearest entity
    */
@@ -439,13 +439,13 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     ShopPanel.createShop(Buffer.curMapName, shoptype);
     shopping = 1;
   }
-  
+
   private void StartShop(Vector<String> shoptype) {
-    if(shoptype.size() == 1) {
+    if (shoptype.size() == 1) {
       StartShop(shoptype.get(0));
-    } 
-    
-    if(shoptype.size() > 1) {
+    }
+
+    if (shoptype.size() > 1) {
       ShopPanel.createShop(Buffer.curMapName, shoptype);
       shopping = 1;
     }
@@ -506,11 +506,11 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     // set variables etc. accordingly for this event.
     mode = 1;
     bigtext = false;
-    if(e == null) {
+    if (e == null) {
       resetEventState();
       return null;
     }
-    
+
     if (e.type.equals("end")) {
       resetEventState();
       return null;
@@ -670,6 +670,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
    * KEYBOARD BUTTON HANDLING
    */
 
+  public boolean activePersonality() {
+    if (activeEnt != null) {
+      if (activeEnt.p != null) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   public void keyPressed(KeyEvent e) {
 
     // System.out.println("KeyPress: "+KeyEvent.getKeyText(e.getKeyCode())+", mode = "+mode);
@@ -763,12 +772,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         if (ShopPanel.menuplace == 4) {
           mode = 0;
           shopping = 0;
+          if (activePersonality()) {
+            DialogueBuilder.ProcessInput(activeEnt.p);
+          }
         } else {
           ShopPanel.ResolveShoppingAction();
         }
       } else {
         if (mode == 1) {
-          if (activeEnt.p != null) {  
+          if (activePersonality()) {
             DialogueBuilder.ProcessInput(activeEnt.p);
             activeEnt.loadEvent("personality");
             ResolveEvent(activeEnt.interactevent);
@@ -787,24 +799,22 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
           System.out.println("talking...");
 
-          if (activeEnt.p != null) {  
-            activeEnt.loadEvent("personality"); //load a new interactevent
+          if (activePersonality()) {
+            activeEnt.loadEvent("personality"); // load a new interactevent
           }
-          
-          if (activeEnt.interactevent != null) {            
+
+          if (activeEnt.interactevent != null) {
             System.out.println("ActiveEnt event triggered: "
                 + activeEnt.interactevent.type);
             activeEvent = activeEnt.interactevent;
-            
+
             if (activeEnt.interactevent != null) {
               ResolveEvent(activeEnt.interactevent);
-              //ResolveEvent(DialogueBuilder.GenerateDialogueEvent(activeEnt.p));  
-            }
-            else {
+              // ResolveEvent(DialogueBuilder.GenerateDialogueEvent(activeEnt.p));
+            } else {
               nextEvent = ResolveEvent(activeEvent);
               System.out.println("next event will be event " + nextEvent.name);
             }
-
 
           } else {
             String entitytext = activeEnt.s.resptext;
@@ -854,6 +864,9 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         EnableContextMenu();
         HighlightedEnt = 0;
       } else if (shopping == 0) {
+        if (activePersonality()) {
+          DialogueBuilder.ProcessInput(activeEnt.p);
+        }
         mode = 0;
         contextmenu = 0;
       } else {

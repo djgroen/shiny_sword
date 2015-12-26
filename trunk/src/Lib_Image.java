@@ -673,8 +673,8 @@ public class Lib_Image {
 
     if (layer == 100) { // Flashing tiles!
       int[][] m_mat = WalkMap.move_matrix;
-      int rsx = Buffer.MMorigX;
-      int rsy = Buffer.MMorigY;
+      int rsx = Buffer.MMorig[0];
+      int rsy = Buffer.MMorig[1];
 
       int mm_len = (Buffer.Player().s.move * 2) + 2;
 

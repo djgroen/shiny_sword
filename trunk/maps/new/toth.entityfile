@@ -9,11 +9,11 @@
 #1.condition=NotInParty
 
 2.tx=22
-2.source=sprites/chris.gif
-2.portrait=chris.png
+2.source=sprites/merchant.gif
+2.portrait=merchant.png
 2.ty=20
 
 3.tx=24
-3.source=sprites/chris.gif
-3.portrait=chris.png
+3.source=sprites/elf1.gif
+3.portrait=skinnyelf.png
 3.ty=20
