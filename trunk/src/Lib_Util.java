@@ -625,7 +625,7 @@ public class Lib_Util {
             + entfile.getProperty(i + ".portrait", ""));
 
         /* Adjustments that affect both characters and monsters */
-        String resp = (String) entfile.getOrDefault(".responsive",
+        String resp = (String) entfile.getOrDefault(i + ".responsive",
             "personality");
 
         if (resp != null) {
@@ -672,6 +672,7 @@ public class Lib_Util {
             String personalityfile = entfile.getProperty(
                 i + ".personalityfile", "none");
             // TODO: parse personality file here.
+            System.out.println("RESP = PERSONALITY for "+Buffer.lastEnt().s.name);
 
             if (e.p == null) {
               Buffer.lastEnt().s.responsive = true;

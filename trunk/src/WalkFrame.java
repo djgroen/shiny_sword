@@ -580,6 +580,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       if (e.event_text.size() < 2) {
         return NextEvent(e);
       } else {
+        System.out.println("Making a follow-up text event");
         GameEvent f = new GameEvent();
         f.next_event = e.next_event;
         f.type = e.type;
@@ -781,6 +782,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       } else {
         if (mode == 1) {
           if (activePersonality()) {
+            System.out.println("Personality active.");
             DialogueBuilder.ProcessInput(activeEnt.p);
             activeEnt.loadEvent("personality");
             ResolveEvent(activeEnt.interactevent);
@@ -790,6 +792,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             activeEvent = nextEvent;
             nextEvent = ResolveEvent(activeEvent);
           } else {
+            System.out.println("No next event present?");
             resetEventState();
           }
         } else if (mode == 0 && Buffer.DetectTalk() >= 0) {
@@ -808,13 +811,11 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
                 + activeEnt.interactevent.type);
             activeEvent = activeEnt.interactevent;
 
-            if (activeEnt.interactevent != null) {
-              ResolveEvent(activeEnt.interactevent);
-              // ResolveEvent(DialogueBuilder.GenerateDialogueEvent(activeEnt.p));
-            } else {
-              nextEvent = ResolveEvent(activeEvent);
-              System.out.println("next event will be event " + nextEvent.name);
-            }
+            nextEvent = ResolveEvent(activeEnt.interactevent);
+            // ResolveEvent(DialogueBuilder.GenerateDialogueEvent(activeEnt.p));
+          } else if (activeEvent != null) {
+            nextEvent = ResolveEvent(activeEvent);
+            System.out.println("next event will be event " + nextEvent.name);
 
           } else {
             String entitytext = activeEnt.s.resptext;

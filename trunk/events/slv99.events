@@ -54,7 +54,8 @@
 
 9.name=slvname
 9.text.0=I am one of the Shimbazi, a House that is designated to do all the hard physical labour here in Azrat. 
-9.text.1=I have an license code, but no officiale name. Likewise, I am not permitted to have any possessions. In my case that's not much of a problem, because I can use all I need here at the Redeemers, thanks to Mephos.
+9.text.1=I have an license code, but no officiale name. Likewise, I am not permitted to have any possessions. 
+9.text.2=In my case that's not much of a problem, because I can use all I need here at the Redeemers, thanks to Mephos.
 9.next.0=slv04
 
 10.name=slv04

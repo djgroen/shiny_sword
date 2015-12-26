@@ -290,7 +290,7 @@ public class Buffer {
   // gets adjacent Sprites who wish to talk ;)
   public static int DetectTalk() {
     int[] targets = new int[numEnts()];
-    System.out.println("DetectTalk() returns map type:"+map_type);
+    //System.out.println("DetectTalk() returns map type:"+map_type);
     Entity e = Player();
 
     /* In Battle */
@@ -329,7 +329,7 @@ public class Buffer {
         dist = 99;
       }
 
-      System.out.println("DetectTalk() dist returns:"+dist+". ent responsive? "+getEnt(i).s.responsive);
+      //System.out.println("DetectTalk() dist returns:"+dist+". ent responsive? "+getEnt(i).s.responsive);
       
       /* Walkabout only */
       if (dist < 2 && map_type == 1) {
