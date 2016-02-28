@@ -1,0 +1,35 @@
+name=Medusia
+
+#history 
+h.1.year=299
+h.1.text=Margratiaes arrives in Kalavia.
+h.2.year=300
+h.2.text=Margratiaes founds Medusia.
+h.3.year=2607
+h.3.text=Medusia conquers Azrat.
+h.4.year=2623
+h.4.text=Medusia loses Azrat.
+
+#rumours
+r.1=Medusians are basic people. We prefer not to indulge in luxury.
+
+#trivia
+t.1=Medusia doesn't have a standing army. Instead, each person can be hired at will by The Lady.
+t.2=Stork is often called the Gateway to Medusia. Usually it's shut.
+t.3=Medusia is difficult to traverse on foot, but fortunately there are many Travel Agents.
+
+#climate information. Rain & sun are normalized.
+maxtemp=40
+mintemp=25
+rain=0.3
+sun=1.5
+
+#resources
+r.materials.common=Stone,Bronze,Iron,Leather
+r.materials.rare=Bone,Wooden,Copper,Hardleather
+r.items.common=Dagger,Shortsword,Sword,Axe,Staff,Glove,Spear,Pick,Medicine
+r.items.rare=BattleAxe,Arrows,Longsword
+
+#organizations
+o.1.name=Medusian Mercenaries
+o.2.name=The Camels

@@ -1,5 +1,6 @@
 general.nextmap=zigguratdistrict
 #general.nextmap=new/toth
+#general.nextmap=medusia/medusia-farm
 general.maptype=movie
 general.music=music/grotto1.mid
 general.startx=15

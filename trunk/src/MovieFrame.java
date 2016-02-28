@@ -1,5 +1,6 @@
 import java.awt.*;
 import java.awt.event.*;
+
 import javax.swing.*;
 
 /*
@@ -126,7 +127,8 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
 
     c.remove(screen);
     c.remove(prompt);
-
+    
+    Buffer.curMapName = mapname;
     Lib_Map.initMap(2, this, mapname);
 
   }

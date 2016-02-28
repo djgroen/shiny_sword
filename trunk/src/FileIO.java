@@ -201,6 +201,7 @@ public class FileIO {
           + chooser.getSelectedFile().getAbsolutePath());
 
       String input = chooser.getSelectedFile().getAbsolutePath();
+      Buffer.curMapName = input;
 
       // Deserialize from a file
       File file = new File(input); // was dir + input

@@ -1,0 +1,17 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/tmpshort1.mid
+general.startx=20
+general.starty=28
+general.linkedtileset=kalavia.tiles
+mark.S.x=20
+mark.S.y=28
+mark.N.x=16
+mark.N.y=1
+zone.1.type=mapswitch
+zone.1.target=medusia
+zone.1.mark=storkS
+zone.2.type=mapswitch
+zone.2.target=medusia
+zone.2.mark=storkN
+

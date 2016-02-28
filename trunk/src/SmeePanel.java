@@ -39,6 +39,7 @@ public class SmeePanel extends JPanel {
     Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 0, 0);
     Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 1, 0);
     Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 2, 0);
+    Lib_Image.renderSprites(g, this, this.x, this.y, this.w, this.h);
     Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 3, 0);
     Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 4, 0);
     Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 6, 0);

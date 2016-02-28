@@ -170,5 +170,25 @@ Mentalist.s0.lv1.at=11
 Mentalist.s0.lv2.at=15
 Mentalist.s0.lv3.at=22
 Mentalist.s0.lv4.at=30
+#===============================
+Nymph.hp_base=10
+Nymph.hp_score=10
+Nymph.att_base=75
+Nymph.att_score=15
+Nymph.mindam_base=1
+Nymph.mindam_score=2
+Nymph.dodge_base=10
+Nymph.dodge_score=10
+Nymph.spellres_base=20
+Nymph.spellres_score=20
+Nymph.mp_base=15
+Nymph.mp_score=18
+Nymph.range=1
+Nymph.move=5
+Nymph.s0.name=LightBlast
+Nymph.so.lv1.at=1
+Nymph.so.lv2.at=1
+Nymph.so.lv3.at=1
+Nymph.so.lv4.at=1
 
 

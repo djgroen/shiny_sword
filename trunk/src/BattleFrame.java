@@ -36,16 +36,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
    * pressed, but other movement directions override this one
    */
 
-  private int up = 0;
-  private int down = 0;
-  private int left = 0;
-  private int right = 0;
-
   /* equals 1 if particular button was once pressed and not released yet. */
-  private int opup = 0;
-  private int opdown = 0;
-  private int opleft = 0;
-  private int opright = 0;
 
   private static int mode = 0;
 
@@ -211,18 +202,18 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
    */
 
   private String movestring;
-  private char curmove;
+  private boolean curmove;
 
   /* Resets all movement stuff */
   public void resetMovement() {
-    up = 0;
-    down = 0;
-    left = 0;
-    right = 0;
-    opup = 0;
-    opdown = 0;
-    opleft = 0;
-    opright = 0;
+    movement.Move.up = 0;
+    movement.Move.down = 0;
+    movement.Move.left = 0;
+    movement.Move.right = 0;
+    movement.Move.opup = 0;
+    movement.Move.opdown = 0;
+    movement.Move.opleft = 0;
+    movement.Move.opright = 0;
   }
 
   int wait_counter = 0; // wait counter for end of AI movement.
@@ -336,49 +327,49 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     if (Buffer.Player().s.ai == true && mode == 0) {
 
       // Clear old moves
-      if (curmove != ' ' && Buffer.Player().s.y % Buffer.tilesize == 0
-          && Buffer.Player().s.x % Buffer.tilesize == 0 && left != 3
-          && right != 3 && up != 3 && down != 3) {
-        curmove = ' ';
-        up = 0;
-        down = 0;
-        left = 0;
-        right = 0;
+      if (curmove && Buffer.Player().s.y % Buffer.tilesize == 0
+          && Buffer.Player().s.x % Buffer.tilesize == 0 && movement.Move.left != 3
+          && movement.Move.right != 3 && movement.Move.up != 3 && movement.Move.down != 3) {
+        curmove = false;
+        movement.Move.up = 0;
+        movement.Move.down = 0;
+        movement.Move.left = 0;
+        movement.Move.right = 0;
         newdirection = 1;
       }
 
       // Grab next move from the movescript!
-      if (curmove == ' ') {
+      if (curmove == false) {
         if (movestring.charAt(0) == 'r') {
-          right = 1;
-          opright = 1;
-          left = 0;
+          movement.Move.right = 1;
+          movement.Move.opright = 1;
+          movement.Move.left = 0;
           Buffer.Player().s.f = 2 + Buffer.anim_toggle;
-          curmove = 'r';
+          curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("r:"+movestring);
         } else if (movestring.charAt(0) == 'u') {
-          up = 1;
-          opup = 1;
-          down = 0;
+          movement.Move.up = 1;
+          movement.Move.opup = 1;
+          movement.Move.down = 0;
           Buffer.Player().s.f = 0 + Buffer.anim_toggle;
-          curmove = 'u';
+          curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("u:"+movestring);
         } else if (movestring.charAt(0) == 'd') {
-          down = 1;
-          opdown = 1;
-          up = 0;
+          movement.Move.down = 1;
+          movement.Move.opdown = 1;
+          movement.Move.up = 0;
           Buffer.Player().s.f = 4 + Buffer.anim_toggle;
-          curmove = 'd';
+          curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("d:"+movestring);
         } else if (movestring.charAt(0) == 'l') {
-          left = 1;
-          opleft = 1;
-          right = 0;
+          movement.Move.left = 1;
+          movement.Move.opleft = 1;
+          movement.Move.right = 0;
           Buffer.Player().s.f = 6 + Buffer.anim_toggle;
-          curmove = 'l';
+          curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("l:"+movestring);
         } else {
@@ -473,18 +464,18 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     if (Buffer.Player().s.y % Buffer.tilesize == 0) {
       spritenum = Buffer.getCurMap().getValue(ptx, pty - 1, 5);
       if ((Buffer.getCurMap().getValue(ptx, pty - 1, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && up == 1) {
-        up = 0;
-        opup = 1;
+          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.up == 1) {
+        movement.Move.up = 0;
+        movement.Move.opup = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 0) { Buffer.Player().s.f = 0 +
         // Buffer.anim_toggle; }
       }
       spritenum = Buffer.getCurMap().getValue(ptx, pty + 1, 5);
       if ((Buffer.getCurMap().getValue(ptx, pty + 1, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && down == 1) {
-        down = 0;
-        opdown = 1;
+          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.down == 1) {
+        movement.Move.down = 0;
+        movement.Move.opdown = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 2) { Buffer.Player().s.f = 4 +
         // Buffer.anim_toggle; }
@@ -493,18 +484,18 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     if (Buffer.Player().s.x % Buffer.tilesize == 0) {
       spritenum = Buffer.getCurMap().getValue(ptx + 1, pty, 5);
       if ((Buffer.getCurMap().getValue(ptx + 1, pty, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && right == 1) {
-        right = 0;
-        opright = 1;
+          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.right == 1) {
+        movement.Move.right = 0;
+        movement.Move.opright = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 1) { Buffer.Player().s.f = 2 +
         // Buffer.anim_toggle; }
       }
       spritenum = Buffer.getCurMap().getValue(ptx - 1, pty, 5);
       if ((Buffer.getCurMap().getValue(ptx - 1, pty, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && left == 1) {
-        left = 0;
-        opleft = 1;
+          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.left == 1) {
+        movement.Move.left = 0;
+        movement.Move.opleft = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 3) { Buffer.Player().s.f = 6 +
         // Buffer.anim_toggle; }
@@ -514,24 +505,24 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     // actual movement
     int d = Buffer.PixelSkip;
 
-    if (up == 1 && Buffer.Player().s.y > 1) {
+    if (movement.Move.up == 1 && Buffer.Player().s.y > 1) {
       Buffer.Player().s.y -= d;
       screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       // if(Buffer.Player().s.f/2 != 0) { Buffer.Player().s.f = 0 +
       // Buffer.anim_toggle; }
-    } else if (down == 1
+    } else if (movement.Move.down == 1
         && Buffer.Player().s.y < (Buffer.getCurMap().getHeight() * Buffer.tilesize)
             - Buffer.tilesize) {
       Buffer.Player().s.y += d;
       screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       // if(Buffer.Player().s.f/2 != 2) { Buffer.Player().s.f = 4 +
       // Buffer.anim_toggle; }
-    } else if (left == 1 && Buffer.Player().s.x > 1) {
+    } else if (movement.Move.left == 1 && Buffer.Player().s.x > 1) {
       Buffer.Player().s.x -= d;
       screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       // if(Buffer.Player().s.f/2 != 3) { Buffer.Player().s.f = 6 +
       // Buffer.anim_toggle; }
-    } else if (right == 1
+    } else if (movement.Move.right == 1
         && Buffer.Player().s.x < (Buffer.getCurMap().getWidth() * Buffer.tilesize)
             - Buffer.tilesize) {
       Buffer.Player().s.x += d;
@@ -542,65 +533,65 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     // finish old movement!
 
-    else if (up == 2 && Buffer.Player().s.y > 1) {
+    else if (movement.Move.up == 2 && Buffer.Player().s.y > 1) {
       if (Buffer.Player().s.y % Buffer.tilesize != 0) {
         Buffer.Player().s.y -= d;
         screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       } else {
-        up = 0;
+        movement.Move.up = 0;
         newdirection = 1;
       }
     }
 
-    else if (down == 2
+    else if (movement.Move.down == 2
         && Buffer.Player().s.y < (Buffer.getCurMap().getHeight() * Buffer.tilesize)
             - Buffer.tilesize) {
       if (Buffer.Player().s.y % Buffer.tilesize != 0) {
         Buffer.Player().s.y += d;
         screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       } else {
-        down = 0;
+        movement.Move.down = 0;
         newdirection = 1;
       }
     }
 
-    else if (left == 2 && Buffer.Player().s.x > 1) {
+    else if (movement.Move.left == 2 && Buffer.Player().s.x > 1) {
       if (Buffer.Player().s.x % Buffer.tilesize != 0) {
         Buffer.Player().s.x -= d;
         screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       } else {
-        left = 0;
+        movement.Move.left = 0;
         newdirection = 1;
       }
     }
 
-    else if (right == 2
+    else if (movement.Move.right == 2
         && Buffer.Player().s.x < (Buffer.getCurMap().getWidth() * Buffer.tilesize)
             - Buffer.tilesize) {
       if (Buffer.Player().s.x % Buffer.tilesize != 0) {
         Buffer.Player().s.x += d;
         screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
       } else {
-        right = 0;
+        movement.Move.right = 0;
         newdirection = 1;
       }
     }
 
-    else // if((up+1)/2 != 1 && (down+1)/2 != 1 && (left+1)/2 != 1 &&
-         // (right+1)/2 != 1)
+    else // if((movement.Move.up+1)/2 != 1 && (movement.Move.down+1)/2 != 1 && (movement.Move.left+1)/2 != 1 &&
+         // (movement.Move.right+1)/2 != 1)
     {
       newdirection = 1;
     }
 
     if (newdirection == 1) {
-      if (up == 3) {
-        up = 1;
-      } else if (down == 3) {
-        down = 1;
-      } else if (left == 3) {
-        left = 1;
-      } else if (right == 3) {
-        right = 1;
+      if (movement.Move.up == 3) {
+        movement.Move.up = 1;
+      } else if (movement.Move.down == 3) {
+        movement.Move.down = 1;
+      } else if (movement.Move.left == 3) {
+        movement.Move.left = 1;
+      } else if (movement.Move.right == 3) {
+        movement.Move.right = 1;
       }
     }
 
@@ -716,29 +707,29 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     /* Overland walking controls */
     if (mode == 0) {
-      if (key == KeyEvent.VK_UP && up != 1) {
+      if (key == KeyEvent.VK_UP && movement.Move.up != 1) {
         /*
-         * "up != 1" prevents from queueing movement while the sprite is already
+         * "movement.Move.up != 1" prevents from queueing movement while the sprite is already
          * moving in the corresponding direction
          */
-        up = 3;
-        opup = 1;
-        down = 0;
+        movement.Move.up = 3;
+        movement.Move.opup = 1;
+        movement.Move.down = 0;
         Buffer.Player().s.f = 0 + Buffer.anim_toggle;
-      } else if (key == KeyEvent.VK_DOWN && down != 1) {
-        down = 3;
-        opdown = 1;
-        up = 0;
+      } else if (key == KeyEvent.VK_DOWN && movement.Move.down != 1) {
+        movement.Move.down = 3;
+        movement.Move.opdown = 1;
+        movement.Move.up = 0;
         Buffer.Player().s.f = 4 + Buffer.anim_toggle;
-      } else if (key == KeyEvent.VK_LEFT && left != 1) {
-        left = 3;
-        opleft = 1;
-        right = 0;
+      } else if (key == KeyEvent.VK_LEFT && movement.Move.left != 1) {
+        movement.Move.left = 3;
+        movement.Move.opleft = 1;
+        movement.Move.right = 0;
         Buffer.Player().s.f = 6 + Buffer.anim_toggle;
-      } else if (key == KeyEvent.VK_RIGHT && right != 1) {
-        right = 3;
-        opright = 1;
-        left = 0;
+      } else if (key == KeyEvent.VK_RIGHT && movement.Move.right != 1) {
+        movement.Move.right = 3;
+        movement.Move.opright = 1;
+        movement.Move.left = 0;
         Buffer.Player().s.f = 2 + Buffer.anim_toggle;
       }
     }
@@ -989,62 +980,62 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     // but finishes the current move to the next tile
     if (mode == 0) {
       if (key == KeyEvent.VK_UP) {
-        up = 2;
-        opup = 0;
-        if (opdown == 1) {
-          down = 1;
-          up = 0;
-        } else if (opright == 1) {
-          left = 0;
-          right = 3;
-        } else if (opleft == 1) {
-          left = 3;
-          right = 0;
+        movement.Move.up = 2;
+        movement.Move.opup = 0;
+        if (movement.Move.opdown == 1) {
+          movement.Move.down = 1;
+          movement.Move.up = 0;
+        } else if (movement.Move.opright == 1) {
+          movement.Move.left = 0;
+          movement.Move.right = 3;
+        } else if (movement.Move.opleft == 1) {
+          movement.Move.left = 3;
+          movement.Move.right = 0;
         }
       }
 
       if (key == KeyEvent.VK_DOWN) {
-        down = 2;
-        opdown = 0;
-        if (opup == 1) {
-          down = 0;
-          up = 1;
-        } else if (opright == 1) {
-          left = 0;
-          right = 3;
-        } else if (opleft == 1) {
-          left = 3;
-          right = 0;
+        movement.Move.down = 2;
+        movement.Move.opdown = 0;
+        if (movement.Move.opup == 1) {
+          movement.Move.down = 0;
+          movement.Move.up = 1;
+        } else if (movement.Move.opright == 1) {
+          movement.Move.left = 0;
+          movement.Move.right = 3;
+        } else if (movement.Move.opleft == 1) {
+          movement.Move.left = 3;
+          movement.Move.right = 0;
         }
       }
 
       if (key == KeyEvent.VK_LEFT) {
-        left = 2;
-        opleft = 0;
-        if (opright == 1) {
-          left = 0;
-          right = 1;
-        } else if (opup == 1) {
-          down = 0;
-          up = 3;
-        } else if (opdown == 1) {
-          down = 3;
-          up = 0;
+        movement.Move.left = 2;
+        movement.Move.opleft = 0;
+        if (movement.Move.opright == 1) {
+          movement.Move.left = 0;
+          movement.Move.right = 1;
+        } else if (movement.Move.opup == 1) {
+          movement.Move.down = 0;
+          movement.Move.up = 3;
+        } else if (movement.Move.opdown == 1) {
+          movement.Move.down = 3;
+          movement.Move.up = 0;
         }
       }
 
       if (key == KeyEvent.VK_RIGHT) {
-        right = 2;
-        opright = 0;
-        if (opleft == 1) {
-          left = 1;
-          right = 0;
-        } else if (opup == 1) {
-          down = 0;
-          up = 3;
-        } else if (opdown == 1) {
-          down = 3;
-          up = 0;
+        movement.Move.right = 2;
+        movement.Move.opright = 0;
+        if (movement.Move.opleft == 1) {
+          movement.Move.left = 1;
+          movement.Move.right = 0;
+        } else if (movement.Move.opup == 1) {
+          movement.Move.down = 0;
+          movement.Move.up = 3;
+        } else if (movement.Move.opdown == 1) {
+          movement.Move.down = 3;
+          movement.Move.up = 0;
         }
       }
     }

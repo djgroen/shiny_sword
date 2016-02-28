@@ -16,3 +16,14 @@ bowseller.product_type=Bow
 student.intro=I'm studying at the moment.
 student.question=What are you studying?
 student.service_type=information
+student.blurb=I study the History of Kalavia.
+
+farmer.intro=I'm a farmer.
+farmer.question=What kind of farmer are you?
+farmer.service_type=information
+farmer.blurb=I grow wheat.
+
+cattleman.intro=I'm a cattle man.
+cattleman.question=What kind of cattle do you have?
+cattleman.service_type=information
+cattleman.blurb=I keep horses.

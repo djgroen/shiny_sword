@@ -580,6 +580,11 @@ public class Buffer {
   public static void firstPlayer() {
     player = 0;
   }
+  
+  public static void startGhost() {
+    player = 0;
+    //add ghost entity here?
+  }
 
   // get player entity
   public static Entity Player() {
@@ -775,6 +780,7 @@ public class Buffer {
         return i;
       }
     }
+    System.out.println("ERROR: Shop not found. Name: "+name+", type: "+type);
     return (-1);
   }
 

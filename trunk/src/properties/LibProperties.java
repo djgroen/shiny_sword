@@ -29,15 +29,16 @@ public class LibProperties {
       String nameline = (String) n;
 
       if(nameline.contains("."+property)) {
-        
-        System.out.println(nameline);
+       
         String item_name = nameline.substring(0,nameline.indexOf("."+property));
-        System.out.println(item_name);
-        if((item_name.toLowerCase()).contains(filter.toLowerCase())) {
-          names.add(item_name);
-        }
-        else if((p.getProperty(nameline,"")).contains(filter)) {
-          names.add(item_name);
+        System.out.println(nameline+" "+item_name+" "+filter+" "+property);
+        if(filter != null) {
+          if((item_name.toLowerCase()).contains(filter.toLowerCase())) {
+            names.add(item_name);
+          }
+          else if((p.getProperty(nameline,"")).contains(filter)) {
+            names.add(item_name);
+          }
         }
       }
     }

@@ -463,9 +463,25 @@ public class Lib_Image {
     g.drawString(maintext, xpos + 10, ypos + 20 + (option_number + 1) * 40);
   }
 
-  // TODO: Implement!
-  // public static void renderSprites(Entities ent, Graphics g, JPanel m, int x,
-  // int y, int w, int h)
+  public static void renderSprites(Graphics g, JPanel m, int x, int y, int w, int h)
+  {
+    for (int i = 0; i < Buffer.numEnts(); i++) {
+    /* TODO: Be sure to add clipping of off screen entities !!! */
+      boolean draw = true;
+      
+      int xcoor = Buffer.getEnt(i).s.x - x;
+      int ycoor = Buffer.getEnt(i).s.y - y;
+      
+      if(xcoor < 0 || xcoor > w) { draw = false; }
+      else if(ycoor < 0 || ycoor > h) { draw = false; }
+      
+      if(draw) {
+      g.drawImage(Buffer.getEnt(i).getSprite().getFrame(Buffer.getEnt(i).s.f),
+        Buffer.getEnt(i).s.x - x,
+        Buffer.getEnt(i).s.y - y, m);
+      }
+    }
+  }
 
   private static VolatileImage[] tile_v;
 
@@ -577,9 +593,6 @@ public class Lib_Image {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
 
-          // tile_v[i][j] = Lib_Image.fastDraw((Graphics2D) g, tile_v[i][j],
-          // Buffer.tilesize*i-ini_x, Buffer.tilesize*j-ini_y,
-          // map.getBlock(i,j,0));
           g.drawImage(map.getBlock(i, j, 0), Buffer.tilesize * i - ini_x,
               Buffer.tilesize * j - ini_y, m);
         }

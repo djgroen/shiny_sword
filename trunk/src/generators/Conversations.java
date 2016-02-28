@@ -55,34 +55,45 @@ public class Conversations {
      * service_type could be: - shop (sells stuff) - crafting (makes stuff) -
      * modifying (repairs or augments existing items) - psychology (adjusts
      * personality) - consulting (provides information at a cost) - teaching
-     * (provides a one-time benefit at a cost) - info (doesn't provide any
-     * concrete info, just a blurb) - none (provides no relevant service.
+     * (provides a one-time benefit at a cost) - information (doesn't provide
+     * any concrete info, just a blurb) - none (provides no relevant service.
      */
 
-    GameEvent e = new GameEvent();
     if (output) {
-      if (p.active_stage().equals("start")) {
-        e = buildOneTimeTextEvent(job_intro_text, p);
-      }
-      if (p.active_stage().equals("shop")) {
+      switch (p.active_stage()) {
+      case "start":
+        return buildOneTimeTextEvent(job_intro_text, p);
+      case "shop":
         String product_type = jobfile.getProperty(jobname + ".product_type");
         String prefix_type = jobfile.getProperty(jobname + ".prefix_type",
             "material");
         return BuildShopEvent(product_type, prefix_type, p);
+      case "blurb":
+        return buildOneTimeTextEvent(jobfile.getProperty(jobname + ".blurb"), p);
       }
     } else {
-      if (p.active_stage().equals("start")) {
-        if (service_type.equals("none")) {
+      switch (p.active_stage()) {
+      case "start":
+        if (service_type.equals("shop")) {
+          p.set_active_stage("shop");
           return null;
         }
-        p.set_active_stage("shop");
-        return null;
-      } else if (p.active_stage().equals("shop")) {
+        if (service_type.equals("information")) {
+          p.set_active_stage("blurb");
+          return null;
+        }
+        break;
+      case "shop":
         System.out.println("Stage Restart");
         p.stage_restart();
+        break;
+      case "blurb":
+        System.out.println("Stage Restart");
+        p.stage_restart();
+        break;
       }
     }
-    return e;
+    return null;
   }
 
   public static GameEvent BuildShopEvent(String product_type,
@@ -95,7 +106,7 @@ public class Conversations {
     if (p.shop != null) {
       System.out.println("p.shop exists.");
       e.event_text = p.shop;
-      for(int i=0; i<e.event_text.size(); i++) {
+      for (int i = 0; i < e.event_text.size(); i++) {
         e.next_event.add("-1");
       }
     } else {

@@ -1,0 +1,21 @@
+1.name=Horse1
+1.source=sprites/horse.png
+1.tx=14
+1.ty=24
+1.f=2
+1.responsive=true
+1.text=(The horse glares quietly at you)
+
+2.name=Asur
+2.source=sprites/aeo.gif
+2.tx=8
+2.ty=12
+2.occupation=cattleman
+
+3.name=Horse2
+3.source=sprites/horse.png
+3.tx=25
+3.ty=18
+3.f=1
+3.responsive=true
+3.text=(The horse glares quietly at you)

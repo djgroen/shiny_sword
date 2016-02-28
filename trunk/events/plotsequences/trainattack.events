@@ -1,0 +1,17 @@
+#This is an events file specific for Aeo the Gladiatorial Archer
+
+0.name=trainatk01
+0.type=switch
+0.text.0={if f801==0 say}
+0.next.0=trainatk02
+
+1.name=trainatk02
+1.type=text
+1.text.0={set f800=1}It is done.
+1.next.0=trainatk03
+
+2.name=trainatk03
+2.type=camera
+2.startx=5
+2.starty=5
+2.move=rrrrrrdddlllllluuu

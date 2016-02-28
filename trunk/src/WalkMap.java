@@ -151,8 +151,8 @@ public class WalkMap implements Serializable {
     this.Entityfile = ent;
   }
 
-  public WalkMap() {
-
+  public WalkMap(int tilesize) {
+    this.tilesize = tilesize;
   }
 
   public WalkMap(Tileset tileset, int width, int height, int tilesize) { // Constructor

@@ -75,6 +75,17 @@ Axe.mass=1
 Axe.parry=-5
 # A normal Axe is about as unwieldy for parrying as a Longsword.
 
+# A Battle Axe is a normal axe with two heads.
+BattleAxe.name=BattleAxe
+BattleAxe.type=Axe,1Handed
+BattleAxe.price=150
+BattleAxe.image=items/axe.gif
+BattleAxe.damage=4
+BattleAxe.range=0
+BattleAxe.mass=1
+BattleAxe.parry=-5
+BattleAxe.backstab=-25
+
 # Staffs and Clubs
 Staff.name=Staff
 Staff.type=Staff,Simple

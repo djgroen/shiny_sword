@@ -273,88 +273,97 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     int spritenum = 0;
     int zonenum = 0;
 
-    if (py % bt == 0) {
-      if (px % bt == 0) {
-        zonenum = Buffer.getZone(ptx, pty);
-        /* Zone handling */
-        if (ptx != last_zone_x || pty != last_zone_y) {
-          System.out.println(ptx + " " + pty + " " + zonenum);
-          Zone.WalkFrameExecZone(zonenum, ptx, pty, this, false);
-          interface_elements.Notification.Expire();
+    if (Interactions.MoveStringIsActive()) {
+      if (py % bt == 0) {
+        if (px % bt == 0) {
+          Interactions.ProcessMoveString();
+        }
+      }
+    } else {
+      if (py % bt == 0) {
+        if (px % bt == 0) {
 
-          last_zone_x = ptx;
-          last_zone_y = pty;
+          zonenum = Buffer.getZone(ptx, pty);
+          /* Zone handling */
+          if (ptx != last_zone_x || pty != last_zone_y) {
+            System.out.println(ptx + " " + pty + " " + zonenum);
+            Zone.WalkFrameExecZone(zonenum, ptx, pty, this, false);
+            interface_elements.Notification.Expire();
 
-          /* Poison mechanism on walkabout map */
-          Hashtable<String, Integer> stat = Buffer.Player().s.status;
-          if (stat.containsKey("Poisoned")) {
-            if (Math.random() * 100 < stat.get("Poisoned").intValue()) {
-              Buffer.Player().s.curhp -= 1;
-              if (Buffer.Player().s.curhp < 1) {
-                Buffer.Player().s.curhp = 1;
-              } else {
-                interface_elements.Notification.Add(this.getGraphics(),
-                    Buffer.Player().s.name + " received 1 poison damage.");
+            last_zone_x = ptx;
+            last_zone_y = pty;
+
+            /* Poison mechanism on walkabout map */
+            Hashtable<String, Integer> stat = Buffer.Player().s.status;
+            if (stat.containsKey("Poisoned")) {
+              if (Math.random() * 100 < stat.get("Poisoned").intValue()) {
+                Buffer.Player().s.curhp -= 1;
+                if (Buffer.Player().s.curhp < 1) {
+                  Buffer.Player().s.curhp = 1;
+                } else {
+                  interface_elements.Notification.Add(this.getGraphics(),
+                      Buffer.Player().s.name + " received 1 poison damage.");
+                }
               }
             }
-          }
 
-          /*
-           * Recalculate position variables, because the zone could have been
-           * doing a mapswitch or teleport here.
-           */
-          px = Buffer.Player().s.x;
-          py = Buffer.Player().s.y;
-          ptx = px / bt; // player tx
-          pty = py / bt; // player ty
+            /*
+             * Recalculate position variables, because the zone could have been
+             * doing a mapswitch or teleport here.
+             */
+            px = Buffer.Player().s.x;
+            py = Buffer.Player().s.y;
+            ptx = px / bt; // player tx
+            pty = py / bt; // player ty
+          }
+        }
+
+        spritenum = Buffer.getCurMap().getValue(ptx, pty - 1, 5);
+        if ((Buffer.getCurMap().getValue(ptx, pty - 1, 3) == 1 || spritenum > 0)
+            && Interactions.up == 1) {
+          Interactions.up = 0;
+          Interactions.opup = 1;
+          newdirection = 1;
+        }
+        spritenum = Buffer.getCurMap().getValue(ptx, pty + 1, 5);
+        if ((Buffer.getCurMap().getValue(ptx, pty + 1, 3) == 1 || spritenum > 0)
+            && Interactions.down == 1) {
+          Interactions.down = 0;
+          Interactions.opdown = 1;
+          newdirection = 1;
         }
       }
 
-      spritenum = Buffer.getCurMap().getValue(ptx, pty - 1, 5);
-      if ((Buffer.getCurMap().getValue(ptx, pty - 1, 3) == 1 || spritenum > 0)
-          && Interactions.up == 1) {
-        Interactions.up = 0;
-        Interactions.opup = 1;
-        newdirection = 1;
+      if (px % bt == 0) {
+        spritenum = Buffer.getCurMap().getValue(ptx + 1, pty, 5);
+        if ((Buffer.getCurMap().getValue(ptx + 1, pty, 3) == 1 || spritenum > 0)
+            && Interactions.right == 1) {
+          Interactions.right = 0;
+          Interactions.opright = 1;
+          newdirection = 1;
+        }
+        spritenum = Buffer.getCurMap().getValue(ptx - 1, pty, 5);
+        if ((Buffer.getCurMap().getValue(ptx - 1, pty, 3) == 1 || spritenum > 0)
+            && Interactions.left == 1) {
+          Interactions.left = 0;
+          Interactions.opleft = 1;
+          newdirection = 1;
+        }
       }
-      spritenum = Buffer.getCurMap().getValue(ptx, pty + 1, 5);
-      if ((Buffer.getCurMap().getValue(ptx, pty + 1, 3) == 1 || spritenum > 0)
-          && Interactions.down == 1) {
-        Interactions.down = 0;
-        Interactions.opdown = 1;
-        newdirection = 1;
-      }
-    }
 
-    if (px % bt == 0) {
-      spritenum = Buffer.getCurMap().getValue(ptx + 1, pty, 5);
-      if ((Buffer.getCurMap().getValue(ptx + 1, pty, 3) == 1 || spritenum > 0)
-          && Interactions.right == 1) {
-        Interactions.right = 0;
-        Interactions.opright = 1;
-        newdirection = 1;
+      // just added.
+      if (newdirection == 1) {
+        if (Interactions.up == 3) {
+          Interactions.up = 1;
+        } else if (Interactions.down == 3) {
+          Interactions.down = 1;
+        } else if (Interactions.left == 3) {
+          Interactions.left = 1;
+        } else if (Interactions.right == 3) {
+          Interactions.right = 1;
+        }
+        newdirection = 0;
       }
-      spritenum = Buffer.getCurMap().getValue(ptx - 1, pty, 5);
-      if ((Buffer.getCurMap().getValue(ptx - 1, pty, 3) == 1 || spritenum > 0)
-          && Interactions.left == 1) {
-        Interactions.left = 0;
-        Interactions.opleft = 1;
-        newdirection = 1;
-      }
-    }
-
-    // just added.
-    if (newdirection == 1) {
-      if (Interactions.up == 3) {
-        Interactions.up = 1;
-      } else if (Interactions.down == 3) {
-        Interactions.down = 1;
-      } else if (Interactions.left == 3) {
-        Interactions.left = 1;
-      } else if (Interactions.right == 3) {
-        Interactions.right = 1;
-      }
-      newdirection = 0;
     }
 
     // actual movement
@@ -593,7 +602,12 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       StartText(e.event_text.elementAt(0));
       Lib_Util.addPartyMember(e.event_text.elementAt(1));
       return NextEvent(e);
-
+    } else if (e.type.equals("camera")) {
+      int x = 0;
+      int y = 0;
+      Entity ghost = new Entity(new Sprite("template.gif"),x,y);
+      Buffer.addEnt(ghost);
+      //Buffer.
     } else if (e.type.equals("switch")) {
       for (int i = 0; i < e.event_text.size(); i++) {
         if (EventScriptEngine.BranchParse(e.event_text.elementAt(i))) {
@@ -822,6 +836,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             if (entitytext.startsWith("shop")) {
               String[] chunks = entitytext.split(",");
               if (chunks.length > 1) {
+                System.out.println(entitytext+" "+chunks[1]);
                 StartShop(chunks[1]);
               } else {
                 StartShop("weapons");

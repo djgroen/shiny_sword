@@ -199,8 +199,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         BufferedImage y = Lib_Image.renderTileGroup(Buffer.getCurMap(), t,
             Tile_Groups.get(i).w(), Tile_Groups.get(i).h(), Tile_Groups.get(i)
                 .layers());
-        y = ConvertImage.scaleImage(y, Tile_Groups.get(i).w(), Tile_Groups.get(i)
-            .h(), 48, 48);
+        y = ConvertImage.scaleImage(y, Tile_Groups.get(i).w(),
+            Tile_Groups.get(i).h(), 48, 48);
         f.drawImage(y, scrx + scrwidth + 10, scry + scrheight + 24, scrx
             + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, new Color(0),
             this);
@@ -208,8 +208,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         BufferedImage z = Lib_Image.renderTileGroup(Buffer.getCurMap(), u,
             Tile_Groups.get(j).w(), Tile_Groups.get(j).h(), Tile_Groups.get(j)
                 .layers());
-        z = ConvertImage.scaleImage(z, Tile_Groups.get(j).w(), Tile_Groups.get(j)
-            .h(), 48, 48);
+        z = ConvertImage.scaleImage(z, Tile_Groups.get(j).w(),
+            Tile_Groups.get(j).h(), 48, 48);
         f.drawImage(z, scrx + scrwidth + 60, scry + scrheight + 24, scrx
             + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47,
             new Color(0), this);
@@ -404,23 +404,41 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
   }
 
+  public void LoadMap() {
+    this.stopAnimation();
+    // Loading in SMF1 format
+    Buffer.setCurMap(Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
+        .LoadMap(this.jframeparent)));
+
+    Buffer.initializeTiles(Buffer.getCurMap());
+    Buffer.entityFile = Buffer.curMapName.substring(0, Buffer.curMapName.length() - 4)+".entityfile";
+    Lib_Util.initEntityFile(Buffer.entityFile, -1);
+    
+    this.cur_map = Buffer.getCurMap();
+    screen.Update(0, 0);
+    this.paint(this.getGraphics());
+    this.startAnimation();
+  }
+
   public void keyPressed(KeyEvent e) {
     // Key controls
     int key = e.getKeyCode();
 
     // The arrow keys are used to scroll the map.
     if (key == KeyEvent.VK_UP) {
-      /*if (MouseInTileArea()) { // tile scroll with mouse wheel
-        ScrollTileset(-1);
-      } else */if (y > (scrollspeed - 1)) {
+      /*
+       * if (MouseInTileArea()) { // tile scroll with mouse wheel
+       * ScrollTileset(-1); } else
+       */if (y > (scrollspeed - 1)) {
         y -= scrollspeed;
       }
       updateScreenAndMapMouseOver(this.getGraphics());
     }
     if (key == KeyEvent.VK_DOWN) {
-      /*if (MouseInTileArea()) { // tile scroll with mouse wheel
-        ScrollTileset(1);
-      } else*/ if (y < (Buffer.getCurMap().getHeight()) * Buffer.tilesize
+      /*
+       * if (MouseInTileArea()) { // tile scroll with mouse wheel
+       * ScrollTileset(1); } else
+       */if (y < (Buffer.getCurMap().getHeight()) * Buffer.tilesize
           - (scrheight + scrollspeed)) {
         y += scrollspeed;
       }
@@ -506,25 +524,17 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (key == KeyEvent.VK_S) // Key S invokes the save dialogue
     {
       // Saving in SMF1 format
-      if(!Buffer.linkedtileset.equals("none")) {
+      if (!Buffer.linkedtileset.equals("none")) {
         FileIO.SaveTileset(Buffer.linkedtileset,
             Lib_Util.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
             this.jframeparent);
       }
-      FileIO.SaveMap(Lib_Util.WalkMap2SMF_WalkMap1(Buffer.getCurMap(), Buffer.linkedtileset),
-          this.jframeparent);
+      FileIO.SaveMap(Lib_Util.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
+          Buffer.linkedtileset), this.jframeparent);
     }
     if (key == KeyEvent.VK_L) // Key L invokes the load dialogue
     {
-      this.stopAnimation();
-      // Loading in SMF1 format
-      Buffer.setCurMap(Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
-          .LoadMap(this.jframeparent)));
-      Buffer.initializeTiles(Buffer.getCurMap());
-      this.cur_map = Buffer.getCurMap();
-      screen.Update(0, 0);
-      this.paint(this.getGraphics());
-      this.startAnimation();
+      LoadMap();
     }
 
     if (key == KeyEvent.VK_F5) // Key F5 invokes a very simple refresh :)
@@ -651,7 +661,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
             + this.start;
       } else { // select tile groups, which have double-sized panels.
         selected = ((e.getX() - tsx) / (Buffer.tilesize * 2 + 2))
-            + (((e.getY() - tsy) / (Buffer.tilesize * 2 + 2)) * (tswidth_t/2))
+            + (((e.getY() - tsy) / (Buffer.tilesize * 2 + 2)) * (tswidth_t / 2))
             + this.start;
       }
       if (selected < tile_len) {
@@ -736,27 +746,19 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     else if (checkButton("Save Map As")) {
       this.stopAnimation();
       // Saving in SMF1 format
-      if(!Buffer.linkedtileset.equals("none")) {
+      if (!Buffer.linkedtileset.equals("none")) {
         FileIO.SaveTileset(Buffer.linkedtileset,
             Lib_Util.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
             this.jframeparent);
       }
-      FileIO.SaveMap(Lib_Util.WalkMap2SMF_WalkMap1(Buffer.getCurMap(), Buffer.linkedtileset),
-          (JFrame) this.jframeparent);
+      FileIO.SaveMap(Lib_Util.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
+          Buffer.linkedtileset), (JFrame) this.jframeparent);
       this.startAnimation();
     }
 
     /* Load Map */
     if (checkButton("Load Map")) {
-      this.stopAnimation();
-      // Loading in SMF1 format
-      Buffer.setCurMap(Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
-          .LoadMap(this.jframeparent)));
-      Buffer.initializeTiles(Buffer.getCurMap());
-      this.cur_map = Buffer.getCurMap();
-      screen.Update(0, 0);
-      this.paint(this.getGraphics());
-      this.startAnimation();
+      LoadMap();
     }
     /* Tile Editor */
     if (checkButton("Tile Editor")) {
@@ -767,7 +769,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /* New Map */
     if (checkButton("New Map")) {
       this.stopAnimation();
-      Buffer.setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35, Buffer.tilesize));
+      Buffer.setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35,
+          Buffer.tilesize));
       Buffer.initializeTiles(Buffer.getCurMap());
       this.cur_map = Buffer.getCurMap();
       screen.Update(0, 0);
@@ -993,7 +996,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void mouseWheelMoved(MouseWheelEvent e) {
     if (MouseInTileArea()) { // tile scroll with mouse wheel
       int rotation = e.getWheelRotation();
-      ScrollTileset(rotation*5);
+      ScrollTileset(rotation * 5);
     }
   }
 

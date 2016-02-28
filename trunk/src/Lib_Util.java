@@ -176,9 +176,9 @@ public class Lib_Util {
                                                                  // start.smf!
         ObjectInputStream in = new ObjectInputStream(new FileInputStream(file));
         // Deserialize the object
-        Object o = in.readObject();
-        Buffer.setCurMap(Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) o));
-        Buffer.initializeTiles(Buffer.getCurMap());
+        WalkMap o = Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) in.readObject());
+        Buffer.initializeTiles(o);
+        Buffer.setCurMap(o);
         in.close();
       } catch (ClassNotFoundException e) {
         System.out.println(e);
@@ -485,8 +485,11 @@ public class Lib_Util {
   }
 
   /* Initialize a entity file */
-  private static void initEntityFile(String name, int map_type) {
-    if (map_type == 0) {
+  public static void initEntityFile(String name, int map_type) {
+    if (map_type == -1) {
+      Buffer.clearAllEnts();
+    }
+    else if (map_type == 0) {
       Buffer.resetToPartyOnly();
     } else {
       Buffer.clearAllEnts();
@@ -555,6 +558,9 @@ public class Lib_Util {
           e.s.name = generators.WordBuilder.Name();
         }
         e.s.classname = entfile.getProperty(i + ".charclass", "NPC");
+
+        //roleplay stats.
+        e.s.occupation = entfile.getProperty(i + ".occupation", "undefined");
 
         es.strength = Integer.parseInt(entfile
             .getProperty(i + ".strength", "0"));
@@ -919,7 +925,7 @@ public class Lib_Util {
 
   /* Converts Map from SMF1 Format */
   public static WalkMap SMF_WalkMap12WalkMap(SMF_WalkMap1 smf) {
-    WalkMap m = new WalkMap();
+    WalkMap m = new WalkMap(Buffer.tilesize);
     m.setTileset(SMF_Tileset12Tileset(smf.tileset));
     m.resize(smf.width, smf.height);
     m.setTiles(smf.tiles, smf.width, smf.height);

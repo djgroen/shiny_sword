@@ -6,6 +6,9 @@ import java.util.Hashtable;
 public class EntityStatsBlock implements Serializable{
   public String name, classname;
   
+  /* Roleplay stats */
+  public String occupation; //if the character has a job, it's mentioned here.
+  
   public int numspells = 0;
 
   public int x; //x location in pixels

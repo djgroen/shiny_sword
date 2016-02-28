@@ -88,13 +88,7 @@ public class WalkPanel extends JPanel {
     Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
         Buffer.screenx, Buffer.screeny, 1, 1);
 
-    /* TODO: Move this to Lib_Image */
-    for (int i = 0; i < Buffer.numEnts(); i++) {
-      /* TODO: Be sure to add clipping of off screen entities !!! */
-      g.drawImage(Buffer.getEnt(i).getSprite().getFrame(Buffer.getEnt(i).s.f),
-          Buffer.getEnt(i).s.x - Buffer.getCX(),
-          Buffer.getEnt(i).s.y - Buffer.getCY(), this);
-    }
+    Lib_Image.renderSprites(g, this, Buffer.getCX(), Buffer.getCY(), Buffer.screenx, Buffer.screeny);
 
     Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
         Buffer.screenx, Buffer.screeny, 2, 1);

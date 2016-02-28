@@ -27,5 +27,6 @@ Quest flags
 
 Area plotline flags:
 800: Zigguratdistrict
+801: Train attack
 
 Chest ID offset = 16 (azrat crossing)

@@ -21,6 +21,14 @@ Obsidian.damran=4
 Obsidian.break=0.025
 Obsidian.price=0.5
 
+Stone.name=Stone
+Stone.type=material
+Stone.darken=0.1
+Stone.saturate=-0.5
+Stone.damran=4
+Stone.break=0.025
+Stone.price=0.5
+
 Iron.name=Iron
 Iron.type=material
 Iron.mass=1
