@@ -23,10 +23,10 @@ public class Palette extends JPanel implements MouseListener {
   public Palette() {
 
     // OOgly Transparent Hot Pink ;)
-    colors.addElement(new Color(255, 0, 255));
+    colors.addElement(new Color(255, 0, 255, 0));
 
     current_color[0] = new Color(0, 0, 0);
-    current_color[1] = new Color(255, 0, 255);
+    current_color[1] = new Color(255, 0, 255, 0);
     
     // Grays
     for (int i = 0; i < 20; i++) {

@@ -27,3 +27,7 @@ frost.id=11
 heal.id=12
 
 repair.id=13
+
+laser.id=14
+
+aging.id=15

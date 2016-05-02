@@ -1,0 +1,12 @@
+#This is an events file specific for desperate Neamora.
+
+0.name=naemora00
+0.type=switch
+0.text.0={if f1000==0 say}
+0.next.0=naemorawakesup
+0.text.1={if f1000==1 say}
+0.next.1=naemoranewtown
+
+1.name=naemorawakesup
+1.type=text
+1.text.0=I don't know where we are, our parents are dead, our town is gone. All we have left is each other.

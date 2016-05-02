@@ -5,7 +5,7 @@ public class Interactions {
 
   // public static boolean prompting = false;
   private static String mode = "";
-  
+
   private static String movestring = "";
 
   public static String getMode() {
@@ -59,9 +59,136 @@ public class Interactions {
     opright = 0;
   }
 
+  private static void OpenChest(int tx, int ty) {
+    int closed_chest_tile = 34;
+    int open_chest_tile = 35;
+    if (Buffer.getCurMap().getValue(tx, ty, 1) == closed_chest_tile) {
+
+      Buffer.getCurMap().setValue(tx, ty, 1, open_chest_tile);
+
+      int gold = 10;
+      Buffer.gold += gold;
+      interface_elements.Notification
+          .Add("<Player> opens the chest, and gains " + gold + " gold.");
+    }
+  }
+
+  private static void Jump(int tx, int ty, int dest_x, int dest_y) {
+
+    if (Stats.getLE(Buffer.getCurMap().getLE(tx, ty)).equals("Water")) {
+      if (!Stats.getLE(Buffer.getCurMap().getLE(dest_x, dest_y)).equals("Water")) {
+        if (Buffer.getCurMap().getValue(dest_x, dest_y, 3) == 0) {
+          Buffer.Player().s.x = dest_x * Buffer.tilesize;
+          Buffer.Player().s.y = dest_y * Buffer.tilesize;
+          interface_elements.Notification.Add("<Player> jumped.");
+        }
+      }
+    }
+  }
+
+  private static void QuenchFire(int tx, int ty) {
+    int burning_fire_tile[] = { 355, 356 };
+    int ash_tile = 375;
+
+    for (int i = 0; i < burning_fire_tile.length; i++) {
+      if (Buffer.getCurMap().getValue(tx, ty, 1) == burning_fire_tile[i]) {
+
+        Buffer.getCurMap().setValue(tx, ty, 1, ash_tile);
+        Buffer.getCurMap().setValue(tx, ty, 3, 0);
+
+        interface_elements.Notification.Add("Fire quenched.");
+      }
+      if (Buffer.getCurMap().getValue(tx, ty, 2) == burning_fire_tile[i]) {
+        Buffer.getCurMap().setValue(tx, ty, 2, 0);
+        Buffer.getCurMap().setValue(tx, ty, 1, ash_tile);
+        Buffer.getCurMap().setValue(tx, ty, 3, 0);
+
+        interface_elements.Notification.Add("Fire quenched.");
+      }
+    }
+  }
+
+  private static void OpenBarrel(int tx, int ty) {
+    int closed_barrel_tile = 103;
+    int open_barrel_tile = 374;
+    if (Buffer.getCurMap().getValue(tx, ty, 1) == closed_barrel_tile) {
+
+      Buffer.getCurMap().setValue(tx, ty, 1, open_barrel_tile);
+
+      int gold = 5;
+      Buffer.gold += gold;
+      interface_elements.Notification
+          .Add("<Player> opens the barrel, and gains " + gold + " gold.");
+    }
+  }
+
+  private static void Chop(int tx, int ty) {
+    int trunk_tile = 44;
+    int top_tile = 45;
+
+    // If choppable.
+    if (Buffer.getCurMap().getValue(tx, ty, 1) == trunk_tile) {
+      // remove tree base
+      Buffer.getCurMap().setValue(tx, ty, 1, 0);
+      Buffer.getCurMap().setValue(tx, ty, 3, 0);
+
+      // remove tree top
+      if (Buffer.getCurMap().getValue(tx, ty - 1, 2) == top_tile) {
+        Buffer.getCurMap().setValue(tx, ty - 1, 2, 0);
+      } else if (Buffer.getCurMap().getValue(tx, ty - 1, 6) == top_tile) {
+        Buffer.getCurMap().setValue(tx, ty - 1, 6, 0);
+      }
+      int wood = 1;
+      Buffer.wood += wood;
+      interface_elements.Notification.Add("The chopped tree provides " + wood
+          + " pieces of wood.");
+    }
+  }
+
+  private static void UseWalkAboutAbility() {
+    int ex = Buffer.Player().s.x / Buffer.tilesize;
+    int ey = Buffer.Player().s.y / Buffer.tilesize;
+    int facing = Buffer.Player().s.f / 2;
+
+    int tx = ex;
+    int ty = ey;
+    int dest_x = ex;
+    int dest_y = ey;
+
+    if (facing == 0) {
+      ty -= 1;
+      dest_y -= 2;
+    } else if (facing == 1) {
+      tx += 1;
+      dest_x += 2;
+    } else if (facing == 2) {
+      ty += 1;
+      dest_y += 2;
+    } else {
+      tx -= 1;
+      dest_x -= 2;
+    }
+
+    System.out.println("Checking tile: " + tx + "," + ty + ","
+        + Buffer.getCurMap().getValue(tx, ty, 1)+","+Stats.getLE(Buffer.getCurMap().getLE(tx, ty)));
+    System.out.println("Checking dest tile: " + dest_x + "," + dest_y + ","
+        + Buffer.getCurMap().getValue(dest_x, dest_y, 1)+","+Stats.getLE(Buffer.getCurMap().getLE(dest_x, dest_y)));
+
+    /*
+     * MAP LAYERS: (bottom) 0,1,<entity>,2,6 (top) 3 = obstacles, 4 = zones, 5 =
+     * entities/empty, 7 = spot layer
+     */
+
+    Chop(tx, ty);
+    OpenChest(tx, ty);
+    OpenBarrel(tx, ty);
+    QuenchFire(tx, ty);
+    Jump(tx, ty, dest_x, dest_y);
+  }
+
   private static void WalkLeft(boolean movestring) {
     left = 1;
-    if(!movestring) {
+    if (!movestring) {
       left = 3;
     }
     opleft = 1;
@@ -78,20 +205,20 @@ public class Interactions {
     left = 0;
     Buffer.Player().s.f = 2 + Buffer.anim_toggle;
   }
-  
+
   private static void WalkUp(boolean movestring) {
     up = 1;
-    if(!movestring) {
+    if (!movestring) {
       up = 3;
     }
     opup = 1;
     down = 0;
     Buffer.Player().s.f = 0 + Buffer.anim_toggle;
   }
-  
+
   private static void WalkDown(boolean movestring) {
     down = 1;
-    if(!movestring) {
+    if (!movestring) {
       down = 3;
     }
     opdown = 1;
@@ -100,7 +227,7 @@ public class Interactions {
   }
 
   public static String ProcessMoveString() {
-    if(movestring.equals("")) {
+    if (movestring.equals("")) {
       return "";
     }
     if (movestring.charAt(0) == 'r') {
@@ -117,23 +244,23 @@ public class Interactions {
     }
     return movestring.substring(1);
   }
-  
+
   public static void SetMoveString(String m) {
     movestring = m;
   }
-  
+
   public static boolean MoveStringIsActive() {
-    if(movestring.length()>0) {
+    if (movestring.length() > 0) {
       return true;
     }
     return false;
   }
-  
+
   public static void WalkAroundKeyPress(KeyEvent e) {
-    if(MoveStringIsActive()) {
+    if (MoveStringIsActive()) {
       return;
     }
-    
+
     /* key becomes "VK_<something>" */
     int key = e.getKeyCode();
 
@@ -157,10 +284,9 @@ public class Interactions {
       WalkLeft(false);
     } else if (key == KeyEvent.VK_RIGHT && !walking) {
       WalkRight(false);
+    } else if (key == KeyEvent.VK_W && !walking) {
+      UseWalkAboutAbility();
     }
-    // else if (key == e.VK_N) {
-    // SwitchMap(Buffer.nextMap);
-    // }
   }
 
   public static void WalkAroundKeyRelease(KeyEvent e) {

@@ -1,0 +1,34 @@
+1.name=Naemora
+1.tx=9
+1.source=sprites/kyra.png
+1.portrait=kyra.png
+1.ty=39
+1.responsive=true
+1.text={join Naemora}My parents have just burnt to death...what do we do now?
+
+2.name=Seolean
+2.tx=11
+2.source=sprites/seolean.gif
+2.portrait=seolean.png
+2.ty=38
+2.responsive=true
+2.text={give 100g}{join Seolean}I snatched 100 gold from the town safe before running out. Do you think it will be of use to us?
+
+3.name=Lace
+3.tx=12
+3.source=sprites/lace.png
+3.portrait=lace.png
+3.ty=38
+3.responsive=true
+3.text={join Lace}I'm still trying to figure out what happened...where do all these fires come from?
+
+4.name=Moshtar
+4.tx=11
+4.source=sprites/moshtar.png
+4.portrait=moshtar.png
+4.ty=28
+4.responsive=true
+4.text={join Moshtar}It is very windy down this corridor. Perhaps the Gateway that my parents told me about is over there?
+
+
+

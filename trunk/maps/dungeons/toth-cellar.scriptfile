@@ -1,0 +1,8 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/TMP1.mid
+general.startx=35
+general.starty=9
+general.linkedtileset=kalavia.tiles
+#mark
+

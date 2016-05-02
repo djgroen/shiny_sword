@@ -409,7 +409,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     // Loading in SMF1 format
     Buffer.setCurMap(Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
         .LoadMap(this.jframeparent)));
-
+    
     Buffer.initializeTiles(Buffer.getCurMap());
     Buffer.entityFile = Buffer.curMapName.substring(0, Buffer.curMapName.length() - 4)+".entityfile";
     Lib_Util.initEntityFile(Buffer.entityFile, -1);

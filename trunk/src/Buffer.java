@@ -41,16 +41,52 @@ public class Buffer {
   public static int screenx = 720;
   public static int screeny = 480;
 
+  /* Stockpile */
+  public static int wood = 0;
+  
+  /* Map cache code */
+  public static Hashtable<String,WalkMap> map_cache = new Hashtable<String,WalkMap>();
+  
+  public static boolean InMapCache(String name) {
+    if(map_cache.get(name) != null) { return true; }
+    return false;
+  }
+  
+  public static WalkMap getFromMapCache(String name) {
+    return map_cache.get(name);
+  }
+  
+  public static void setInMapCache(String name, WalkMap m) {
+    map_cache.put(name, m);
+  }
+  
   /* Save Globals to a GameState */
   public static void SaveGlobals(GameState g) {
     g.g.gold = gold;
     g.g.CurrentMap = mapname;
+    g.g.wood = wood;
+    
+    //g.map_cache = new Hashtable<String,SMF_WalkMap1>();
+    Set<String> keys = map_cache.keySet();
+    for(String key: keys){
+      g.map_cache.put(key, Lib_Util.saveCachedMap(map_cache.get(key), linkedtileset));
+    }
   }
 
   public static void LoadGlobals(GameState g) {
     System.out.println("Loading mapname " + g.g.CurrentMap);
     gold = g.g.gold;
     mapname = g.g.CurrentMap;
+    wood = g.g.wood;
+    
+    System.out.println("MAP CACHE SIZE (before LoadGlobals): "+Buffer.map_cache.size());
+    map_cache = new Hashtable<String,WalkMap>();
+    System.out.println("MAP CACHE SIZE: "+Buffer.map_cache.size());
+    Set<String> keys = g.map_cache.keySet();
+    for(String key: keys){
+      map_cache.put(key, Lib_Util.loadCachedMap(g.map_cache.get(key)));
+    }
+    System.out.println("MAP CACHE SIZE (after LoadGlobals): "+Buffer.map_cache.size());
   }
 
   /* General Stuff */
@@ -197,6 +233,16 @@ public class Buffer {
     return slots;
   }
 
+  // Checks whether a given coordinate contrains an entity.
+  public static boolean hasEntity(int x, int y) {
+    for(int i=0; i< ents.size(); i++) {
+      if (ents.get(i).s.x == x && ents.get(i).s.y == y) {
+        return true;
+      }
+    }
+    return false;
+  }
+  
   // resets the entity vector to contain just the party.
   public static void resetToPartyOnly() {
     ents.clear();

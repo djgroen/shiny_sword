@@ -51,7 +51,7 @@ public class EventScriptEngine {
   }
 
   public static void WonBattle(String a) {
-    System.out.println("Won battle: "+a);
+    System.out.println("Won battle: " + a);
     g.battles.put(a, new Integer(1));
   }
 
@@ -89,7 +89,7 @@ public class EventScriptEngine {
   }
 
   public static boolean getChestVar(String code) {
-    return g.c.getOrDefault(code,false).booleanValue();
+    return g.c.getOrDefault(code, false).booleanValue();
   }
 
   public static void setChestVar(String code, boolean value) {
@@ -137,8 +137,8 @@ public class EventScriptEngine {
     case 'o':
       var = (findOrg(code.substring(1))).rank;
       break; // set an organization flag
-    case 'b': // for battles!     
-      System.out.println("comparing battle: "+code.substring(1));
+    case 'b': // for battles!
+      System.out.println("comparing battle: " + code.substring(1));
       Object b = g.battles.getOrDefault(code.substring(1), null);
       if (b == null) {
         var = 0;
@@ -245,6 +245,12 @@ public class EventScriptEngine {
     System.out.println(value);
   }
 
+  public static void join(String name) {
+    if (!Buffer.InParty(name)) {
+      Lib_Util.addPartyMember(name);
+    }
+  }
+
   /* give an item to the party */
   public static boolean give(String item) {
     if (item.matches("[0-9]+(G|g)")) {
@@ -293,12 +299,12 @@ public class EventScriptEngine {
         return true;
       else
         return false;
-    } 
+    }
 
-    if(item.startsWith("i")) {
+    if (item.startsWith("i")) {
       return Buffer.TakeItemFromParty(item.substring(1));
     }
-    
+
     /* taking any other item */
     return Buffer.TakeItemFromParty(item);
   }
@@ -359,6 +365,16 @@ public class EventScriptEngine {
         } else {
           give(script.substring(0, script.indexOf(' ')));
         }
+      } else if (script.substring(0, 4).equals("join")) {
+        script = script.substring(5);
+        if (script.indexOf(' ') == -1) {
+          System.out.println("join event: "
+              + script.substring(0, script.indexOf('}')) + "<-");
+          join(script.substring(0, script.indexOf('}')));
+          script = "";
+        } else {
+          join(script.substring(0, script.indexOf(' ')));
+        }
       } else if (script.substring(0, 4).equals("heal")) {
         script = script.substring(5);
         if (script.indexOf(' ') == -1) {
@@ -377,22 +393,22 @@ public class EventScriptEngine {
         }
       } else if (script.substring(0, 11).equals("reset_chest")) {
         int triggered_chest_count = 0;
-        //for (int i = 0; i < g.c.length; i++) {
-        //  if (g.c.get(i) == true) {
-        //    triggered_chest_count++;
-        //  }
-        //}
+        // for (int i = 0; i < g.c.length; i++) {
+        // if (g.c.get(i) == true) {
+        // triggered_chest_count++;
+        // }
+        // }
         int chest_unlocked = (int) (Math.random() * triggered_chest_count);
         int chest_lookup = 0;
-        //for (int i = 0; i < g.c.length; i++) {
-        //  if (g.c[i] == true) {
-        //    if (chest_lookup == chest_unlocked) {
-        //      g.c[i] = false;
-        //      break;
-        //    }
-        //    chest_lookup++;
-        //  }
-        //}
+        // for (int i = 0; i < g.c.length; i++) {
+        // if (g.c[i] == true) {
+        // if (chest_lookup == chest_unlocked) {
+        // g.c[i] = false;
+        // break;
+        // }
+        // chest_lookup++;
+        // }
+        // }
       }
     }
     return true;

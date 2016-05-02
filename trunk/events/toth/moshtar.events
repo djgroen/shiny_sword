@@ -1,0 +1,13 @@
+#This is an events file specific for passive-aggresive Moshtar.
+
+0.name=moshtar00
+0.type=switch
+0.text.0={if f1000==0 say}
+0.next.0=moshtarwakesup
+0.text.1={if f1000==1 say}
+0.next.1=moshtarnewtown
+
+1.name=moshtarwakesup
+1.type=text
+1.text.0=I don't know this region, but my Book tells me that we've landed in "a place as far away as we could possibly be".
+1.text.1=Perhaps if we explore the environment, we could learn where we are, and how we can survive here?

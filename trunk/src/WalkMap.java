@@ -34,6 +34,19 @@ public class WalkMap implements Serializable {
   public int[][][] getTiles() {
     return tiles;
   }
+  
+  public int[][][] getClearedTiles() {
+    int [][][] exported_tiles = tiles.clone();
+    int width = tiles.length;
+    int height = tiles[0].length;
+    for(int i=0; i<width; i++) {
+      for(int j=0; j<height; j++) {
+         exported_tiles[i][j][5]=0;
+      }
+    }
+           
+    return exported_tiles;
+  }
 
   public int TileValCheck(int i, int x, int y, int layer) {
     int len=tileset.getLength();
@@ -122,7 +135,8 @@ public class WalkMap implements Serializable {
   }
 
   // Map width/height in tiles.
-  private int width, height;
+  int width;
+  int height;
 
   public int getHeight() {
     return height;

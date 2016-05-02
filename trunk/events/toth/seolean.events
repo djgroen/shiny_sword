@@ -1,0 +1,12 @@
+# File for greedy Seolean.
+
+0.name=seolean00
+0.type=switch
+0.text.0={if f1000==0 say}
+0.next.0=seoleanwakesup
+0.text.1={if f1000==1 say}
+0.next.1=seoleannewtown
+
+1.name=seoleanwakesup
+1.type=text
+1.text.0=New world, new life, new opportunities. Let's head out for Adventure!

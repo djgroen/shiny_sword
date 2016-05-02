@@ -2,9 +2,10 @@ package state;
 
 import java.io.Serializable;
 import java.util.Hashtable;
+import java.util.Vector;
 
 public class EntityStatsBlock implements Serializable{
-  public String name, classname;
+  public String name, classname, style, element;
   
   /* Roleplay stats */
   public String occupation; //if the character has a job, it's mentioned here.
@@ -39,6 +40,7 @@ public class EntityStatsBlock implements Serializable{
   public int endurance;
   public int speed;
   public int willpower;
+  public int presence;
 
   /* Skills: */
   public int spot;  
@@ -76,5 +78,18 @@ public class EntityStatsBlock implements Serializable{
   public Hashtable<String,Integer> status = new Hashtable<String,Integer>();
   
   public Hashtable<String,String> abilities = new Hashtable<String,String>();
+
+  public Vector<String> features = new Vector<String>();
+  public Vector<String> powers = new Vector<String>();
+  
+  public void addFeatureSlot() {
+    // TODO Auto-generated method stub
+    features.add("");
+  }
+  
+  public void addPowerSlot() {
+    // TODO Auto-generated method stub
+    powers.add("");
+  }
 
 }

@@ -116,7 +116,7 @@ zone.27.probability=0.01
 
 zone.28.type=bigtext
 zone.28.adjacent=true
-zone.28.textfile=houseslesson3.txt
+zone.28.textfile=houses3.txt
 
 zone.29.type=mapswitch
 zone.29.target=azrat/red-district

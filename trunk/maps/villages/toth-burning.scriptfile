@@ -1,0 +1,14 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/TMP1.mid
+general.startx=22
+general.starty=22
+general.linkedtileset=kalavia.tiles
+#mark
+#zone
+zone.1.type=mapswitch
+zone.1.target=villages/toth-cellar
+zone.1.mark=southentry
+
+start.event=toth-intro
+start.eventfile=plotsequences/toth-intro.events

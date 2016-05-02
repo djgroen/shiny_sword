@@ -1,0 +1,12 @@
+#This is an events file specific for conservative Stor.
+
+0.name=stor00
+0.type=switch
+0.text.0={if f1000==0 say}
+0.next.0=storwakesup
+0.text.1={if f1000==1 say}
+0.next.1=stornewtown
+
+1.name=storwakesup
+1.type=text
+1.text.0=So here we are, the last of Toth. It is up to us to rebuild the glory of the old days.

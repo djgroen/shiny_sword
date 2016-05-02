@@ -1,19 +1,28 @@
 #1.name=Chris
-1.tx=20
-1.source=sprites/chris.gif
-1.portrait=chris.png
-1.ty=20
+#1.tx=20
+#1.source=sprites/chris.gif
+#1.portrait=chris.png
+#1.ty=20
 #1.responsive=smart
 #1.eventfile=chris.events
 #1.event=chris00
 #1.condition=NotInParty
 
-2.tx=22
-2.source=sprites/merchant.gif
-2.portrait=merchant.png
-2.ty=20
+#2.tx=22
+#2.source=sprites/merchant.gif
+#2.portrait=merchant.png
+#2.ty=20
 
-3.tx=24
-3.source=sprites/elf1.gif
-3.portrait=skinnyelf.png
-3.ty=20
+#3.tx=24
+#3.source=sprites/elf1.gif
+#3.portrait=skinnyelf.png
+#3.ty=20
+
+1.name=Mephos
+1.tx=22
+1.source=sprites/llamar.gif
+1.portrait=mephos.png
+1.ty=23
+1.responsive=true
+1.text=Go now, before the zombies are coming! 
+

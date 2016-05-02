@@ -1,0 +1,15 @@
+0.name=toth-intro
+0.type=text
+0.text.0=Mephos::<Player>, I have kept Toth safe for over a decade after the Cataclysm, but the time has now come to...
+0.text.1=<Player>::What do you mean?
+0.text.2=Mephos::<Player>, I am the one upholding the Barrier, but my powers have faded, and now the Barrier is breached!
+0.text.3=Mephos::Soon, these Abyssal Fires will reach us, and Toth will be no more.
+0.text.4=Mephos::It is time for you to leave this place, flee to safety.
+0.text.5=<Player>::But how? Where do I go?
+0.text.6=Mephos::Flee down the cellars of the Inn. The other children are waiting for you to join them.
+0.text.7=<Player>::Children? But what about you? What about my parents?
+0.text.8=Mephos::We have raised and nurtured you, and we have sworn to protect you from the Cataclysm. And we have. But we cannot any longer. 
+0.text.9=Mephos::It is time for you to take the Journey, to start a new life. We have prepared an escape for you underground.
+0.text.10=Mephos:: Do not forget us. We will offer a last line of defense, buying you time to make it to the Gate.
+0.text.11=<Player>::The Gate? What Gate???
+0.text.12=Mephos::Flee now!

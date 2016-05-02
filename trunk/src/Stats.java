@@ -77,7 +77,7 @@ public class Stats {
     return e;
   }
 
-  public static Entity genCharStats(Entity es, String name, String charclass,
+  public static Entity genCharStats(Entity es, String name, String style, String element,
       int level) {
     EntityStatsBlock e = es.s;
     Properties classfile = Lib_Util.ReadProperties(System
@@ -88,61 +88,68 @@ public class Stats {
     // e.addAtkImages(temp);
 
     e.name = name;
-    e.classname = charclass;
+    e.classname = classfile
+        .getProperty(style + ".classname","");
+    e.style = style;
+    e.element = element;
+    
     e.level = 1;
 
     e.faction = 1; // for now, all the characters are on the good side
-
+    int style_id = Integer.parseInt(classfile
+        .getProperty(style + ".index"));
     int hp_base = Integer.parseInt(classfile
-        .getProperty(charclass + ".hp_base"));
-    e.maxhp = hp_base + (e.endurance - 5) / 2;
+        .getProperty(style_id + ".hp","24"));
+    e.maxhp = hp_base + e.endurance;
     e.curhp = e.maxhp;
 
-    int backstab_base = Integer.parseInt(classfile.getProperty(charclass
+    int backstab_base = Integer.parseInt(classfile.getProperty(style_id
         + ".backstab", "115"));
     e.backstab = backstab_base;
 
-    int mindam_base = Integer.parseInt(classfile.getProperty(charclass
-        + ".mindam_base"));
-    e.mindam = mindam_base + (int) Math.round((e.strength - 5) * 0.2);
+    int mindam_base = Integer.parseInt(classfile.getProperty(style_id
+        + ".damage", "0"));
+    e.mindam = mindam_base + (int) Math.round(e.strength * 0.3);
 
-    int dodge_base = Integer.parseInt(classfile.getProperty(charclass
-        + ".dodge_base"));
-    e.dod = dodge_base + (int) Math.round((e.reflexes - 5) * 0.5);
+    int dodge_base = Integer.parseInt(classfile.getProperty(style_id
+        + ".dodge", "10"));
+    e.dod = dodge_base + e.reflexes;
 
-    int spellres_base = Integer.parseInt(classfile.getProperty(charclass
-        + ".spellres_base"));
-    e.spellres = Math.max(
-        spellres_base + (int) Math.round((e.willpower - 5) * 0.5), 0);
+    int spellres_base = Integer.parseInt(classfile.getProperty(style_id
+        + ".spellres", "0"));
+    e.spellres = spellres_base + e.presence*2;
 
     int mp_base = Integer.parseInt(classfile.getProperty(
-        charclass + ".mp_base", "0"));
+        style_id + ".mp", "12"));
     if (mp_base > 0) {
-      e.maxmp = mp_base + (e.willpower - 5) / 2;
+      e.maxmp = mp_base + e.willpower;
       e.curmp = e.maxmp;
     }
 
     /* Add spells! */
-    genSpells(classfile, charclass, es);
+    //genSpells(classfile, charclass, es);
 
-    int range = Integer.parseInt(classfile.getProperty(charclass + ".range"));
-    e.range = range;
+    int range = Integer.parseInt(classfile.getProperty(style_id + ".range", "0"));
+    e.range = range + 1;
 
-    int att_base = Integer.parseInt(classfile.getProperty(charclass
-        + ".att_base"));
+    int att_base = Integer.parseInt(classfile.getProperty(style_id
+        + ".attack","85"));
     if (range > 2) {
       e.att = att_base + e.precision - 5;
     } else {
       e.att = att_base + e.strength - 5;
     }
 
-    int move = Integer.parseInt(classfile.getProperty(charclass + ".move"));
-    e.move = move + (e.speed - 5) / 4;
+    int move = Integer.parseInt(classfile.getProperty(style_id + ".move","0"));
+    e.move = 4 + move + (e.speed) / 3;
 
     int spot = Integer
-        .parseInt(classfile.getProperty(charclass + ".spot", "0"));
+        .parseInt(classfile.getProperty(style_id + ".spot", "0"));
     e.spot = spot + e.precision + e.willpower;
 
+    e.addFeatureSlot();
+    e.addPowerSlot();
+    
     /* Levelling up to appopriate level */
     for (int i = 1; i < level; i++) {
       es = levelupEntity(es);
@@ -250,74 +257,31 @@ public class Stats {
     return (int) Math.round(i);
   }
 
-  public static Entity levelupEntity(Entity es) {
-    EntityStatsBlock e = es.s;
+  public static Entity levelupEntity(Entity e) {
+    EntityStatsBlock es = e.s;
     /* Adjust the experience */
-    e.exp -= e.level * 100;
-    if (e.exp < 0) {
-      e.exp = 0;
+    es.exp -= es.level * 100;
+    if (es.exp < 0) {
+      es.exp = 0;
     } /* For forced level ups */
-    e.level++;
+    es.level++;
 
-    if (e.classname == null) { // monsters get a basic bonus.
-      e.curhp += 3;
-      e.maxhp += 3;
-      if (e.maxmp > 0) {
-        e.curmp += 2;
-        e.maxmp += 2;
+    if (es.classname == null) { // monsters get a basic bonus.
+      es.curhp += 3;
+      es.maxhp += 3;
+      if (es.maxmp > 0) {
+        es.curmp += 2;
+        es.maxmp += 2;
       }
-      e.mindam += 2;
+      es.mindam += 2;
     } else {
-
-      Properties cf = Lib_Util.ReadProperties(System.getProperty("user.dir")
-          + "/gamefiles/classfile");
-
-      int hp_score = Integer
-          .parseInt(cf.getProperty(e.classname + ".hp_score"));
-      int inc = genIncrease(hp_score + e.endurance - 5);
-      e.maxhp += inc;
-      e.curhp += inc;
-
-      int att_score = Integer.parseInt(cf.getProperty(e.classname
-          + ".att_score"));
-      if (e.range > 2) {
-        inc = genIncrease(att_score + e.precision - 5);
-      } else {
-        inc = genIncrease(att_score + e.strength - 5);
+      es.addFeatureSlot();
+      if(es.level%4 == 0) {
+        es.addPowerSlot();
       }
-      e.att += inc;
-
-      int mindam_score = Integer.parseInt(cf.getProperty(e.classname
-          + ".mindam_score"));
-      inc = genIncrease(mindam_score + (e.strength - 5) / 5);
-      e.mindam += inc;
-
-      int dodge_score = Integer.parseInt(cf.getProperty(e.classname
-          + ".dodge_score")) - 10;
-      inc = genIncrease(dodge_score + e.reflexes - 5);
-      e.dod += inc;
-
-      int spellres_score = Integer.parseInt(cf.getProperty(e.classname
-          + ".spellres_score"));
-      inc = genIncrease(spellres_score + e.willpower - 5);
-      e.spellres += inc;
-
-      inc = genIncrease(e.precision + e.willpower);
-      e.spot += inc;
-
-      int mp_score = Integer
-          .parseInt(cf.getProperty(e.classname + ".mp_score"));
-      if (mp_score > 0) {
-        inc = genIncrease(mp_score + e.willpower - 5);
-        e.maxmp += inc;
-        e.curmp += inc;
-      }
-
-      giveSpells(es);
-
     }
 
-    return (es);
+    return e;
   }
 
   /*

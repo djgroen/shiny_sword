@@ -1,0 +1,35 @@
+# Elements: 
+#[Sky (sonic), Light (laser, piercing), Water (vortex), 
+# Electricity (lightning), Time (aging), Chaos (mutation), 
+# Rock (bludgeoning, crushing), Void (drain, blast), Dust (acid)], 
+# [Mundane (slashing)], [Fire (burning), Frost (freezing)].
+
+# Styles: Tank, Buff, Debuff, Heal, Muse, Stealth, Summon, Control, 
+# Hunter, Striker, AreaBlaster, TrapLayer, Terraformer, Looter, Contager, 
+# Seer, SiegeEngine, LivingBomb, LongRangeStriker. 
+
+Thick Skin.elements=Mundane,Rock
+Thick Skin.types=Tank,Striker,SiegeEngine
+Thick Skin.hp=2
+
+Magical.types=Buff,Debuff,Heal,Summon,Control,AreaBlaster,Terraformer
+Magical.mp=2
+
+Precise.types=Stealth,Hunter,Striker,LongRangeStriker
+Precise.attack=5
+
+Fire Resistance.elements=Water,Frost
+Fire Resistance.ability=fire resistance,10
+
+Piercing Resistance.elements=Void,Rock
+Piercing Resistance.ability=piercing resistance,7
+
+Frost Resistance.elements=Fire
+Frost Resistance.ability=frost resistance,10
+
+Wood Mastery.elements=Water,Chaos
+Wood Mastery.ability=Wooden damran,2
+
+Spell Force.types=Area Blaster,Buff,Debuff,Summon
+Spell Force.power=Spell Boost,1
+

@@ -1,0 +1,9 @@
+#1.name=Naemora
+#1.tx=23
+#1.source=sprites/kyra.png
+#1.portrait=kyra.png
+#1.ty=23
+#1.responsive=smart
+#1.event=naemora00
+#1.eventfile=toth/naemora.events
+#1.condition=NotLeader

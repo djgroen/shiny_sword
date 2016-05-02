@@ -1,6 +1,7 @@
 import event.GameEvent;
 import graphics.ConvertImage;
 import graphics.LoadImage;
+import io.TileGroup;
 import item.Equip;
 
 import java.util.*;
@@ -9,6 +10,7 @@ import java.io.*;
 
 import roles.Personality;
 import state.EntityStatsBlock;
+import state.GameState;
 
 /*
  Lib_Util.java
@@ -149,6 +151,34 @@ public class Lib_Util {
     return scrfile.getProperty("general.nextmap");
   }
 
+  public static boolean SpawnTileGroup(int count, int xsize, int ysize, String name) {
+    for (int i = 0; i < count; i++) {
+      int x = (int) (Math.random() * ((double) xsize));
+      int y = (int) (Math.random() * ((double) ysize));
+      if (Buffer.getCurMap().getValue(x, y, 1) < 1
+          && Buffer.getCurMap().getValue(x, y, 5) < 1 && !Buffer.hasEntity(x,y)) {
+        //System.out.println(name+" PLACED " + x + " " + y);
+        Lib_Map.DrawTileGroup(Buffer.getCurMap(), x, y, new TileGroup(name).tiles());
+      } else {
+        i--;
+      }
+    }
+    return true;
+  }
+  
+  public static void SpawnZoneLine(String direction, int value, int zone_num) {
+    if(direction.toLowerCase().equals("x")) {
+      for(int i = 0; i < Buffer.getCurMap().width; i++) {
+        Buffer.getCurMap().setValue(value, i, 4, zone_num);
+      }
+    }
+    if(direction.toLowerCase().equals("y")) {
+      for(int i = 0; i < Buffer.getCurMap().height; i++) {
+        Buffer.getCurMap().setValue(i, value, 4, zone_num);
+      }
+    }
+  }
+
   /*
    * Loads a map along with all sprites and tiles: Game only! returns 0 if
    * battle map, 1 if walkabout map
@@ -168,31 +198,106 @@ public class Lib_Util {
         Buffer.mapFile = name;
       }
       // end elvenfyres addition
+      boolean generated = false;
+      if (Buffer.cur_script.getProperty("general.generated", "false").equals(
+          "true")) {
+        generated = true;
+      }
 
-      try {
-        // Deserialize from a file
-        File file = new File("maps/" + Buffer.mapFile + ".smf"); // starting map
-                                                                 // is
-                                                                 // start.smf!
-        ObjectInputStream in = new ObjectInputStream(new FileInputStream(file));
-        // Deserialize the object
-        WalkMap o = Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) in.readObject());
-        Buffer.initializeTiles(o);
+      System.out.println("generated: "+generated+", in cache: "+Buffer.InMapCache(Buffer.mapFile)+", "+Buffer.map_cache.size());
+      
+      int xsize = 0;
+      int ysize = 0;
+      if (!generated) {
+        try {
+          // Deserialize from a file
+          File file = new File("maps/" + Buffer.mapFile + ".smf"); // starting
+                                                                   // map
+                                                                   // is
+                                                                   // start.smf!
+          ObjectInputStream in = new ObjectInputStream(
+              new FileInputStream(file));
+          // Deserialize the object
+          System.out.println("LOAD1");
+          WalkMap o = Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) in
+              .readObject());
+          System.out.println("LOAD2");
+          Buffer.initializeTiles(o);
+          Buffer.setCurMap(o);
+          in.close();
+        } catch (ClassNotFoundException e) {
+          System.out.println(e);
+          System.out.println("maps/" + Buffer.mapFile
+              + ".smf seems to be corrupted or in an unrecognized format!");
+        } catch (IOException e) {
+          System.out.println(e);
+          System.out
+              .println("maps/" + Buffer.mapFile + ".smf refuses to load!");
+        }
+      }
+      // else: we generate a map.
+      else if (Buffer.InMapCache(Buffer.mapFile)) {
+        Buffer.initializeTiles(Buffer.getFromMapCache(Buffer.mapFile));
+        Buffer.setCurMap(Buffer.getFromMapCache(Buffer.mapFile));
+        generated = false;
+      }
+      else {
+        System.out.println("Map Cache size = "+Buffer.map_cache.size());
+        String linkedtileset = Buffer.cur_script.getProperty("gen.tileset",
+            "kalavia.tiles");
+        xsize = Integer.parseInt(Buffer.cur_script.getProperty("gen.xsize",
+            "30"));
+        ysize = Integer.parseInt(Buffer.cur_script.getProperty("gen.ysize",
+            "30"));
+
+        Tileset t = Lib_Util.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+            .LoadTileset("maps/" + linkedtileset));
+        WalkMap o = new WalkMap(t, xsize, ysize, 48);
         Buffer.setCurMap(o);
-        in.close();
-      } catch (ClassNotFoundException e) {
-        System.out.println(e);
-        System.out.println("maps/" + Buffer.mapFile
-            + ".smf seems to be corrupted or in an unrecognized format!");
-      } catch (IOException e) {
-        System.out.println(e);
-        System.out.println("maps/" + Buffer.mapFile + ".smf refuses to load!");
+        System.out.println("MAP CACHE SIZE: "+Buffer.map_cache.size());
+        Buffer.setInMapCache(Buffer.mapFile, o);
+        System.out.println("MAP CACHE SIZE: "+Buffer.map_cache.size());
       }
 
       // must be done after both entity file has been read as well as map
       // tileset painted on
+      System.out.println("ENTITYFILE LOADED. Party Leader = "
+          + Buffer.Party.get(0).s.name + " entitycount = " + Buffer.numEnts());
       initEntityFile("maps/" + Buffer.entityFile + ".entityfile", type);
       placeParty();
+
+      // Trigger if map contents needs to be generated.
+      if (generated) {
+        int trees = Integer.parseInt(Buffer.cur_script.getProperty("gen.trees",
+            "0"));
+        SpawnTileGroup(trees, xsize, ysize, "smalltree.txt");
+        
+        int zone_num = 0;
+        while(true) {
+          zone_num++;
+          String zone_type = Buffer.cur_script.getProperty("zone."+zone_num+".type",
+              "None");
+          if(zone_type.equals("None")) {
+            break;
+          }
+          String zone_loc = Buffer.cur_script.getProperty("gen.zone."+zone_num,
+            "None");
+          if(zone_loc.toLowerCase().equals("east")) {
+            SpawnZoneLine("x", xsize-1, zone_num); 
+          }
+          if(zone_loc.toLowerCase().equals("west")) {
+            SpawnZoneLine("x", 0, zone_num); 
+          }
+          if(zone_loc.toLowerCase().equals("north")) {
+            SpawnZoneLine("y", 0, zone_num); 
+          }
+          if(zone_loc.toLowerCase().equals("south")) {
+            SpawnZoneLine("y", ysize-1, zone_num); 
+          }
+          
+        }
+
+      }
 
       // for(int i = 0; i < Buffer.numEnts(); i++) {
       // System.out.println("I:"+i+" resptext = "+Buffer.getEnt(i).resptext);
@@ -271,11 +376,12 @@ public class Lib_Util {
         Shop h = new Shop();
         h.shopformap = sname;
         h.shoptype = shopfile.getProperty(i + ".shoptype", "weapons");
-        
+
         int totalitems = 0;
         int j = 0;
         while (true) {
-          String temp = shopfile.getProperty(i + ".product[" + j + "]","INVALID");
+          String temp = shopfile.getProperty(i + ".product[" + j + "]",
+              "INVALID");
           if (!temp.equals("INVALID")) {
             totalitems++;
           } else {
@@ -283,7 +389,7 @@ public class Lib_Util {
           }
           j++;
         }
-        
+
         // creates the new array of products
         h.addProducts(totalitems);
 
@@ -307,16 +413,17 @@ public class Lib_Util {
     }
   }
 
-  public static void addPartyMember(int i) {
-
-    Properties entfile = Lib_Util.ReadProperties(System.getProperty("user.dir")
-        + "/gamefiles/partyfile");
+  public static void addPartyMember(int i, Properties entfile) {
 
     String source = entfile.getProperty(i + ".source", "none");
 
-    String charname = entfile.getProperty(i + ".charname");
-    String charclass = entfile.getProperty(i + ".charclass");
-    int type = Integer.parseInt(entfile.getProperty(i + ".type"));
+    String charname = entfile.getProperty(i + ".name");
+    String charclass = entfile.getProperty(i + ".classname", "");
+    String chartype = parsing.StringExtraction.PickOne(entfile.getProperty(i
+        + ".styles"));
+    String element = parsing.StringExtraction.PickOne(entfile.getProperty(i
+        + ".elements"));
+    int type = Integer.parseInt(entfile.getProperty(i + ".type", "0"));
 
     float hue = (float) Double.parseDouble(entfile.getProperty(i + ".hue",
         "0.0"));
@@ -358,6 +465,7 @@ public class Lib_Util {
     es.endurance = Integer.parseInt(entfile.getProperty(i + ".endurance", "0"));
     es.speed = Integer.parseInt(entfile.getProperty(i + ".speed", "0"));
     es.willpower = Integer.parseInt(entfile.getProperty(i + ".willpower", "0"));
+    es.presence = Integer.parseInt(entfile.getProperty(i + ".presence", "0"));
 
     int ai = Integer.parseInt(entfile.getProperty(i + ".ai", "0"));
     if (ai > 0) {
@@ -369,7 +477,8 @@ public class Lib_Util {
     if (type == 0) {
       int level = Integer.parseInt(entfile.getProperty(i + ".level"));
       // System.out.println("LEVEL READ is: "+level+" "+charclass+" "+charname);
-      Buffer.Party.add(Stats.genCharStats(e, charname, charclass, level));
+      Buffer.Party.add(Stats
+          .genCharStats(e, charname, chartype, element, level));
 
       // new stuff
       for (int k = 0; k < Buffer.Party.lastElement().s.item.length; k++) {
@@ -430,9 +539,9 @@ public class Lib_Util {
     while (!source.equals("none")) {
 
       source = entfile.getProperty(i + ".source", "none");
-      String charname = entfile.getProperty(i + ".charname", "none");
+      String charname = entfile.getProperty(i + ".name", "none");
       if (charname.equals(name)) {
-        addPartyMember(i);
+        addPartyMember(i, entfile);
         return;
       }
       // System.out.println(source+" "+charname);
@@ -460,8 +569,6 @@ public class Lib_Util {
 
     Properties entfile = Lib_Util.ReadProperties(System.getProperty("user.dir")
         + "/gamefiles/partyfile");
-    Properties itemfile = Lib_Util.ReadProperties(System
-        .getProperty("user.dir") + "/gamefiles/itemfile");
 
     Buffer.gold = Integer.parseInt(entfile.getProperty("goldstart"));
 
@@ -471,12 +578,12 @@ public class Lib_Util {
     while (!stop) {
 
       String source = entfile.getProperty(i + ".source", "none");
-      String join_later = entfile.getProperty(i + ".joins_later", "no");
+      String join_later = entfile.getProperty(i + ".joins_later", "yes");
 
       if (source.equals("none")) {
         stop = true;
       } else if (join_later.equals("no")) {
-        addPartyMember(i);
+        addPartyMember(i, entfile);
         place(p - 1);
         p++;
       }
@@ -488,8 +595,7 @@ public class Lib_Util {
   public static void initEntityFile(String name, int map_type) {
     if (map_type == -1) {
       Buffer.clearAllEnts();
-    }
-    else if (map_type == 0) {
+    } else if (map_type == 0) {
       Buffer.resetToPartyOnly();
     } else {
       Buffer.clearAllEnts();
@@ -512,7 +618,7 @@ public class Lib_Util {
         continue;
       }
 
-      String condition = entfile.getProperty(i + ".condition", "always");
+      String condition = entfile.getProperty(i + ".condition", "NotLeader");
       if (condition.equalsIgnoreCase("InParty")) {
         String charname = entfile.getProperty(i + ".name", "none");
         if (!Buffer.InParty(charname)) {
@@ -524,6 +630,16 @@ public class Lib_Util {
         if (Buffer.InParty(charname)) {
           i++;
           continue;
+        }
+      } else if (condition.equalsIgnoreCase("NotLeader")) {
+        String charname = entfile.getProperty(i + ".name", "none");
+        if (Buffer.Party.size() > 0) {
+          if (Buffer.Party.get(0).s.name.equals(charname)) {
+            System.out.println(charname
+                + " is recognized, and should not be on the map.");
+            i++;
+            continue;
+          }
         }
       } else if (!condition.equals("always")) {
         if (condition.startsWith("{")) {
@@ -553,13 +669,13 @@ public class Lib_Util {
         Entity e = new Entity(new Sprite(source), tx, ty);
         EntityStatsBlock es = e.s;
 
-        e.s.name = entfile.getProperty(i + ".name","none");
-        if(e.s.name.equals("none")) {
+        e.s.name = entfile.getProperty(i + ".name", "none");
+        if (e.s.name.equals("none")) {
           e.s.name = generators.WordBuilder.Name();
         }
         e.s.classname = entfile.getProperty(i + ".charclass", "NPC");
 
-        //roleplay stats.
+        // roleplay stats.
         e.s.occupation = entfile.getProperty(i + ".occupation", "undefined");
 
         es.strength = Integer.parseInt(entfile
@@ -585,7 +701,8 @@ public class Lib_Util {
 
         if (type == 0) {
           int level = Integer.parseInt(entfile.getProperty(i + ".level"));
-          Buffer.addEnt(Stats.genCharStats(e, e.s.name, e.s.classname, level));
+          Buffer.addEnt(Stats.genCharStats(e, e.s.name, e.s.style, e.s.element,
+              level));
           String weapon = entfile.getProperty(i + ".weapon", "none");
           Buffer.lastEnt().s.damran = 3;
           Buffer.lastEnt().s.range = 1;
@@ -678,15 +795,18 @@ public class Lib_Util {
             String personalityfile = entfile.getProperty(
                 i + ".personalityfile", "none");
             // TODO: parse personality file here.
-            System.out.println("RESP = PERSONALITY for "+Buffer.lastEnt().s.name);
+            System.out.println("RESP = PERSONALITY for "
+                + Buffer.lastEnt().s.name);
 
             if (e.p == null) {
               Buffer.lastEnt().s.responsive = true;
               int numpieces = name.split("[./]").length;
-              Buffer.lastEnt().p = new Personality(Buffer.lastEnt().s, name.split("[./]")[numpieces-2]);
+              Buffer.lastEnt().p = new Personality(Buffer.lastEnt().s,
+                  name.split("[./]")[numpieces - 2]);
               Buffer.lastEnt().interactevent = generators.DialogueBuilder
                   .GenerateDialogueEvent(Buffer.lastEnt().p);
-              System.out.println("Interactevent generated for "+Buffer.lastEnt().s.name);
+              System.out.println("Interactevent generated for "
+                  + Buffer.lastEnt().s.name);
               if (Buffer.lastEnt().p == null) {
                 System.out.println("But personality is 0? ");
               }
@@ -916,7 +1036,7 @@ public class Lib_Util {
     } else {
       smf.tileset = Tileset2SMF_Tileset1(new Tileset());
     }
-    smf.tiles = m.getTiles();
+    smf.tiles = m.getClearedTiles();
     smf.width = m.getWidth();
     smf.height = m.getHeight();
 
@@ -932,5 +1052,27 @@ public class Lib_Util {
     m.checkDims();
 
     return m;
+  }
+  
+  public static WalkMap loadCachedMap(state.CachedMap cm) {
+    WalkMap m = new WalkMap(Lib_Util.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+        .LoadTileset("maps/" + cm.tileset)), cm.width, cm.height, Buffer.tilesize);
+    m.setScriptfile(cm.Scriptfile);
+    m.setEntityfile(cm.Entityfile);
+    m.setTiles(cm.tiles, cm.width, cm.height);    
+    return m;
+  }
+  
+  public static state.CachedMap saveCachedMap(WalkMap m,
+      String linkedtileset) {
+    state.CachedMap cm = new state.CachedMap();
+    System.out.println("Linked tile set: "+linkedtileset);
+    cm.tileset = linkedtileset;
+    cm.width = m.getWidth();
+    cm.height = m.getHeight();
+    cm.tiles = m.getTiles().clone();
+    cm.Scriptfile = m.getScriptfile();
+    cm.Entityfile = m.getEntityfile();
+    return cm;
   }
 }

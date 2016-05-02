@@ -1,0 +1,32 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/TMP1.mid
+general.startx=11
+general.starty=41
+general.linkedtileset=kalavia.tiles
+#mark
+mark.southentry.x=11
+mark.southentry.y=41
+#zone
+zone.1.type=mapswitch
+zone.1.target=villages/new-toth
+zone.1.mark=central
+zone.1.adjacent=true
+
+zone.2.type=notify
+zone.2.text=The town is destroyed, there is no way back anymore.
+
+zone.3.type=notify
+zone.3.text=Stor: Ah, the Gate Room. This is our only way out.
+
+zone.4.type=notify
+zone.4.text=Moshtar: Our parents spent years activating this gate. Let's hope it finally works.
+
+zone.5.type=notify
+zone.5.text=Lace: A path to a different dimension. It didn't work last time we tried it.
+
+zone.6.type=notify
+zone.6.text=Naemora: You're going in? Are you sure there's no alternative?
+
+#start.event=toth-intro
+#start.eventfile=plotsequences/toth-intro.events

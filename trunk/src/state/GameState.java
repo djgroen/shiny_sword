@@ -1,12 +1,13 @@
 package state;
 
+
 import java.util.Vector;
 import java.util.Hashtable;
 import java.io.*;
 
 /* Transparent and flat class for game states. Should not have sub-objects. */
 public class GameState implements Serializable {
-  int size = 1000;
+  int size = 10000;
   
   /* Flat entity flags */
   public int f[] = new int[size];
@@ -23,6 +24,9 @@ public class GameState implements Serializable {
   
   /* Battle status flags */
   public Hashtable<String,Integer> battles = new Hashtable<String,Integer>();
+  
+  /* Cache of stored (and modified) maps. */
+  public static Hashtable<String,CachedMap> map_cache = new Hashtable<String,CachedMap>();
   
   /* quests */
   public Vector<Quest> q;

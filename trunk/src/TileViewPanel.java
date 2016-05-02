@@ -195,17 +195,20 @@ public class TileViewPanel extends JPanel implements MouseListener,
 
         float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
-        float b_local =  hsb[2] + (float) (-j+23.5) * intensity;
-        if(top && j>23) {
+        float b_local = hsb[2] + (float) (-j + 23.5) * intensity;
+        if (top && j > 23) {
           b_local = hsb[2];
         }
-        if(!top && j<24) {
+        if (!top && j < 24) {
           b_local = hsb[2];
         }
-        if(b_local < 0.001) { b_local = (float) 0.001; }
-        if(b_local > 0.999) { b_local = (float) 0.999; }
-        int colorHue = Color.HSBtoRGB((float) (hsb[0]),
-            hsb[1],+b_local);
+        if (b_local < 0.001) {
+          b_local = (float) 0.001;
+        }
+        if (b_local > 0.999) {
+          b_local = (float) 0.999;
+        }
+        int colorHue = Color.HSBtoRGB((float) (hsb[0]), hsb[1], +b_local);
         Color c2 = new Color(colorHue);
 
         if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
@@ -231,10 +234,14 @@ public class TileViewPanel extends JPanel implements MouseListener,
 
         float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
-        float b_local =  hsb[2] + intensity;
+        float b_local = hsb[2] + intensity;
 
-        if(b_local < 0.001) { b_local = (float) 0.001; }
-        if(b_local > 0.999) { b_local = (float) 0.999; }
+        if (b_local < 0.001) {
+          b_local = (float) 0.001;
+        }
+        if (b_local > 0.999) {
+          b_local = (float) 0.999;
+        }
         int colorHue = Color.HSBtoRGB(hsb[0], hsb[1], b_local);
         Color c2 = new Color(colorHue);
 
@@ -253,8 +260,6 @@ public class TileViewPanel extends JPanel implements MouseListener,
     UpdateTileOnMap();
   }
 
-  
-  
   public void Noise(int intensity) {
     for (int i = 0; i < Buffer.tilesize; i++) {
       for (int j = 0; j < Buffer.tilesize; j++) {
@@ -269,14 +274,16 @@ public class TileViewPanel extends JPanel implements MouseListener,
         if (g == 0) {
           g = 1;
         } // prevent colors from noising into transparency.
-        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
-                                                                            // this
-                                                                            // for
-                                                                            // hot
-                                                                            // pink!
-          Color d = new Color(r, g, b, c.getAlpha());
+        if (c.getAlpha() != 0) {
+          if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
+                                                                              // this
+                                                                              // for
+                                                                              // hot
+                                                                              // pink!
+            Color d = new Color(r, g, b, c.getAlpha());
 
-          getCurTile().setRGB(i, j, d.getRGB());
+            getCurTile().setRGB(i, j, d.getRGB());
+          }
         }
       }
     }
@@ -374,7 +381,7 @@ public class TileViewPanel extends JPanel implements MouseListener,
     copypastebuffer = new int[s][s];
     for (int i = 0; i < s; i++) {
       for (int j = 0; j < s; j++) {
-        copypastebuffer[i][j] = getCurTile().getRGB(i,j);
+        copypastebuffer[i][j] = getCurTile().getRGB(i, j);
       }
     }
   }
@@ -384,8 +391,10 @@ public class TileViewPanel extends JPanel implements MouseListener,
     for (int i = 0; i < s; i++) {
       for (int j = 0; j < s; j++) {
         Color c = new Color(copypastebuffer[i][j]);
-        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) {
-          getCurTile().setRGB(i, j, copypastebuffer[i][j]);
+        if (c.getAlpha() != 0) {
+          if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) {
+            getCurTile().setRGB(i, j, copypastebuffer[i][j]);
+          }
         }
       }
     }

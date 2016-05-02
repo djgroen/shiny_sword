@@ -1,0 +1,9 @@
+#Tile roles, based on kalavia.tiles
+chest.closed=34
+chest.open=35
+barrel.closed=103
+barrel.open=374
+tree.base=44
+tree.top=45
+fire.burning=355,356
+ash=375

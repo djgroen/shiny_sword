@@ -47,4 +47,10 @@ public class StringExtraction {
     out_text.add(c);
     return out_text;
   }
+
+  public static String PickOne(String property) {
+    String[] tokens = property.split(",");
+    int selected = (int) (Math.random() * ((double) tokens.length));
+    return tokens[selected];
+  }
 }
