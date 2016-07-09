@@ -29,10 +29,15 @@ public class EventScriptEngine {
 
     g = (GameState) g.LoadState();
     Buffer.LoadGlobals(g);
+    System.out.println("PARTY SIZE: "+Buffer.Party.size());
+    if(Buffer.Party.size() == 0) {
+      Lib_Util.addPartyMember(g.party_stats.get(0).name);      
+    }
     Buffer.Party.get(0).loadStatsBlock(g.party_stats.get(0));
     Buffer.Party.set(0, Stats.genSpells(classfile,
         Buffer.Party.get(0).s.classname, Buffer.Party.get(0)));
     Buffer.Party.setSize(1);
+    
     for (int i = 1; i < g.party_stats.size(); i++) {
       Lib_Util.addPartyMember(g.party_stats.get(i).name);
       Buffer.Party.get(i).loadStatsBlock(g.party_stats.get(i));

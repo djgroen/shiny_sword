@@ -179,11 +179,12 @@ public class Interactions {
      * entities/empty, 7 = spot layer
      */
 
-    Chop(tx, ty);
+    Chop(tx, ty); // Stor
     OpenChest(tx, ty);
-    OpenBarrel(tx, ty);
-    QuenchFire(tx, ty);
-    Jump(tx, ty, dest_x, dest_y);
+    OpenBarrel(tx, ty); // Seolean
+    QuenchFire(tx, ty); // Lace
+    Jump(tx, ty, dest_x, dest_y); // Naemora
+    //Moshtar
   }
 
   private static void WalkLeft(boolean movestring) {

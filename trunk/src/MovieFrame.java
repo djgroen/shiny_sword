@@ -28,32 +28,6 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
    * pressed, but other movement directions override this one
    */
 
-  private int up = 0;
-  private int down = 0;
-  private int left = 0;
-  private int right = 0;
-
-  /* equals 1 if particular button was once pressed and not released yet. */
-  private int opup = 0;
-  private int opdown = 0;
-  private int opleft = 0;
-  private int opright = 0;
-
-  /*
-   * Mode var: 0 = just walking around. 1 = talking to nearest entity
-   */
-  private static int tempmode = 0;
-
-  public static int Tempmode() {
-    return tempmode;
-  }
-
-  private static int mode = 0;
-
-  public static int Mode() {
-    return mode;
-  }
-
   /* Flags Adder!! */
   private static String tempresp = "";
 
@@ -119,7 +93,8 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
   /* Switch to a different map! */
 
   public void SwitchMap(String mapname) {
-    stopAnimation();
+    Buffer.lastMapName = Buffer.curMapName;
+    Buffer.curMapName = mapname;
     JukeBox.StopAll();
     this.setVisible(false);
 
@@ -128,7 +103,9 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
     c.remove(screen);
     c.remove(prompt);
     
-    Buffer.curMapName = mapname;
+    Buffer.cur_script.clear(); // TODO: build a better script caching system
+    // using Hashtables?
+
     Lib_Map.initMap(2, this, mapname);
 
   }
@@ -183,33 +160,27 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
     /* key becomes "VK_<something>" */
     int key = e.getKeyCode();
 
-    /* Arrow keys initiate movement by queueing direction */
-
-    /* Intro controls */
-    if (key == e.VK_UP && up != 1) {
-    } else if (key == e.VK_DOWN && down != 1) {
-    } else if (key == e.VK_LEFT && left != 1) {
-    } else if (key == e.VK_RIGHT && right != 1) {
-    } else if (key == e.VK_N) {
-      SwitchMap(Buffer.nextMap);
-    }
-
     /*
      * SSC is not a browser, but F5 does invoke a screen refresh. Just in case
      * really ;)
      */
     if (key == e.VK_F5) {
       this.paint(this.getGraphics());
+    } 
+    else if (key == KeyEvent.VK_F8) {
+
+      EventScriptEngine.QuickLoad();
+      Buffer.resetToPartyOnly();
+      int px = Buffer.Player().s.x;
+      int py = Buffer.Player().s.y;
+      SwitchMap(Buffer.mapname);
+      Buffer.Player().s.x = px;
+      Buffer.Player().s.y = py;
     }
     // if(key == e.VK_ENTER)
-    else if (key == e.VK_A || key == e.VK_D) {
+    else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
       MoviePanel.Update(this);
-    } else if (key == e.VK_S) // Cancel button
-    {
-
-    } else if (key == e.VK_F && mode == 0) {
-
-    }
+    } 
 
   }
 

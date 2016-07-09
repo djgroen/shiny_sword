@@ -19,7 +19,7 @@ class Shiny_Sword {
 
   public static void main(String args[]) {
 
-    interface_elements.Notification.Add("Welcome to Azrat.");
+    interface_elements.Notification.Add("Welcome to The Shiny Sword.");
     
     System.out.println("Starting Shiny_Sword: The Dark Dimension...");
 
