@@ -1,18 +1,18 @@
 general.nextmap=start
 general.maptype=walkabout
 general.music=music/TMP2.mid
-general.startx=31
-general.starty=2
+general.startx=16
+general.starty=1
 general.linkedtileset=kalavia.tiles
 
 general.generated=false
 general.persistent=true
 
 #mark
-mark.N.x=31
+mark.N.x=16
 mark.N.y=1
 
 #zone
 zone.1.type=mapswitch
 zone.1.target=new-toth
-zone.1.mark=gate
+zone.1.mark=S

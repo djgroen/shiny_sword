@@ -57,7 +57,7 @@ public class Lib_Map {
       w.init();
       w.setResizable(false);
       w.setVisible(true);
-
+      
       // JukeBox.PlayWalkTune();
     } else if (type == 2) {
       // include movieticks int[] and movieframes=string[] in constructor call.

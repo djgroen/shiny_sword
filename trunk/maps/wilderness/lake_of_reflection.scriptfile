@@ -15,7 +15,7 @@ mark.W.y=31
 #zone
 zone.1.type=mapswitch
 zone.1.target=new-toth
-zone.1.mark=gate
+zone.1.mark=E
 
 zone.2.type=dig
 zone.2.target=dungeons/catacombs_of_reflection

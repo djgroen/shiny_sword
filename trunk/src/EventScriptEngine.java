@@ -116,7 +116,7 @@ public class EventScriptEngine {
       g.f[Integer.parseInt(code.substring(1))] = value;
       break; // set a game flag
     case 'q':
-      g.q.elementAt(Integer.parseInt(code.substring(1))).f = value;
+      g.Quest(code.substring(1)).f = value;
       break; // set a quest flag
     case 'o':
       findOrg(code.substring(1)).rank = value;
@@ -132,12 +132,18 @@ public class EventScriptEngine {
     char c = code.charAt(0);
     int var = 0;
 
+    if(code.toLowerCase().equals("wood")) {
+      var = Buffer.wood;
+    } else if(code.toLowerCase().equals("gold")) {
+      var = Buffer.gold;
+    }
+
     switch (c) {
     case 'f':
       var = g.f[Integer.parseInt(code.substring(1))];
       break; // set a game flag
     case 'q':
-      var = g.q.elementAt(Integer.parseInt(code.substring(1))).f;
+      var = g.Quest(code.substring(1)).f;
       break; // set a quest flag
     case 'o':
       var = (findOrg(code.substring(1))).rank;
@@ -260,6 +266,8 @@ public class EventScriptEngine {
   public static boolean give(String item) {
     if (item.matches("[0-9]+(G|g)")) {
       Buffer.gold += Integer.parseInt(item.substring(0, item.length() - 1));
+    } else if (item.matches("[0-9]+(wood|Wood)")) {
+      Buffer.wood += Integer.parseInt(item.substring(0, item.length() - 1));
     } else if (item.matches("[0-9]+(EXP|exp|Exp)")) {
       int exp_increase = Integer.parseInt(item.substring(0, item.length() - 3));
       for (int i = 0; i < Buffer.Party.size(); i++) {
@@ -298,9 +306,17 @@ public class EventScriptEngine {
   public static boolean take(String item) {
     System.out.println("Taking " + item);
     /* taking gold */
-    if (item.matches("[0-9]+G")) {
+    if (item.matches("[0-9]+(g|G)")) {
       Buffer.gold -= Integer.parseInt(item.substring(0, item.length() - 1));
       if (Buffer.gold >= 0)
+        return true;
+      else
+        return false;
+    }
+    
+    if (item.matches("[0-9]+(wood|Wood)")) {
+      Buffer.wood -= Integer.parseInt(item.substring(0, item.length() - 1));
+      if (Buffer.wood >= 0)
         return true;
       else
         return false;

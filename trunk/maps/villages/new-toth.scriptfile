@@ -12,12 +12,24 @@ gen.xsize=60
 gen.ysize=60
 gen.trees=500
 gen.zone.1=east
+gen.zone.2=south
 
 #mark
 mark.central.x=25
 mark.central.y=25
+mark.S.x=31
+mark.S.y=58
+mark.E.x=58
+mark.E.y=31
+mark.N.x=31
+mark.N.y=1
+mark.W.x=1
+mark.W.y=31
 
 #zone
 zone.1.type=mapswitch
 zone.1.target=wilderness/lake_of_reflection
 zone.1.mark=W
+zone.2.type=mapswitch
+zone.2.target=villages/froloth
+zone.2.mark=N

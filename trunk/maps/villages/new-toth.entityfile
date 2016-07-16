@@ -6,7 +6,7 @@
 1.responsive=smart
 1.event=naemora00
 1.eventfile=toth/naemora.events
-1.condition=NotLeader
+1.condition=InParty,NotLeader
 
 2.name=Seolean
 2.tx=27
@@ -16,7 +16,7 @@
 2.responsive=smart
 2.event=seolean00
 2.eventfile=toth/seolean.events
-2.condition=NotLeader
+2.condition=InParty,NotLeader
 
 3.name=Lace
 3.tx=23
@@ -26,7 +26,7 @@
 3.responsive=smart
 3.event=lace00
 3.eventfile=toth/lace.events
-3.condition=NotLeader
+3.condition=InParty,NotLeader
 
 4.name=Moshtar
 4.tx=23
@@ -36,7 +36,7 @@
 4.responsive=smart
 4.event=moshtar00
 4.eventfile=toth/moshtar.events
-4.condition=NotLeader
+4.condition=InParty,NotLeader
 
 5.name=Stor
 5.tx=26
@@ -46,4 +46,4 @@
 5.responsive=smart
 5.event=stor00
 5.eventfile=toth/stor.events
-5.condition=NotLeader
+5.condition=InParty,NotLeader

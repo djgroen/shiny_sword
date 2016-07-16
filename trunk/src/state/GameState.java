@@ -29,7 +29,7 @@ public class GameState implements Serializable {
   public static Hashtable<String,CachedMap> map_cache = new Hashtable<String,CachedMap>();
   
   /* quests */
-  public Vector<Quest> q;
+  public Vector<Quest> q = new Vector<Quest>();
   public Vector<String> completed_quests;
   public Vector<Organisation> o = new Vector<Organisation>();
   public Vector<EntityStatsBlock> party_stats = new Vector<EntityStatsBlock>();
@@ -87,13 +87,15 @@ public class GameState implements Serializable {
     q.addElement(new Quest(name,numflags));
   }
   
+  
   public Quest Quest(String name) { //get the quest
     for(int i=0; i<getNumQuests(); i++) {
       if(q.elementAt(i).n.equals(name)) {
         return q.elementAt(i);
       }
     }
-    return null;
+    q.add(new Quest(name,1));
+    return q.lastElement();
   }
   
   public void SaveState() {

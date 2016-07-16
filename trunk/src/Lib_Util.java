@@ -619,19 +619,22 @@ public class Lib_Util {
       }
 
       String condition = entfile.getProperty(i + ".condition", "NotLeader");
-      if (condition.equalsIgnoreCase("InParty")) {
+      boolean triggered = false;
+      if (condition.toLowerCase().contains("inparty")) {
         String charname = entfile.getProperty(i + ".name", "none");
         if (!Buffer.InParty(charname)) {
           i++;
           continue;
         }
-      } else if (condition.equalsIgnoreCase("NotInParty")) {
+        triggered=true;
+      } if (condition.toLowerCase().contains("notinparty")) {
         String charname = entfile.getProperty(i + ".name", "none");
         if (Buffer.InParty(charname)) {
           i++;
           continue;
         }
-      } else if (condition.equalsIgnoreCase("NotLeader")) {
+        triggered=true;
+      } if (condition.toLowerCase().contains("notleader")) {
         String charname = entfile.getProperty(i + ".name", "none");
         if (Buffer.Party.size() > 0) {
           if (Buffer.Party.get(0).s.name.equals(charname)) {
@@ -641,7 +644,8 @@ public class Lib_Util {
             continue;
           }
         }
-      } else if (!condition.equals("always")) {
+        triggered=true;
+      } if (!condition.equals("always") && !triggered) {
         if (condition.startsWith("{")) {
           if (!EventScriptEngine.SysParse(condition)) {
             i++;

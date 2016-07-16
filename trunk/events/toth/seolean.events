@@ -2,11 +2,22 @@
 
 0.name=seolean00
 0.type=switch
-0.text.0={if f1000==0 say}
-0.next.0=seoleanwakesup
-0.text.1={if f1000==1 say}
-0.next.1=seoleannewtown
+0.text.0={if qSeolean==0 say}>>seoleanwakesup
+0.text.1={if qSeolean==1 say}>>seoleannewtown
 
 1.name=seoleanwakesup
 1.type=text
-1.text.0=New world, new life, new opportunities. Let's head out for Adventure!
+1.text.0={set qSeolean=1}New world, new life, new opportunities. Let's head out for Adventure!
+
+2.name=seoleannewtown
+2.type=switch
+2.text.0={if wood>19 say}>>seoleanguildbuild
+2.text.1={if wood<20 say}>>seoleanguildopen
+
+3.name=seoleanguildbuild
+3.type=text
+3.text.0=Hi <player>. I am looking for 20 pieces of wood to build a simple meeting house. Can you find them for me?
+
+3.name=seoleanguildbuild
+3.type=text
+3.text.0={take 20wood}Hi <player>. I am looking for 20 pieces of wood to build a simple meeting house. Can you find them for me?
