@@ -127,6 +127,26 @@ public class Lib_Map {
         }
       }
     }
-
+  }
+  
+  public static void ClearAndDrawTileGroup(WalkMap map, int x, int y, int[][][] tiles) {
+    int size_x = tiles.length;
+    int size_y = tiles[0].length;
+    int layers = tiles[0][0].length;
+    for (int i = 0; i < size_x; i++) {
+      for (int j = 0; j < size_y; j++) {
+        map.setBlock(x + i, y + j, 1, 0);
+        map.setBlock(x + i, y + j, 2, 0);
+        map.setBlock(x + i, y + j, 3, 0);
+        map.setBlock(x + i, y + j, 6, 0);
+        for (int layer = 0; layer < layers; layer++) {
+          if (tiles[i][j][layer] > 0) {
+            if (layer != 4 && layer != 5) { // Not zone or entity layer
+              map.setBlock(x + i, y + j, layer, tiles[i][j][layer]);
+            }
+          }
+        }
+      }
+    }    
   }
 }

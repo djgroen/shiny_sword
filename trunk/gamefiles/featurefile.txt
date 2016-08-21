@@ -8,28 +8,40 @@
 # Hunter, Striker, AreaBlaster, TrapLayer, Terraformer, Looter, Contager, 
 # Seer, SiegeEngine, LivingBomb, LongRangeStriker. 
 
-Thick Skin.elements=Mundane,Rock
-Thick Skin.types=Tank,Striker,SiegeEngine
+1=Thick Skin
+2=Magical
+3=Precise
+4=Fire Resistance
+5=Piercing Resistance
+6=Frost Resistance
+7=Wood Mastery
+8=Spell Force
+9=Agile
+
+Thick Skin.condition=Mundane,Rock,Tank,Striker,SiegeEngine
 Thick Skin.hp=2
 
-Magical.types=Buff,Debuff,Heal,Summon,Control,AreaBlaster,Terraformer
+Magical.condition=Buff,Debuff,Heal,Summon,Control,AreaBlaster,Terraformer
 Magical.mp=2
 
-Precise.types=Stealth,Hunter,Striker,LongRangeStriker
+Precise.condition=Stealth,Hunter,Striker,LongRangeStriker
 Precise.attack=5
 
-Fire Resistance.elements=Water,Frost
+Agile.condition=Stealth,Striker,Sky,Light,Electricity,Looter
+Agile.dodge=5
+
+Fire Resistance.condition=Water,Frost
 Fire Resistance.ability=fire resistance,10
 
-Piercing Resistance.elements=Void,Rock
+Piercing Resistance.condition=Void,Rock
 Piercing Resistance.ability=piercing resistance,7
 
-Frost Resistance.elements=Fire
+Frost Resistance.condition=Fire,Sky
 Frost Resistance.ability=frost resistance,10
 
-Wood Mastery.elements=Water,Chaos
+Wood Mastery.condition=Water,Chaos
 Wood Mastery.ability=Wooden damran,2
 
-Spell Force.types=Area Blaster,Buff,Debuff,Summon
+Spell Force.condition=Area Blaster,Buff,Debuff,Summon
 Spell Force.power=Spell Boost,1
 

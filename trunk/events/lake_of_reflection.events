@@ -1,0 +1,17 @@
+#This is an events file specific for the Lake of reflection
+
+0.name=narvhad00
+0.type=switch
+0.text.0={if name==Seolean say}
+0.next.0=narvhad01
+0.text.1={if true}
+0.next.1=narvhad02
+
+1.name=narvhad01
+1.type=mapswitch
+1.text.0=crypts/narvhad
+
+2.name=narvhad02
+2.type=notify
+2.text.0=Seolean: A grave. The headstone reads "Narvhad". I wonder who this person is?
+

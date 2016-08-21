@@ -20,3 +20,11 @@ zone.1.mark=E
 zone.2.type=dig
 zone.2.target=dungeons/catacombs_of_reflection
 zone.2.mark=hatch
+
+zone.3.type=event
+zone.3.eventfile=lake_of_reflection.events
+zone.3.event=narvhad00
+zone.3.adjacent=true
+
+zone.4.type=notify
+zone.4.text=Seolean: That's a nest you're walking into, <Player>.

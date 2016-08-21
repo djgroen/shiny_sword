@@ -187,10 +187,15 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   public synchronized void startAnimation() {
     timer.start();
+    Interactions.disabled = false;
+    Buffer.camera.timer.start();
+    CameraManager.CameraOverride = false;
   }
 
   public synchronized void stopAnimation() {
-    timer.stop();
+    //timer.stop();
+    Interactions.disabled = true;
+    Buffer.camera.timer.stop();
   }
 
   private int anim_delay = Buffer.AnimDelay; // Animation delay per frame.
@@ -258,7 +263,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   int selected_spell_index_number = -1;
 
   public void actionPerformed(ActionEvent e) {
-
+    
     int newdirection = 0;
 
     /* A.I. targeting execution code!!! */
@@ -315,7 +320,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         }
         this.paint(this.getGraphics());
         mode = 5;
-        if (Buffer.Player().s.ai == true) {
+        if (Buffer.Player().s.faction != 0) {
           JukeBox.PlayBattleTune(1);
         } else {
           JukeBox.PlayBattleTune(0);
@@ -795,7 +800,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       this.paint(this.getGraphics());
     }
 
-    else if (key == KeyEvent.VK_W) {
+    //temporary win and lost conditions.
+    else if (key == KeyEvent.VK_N) {
       EventScriptEngine.WonBattle(Buffer.mapname);
       SwitchMap(Buffer.nextMap);
     } else if (key == KeyEvent.VK_R) {

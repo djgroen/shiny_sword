@@ -1,0 +1,4 @@
+0.name=generate
+0.type=text
+#0.text.0={gen Shrine5x5 10,10}{gen StrawHouse6x5 30,30}Generating places.
+0.text.0={gen Shrine5x5 10,10}{gen StrawHouse6x5 30,30}{gen Library5x4 30,20}{gen TrainingSchool6x6 40,10}{gen Tavern6x6 10,30}Generating places.

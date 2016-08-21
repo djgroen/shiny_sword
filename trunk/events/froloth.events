@@ -1,0 +1,50 @@
+#This is an events file specific for Froloth
+
+0.name=brath00
+0.type=switch
+0.text.0={if name==Moshtar}>>brathinfo
+0.text.1={if true}>>stare
+
+1.name=brathinfo
+1.type=text
+1.text.0=Welcome to Froloth, our home town.
+
+2.name=stare
+2.type=text
+2.text.0=*the brownie ignores you*.
+
+3.name=blimp00
+3.type=switch
+3.text.0={if name==Moshtar}>>blimpinfo
+3.text.1={if true}>>stare
+
+4.name=blimpinfo
+4.type=prompt
+4.text.0=Who are you?
+4.text.1=I'm <Player>, and got stranded north of here.>>blimp2
+4.text.2=A visitor. Who are you?>>blimp2
+4.text.3=That is none of your business.
+
+5.name=theainfo
+5.type=text
+5.text.0=Hello stranger. Welcome to Froloth, and welcome to my humble abode.
+
+6.name=blimp2
+6.type=text
+6.text.0=I am Blimp. I live here and I build houses.
+
+7.name=drana00
+7.type=switch
+7.text.0={if name==Moshtar}>>dranainfo
+7.text.1={if true}>>stare
+
+8.name=dranainfo
+8.type=text
+8.text.0=Hello stranger. I'm having a break from work so please talk to my husband.
+
+9.name=thea00
+9.type=switch
+9.text.0={if name==Moshtar}>>theainfo
+9.text.1={if true}>>stare
+
+

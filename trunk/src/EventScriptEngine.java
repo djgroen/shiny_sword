@@ -7,6 +7,8 @@ import state.GameState;
 import state.Organisation;
 import state.EntityStatsBlock;
 
+import io.TileGroup;
+
 public class EventScriptEngine {
   private static GameState g = new GameState();
 
@@ -29,15 +31,15 @@ public class EventScriptEngine {
 
     g = (GameState) g.LoadState();
     Buffer.LoadGlobals(g);
-    System.out.println("PARTY SIZE: "+Buffer.Party.size());
-    if(Buffer.Party.size() == 0) {
-      Lib_Util.addPartyMember(g.party_stats.get(0).name);      
+    System.out.println("PARTY SIZE: " + Buffer.Party.size());
+    if (Buffer.Party.size() == 0) {
+      Lib_Util.addPartyMember(g.party_stats.get(0).name);
     }
     Buffer.Party.get(0).loadStatsBlock(g.party_stats.get(0));
     Buffer.Party.set(0, Stats.genSpells(classfile,
         Buffer.Party.get(0).s.classname, Buffer.Party.get(0)));
     Buffer.Party.setSize(1);
-    
+
     for (int i = 1; i < g.party_stats.size(); i++) {
       Lib_Util.addPartyMember(g.party_stats.get(i).name);
       Buffer.Party.get(i).loadStatsBlock(g.party_stats.get(i));
@@ -109,6 +111,14 @@ public class EventScriptEngine {
   private static void setVar(String code, int value) {
     char c = code.charAt(0);
 
+    if (code.toLowerCase().equals("wood")) {
+      Buffer.wood = value;
+      return;
+    } else if (code.toLowerCase().equals("gold")) {
+      Buffer.gold = value;
+      return;
+    }
+
     switch (c) {
     case 'f':
       // System.out.println("set var "+ Integer.parseInt(code.substring(1)) +
@@ -132,52 +142,56 @@ public class EventScriptEngine {
     char c = code.charAt(0);
     int var = 0;
 
-    if(code.toLowerCase().equals("wood")) {
+    if (code.toLowerCase().equals("wood")) {
       var = Buffer.wood;
-    } else if(code.toLowerCase().equals("gold")) {
+    } else if (code.toLowerCase().equals("gold")) {
       var = Buffer.gold;
-    }
+    } else if (code.toLowerCase().equals("spot")) {
+      var = Buffer.Player().s.spot;
+    } else {
+    
 
-    switch (c) {
-    case 'f':
-      var = g.f[Integer.parseInt(code.substring(1))];
-      break; // set a game flag
-    case 'q':
-      var = g.Quest(code.substring(1)).f;
-      break; // set a quest flag
-    case 'o':
-      var = (findOrg(code.substring(1))).rank;
-      break; // set an organization flag
-    case 'b': // for battles!
-      System.out.println("comparing battle: " + code.substring(1));
-      Object b = g.battles.getOrDefault(code.substring(1), null);
-      if (b == null) {
-        var = 0;
-      } else {
-        var = (Integer) b;
+      switch (c) {
+      case 'f':
+        var = g.f[Integer.parseInt(code.substring(1))];
+        break; // set a game flag
+      case 'q':
+        var = g.Quest(code.substring(1)).f;
+        break; // set a quest flag
+      case 'o':
+        var = (findOrg(code.substring(1))).rank;
+        break; // set an organization flag
+      case 'b': // for battles!
+        System.out.println("comparing battle: " + code.substring(1));
+        Object b = g.battles.getOrDefault(code.substring(1), null);
+        if (b == null) {
+          var = 0;
+        } else {
+          var = (Integer) b;
+        }
+        break;
+      case 'k': // for keys!
+        Object k = g.keys.getOrDefault(code.substring(1), null);
+        if (k == null) {
+          var = 0;
+        } else {
+          var = (Integer) k;
+        }
+        break;
+      case 'p':
+        var = g.getPersonalityValue(code.substring(1));
+        break;
+      // TODO: Move items from Buffer to GameState!
+      case 'i':
+        if (code.substring(1).equals("G")) {
+          var = Buffer.gold;
+        } else {
+          var = Buffer.findNumItemsInParty(code.substring(1));
+        }
+        break;
+      default:
+        Error("Unknown variable prefix: " + code);
       }
-      break;
-    case 'k': // for keys!
-      Object k = g.keys.getOrDefault(code.substring(1), null);
-      if (k == null) {
-        var = 0;
-      } else {
-        var = (Integer) k;
-      }
-      break;
-    case 'p':
-      var = g.getPersonalityValue(code.substring(1));
-      break;
-    // TODO: Move items from Buffer to GameState!
-    case 'i':
-      if (code.substring(1).equals("G")) {
-        var = Buffer.gold;
-      } else {
-        var = Buffer.findNumItemsInParty(code.substring(1));
-      }
-      break;
-    default:
-      Error("Unknown variable prefix: " + code);
     }
 
     // System.out.println("seeking value: "+value+", var value = "+var+", substr = "+code.substring(1)+", mode = "+mode);
@@ -203,6 +217,13 @@ public class EventScriptEngine {
   /* parse f<x>=y and tells if it is true or not */
   public static boolean compare(String a) {
 
+    if (a.toLowerCase().equals("true")) {
+      return true;
+    }
+    if (a.toLowerCase().equals("false")) {
+      return false;
+    }
+
     // position of comparison operators (-1 if non-existent in string).
     int comp[] = { a.indexOf("=="), a.indexOf("<="), a.indexOf(">="),
         a.indexOf('<'), a.indexOf('>'), a.indexOf("!=") };
@@ -222,6 +243,14 @@ public class EventScriptEngine {
     int complen = 2; // length of comparison operator
     if (mode == 3 || mode == 4) {
       complen = 1;
+    }
+
+    /* Special case for comparing names, which are strings, not ints */
+    if (a.substring(0, 4).equals("name")) {
+      if (a.substring(6).equals(Buffer.Player().s.name)) {
+        return true;
+      }
+      return false;
     }
 
     String code = a.substring(1, comp[mode]);
@@ -313,9 +342,9 @@ public class EventScriptEngine {
       else
         return false;
     }
-    
+
     if (item.matches("[0-9]+(wood|Wood)")) {
-      Buffer.wood -= Integer.parseInt(item.substring(0, item.length() - 1));
+      Buffer.wood -= Integer.parseInt(item.substring(0, item.length() - 4));
       if (Buffer.wood >= 0)
         return true;
       else
@@ -332,6 +361,36 @@ public class EventScriptEngine {
 
   public static boolean BranchParse(String script) {
     return SysParse(script.substring(1));
+  }
+
+  public static void generate(String script) {
+
+    String splitted[] = script.split(" ");
+    String coordinates[] = splitted[2].split(",");
+
+    int tx = Integer.parseInt(coordinates[0]);
+    int ty = Integer.parseInt(coordinates[1]);
+    TileGroup t = new TileGroup(splitted[1] + ".txt");
+    System.out.println(script + " " + tx + " " + ty + " " + splitted[1]);
+    Lib_Map.ClearAndDrawTileGroup(Buffer.getCurMap(), tx, ty, t.tiles());
+    Buffer.setInMapCache(Buffer.mapFile, Buffer.getCurMap());
+  }
+  
+  public static void camera(String script) {
+    String splitted[] = script.split(" ");
+    String coordinates[] = splitted[1].split(",");
+    int tx = 0;
+    int ty = 0;
+    if(coordinates.length == 2) {
+      tx = Integer.parseInt(coordinates[0]);
+      ty = Integer.parseInt(coordinates[1]);
+    } else {
+      tx = Buffer.findEnt(coordinates[0]).s.x/Buffer.tilesize;
+      ty = Buffer.findEnt(coordinates[0]).s.y/Buffer.tilesize;
+    }
+    CameraManager.CameraOverride = true;
+    CameraManager.setDestX(tx*Buffer.tilesize);
+    CameraManager.setDestY(ty*Buffer.tilesize);
   }
 
   /* Parses System Commands */
@@ -370,6 +429,12 @@ public class EventScriptEngine {
         // System.out.println("if statement recognized.");
       } else if (script.substring(0, 3).equals("say")) {
         return true;
+      } else if (script.substring(0, 6).equals("camera")) {
+        camera(script.substring(0, script.indexOf('}')));
+        script = "";
+      } else if (script.substring(0, 3).equals("gen")) {
+        generate(script.substring(0, script.indexOf('}')));
+        script = "";
       } else if (script.substring(0, 3).equals("set")) {
         script = script.substring(4);
         if (script.indexOf(' ') == -1) {

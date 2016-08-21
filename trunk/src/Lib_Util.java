@@ -468,11 +468,13 @@ public class Lib_Util {
     es.presence = Integer.parseInt(entfile.getProperty(i + ".presence", "0"));
 
     int ai = Integer.parseInt(entfile.getProperty(i + ".ai", "0"));
+    System.out.println("Char = "+i+", AI = "+ai);
     if (ai > 0) {
       es.ai = true;
+      es.ai_style = entfile.getProperty(i + ".ai_style", "normal");
     } else {
       es.ai = false;
-    }
+    } 
 
     if (type == 0) {
       int level = Integer.parseInt(entfile.getProperty(i + ".level"));

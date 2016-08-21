@@ -147,10 +147,10 @@ public class Stats {
         .parseInt(classfile.getProperty(style_id + ".spot", "0"));
     e.spot = spot + e.precision + e.willpower;
 
-    e.addFeatureSlot();
-    e.addPowerSlot();
+    e = AddFeature(e);
+    e = AddPower(e);
     
-    /* Levelling up to appopriate level */
+    /* Levelling up to appropriate level */
     for (int i = 1; i < level; i++) {
       es = levelupEntity(es);
     }
@@ -158,6 +158,15 @@ public class Stats {
     return (es);
   }
 
+  ///TODO: implement these two functions!
+  public static EntityStatsBlock AddFeature(EntityStatsBlock e) {
+    return e;
+  }
+  
+  public static EntityStatsBlock AddPower(EntityStatsBlock e) {
+    return e;
+  }
+  
   public static Entity giveSpells(Entity e) {
 
     System.out.println("entity level = " + e.s.level);

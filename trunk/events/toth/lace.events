@@ -2,12 +2,35 @@
 
 0.name=lace00
 0.type=switch
-0.text.0={if f1000==0 say}
-0.next.0=lacewakesup
-0.text.1={if f1000==1 say}
-0.next.1=lacenewtown
+0.text.0={if qLace==0 say}>>lacewakesup
+0.text.1={if qLace==1 say}>>lacenewtown
+0.text.1={if qLace==2 say}>>laceflavour
 
 1.name=lacewakesup
 1.type=text
-1.text.0=We are, indeed, in a different reality altogether. The very fabric of this world is unlike Toth.
-1.text.1=The devil is in the details, as is the diamond.
+1.text.0={set qLace=1}We are, indeed, in a different reality altogether. The very fabric of this world is unlike Toth.
+1.text.1=The details will make all the difference, so let's stay sharp.
+
+2.name=lacenewtown
+2.type=switch
+2.text.0={if stone>24}>>laceguildopen
+2.text.1={if stone<25}>>laceguildbuild
+
+3.name=laceguildbuild
+3.type=text
+3.text.0=Hi <player>. I would like to build a small library, but I will need 25 pieces of stone to do so. Can you find them for me?
+
+4.name=laceguildopen
+4.type=prompt
+4.text.0=[hiagain] I think you may have sufficient stone now. Can I use them to build the library?
+4.text.1=[yes]
+4.next.1=lacebuild
+4.text.2=[no]
+
+5.name=lacebuild
+5.text.0={take 25stone}{gen Library5x4 30,20}{set qlace=2}Excellent! The library will be built before you know it!
+
+6.name=laceflavour
+6.type=text
+6.text.0=Thank you for helping with the library. I've already found a few interesting books to stock the library with.
+6.text.1=You may want to read the one about force stones, for starters.

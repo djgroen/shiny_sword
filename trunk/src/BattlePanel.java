@@ -4,9 +4,6 @@ import java.awt.*;
 
 import javax.swing.*;
 
-import java.io.*;
-import java.util.*;
-
 /*
  BattlePanel.java
  (c)1999-2008 SSC Development Team
@@ -32,48 +29,13 @@ public class BattlePanel extends JPanel {
 
     this.setBackground(new Color((float) 0.0, (float) 0.0, (float) 0.0));
 
-    // Camerawork code.
-    if (x < (Buffer.screenx / 2)) {
-      Buffer.setCX(0);
-    } else if (x < cur_map.getWidth() - (Buffer.screenx / 2)) {
-      Buffer.setCX(cur_map.getWidth() - Buffer.screenx);
-    } else {
-      Buffer.setCX(x - (Buffer.screenx / 2));
-    }
-    if (y < (Buffer.screeny / 2)) {
-      Buffer.setCY(0);
-    } else if (y < cur_map.getHeight() - (Buffer.screeny / 2)) {
-      Buffer.setCY(cur_map.getHeight() - Buffer.screeny);
-    } else {
-      Buffer.setCY(y - (Buffer.screeny / 2));
-    }
-
     // Don't forget to set the entity itself ;).
     Buffer.Player().s.x = x;
     Buffer.Player().s.y = y;
+    CameraManager.UpdatePlayerCamera();
   }
 
   public void Update(int x, int y) {
-    this.cur_map = Buffer.getCurMap(); // necessary?
-
-    // Camerawork code.
-    if (x < (Buffer.screenx / 2)) {
-      Buffer.setCX(0);
-    } else if (x < (cur_map.getWidth() * Buffer.tilesize)
-        - (Buffer.screenx / 2)) {
-      Buffer.setCX(x - (Buffer.screenx / 2));
-    } else {
-      Buffer.setCX((cur_map.getWidth() * Buffer.tilesize) - Buffer.screenx);
-    }
-    if (y < (Buffer.screeny / 2)) {
-      Buffer.setCY(0);
-    } else if (y < (cur_map.getHeight() * Buffer.tilesize)
-        - (Buffer.screeny / 2)) {
-      Buffer.setCY(y - (Buffer.screeny / 2));
-    } else {
-      Buffer.setCY((cur_map.getHeight() * Buffer.tilesize) - Buffer.screeny);
-    }
-
     // Minor detail: Don't forget to move the entity itself ;).
     Buffer.Player().s.x = x;
     Buffer.Player().s.y = y;
@@ -134,20 +96,20 @@ public class BattlePanel extends JPanel {
     if (Buffer.ScaleRatio != 1.0) {
       ((Graphics2D) g).scale(Buffer.ScaleRatio, Buffer.ScaleRatio);
     }
-    Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
         Buffer.screenx, Buffer.screeny, 0, 1);
-    Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
         Buffer.screenx, Buffer.screeny, 1, 1);
 
     if (BattleFrame.Mode() < 2) {
-      Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
+      Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
           Buffer.screenx, Buffer.screeny, 100, 1);
       // flashing tiles
     }
 
     if (BattleFrame.Mode() == 2) {
-      int playx = Buffer.Player().s.x - Buffer.getCX();
-      int playy = Buffer.Player().s.y - Buffer.getCY();
+      int playx = Buffer.Player().s.x - CameraManager.getCX();
+      int playy = Buffer.Player().s.y - CameraManager.getCY();
       int maxran = Buffer.Player().s.range;
       int minran = (Buffer.Player().s.range + 3) / 3;
       int atk_type = BattleFrame.Atk_type();
@@ -184,15 +146,15 @@ public class BattlePanel extends JPanel {
     for (int i = 0; i < Buffer.numEnts(); i++) {
       /* TODO: Be sure to add clipping of off screen entities !!! */
       g.drawImage(Buffer.getEnt(i).getSprite().getFrame(Buffer.getEnt(i).s.f),
-          Buffer.getEnt(i).s.x - Buffer.getCX(),
-          Buffer.getEnt(i).s.y - Buffer.getCY(), this);
+          Buffer.getEnt(i).s.x - CameraManager.getCX(),
+          Buffer.getEnt(i).s.y - CameraManager.getCY(), this);
     }
 
-    Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
         Buffer.screenx, Buffer.screeny, 2, 1);
 
     /* Layer 4!!! */
-    Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
         Buffer.screenx, Buffer.screeny, 6, 1);
 
     /* Layer 3 */
@@ -218,13 +180,13 @@ public class BattlePanel extends JPanel {
 
       g.setColor(new Color(255, 255, 192));
 
-      g.drawRect(Buffer.getEnt(BattleFrame.getTarget()).s.x - Buffer.getCX(),
-          Buffer.getEnt(BattleFrame.getTarget()).s.y - Buffer.getCY(),
+      g.drawRect(Buffer.getEnt(BattleFrame.getTarget()).s.x - CameraManager.getCX(),
+          Buffer.getEnt(BattleFrame.getTarget()).s.y - CameraManager.getCY(),
           Buffer.tilesize, Buffer.tilesize);
 
       if (area_size > 1) {
-        int x = Buffer.getEnt(BattleFrame.getTarget()).s.x - Buffer.getCX();
-        int y = Buffer.getEnt(BattleFrame.getTarget()).s.y - Buffer.getCY();
+        int x = Buffer.getEnt(BattleFrame.getTarget()).s.x - CameraManager.getCX();
+        int y = Buffer.getEnt(BattleFrame.getTarget()).s.y - CameraManager.getCY();
 
         // Place targeting markers!
         for (int i = 1; i < area_size; i++) {

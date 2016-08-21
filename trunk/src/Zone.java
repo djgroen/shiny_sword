@@ -29,8 +29,8 @@ public class Zone {
   }
 
   /* Execute Zones */
-  public static void WalkFrameExecZone(int zonenum, int zone_x, int zone_y, WalkFrame f,
-      boolean adjacent) {
+  public static void WalkFrameExecZone(int zonenum, int zone_x, int zone_y,
+      WalkFrame f, boolean adjacent) {
 
     if (zonenum < 1)
       return;
@@ -40,24 +40,30 @@ public class Zone {
       return;
     }
 
+    /* Handle main condition for triggering zone or not. */
+    String condition = Buffer.cur_script.getProperty(
+        "zone." + zonenum + ".condition", "always");
+    if (!condition.equals("always")) {
+      if (!EventScriptEngine.compare(condition)) {
+        return;
+      }
+    }
+
     String adj_zone = Buffer.cur_script.getProperty("zone." + zonenum
         + ".adjacent", "false");
-    
+
     /* Chests, doors and levers are always adjacent activated. */
     if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
         "chest")) {
       adj_zone = "true";
-    }
-    else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
-        "door")) {
+    } else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type")
+        .equals("door")) {
+      adj_zone = "true";
+    } else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type")
+        .equals("lever")) {
       adj_zone = "true";
     }
-    else if (Buffer.cur_script.getProperty("zone." + zonenum + ".type").equals(
-        "lever")) {
-      adj_zone = "true";
-    }
-    
-    
+
     if (adj_zone.equalsIgnoreCase("false") && adjacent == true) {
       return;
     }
@@ -153,7 +159,7 @@ public class Zone {
       String chest_contents = Buffer.cur_script.getProperty("zone." + zonenum
           + ".contents");
       String chest_flag = Buffer.cur_script.getProperty("zone." + zonenum
-          + ".id", Buffer.curMapName+"."+zonenum);
+          + ".id", Buffer.curMapName + "." + zonenum);
       String key = Buffer.cur_script
           .getProperty("zone." + zonenum + ".key", "");
 
@@ -208,7 +214,7 @@ public class Zone {
         System.out.println("ERROR: Field zone." + zonenum
             + ".trapname does not appear to exist in the map .scriptfile!");
       } else {
-        
+
         String tname2 = Traps.resolveTrapName(tname);
 
         /* Remove the "trap" zone, so that it doesn't trigger multiple times. */
@@ -221,25 +227,31 @@ public class Zone {
         return;
       }
     } else if (type.equals("lever")) {
-      int lever_off = Integer.parseInt(Buffer.cur_script.getProperty("lever.off"));
-      int lever_on = Integer.parseInt(Buffer.cur_script.getProperty("lever.on"));
-      
+      int lever_off = Integer.parseInt(Buffer.cur_script
+          .getProperty("lever.off"));
+      int lever_on = Integer
+          .parseInt(Buffer.cur_script.getProperty("lever.on"));
+
       int cur_tile_value = Buffer.getCurMap().getValue(zone_x, zone_y, 1);
       boolean toggle_lever = false;
-      
-      if(cur_tile_value == lever_off) {
-        toggle_lever = true;  
-        Buffer.getCurMap().setValue(zone_x,  zone_y,  1, lever_on);
+
+      if (cur_tile_value == lever_off) {
+        toggle_lever = true;
+        Buffer.getCurMap().setValue(zone_x, zone_y, 1, lever_on);
+      } else if (cur_tile_value == lever_on) {
+        toggle_lever = true;
+        Buffer.getCurMap().setValue(zone_x, zone_y, 1, lever_off);
       }
-      else if(cur_tile_value == lever_on) {
-        toggle_lever = true; 
-        Buffer.getCurMap().setValue(zone_x,  zone_y,  1, lever_off);
-      }
-      if(toggle_lever) {
+      if (toggle_lever) {
         Buffer.getCurMap().setObsInZone(zonenum, -1);
-        Buffer.getCurMap().setTileInZone(zonenum, 6, -Integer.parseInt(Buffer.cur_script.getProperty("lever.covertile")));
-        Buffer.getCurMap().setValue(zone_x,  zone_y,  3, 1);
-        Buffer.getCurMap().setValue(zone_x,  zone_y,  6, 0);
+        Buffer.getCurMap()
+            .setTileInZone(
+                zonenum,
+                6,
+                -Integer.parseInt(Buffer.cur_script
+                    .getProperty("lever.covertile")));
+        Buffer.getCurMap().setValue(zone_x, zone_y, 3, 1);
+        Buffer.getCurMap().setValue(zone_x, zone_y, 6, 0);
       }
     }
 

@@ -263,6 +263,7 @@ public class Lib_Image {
     g.drawString("Endurance", x, y + 3 * yinc);
     g.drawString("Speed", x, y + 4 * yinc);
     g.drawString("Willpower", x, y + 5 * yinc);
+    g.drawString("Presence", x, y + 6 * yinc);
 
     int val_offset = 130;
 
@@ -273,6 +274,7 @@ public class Lib_Image {
     g.drawString(es.endurance + "", x + val_offset, y + 3 * yinc);
     g.drawString(es.speed + "", x + val_offset, y + 4 * yinc);
     g.drawString(es.willpower + "", x + val_offset, y + 5 * yinc);
+    g.drawString(es.presence + "", x + val_offset, y + 6 * yinc);
   }
 
   public static void drawCombatStats(Graphics g, EntityStatsBlock es, int x,
@@ -422,10 +424,10 @@ public class Lib_Image {
     g.setFont(Buffer.smallfixedtxt);
 
     g.setColor(new Color(0, 0, 192));
-    drawWindow(g, 3, 4, 284, 60);
+    drawWindow(g, 3, 4, 284, 50);
 
     g.setColor(new Color(255, 255, 192));
-    g.drawString("Land Type: ", 9, 26);
+
     String temp = Stats.getTileLE(Buffer.Player().s.x / Buffer.tilesize,
         Buffer.Player().s.y / Buffer.tilesize);
     int temp2, temp3;
@@ -433,9 +435,8 @@ public class Lib_Image {
         Buffer.Player().s.y / Buffer.tilesize);
     temp3 = Stats.getTileMissileMiss(Buffer.Player().s.x / Buffer.tilesize,
         Buffer.Player().s.y / Buffer.tilesize);
-
-    g.drawString(temp, 9, 52);
-    g.drawString(" (cover " + temp2 + "%, obscure " + temp3 + "%)", 89, 52);
+    g.drawString("Land Type: "+temp, 9, 26);
+    g.drawString(" (cover " + temp2 + "%, obscure " + temp3 + "%)", 9, 44);
 
   }
 

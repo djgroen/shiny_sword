@@ -10,3 +10,22 @@
 1.name=storwakesup
 1.type=text
 1.text.0=So here we are, the last of Toth. It is up to us to rebuild the glory of the old days.
+
+2.name=stornewtown
+2.type=switch
+2.text.0={if wood>29}>>storguildopen
+2.text.1={if wood<30}>>storguildbuild
+
+3.name=storguildbuild
+3.type=text
+3.text.0=Hi <player>. I am looking for 30 pieces of wood to build a small tavern. Can you find them for me?
+
+4.name=storguildopen
+4.type=prompt
+4.text.0=[hiagain] I think you may have sufficient wood now. Can I have 20 pieces of wood to build the tavern?
+4.text.1=[yes]
+4.next.1=storbuildmeetinghouse
+4.text.2=[no]
+
+5.name=storbuildmeetinghouse
+5.text.0={take 20wood}{gen Tavern6x6 30,10}{set qstor=2}Excellent! The meeting house will be ready when you next come back!

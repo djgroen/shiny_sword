@@ -1,3 +1,5 @@
+import interface_elements.Notification;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.util.Arrays;
@@ -177,10 +179,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
 
   public synchronized void startAnimation() {
     timer.start();
+    Interactions.disabled = false;
+    Buffer.camera.timer.start();
+    CameraManager.CameraOverride = false;
   }
 
   public synchronized void stopAnimation() {
-    timer.stop();
+    // timer.stop();
+    Interactions.disabled = true;
+    Buffer.camera.timer.stop();
   }
 
   private int anim_delay = Buffer.AnimDelay; // Animation delay per frame.
@@ -511,6 +518,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     return Buffer.events.elementAt(Buffer.findEvent(e.next_event.elementAt(0)));
   }
 
+  public GameEvent GoToNextEvent(GameEvent e) {
+    if (NextEvent(e) != null) {
+      return ResolveEvent(NextEvent(e));
+    } else {
+      mode = 0;
+      return null;
+    }
+  }
+
   public GameEvent ResolveEvent(GameEvent e) {
     // set variables etc. accordingly for this event.
     mode = 1;
@@ -523,46 +539,34 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     if (e.type.equals("end")) {
       resetEventState();
       return null;
+    } else if (e.type.equals("notify")) {
+      String charname = parsing.StringExtraction.getCharName(e.event_text
+          .get(0));
+      if (Buffer.InParty(charname) || charname.length() == 0) {
+        Notification.Add(this.getGraphics(), e.event_text.get(0));
+        Buffer.stripZoneNumber();
+      }
+      return GoToNextEvent(e);
     } else if (e.type.equals("open_door") || e.type.equals("opendoor")) {
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       Buffer.getCurMap().setObsInZone(zonenum, 0);
       Buffer.getCurMap().setTileInZone(zonenum, 2, 0);
       // open_door removes the tile in the third layer (hopefully a door!)
-      if (NextEvent(e) != null) {
-        return ResolveEvent(NextEvent(e));
-      } else {
-        mode = 0;
-        return null;
-      }
+      return GoToNextEvent(e);
     } else if (e.type.equals("remove_obs") || e.type.equals("removeobs")) {
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       Buffer.getCurMap().setObsInZone(zonenum, 0);
-      if (NextEvent(e) != null) {
-        return ResolveEvent(NextEvent(e));
-      } else {
-        mode = 0;
-        return null;
-      }
+      return GoToNextEvent(e);
     } else if (e.type.equals("add_obs") || e.type.equals("addobs")) {
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       Buffer.getCurMap().setObsInZone(zonenum, 1);
-      if (NextEvent(e) != null) {
-        return ResolveEvent(NextEvent(e));
-      } else {
-        mode = 0;
-        return null;
-      }
+      return GoToNextEvent(e);
     } else if (e.type.equals("set_tiles") || e.type.equals("settiles")) {
       int zonenum = Integer.parseInt(e.event_text.elementAt(0));
       int layer = Integer.parseInt(e.event_text.elementAt(1));
       int tilenum = Integer.parseInt(e.event_text.elementAt(2));
       Buffer.getCurMap().setTileInZone(zonenum, layer, tilenum);
-      if (NextEvent(e) != null) {
-        return ResolveEvent(NextEvent(e));
-      } else {
-        mode = 0;
-        return null;
-      }
+      return GoToNextEvent(e);
     } else if (e.type.equals("shop")) {
       StartShop(e.event_text);
       System.out.println("shop started: " + shopping);
@@ -601,13 +605,9 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     } else if (e.type.equals("join")) {
       StartText(e.event_text.elementAt(0));
       Lib_Util.addPartyMember(e.event_text.elementAt(1));
-      return NextEvent(e);
+      return GoToNextEvent(e);
     } else if (e.type.equals("camera")) {
-      int x = 0;
-      int y = 0;
-      Entity ghost = new Entity(new Sprite("template.gif"),x,y);
-      Buffer.addEnt(ghost);
-      //Buffer.
+      // TODO: implement
     } else if (e.type.equals("switch")) {
       for (int i = 0; i < e.event_text.size(); i++) {
         if (EventScriptEngine.BranchParse(e.event_text.elementAt(i))) {
@@ -633,7 +633,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       System.out.println("texts/" + e.event_text.elementAt(0));
       tempresp = FileIO.loadText("texts/" + e.event_text.elementAt(0));
       bigtext = true;
-      return NextEvent(e);
+      return GoToNextEvent(e);
     } else if (e.type.equals("mapswitch")) {
       String target = e.event_text.elementAt(0);
       if (EventScriptEngine.IsBattleNeeded(target) == false) {
@@ -648,7 +648,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       mode = 0;
       SwitchMap(target);
     } else if (e.type.equals("trap")) {
-
+      resolveTrap(e.event_text.get(0));
+      return GoToNextEvent(e);
     }
     return null;
   }
@@ -718,6 +719,58 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         SwitchMap(Buffer.mapname);
         Buffer.Player().s.x = px;
         Buffer.Player().s.y = py;
+      }
+    }
+
+    if (mode == 0) {
+
+      int choice = 0;
+
+      switch (key) {
+      case KeyEvent.VK_1:
+        choice = 1;
+        break;
+      case KeyEvent.VK_2:
+        choice = 2;
+        break;
+      case KeyEvent.VK_3:
+        choice = 3;
+        break;
+      case KeyEvent.VK_4:
+        choice = 4;
+        break;
+      case KeyEvent.VK_5:
+        choice = 5;
+        break;
+      case KeyEvent.VK_6:
+        choice = 6;
+        break;
+      case KeyEvent.VK_7:
+        choice = 7;
+        break;
+      case KeyEvent.VK_8:
+        choice = 8;
+        break;
+      case KeyEvent.VK_9:
+        choice = 9;
+        break;
+      case KeyEvent.VK_0:
+        choice = 10;
+        break;
+      }
+
+      if (choice > 0 && choice < Buffer.Party.size()) {
+        int temp_x = Buffer.Player().s.x;
+        int temp_y = Buffer.Player().s.y;
+        
+        Entity ent = Buffer.Party.get(choice);
+        Buffer.Party.insertElementAt(ent, 0);
+        Buffer.Party.remove(choice + 1);
+
+        SwitchMap(Buffer.curMapName);
+        Buffer.Player().s.x = temp_x;
+        Buffer.Player().s.y = temp_y;
+
       }
     }
 
@@ -829,14 +882,14 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             // ResolveEvent(DialogueBuilder.GenerateDialogueEvent(activeEnt.p));
           } else if (activeEvent != null) {
             nextEvent = ResolveEvent(activeEvent);
-            System.out.println("next event will be event " + nextEvent.name);
+            // System.out.println("next event will be event " + nextEvent.name);
 
           } else {
             String entitytext = activeEnt.s.resptext;
             if (entitytext.startsWith("shop")) {
               String[] chunks = entitytext.split(",");
               if (chunks.length > 1) {
-                System.out.println(entitytext+" "+chunks[1]);
+                System.out.println(entitytext + " " + chunks[1]);
                 StartShop(chunks[1]);
               } else {
                 StartShop("weapons");

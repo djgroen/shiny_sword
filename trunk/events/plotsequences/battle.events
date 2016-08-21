@@ -1,0 +1,8 @@
+#This is an events file specific for battle intros.
+
+0.name=cliffside
+0.type=text
+0.text.0=Stor::What a magnificent, large, snow-covered mountain ahead!
+0.text.1=Moshtar::I think you mean to say: what a magnificent, large, pack of rats ahead!
+0.text.2={camera 12,5}Rat::Squeeek!!
+0.text.3={camera Naemora}Naemora::There's no avoiding them. Let's take 'em down!

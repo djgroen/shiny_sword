@@ -1,0 +1,24 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/grotto1.mid
+general.startx=11
+general.starty=30
+general.linkedtileset=kalavia.tiles
+
+zone.1.type=mapswitch
+zone.1.target=wilderness/lake_of_reflection
+zone.1.mark=ruins
+
+zone.3.type=door
+zone.3.adjacent=true
+
+zone.2.type=chest
+zone.2.contents=BookOfNarvhad
+zone.2.id=15
+
+zone.4.type=notify
+zone.4.text=Kyra: Ancient ruins.... very cool!
+
+zone.5.type=notify
+zone.5.text=Moshtar: Stay back, this could be dangerous.
+

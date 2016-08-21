@@ -2,8 +2,8 @@
 
 0.name=seolean00
 0.type=switch
-0.text.0={if qSeolean==0 say}>>seoleanwakesup
-0.text.1={if qSeolean==1 say}>>seoleannewtown
+0.text.0={if qSeolean==0}>>seoleanwakesup
+0.text.1={if qSeolean==1}>>seoleannewtown
 
 1.name=seoleanwakesup
 1.type=text
@@ -11,13 +11,19 @@
 
 2.name=seoleannewtown
 2.type=switch
-2.text.0={if wood>19 say}>>seoleanguildbuild
-2.text.1={if wood<20 say}>>seoleanguildopen
+2.text.0={if wood>19}>>seoleanguildopen
+2.text.1={if wood<20}>>seoleanguildbuild
 
 3.name=seoleanguildbuild
 3.type=text
 3.text.0=Hi <player>. I am looking for 20 pieces of wood to build a simple meeting house. Can you find them for me?
 
-3.name=seoleanguildbuild
-3.type=text
-3.text.0={take 20wood}Hi <player>. I am looking for 20 pieces of wood to build a simple meeting house. Can you find them for me?
+4.name=seoleanguildopen
+4.type=prompt
+4.text.0=[hiagain] I think you may have sufficient wood now. Can I have 20 pieces of wood to build the meeting house?
+4.text.1=[yes]
+4.next.1=seoleanbuildmeetinghouse
+4.text.2=[no]
+
+5.name=seoleanbuildmeetinghouse
+5.text.0={take 20wood}{gen StrawHouse6x5 30,30}{set qSeolean=2}Excellent! The meeting house will be ready when you next come back!

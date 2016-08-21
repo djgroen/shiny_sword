@@ -26,7 +26,7 @@ public class GameState implements Serializable {
   public Hashtable<String,Integer> battles = new Hashtable<String,Integer>();
   
   /* Cache of stored (and modified) maps. */
-  public static Hashtable<String,CachedMap> map_cache = new Hashtable<String,CachedMap>();
+  public Hashtable<String,CachedMap> map_cache = new Hashtable<String,CachedMap>();
   
   /* quests */
   public Vector<Quest> q = new Vector<Quest>();

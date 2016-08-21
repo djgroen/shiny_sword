@@ -169,3 +169,8 @@ Gloves.damage=1
 Gloves.parry=5
 Gloves.backstab=-10
 Gloves.range=0
+#=============================
+BookOfNarvhad.name=Book Of Narvhad
+BookOfNarvhad.type=Book
+BookOfNarvhad.price=50
+BookOfNarvhad.image=items/book.png

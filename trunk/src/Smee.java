@@ -29,7 +29,8 @@ class Smee {
     
 		System.out.println("Initializing tiles.");
     if((new File("tiles.gif")).exists()) {
-      cur_tileset = new Tileset("tiles.gif",48,Buffer.tilesize, true);
+      cur_tileset = Lib_Util.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+          .LoadTileset("maps/kalavia.tiles"));
 		
 		  System.out.println("Initializing map array.");
 		  cur_map = new WalkMap(cur_tileset,40,30,Buffer.tilesize);

@@ -1,6 +1,6 @@
-general.nextmap=start
+general.nextmap=villages/froloth
 general.maptype=walkabout
-general.music=music/TMP1.mid
+general.music=music/TMP2.mid
 general.startx=32
 general.starty=32
 general.linkedtileset=kalavia.tiles
@@ -13,6 +13,10 @@ gen.ysize=60
 gen.trees=500
 gen.zone.1=east
 gen.zone.2=south
+gen.zone.3=north
+
+start.event=generate
+start.eventfile=generate.events
 
 #mark
 mark.central.x=25
@@ -33,3 +37,6 @@ zone.1.mark=W
 zone.2.type=mapswitch
 zone.2.target=villages/froloth
 zone.2.mark=N
+zone.3.type=mapswitch
+zone.3.target=battles/cliffside
+zone.3.mark=S

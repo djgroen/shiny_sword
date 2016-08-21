@@ -66,11 +66,11 @@ public class Buffer {
     g.g.CurrentMap = mapname;
     g.g.wood = wood;
     
-    //g.map_cache = new Hashtable<String,SMF_WalkMap1>();
     Set<String> keys = map_cache.keySet();
     for(String key: keys){
       g.map_cache.put(key, Lib_Util.saveCachedMap(map_cache.get(key), linkedtileset));
     }
+    System.out.println("Size of Map Cache in buffer: "+map_cache.size()+" / in globals: "+g.map_cache.size());
   }
 
   public static void LoadGlobals(GameState g) {
@@ -87,6 +87,8 @@ public class Buffer {
       map_cache.put(key, Lib_Util.loadCachedMap(g.map_cache.get(key)));
     }
     System.out.println("MAP CACHE SIZE (after LoadGlobals): "+Buffer.map_cache.size());
+    //System.out.println("Entry name = "+Buffer.map_cache.keys().nextElement());
+    //System.out.println("Entry name (globals) = "+g.map_cache.keys().nextElement());
   }
 
   /* General Stuff */
@@ -134,24 +136,7 @@ public class Buffer {
   // movement range matrix offsets
   public static int[] MMorig;
 
-  private static int CX, CY; // Camera X and Y offset in pixels
-
-  public static int getCX() {
-    return CX;
-  }
-
-  public static void setCX(int x) {
-    CX = x;
-  }
-
-  public static int getCY() {
-    return CY;
-  }
-
-  public static void setCY(int y) {
-    CY = y;
-  }
-
+  public static CameraManager camera = new CameraManager();
   public static int anim_toggle = 0; // TODO: Make private?
 
   private static int player; /* Currently controlled entity */
@@ -412,7 +397,7 @@ public class Buffer {
           "lever")) {
         return (-zone - 10);
       }
-      else if (Buffer.cur_script.getProperty("zone." + zone + ".adjacent").equals(
+      else if (Buffer.cur_script.getOrDefault("zone." + zone + ".adjacent","false").equals(
           "true")) {
         return (-zone - 10);
       }
@@ -490,7 +475,7 @@ public class Buffer {
         if (cur_map.getValue(x, y, 4) > 0) {
           String traptype = Buffer.cur_script.getProperty(
               "zone." + cur_map.getValue(x, y, 4) + ".trapname", "none");
-          System.out.println("Trap = "+traptype+" zone = "+cur_map.getValue(x, y, 4));
+          //System.out.println("Trap = "+traptype+" zone = "+cur_map.getValue(x, y, 4));
           if (!traptype.equals("none")) {
 
             int trap_id = Traps.getTrapId(traptype);
@@ -611,6 +596,8 @@ public class Buffer {
     if (player > ents.size() - 1) {
       player = 0;
     }
+    
+    camera.CameraOverride = false;
 
     cur_map.setValue(Player().s.x / tilesize, Player().s.y / tilesize, 5, 0);
 
