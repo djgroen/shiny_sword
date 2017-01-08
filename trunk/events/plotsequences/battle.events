@@ -2,7 +2,18 @@
 
 0.name=cliffside
 0.type=text
-0.text.0=Stor::What a magnificent, large, snow-covered mountain ahead!
+0.text.0=Stor::What a pretty, large, snowy mountain up ahead!
 0.text.1=Moshtar::I think you mean to say: what a magnificent, large, pack of rats ahead!
 0.text.2={camera 12,5}Rat::Squeeek!!
 0.text.3={camera Naemora}Naemora::There's no avoiding them. Let's take 'em down!
+
+1.name=snakepit
+1.type=text
+1.text.0=Moshtar::A pit full of straw and manure. This clearly poses an offer we could not resist!
+1.text.1=Seolean::Don't know why we wandered into this. I warned you guys...
+1.text.2=Lace::It is an interesting place actually. 
+1.text.3=Lace::*examines closely* 
+1.text.4=Lace::This is not a natural pit, as the collapse pattern is highly regular. There may be ruins or a dungeon underneath.
+1.text.5=Stor::Don't know about that. But you may want to look ahead instead of down!
+1.text.6={camera 18,5}Snake::His! HISSSS!!!
+1.text.7={camera Naemora}Naemora::They are clearly coming right at us. Let's descale these critters!

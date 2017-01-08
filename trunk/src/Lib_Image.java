@@ -308,6 +308,12 @@ public class Lib_Image {
     g.drawString(es.backstab + "", x + 2 * xinc - num_inc, y + yinc);
     g.drawString("Spot", x + xinc, y + 2 * yinc);
     g.drawString(es.spot + "", x + 2 * xinc - num_inc, y + 2 * yinc);
+    g.drawString("Style", x + xinc, y + 3 * yinc);
+    g.drawString(es.style + "", x + 2 * xinc - num_inc, y + 3 * yinc);
+    g.drawString("Element", x + xinc, y + 4 * yinc);
+    g.drawString(es.element + "", x + 2 * xinc - num_inc, y + 4 * yinc);
+    g.drawString("Weapon type", x + xinc, y + 5 * yinc);
+    g.drawString(es.weptype + "", x + 2 * xinc - num_inc, y + 5 * yinc);
   }
 
   public static void drawPicAndText(Graphics g, int x, int y, Image pic,

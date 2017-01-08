@@ -27,8 +27,8 @@ public class Lib_Map {
     Buffer.entityFile = null;
     Buffer.StartX = 0;
     Buffer.StartY = 0;
-    Buffer.mapname = mapname;
-
+    Buffer.curMapName = mapname;
+    
     Interactions.Reset();
     int type = Lib_Util.loadMap(mapname);
 

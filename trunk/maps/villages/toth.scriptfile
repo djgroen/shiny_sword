@@ -5,8 +5,49 @@ general.startx=22
 general.starty=22
 general.linkedtileset=kalavia.tiles
 #mark
-#zone
-zone.1.type=mapswitch
-zone.1.target=toth-cellar
-zone.1.mark=toth
+mark.E.x=38
+mark.E.y=19
 
+#zone
+zone.1.type=notify
+zone.1.text=Stor: Ah, this is my house.
+
+zone.2.type=bigtext
+zone.2.textfile=toth/introducing-toth.txt
+zone.2.adjacent=true
+
+zone.3.type=event
+zone.3.event=yCataclysm
+zone.3.eventfile=toth/toth-youth.events
+zone.3.adjacent=true
+
+zone.4.type=bigtext
+zone.4.textfile=ecology/nymph.txt
+zone.4.adjacent=true
+
+zone.5.type=chest
+zone.5.contents=200G
+zone.5.adjacent=true
+zone.5.id=toth-early
+
+zone.10.type=notify
+zone.10.text=Stor: The town storage. Here we retain supplies of food that we cannot create locally.
+
+zone.11.type=notify
+zone.11.text=Stor: Mephos' house. I keep wondering what these underground cellars are for...
+
+zone.12.type=notify
+zone.12.text=Stor: Lace lives here. Her parents appear to be away.
+
+zone.13.type=notify
+zone.13.adjacent=true
+zone.13.text=The painting depicts a glorious battle scene between a mounted knight and a dragon. The label reads "Nacer, 4803-4867". He probably was Lace's father?
+
+zone.14.type=event
+zone.14.event=yBed
+zone.14.eventfile=toth/toth-youth.events
+zone.14.adjacent=true
+
+zone.15.type=mapswitch
+zone.15.target=wilderness/outside-toth
+zone.15.mark=W

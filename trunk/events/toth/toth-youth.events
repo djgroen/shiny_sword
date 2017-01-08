@@ -1,0 +1,129 @@
+0.name=yMephos
+0.type=prompt
+0.text.0=[hiagain] As you may well know, Toth has not been the same since the Cataclysm. I was forced to erect a force field to protect our town. Now we cannot leave it anymore.
+0.text.1=Do we have enough food?>>yMephosFood
+0.text.2=What would I find outside of the force field?>>yMephosOutside
+0.text.3={if qCataclysm==0}Who caused the Cataclysm?>>yMephosCause
+0.text.4={if qCataclysm==1}Who caused the Cataclysm?>>yMephosCauseHonest
+0.text.5=[bye]
+
+1.name=yZandor
+1.type=prompt
+1.text.0=[hi] Welcome to Zandor's wares!
+1.text.1=What do you sell?>>zandorshop
+1.text.2=[tell] yourself.>>zandorintro
+
+2.name=zandorshop
+2.type=shop
+2.items=WoodenShortsword,IronDagger,WoodenStaff,Medicine,IronAxe
+
+3.name=zandorintro
+3.type=text
+3.text.0=I'm Zandor, a tradesman from Dalmar. I've settled here twelve years ago to peddle my wares.
+3.text.1=I sell all sorts of things, but specialize in weapons and rare herbs in particular.
+
+4.name=ySeolean
+4.type=text
+4.text.0=<Player>::Ah, Seolean! My closest friend, always in for an adventure.
+4.text.1=Hi Stor, look what I found!
+4.text.2=<Player>::Is that a gem?
+4.text.3=Yes, I saw somebody hiding it in the lake and fished it up!
+
+5.name=yNaemora
+5.type=text
+5.text.0=<Player>::Meet Naemora. She enjoys exercise, and I frequently spar with her.
+5.text.1=I love jumping across the water! Can you do it too <Player>?
+5.text.2=<Player>::No, I think I'm too fat.
+5.text.3=Oh, I'm sorry for that. Just keep practicing then!
+
+
+6.name=yMoshtar
+6.type=text
+6.text.0=<Player>::Ah, Moshtar. A good friend of mine, very helpful but sometimes a bit snarky.
+6.text.1=We're a family of limited means, not as lucky as many others. It's good to see you though.
+
+7.name=yLace
+7.type=text
+7.text.0=<Player>::Lace. She reads all the time, and wants to become a real mage one day.
+7.text.1=Hi <player>. My house is full of good books! Don't you want to read a few?
+
+8.name=yTyama
+8.type=text
+8.text.0=<Player>::Tyama. She lives in the house of Mephos, but I've never exchanged a word with her to be honest.
+8.text.1=(Tyama appears to be in deep meditation)
+
+9.name=yPatra
+9.type=text
+9.text.0=Hi <Player>. I'm sorry I can't offer you much. We're still mourning the loss of Kars. Why don't you have a chat with my son?
+
+10.name=yTomm
+10.type=text
+10.text.0=Hi Stor. I guess you want to talk to Naemora? Just go ahead.
+
+11.name=yMoox
+11.type=text
+11.text.0=That tent? Yes, that's mine. I got stuck here when the Cataclysm struck, so I got myself some temporary housing many years ago. 
+11.text.1=They say nothing is as permanent as temporary...
+
+12.name=yDog
+12.type=text
+12.text.0=Woof, woof!
+
+13.name=yLucy
+13.type=text
+13.text.0=Moox is the greatest person I know. He's so funny and strong! *Lucy takes another sip from her gin*
+
+14.name=yHann
+14.type=text
+14.text.0=[hi] Welcome to my shop!
+14.next.0=HannShop
+
+15.name=HannShop
+15.type=shop
+15.items=WoodenShortsword,WoodenDagger,WoodenLongsword
+
+16.name=yBed
+16.type=prompt
+16.text.0=Are you sure you want to go to sleep, and leave your childhood behind?
+16.text.1=[yes]>>ydreamsequence
+16.text.2=[no]
+
+17.name=ydreamsequence
+17.type=text
+17.text.0=(8 years later...)
+17.next.0=yBurning
+
+18.name=yBurning
+18.type=mapswitch
+18.text.0=villages/toth-burning
+
+19.name=yMephosFood
+19.type=text
+19.text.0=Definitely! I can magically craft common food items, and we still have plenty of exotic ingredients in the town storage.
+19.next.0=yMephos
+
+20.name=yMephosOutside
+20.type=text
+20.text.0=Beyond the barrier the lands are covered in Abyssal Fires. These fires are triggered by the Cataclysm, and keep spreading even when quenched.
+20.text.1=As far as I know, this town is all that remains of the Gothian Kingdom. The rest has been destroyed by the Fires.
+20.text.2=Along with the fires there are Abyssal Creatures, who feed on the fires. They are highly dangerous, killing all who can withstand the fire.
+20.next.0=yMephos
+
+21.name=yMephosCause
+21.text=text
+21.text.0=They say it was caused by a band of very skilled adventurers, but it doesn't matter anymore now, does it?
+21.next.0=yMephos
+
+22.name=yMephosCauseHonest
+22.text=text
+22.text.0=Okay, I'll be honest with you. I was one of the people who went to deep in that mountain, and caused the Cataclysm to occur...
+22.next.0=yMephos
+
+23.name=yCataclysm
+23.type=text
+23.text.0={if qCataclysm==0 say}{set qCataclysm=1}This shelf contains a book about the Cataclysm.
+23.next.0=yCataclysmBook
+
+24.name=yCataclysmBook
+24.type=bigtext
+24.textfile=toth/the-cataclysm.txt

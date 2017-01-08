@@ -1,0 +1,21 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/TMP4.mid
+general.startx=1
+general.starty=12
+general.linkedtileset=kalavia.tiles
+
+general.generated=false
+general.persistent=false
+
+#mark
+mark.W.x=1
+mark.W.y=12
+
+#zone
+zone.1.type=mapswitch
+zone.1.target=villages/toth
+zone.1.mark=E
+
+zone.2.type=notify
+zone.2.text=Stor: This is the force field that Mephos erected to protect us.

@@ -45,7 +45,6 @@ goldstart=100
 
 0.name=Example
 0.hue=0.95
-0.charclass=Swashbuckler
 0.level=1
 0.source=sprites/seolean.gif
 0.portrait=seolean.png
@@ -79,7 +78,6 @@ goldstart=100
 # Styles: Tank, Buff, Debuff, Heal, Muse, Stealth, Summon, Control, 
 # Hunter, Striker, AreaBlaster, TrapLayer, Terraformer, Looter, Contager, 
 # Seer, Siege Engine, Living Bomb, Long Range Striker. 
-
 #==============================================
 1.name=Stor
 1.hue=0.95
@@ -99,7 +97,7 @@ goldstart=100
 1.atkimage[1]=images/y_chris2.gif
 1.atkimage[2]=images/y_chris3.gif
 1.elements=Mundane,Rock,Sky
-1.styles=Tank,Striker
+1.styles=Tank,SiegeEngine
 1.joins_later=no
 1.ai=0
 1.ai_style=aggressive
@@ -118,7 +116,7 @@ goldstart=100
 2.willpower=5
 2.presence=6
 2.item0=WoodenDagger
-2.weptype=Dagger
+2.weptype=SmallBlade
 2.atkimage[0]=images/y_kyra1.gif
 2.atkimage[1]=images/y_kyra2.gif
 2.atkimage[2]=images/y_kyra3.gif
@@ -126,6 +124,7 @@ goldstart=100
 2.styles=Hunter,Striker
 2.ai=0
 2.ai_style=normal
+2.joins_later=no
 
 #==============================================
 3.name=Seolean
@@ -147,6 +146,7 @@ goldstart=100
 3.atkimage[2]=images/y_seolean3.gif
 3.elements=Mundane,Dust
 3.styles=Stealth,Looter
+3.joins_later=no
 
 #==============================================
 4.name=Lace
@@ -167,6 +167,7 @@ goldstart=100
 4.atkimage[2]=images/y_lace3.gif
 4.elements=Sky,Water,Void
 4.styles=Control,Terraformer,AreaBlaster
+4.joins_later=no
 
 #==============================================
 5.name=Moshtar
@@ -187,3 +188,25 @@ goldstart=100
 5.atkimage[2]=images/y_moshtar3.gif
 5.elements=Water,Chaos,Time
 5.styles=Heal,Buff
+5.joins_later=no
+#==============================================
+6.name=Tyama
+6.level=1
+6.source=sprites/tyama.png
+6.portrait=tyama.png
+6.reflexes=5
+6.endurance=2
+6.precision=6
+6.strength=4
+6.speed=5
+6.willpower=8
+6.presence=10
+6.item0=CottonGloves
+6.weptype=Gloves
+6.atkimage[0]=images/tyama.png
+6.atkimage[1]=images/tyama.png
+6.atkimage[2]=images/tyama.png
+6.elements=Light,Sky
+6.styles=Muse,Control
+6.joins_later=yes
+6.infight=0

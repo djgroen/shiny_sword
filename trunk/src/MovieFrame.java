@@ -173,7 +173,7 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
       Buffer.resetToPartyOnly();
       int px = Buffer.Player().s.x;
       int py = Buffer.Player().s.y;
-      SwitchMap(Buffer.mapname);
+      SwitchMap(Buffer.curMapName);
       Buffer.Player().s.x = px;
       Buffer.Player().s.y = py;
     }

@@ -1,0 +1,13 @@
+general.nextmap=wilderness/snakepit-walk
+general.maptype=battle
+general.music=music/1man.mid
+general.startx=12
+general.starty=15
+general.linkedtileset=kalavia.tiles
+general.repeating=no
+
+mark.S.x=12
+mark.S.y=20
+
+start.event=snakepit
+start.eventfile=plotsequences/battle.events

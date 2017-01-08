@@ -152,6 +152,7 @@ public class SpellSequencePanel extends JPanel implements ActionListener {
       d[curdef] = s.doEffect(a, d[curdef]);
       if (curdef < 1) {
         a.s.curmp -= s.mp_cost;
+        System.out.println("MP Cost paid by "+a.s.name);
       }
       if (a.s.curmp < 0) {
         System.out

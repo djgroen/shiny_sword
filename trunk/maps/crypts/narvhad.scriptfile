@@ -5,20 +5,28 @@ general.startx=11
 general.starty=30
 general.linkedtileset=kalavia.tiles
 
+start.event=narvhadcrypt
+start.eventfile=crypts/narvhad.events
+
 zone.1.type=mapswitch
 zone.1.target=wilderness/lake_of_reflection
 zone.1.mark=ruins
 
 zone.3.type=door
 zone.3.adjacent=true
+zone.3.key=Narvhad
 
 zone.2.type=chest
 zone.2.contents=BookOfNarvhad
 zone.2.id=15
 
 zone.4.type=notify
-zone.4.text=Kyra: Ancient ruins.... very cool!
+zone.4.text=Naemora: A crypt... how cool!
 
 zone.5.type=notify
 zone.5.text=Moshtar: Stay back, this could be dangerous.
+
+zone.6.type=mapswitch
+zone.6.target=crypts/narvhad1
+zone.6.mark=up
 

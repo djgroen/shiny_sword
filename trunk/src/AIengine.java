@@ -1,5 +1,14 @@
 public class AIengine {
 
+  /*TODO: monitor player movements, classify them using SAdoubles, 
+   * match them to AI algorithm behaviors in the same context and
+   * create adaptive AIs.
+   * 
+   * TODO: create a tool that classifies character movements according 
+   * to an AI style, and determine the AI style of that character on
+   * these classification weights.
+   */
+  
   /*
    * AI pathfinding algorithm. This only assesses which tiles are reachable, but
    * doesn't rank them.

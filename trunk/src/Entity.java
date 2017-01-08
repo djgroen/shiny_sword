@@ -77,8 +77,8 @@ public class Entity {
       /* Not guaranteed to load an event. It may generate a null event once to finish a conversation. */
     } else {
       try {
-        this.interactevent = Buffer.events.elementAt(Buffer
-            .findEvent(eventname));
+        this.interactevent = Buffer
+            .findEvent(eventname);
       } catch (ArrayIndexOutOfBoundsException e) {
         System.out
             .println("Critical error: Could not find event: " + eventname);

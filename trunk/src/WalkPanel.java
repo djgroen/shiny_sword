@@ -83,7 +83,7 @@ public class WalkPanel extends JPanel {
       if (WalkFrame.Shopping() == 1 || temp[0].equals("shop") == true) {
         // this.cur_map = cur_map;
         System.out.println(WalkFrame.TempResp());
-        ShopPanel.showshop(g, Buffer.mapname, "weapons"); // current map parsed
+        ShopPanel.showshop(g, Buffer.curMapName, "weapons"); // current map parsed
                                                           // with it to
         // get the shop.
       } else if (temp[0].equals("priest") == true) {

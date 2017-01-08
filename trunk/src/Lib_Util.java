@@ -166,6 +166,24 @@ public class Lib_Util {
     return true;
   }
   
+  public static boolean SpawnTile(int count, int xsize, int ysize, int layer, int value, boolean obs) {
+    for (int i = 0; i < count; i++) {
+      int x = (int) (Math.random() * ((double) xsize));
+      int y = (int) (Math.random() * ((double) ysize));
+      if (Buffer.getCurMap().getValue(x, y, 1) < 1
+          && Buffer.getCurMap().getValue(x, y, 5) < 1 && !Buffer.hasEntity(x,y)) {
+        //System.out.println(name+" PLACED " + x + " " + y);
+       Buffer.getCurMap().setValue(x, y, layer, value);
+       if(obs) {
+         Buffer.getCurMap().setValue(x, y, 5, value);
+       }
+      } else {
+        i--;
+      }
+    }
+    return true;
+  }
+  
   public static void SpawnZoneLine(String direction, int value, int zone_num) {
     if(direction.toLowerCase().equals("x")) {
       for(int i = 0; i < Buffer.getCurMap().width; i++) {
@@ -185,7 +203,7 @@ public class Lib_Util {
    */
   public static int loadMap(String name) {
     // initPartyFile(); //temp!
-    System.out.println("maps/" + name + ".scriptfile");
+    System.out.println("Loading: maps/" + name + ".scriptfile");
     int type = initScriptFile("maps/" + name + ".scriptfile");
     Buffer.map_type = type;
     // Added by elvenfyre to enable placement of entityfile name in scriptfile
@@ -271,6 +289,10 @@ public class Lib_Util {
         int trees = Integer.parseInt(Buffer.cur_script.getProperty("gen.trees",
             "0"));
         SpawnTileGroup(trees, xsize, ysize, "smalltree.txt");
+        
+        int stones = Integer.parseInt(Buffer.cur_script.getProperty("gen.stones",
+            "0"));
+        SpawnTile(stones, xsize, ysize, 1, 440, true);
         
         int zone_num = 0;
         while(true) {
@@ -668,11 +690,34 @@ public class Lib_Util {
       if (source.equals("none")) {
         stop = true;
       } else {
-        int tx = Integer.parseInt(entfile.getProperty(i + ".tx"));
-        int ty = Integer.parseInt(entfile.getProperty(i + ".ty"));
+        String xy = entfile.getProperty(i + ".xy","");
+        int tx, ty;
+        if(xy.contains(",")) {
+          String xys[] = xy.split(",");
+          tx = Integer.parseInt(xys[0]);
+          ty = Integer.parseInt(xys[1]);
+        }
+        else { 
+          tx = Integer.parseInt(entfile.getProperty(i + ".tx"));
+          ty = Integer.parseInt(entfile.getProperty(i + ".ty"));
+        }
         int type = Integer.parseInt(entfile.getProperty(i + ".type", "1"));
 
-        Entity e = new Entity(new Sprite(source), tx, ty);
+        float hue = (float) Double.parseDouble(entfile.getProperty(i + ".hue",
+            "0.0"));
+        float darken = (float) Double.parseDouble(entfile.getProperty(
+            i + ".darken", "0.0"));
+        
+        Sprite a = new Sprite(source);
+        for (int j = 0; j < a.frames.size(); j++) {
+          a.frames.setElementAt(
+              ConvertImage.Lighten(
+                  -darken,
+                  ConvertImage.ChangeHue(hue,
+                      ConvertImage.toBufferedImage(a.frames.get(j)))), j);
+        }
+        
+        Entity e = new Entity(a, tx, ty);
         EntityStatsBlock es = e.s;
 
         e.s.name = entfile.getProperty(i + ".name", "none");
@@ -920,6 +965,19 @@ public class Lib_Util {
         e.type = itemfile.getProperty(i + ".type", "text");
         int j = 0;
         boolean stop2 = false;
+        
+        /* More intuitive parsing for shop events */
+        if(e.type.equals("shop")) {
+          String items = itemfile.getProperty(i + ".items", "");
+          if(items.length()>0) {
+            String[] is = items.split(",");
+            e.event_text.add("generic");
+            for(int k=0; k<is.length; k++) {
+              e.event_text.add(is[k].trim());
+            }
+            stop2 = true;
+          }
+        }
         while (!stop2) {
           String t = itemfile.getProperty(i + ".text." + j, "none");
           if (t.equals("none")) {
@@ -938,10 +996,14 @@ public class Lib_Util {
         if (e.type.equals("join")) {
           e.event_text.addElement(itemfile.getProperty(i + ".joinname", "-1"));
         }
+        if (e.type.equals("bigtext")) {
+          e.event_text.addElement(itemfile.getProperty(i + ".textfile", "-1"));
+          e.next_event.add("-1");
+        }
 
         /* TODO: make more scalable. */
-        if (Buffer.findEvent(e.name) < 0) {
-          Buffer.events.addElement(e);
+        if (Buffer.findEvent(e.name) == null) {
+          Buffer.events.put(e.name, e);
         } else {
           stop = true;
         }

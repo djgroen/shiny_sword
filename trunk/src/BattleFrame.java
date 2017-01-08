@@ -96,7 +96,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     screen = new BattlePanel(cur_map, Buffer.Player().s.x, Buffer.Player().s.y);
 
     Buffer.MMorig = Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
-    
+
     timer = new Timer(Buffer.TimerDelay, this); // Timer delay.TWEAKABLE
     prompt = new JTextField("");
 
@@ -156,11 +156,15 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
           + start_file);
     }
     String start_event = Buffer.cur_script.getProperty("start.event", "none");
+    String start_once = Buffer.cur_script.getProperty("start.once_only", "true");
     if (!(start_event.equals("none"))) {
-      System.out.println("start_event");
-      current_event = Buffer.events.elementAt(Buffer.findEvent(start_event));
-      next_event = ResolveTextEvent(current_event);
-      start_script = true;
+      if (!EventScriptEngine.IsMapVisited(Buffer.curMapName) || start_once.equals("true")) {
+        EventScriptEngine.VisitMap(Buffer.curMapName);
+        System.out.println("start_event");
+        current_event = Buffer.findEvent(start_event);
+        next_event = ResolveTextEvent(current_event);
+        start_script = true;
+      }
     }
   }
 
@@ -193,7 +197,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   }
 
   public synchronized void stopAnimation() {
-    //timer.stop();
+    // timer.stop();
     Interactions.disabled = true;
     Buffer.camera.timer.stop();
   }
@@ -263,7 +267,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   int selected_spell_index_number = -1;
 
   public void actionPerformed(ActionEvent e) {
-    
+
     int newdirection = 0;
 
     /* A.I. targeting execution code!!! */
@@ -333,8 +337,9 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
       // Clear old moves
       if (curmove && Buffer.Player().s.y % Buffer.tilesize == 0
-          && Buffer.Player().s.x % Buffer.tilesize == 0 && movement.Move.left != 3
-          && movement.Move.right != 3 && movement.Move.up != 3 && movement.Move.down != 3) {
+          && Buffer.Player().s.x % Buffer.tilesize == 0
+          && movement.Move.left != 3 && movement.Move.right != 3
+          && movement.Move.up != 3 && movement.Move.down != 3) {
         curmove = false;
         movement.Move.up = 0;
         movement.Move.down = 0;
@@ -582,7 +587,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       }
     }
 
-    else // if((movement.Move.up+1)/2 != 1 && (movement.Move.down+1)/2 != 1 && (movement.Move.left+1)/2 != 1 &&
+    else // if((movement.Move.up+1)/2 != 1 && (movement.Move.down+1)/2 != 1 &&
+         // (movement.Move.left+1)/2 != 1 &&
          // (movement.Move.right+1)/2 != 1)
     {
       newdirection = 1;
@@ -626,7 +632,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       // Rejuvenate HP and MP on force(and auto revive)
       rejuvenateAll();
       if (Buffer.mapRepeatable.equals("no")) {
-        EventScriptEngine.WonBattle(Buffer.mapname);
+        EventScriptEngine.WonBattle(Buffer.curMapName);
       }
       SwitchMap(Buffer.nextMap);
       return false;
@@ -714,8 +720,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     if (mode == 0) {
       if (key == KeyEvent.VK_UP && movement.Move.up != 1) {
         /*
-         * "movement.Move.up != 1" prevents from queueing movement while the sprite is already
-         * moving in the corresponding direction
+         * "movement.Move.up != 1" prevents from queueing movement while the
+         * sprite is already moving in the corresponding direction
          */
         movement.Move.up = 3;
         movement.Move.opup = 1;
@@ -800,9 +806,9 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       this.paint(this.getGraphics());
     }
 
-    //temporary win and lost conditions.
+    // temporary win and lost conditions.
     else if (key == KeyEvent.VK_N) {
-      EventScriptEngine.WonBattle(Buffer.mapname);
+      EventScriptEngine.WonBattle(Buffer.curMapName);
       SwitchMap(Buffer.nextMap);
     } else if (key == KeyEvent.VK_R) {
       SwitchMap(Buffer.lastMapName);
@@ -1084,8 +1090,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   }
 
   private void StartText(String entitytext) {
-    tempresp = SpeechFactory.makeSpeech(
-        EventScriptEngine.Parse(entitytext),
+    tempresp = SpeechFactory.makeSpeech(EventScriptEngine.Parse(entitytext),
         EventScriptEngine.getP());
   }
 
@@ -1104,8 +1109,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       if (e.event_text.size() < 2) {
         if (e.next_event.elementAt(0).equals("-1"))
           return null;
-        return Buffer.events.elementAt(Buffer.findEvent(e.next_event
-            .elementAt(0)));
+        return Buffer.findEvent(e.next_event
+            .elementAt(0));
       } else {
         GameEvent f = new GameEvent();
         f.next_event = e.next_event;

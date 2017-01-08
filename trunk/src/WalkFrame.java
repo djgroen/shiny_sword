@@ -151,9 +151,15 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
           + start_file);
     }
     String start_event = Buffer.cur_script.getProperty("start.event", "none");
+    String start_once = Buffer.cur_script
+        .getProperty("start.once_only", "true");
     if (!(start_event.equals("none"))) {
-      nextEvent = ResolveEvent(Buffer.events.elementAt(Buffer
-          .findEvent(start_event)));
+      if (!EventScriptEngine.IsMapVisited(Buffer.curMapName)
+          || start_once.equals("true")) {
+        EventScriptEngine.VisitMap(Buffer.curMapName);
+        nextEvent = ResolveEvent(Buffer
+            .findEvent(start_event));
+      }
     }
   }
 
@@ -478,25 +484,25 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     tempresp = SpeechFactory.makeSpeech(
         EventScriptEngine.Parse(e.event_text.elementAt(0)),
         EventScriptEngine.getP());
-    Interactions.text = e.event_text;
-    Interactions.dtext = SpeechFactory.makeSpeech(
-        EventScriptEngine.filterTildeAndBrackets(e.event_text),
-        EventScriptEngine.getP());
-    Interactions.next = e.next_event;
+    Interactions.text = (Vector<String>) e.event_text.clone();
+    Interactions.next = (Vector<String>) e.next_event.clone();
     /*
      * This part eliminates prompt options that are empty due to a
      * non-triggering if statement.
      */
-    for (int i = 0; i < Interactions.dtext.size(); i++) {
+    int i=0;
+    while (i < Interactions.text.size()) {
       if (EventScriptEngine.Parse(Interactions.text.get(i)) == "") {
-        // System.out.println("removing: "+e.event_text.get(i) + " " +
-        // e.next_event.get(i));
-        e.event_text.remove(i);
-        e.next_event.remove(i);
-        Interactions.dtext.remove(i);
-        i--;
+        System.out.println("removing: "+Interactions.text.get(i) + " ");
+        Interactions.text.remove(i);
+        Interactions.next.remove(i);
+      } else {
+        i++;
       }
     }
+    Interactions.dtext = SpeechFactory.makeSpeech(
+        EventScriptEngine.filterTildeAndBrackets(Interactions.text),
+        EventScriptEngine.getP());
     Interactions.setMode("prompt");
   }
 
@@ -515,7 +521,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     if (e.next_event.elementAt(0).equals("-1")) {
       return null;
     }
-    return Buffer.events.elementAt(Buffer.findEvent(e.next_event.elementAt(0)));
+    return Buffer.findEvent(e.next_event.elementAt(0));
   }
 
   public GameEvent GoToNextEvent(GameEvent e) {
@@ -615,8 +621,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
             mode = 0;
             return null;
           } else {
-            activeEvent = Buffer.events.elementAt(Buffer.findEvent(e.next_event
-                .elementAt(i)));
+            activeEvent = Buffer.findEvent(e.next_event
+                .elementAt(i));
             return ResolveEvent(activeEvent);
           }
         }
@@ -627,13 +633,13 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
     } else if (e.type.equals("random")) {
       double selected = Math.random() * e.event_text.size();
       // System.out.println("Random gives: "+selected+", size="+e.event_text.size());
-      return ResolveEvent(Buffer.events.elementAt(Buffer.findEvent(e.next_event
-          .elementAt((int) selected))));
+      return ResolveEvent(Buffer.findEvent(e.next_event
+          .elementAt((int) selected)));
     } else if (e.type.equals("bigtext")) {
       System.out.println("texts/" + e.event_text.elementAt(0));
       tempresp = FileIO.loadText("texts/" + e.event_text.elementAt(0));
       bigtext = true;
-      return GoToNextEvent(e);
+      return NextEvent(e);
     } else if (e.type.equals("mapswitch")) {
       String target = e.event_text.elementAt(0);
       if (EventScriptEngine.IsBattleNeeded(target) == false) {
@@ -716,7 +722,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         EventScriptEngine.QuickLoad();
         int px = Buffer.Player().s.x;
         int py = Buffer.Player().s.y;
-        SwitchMap(Buffer.mapname);
+        SwitchMap(Buffer.curMapName);
         Buffer.Player().s.x = px;
         Buffer.Player().s.y = py;
       }
@@ -762,7 +768,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
       if (choice > 0 && choice < Buffer.Party.size()) {
         int temp_x = Buffer.Player().s.x;
         int temp_y = Buffer.Player().s.y;
-        
+
         Entity ent = Buffer.Party.get(choice);
         Buffer.Party.insertElementAt(ent, 0);
         Buffer.Party.remove(choice + 1);
@@ -779,7 +785,7 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
         contextmenu = ContextMenu.handleKeyEvent(e);
 
         if (contextmenu == 2) {
-          SwitchMap(Buffer.mapname);
+          SwitchMap(Buffer.curMapName);
           Buffer.Player().s.x = ContextMenu.temp_x;
           Buffer.Player().s.y = ContextMenu.temp_y;
           contextmenu = 0;
@@ -803,8 +809,8 @@ public class WalkFrame extends JFrame implements ActionListener, KeyListener,
               if (Interactions.next.elementAt(i).equals("-1")) {
                 nextEvent = null;
               } else {
-                nextEvent = Buffer.events.elementAt(Buffer
-                    .findEvent(Interactions.next.elementAt(i)));
+                nextEvent = Buffer
+                    .findEvent(Interactions.next.elementAt(i));
               }
             }
             Interactions.setMode("");

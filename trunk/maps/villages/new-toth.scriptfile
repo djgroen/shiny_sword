@@ -10,7 +10,8 @@ general.persistent=true
 
 gen.xsize=60
 gen.ysize=60
-gen.trees=500
+gen.trees=300
+gen.stones=150
 gen.zone.1=east
 gen.zone.2=south
 gen.zone.3=north

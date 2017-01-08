@@ -84,7 +84,7 @@ public class Interactions {
           if (Buffer.getCurMap().getValue(dest_x, dest_y, 3) == 0) {
             Buffer.Player().s.x = dest_x * Buffer.tilesize;
             Buffer.Player().s.y = dest_y * Buffer.tilesize;
-            interface_elements.Notification.Add("<Player> jumped.");
+            interface_elements.Notification.Add(Buffer.Player().s.name+" jumped.");
           }
         }
       }
@@ -127,11 +127,29 @@ public class Interactions {
         int gold = 5;
         Buffer.gold += gold;
         interface_elements.Notification
-            .Add("<Player> opens the barrel, and gains " + gold + " gold.");
+            .Add(Buffer.Player().s.name+" opens the barrel, and gains " + gold + " gold.");
       }
     }
   }
 
+  private static void MineStone(int tx, int ty) {
+    if (Buffer.Player().s.element.contains("Rock") || Buffer.Player().s.element.contains("Mundane") || Buffer.Player().s.weptype.contains("Pick")) {
+      int stone_tile = 440;
+
+      // If choppable.
+      if (Buffer.getCurMap().getValue(tx, ty, 1) == stone_tile) {
+        // remove stone
+        Buffer.getCurMap().setValue(tx, ty, 1, 0);
+        Buffer.getCurMap().setValue(tx, ty, 5, 0);
+
+        int stone = 1;
+        Buffer.stone += stone;
+        interface_elements.Notification.Add("The mined rock provides " + stone
+            + " pieces of stone.");
+      }
+    }
+  }
+  
   private static void Chop(int tx, int ty) {
     if (Buffer.Player().s.weptype.contains("Axe")) {
       int trunk_tile = 44;
@@ -198,6 +216,7 @@ public class Interactions {
     OpenBarrel(tx, ty);
     QuenchFire(tx, ty);
     Jump(tx, ty, dest_x, dest_y);
+    MineStone(tx, ty);
   }
 
   private static void WalkLeft(boolean movestring) {

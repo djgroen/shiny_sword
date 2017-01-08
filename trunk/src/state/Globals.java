@@ -8,4 +8,5 @@ public class Globals implements Serializable {
   public String CurrentMap;
   
   public int wood;
+  public int stone;
 }

@@ -48,7 +48,7 @@ Shortsword.parry=5
 Shortsword.range=0
 #=============================
 Dagger.name=Dagger
-Dagger.type=Light
+Dagger.type=SmallBlade,Light
 Dagger.price=60
 Dagger.image=items/dagger.gif
 Dagger.damage=2

@@ -61,6 +61,19 @@ public class EventScriptEngine {
     System.out.println("Won battle: " + a);
     g.battles.put(a, new Integer(1));
   }
+  
+  public static boolean IsMapVisited(String a) {
+    if (g.visits.containsKey(a)) {
+      return false;
+    } else {
+      return true;
+    }
+  }
+
+  public static void VisitMap(String a) {
+    System.out.println("Visited map: " + a);
+    g.visits.put(a, new Integer(1));
+  }
 
   public static void giveKey(String a) {
     Integer keyval;
@@ -114,6 +127,9 @@ public class EventScriptEngine {
     if (code.toLowerCase().equals("wood")) {
       Buffer.wood = value;
       return;
+    } else if (code.toLowerCase().equals("stone")) {
+      Buffer.stone = value;
+      return;
     } else if (code.toLowerCase().equals("gold")) {
       Buffer.gold = value;
       return;
@@ -144,6 +160,8 @@ public class EventScriptEngine {
 
     if (code.toLowerCase().equals("wood")) {
       var = Buffer.wood;
+    } else if (code.toLowerCase().equals("stone")) {
+      var = Buffer.stone;
     } else if (code.toLowerCase().equals("gold")) {
       var = Buffer.gold;
     } else if (code.toLowerCase().equals("spot")) {
@@ -297,6 +315,8 @@ public class EventScriptEngine {
       Buffer.gold += Integer.parseInt(item.substring(0, item.length() - 1));
     } else if (item.matches("[0-9]+(wood|Wood)")) {
       Buffer.wood += Integer.parseInt(item.substring(0, item.length() - 1));
+    } else if (item.matches("[0-9]+(stone|Stone)")) {
+      Buffer.stone += Integer.parseInt(item.substring(0, item.length() - 1));
     } else if (item.matches("[0-9]+(EXP|exp|Exp)")) {
       int exp_increase = Integer.parseInt(item.substring(0, item.length() - 3));
       for (int i = 0; i < Buffer.Party.size(); i++) {
@@ -346,6 +366,14 @@ public class EventScriptEngine {
     if (item.matches("[0-9]+(wood|Wood)")) {
       Buffer.wood -= Integer.parseInt(item.substring(0, item.length() - 4));
       if (Buffer.wood >= 0)
+        return true;
+      else
+        return false;
+    }
+    
+    if (item.matches("[0-9]+(stone|Stone)")) {
+      Buffer.stone -= Integer.parseInt(item.substring(0, item.length() - 5));
+      if (Buffer.stone >= 0)
         return true;
       else
         return false;

@@ -113,6 +113,22 @@ public class SpeechFactory {
     return Choose(s);
   }
   
+  public static String speechBye(int[] p) {
+    Vector<String> s = new Vector<String>();
+    
+    s.add("Bye.");
+    s.add("I have to go now. See you later");
+    s.add("Goodbye.");
+    if(p[1]>500) { s.addElement("See you soon!"); }
+    if(p[1]>600) { s.addElement("Later."); }
+    if(p[1]<400) { s.addElement("So long..."); }
+    if(p[4]>550) { s.addElement("Buh-bye!"); }
+    if(p[3]>600) { s.add("Bye..."); }
+    if(p[4]<350 || p[1]<350) { s.add("Bye (loser)."); }
+    
+    return Choose(s);
+  }
+  
   public static String speechHi(int[] p) {
     Vector<String> s = new Vector<String>();
     
@@ -262,6 +278,7 @@ public class SpeechFactory {
     s = s.replace("[yes]",speechYes(p)); //accept/reject type
     s = s.replace("[hifriend]",speechHi(p));
     s = s.replace("[hi]",speechHi(p));
+    s = s.replace("[bye]",speechBye(p));
     s = s.replace("[hiagain]",speechHiAgain(p));
     s = s.replace("[toobad]",speechTooBad(p));
     s = s.replace("[dislikehi]",speechDislikeHi(p));

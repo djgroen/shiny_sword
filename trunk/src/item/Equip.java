@@ -5,11 +5,11 @@ import state.Item;
 
 public class Equip {
 
-  public static void UnEquipItem(EntityStatsBlock e, int itemslot) {
-    if (e.equipped[itemslot]) {
-      e.equipped[itemslot] = false;
-      Item i = e.item[itemslot];
-      applyItemEquipEffects(e, i, -1);
+  public static void UnEquipItem(EntityStatsBlock s, int itemslot) {
+    if (s.equipped[itemslot]) {
+      s.equipped[itemslot] = false;
+      Item i = s.item[itemslot];
+      applyItemEquipEffects(s, i, -1);
       System.out.println("Unequipped the item in slot " + itemslot
           + " with name " + i.wname);
     }
@@ -25,15 +25,15 @@ public class Equip {
   
 
   /* Apply item effects. Multiplier is 1 when equipping, and -1 when unequipping. */
-  public static void applyItemEquipEffects(EntityStatsBlock e, Item i, int multiplier) {
-    e.damran += i.damage*multiplier;
-    e.impact += i.mass*multiplier;
-    e.range += i.range*multiplier;
-    e.dod += i.getAbility("Parry")*multiplier;
-    e.backstab += i.getAbility("Backstab")*multiplier;
-    e.armor += i.getAbility("Armor")*multiplier;
-    e.spellres += i.getAbility("Spell Resistance")*multiplier;
-    e.abilities.put("Spell Boost", ""+i.getAbility("Spell Power")*multiplier);
+  public static void applyItemEquipEffects(EntityStatsBlock s, Item i, int multiplier) {
+    s.damran += i.damage*multiplier;
+    s.impact += i.mass*multiplier;
+    s.range += i.range*multiplier;
+    s.dod += i.getAbility("Parry")*multiplier;
+    s.backstab += i.getAbility("Backstab")*multiplier;
+    s.armor += i.getAbility("Armor")*multiplier;
+    s.spellres += i.getAbility("Spell Resistance")*multiplier;
+    s.abilities.put("Spell Boost", ""+i.getAbility("Spell Power")*multiplier);
   }
 
   public static boolean isItemEquipable(EntityStatsBlock es, Item i) {
@@ -64,7 +64,7 @@ public class Equip {
       }
     }
   
-    applyItemEquipEffects(e, i, itemslot);    
+    applyItemEquipEffects(e, i, 1);    
     e.equipped[itemslot] = true;
     System.out.println("Handed out a " + i.wname + " and equipped it in slot "
         + itemslot);

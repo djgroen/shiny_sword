@@ -5,6 +5,7 @@ import java.awt.*;
 import javax.swing.JFrame;
 
 import event.GameEvent;
+import state.CachedMap;
 import state.Item;
 import state.GameState;
 import item.Construction;
@@ -33,7 +34,7 @@ public class Buffer {
   public static boolean MusicOn = false; // Music disabled
   public static double ScaleRatio = 1.0; // Graphics scaling ratio
   public static int Intro = 1; // Whether intro is played or not.
-  public static String mapname; // name of the current map
+  public static String curMapName; // name of the current map
   public static String mapMarker; // marker point where the player starts.
   public static boolean roofs = true; // trigger roof rendering in the game.
 
@@ -43,6 +44,7 @@ public class Buffer {
 
   /* Stockpile */
   public static int wood = 0;
+  public static int stone = 0;
   
   /* Map cache code */
   public static Hashtable<String,WalkMap> map_cache = new Hashtable<String,WalkMap>();
@@ -63,8 +65,9 @@ public class Buffer {
   /* Save Globals to a GameState */
   public static void SaveGlobals(GameState g) {
     g.g.gold = gold;
-    g.g.CurrentMap = mapname;
+    g.g.CurrentMap = curMapName;
     g.g.wood = wood;
+    g.g.stone = stone;
     
     Set<String> keys = map_cache.keySet();
     for(String key: keys){
@@ -76,8 +79,9 @@ public class Buffer {
   public static void LoadGlobals(GameState g) {
     System.out.println("Loading mapname " + g.g.CurrentMap);
     gold = g.g.gold;
-    mapname = g.g.CurrentMap;
+    curMapName = g.g.CurrentMap;
     wood = g.g.wood;
+    stone = g.g.stone;
     
     System.out.println("MAP CACHE SIZE (before LoadGlobals): "+Buffer.map_cache.size());
     map_cache = new Hashtable<String,WalkMap>();
@@ -119,7 +123,6 @@ public class Buffer {
   // scripting
   public static String nextMap;
   public static String lastMapName;
-  public static String curMapName;
   public static String currentMusic;
   public static String entityFile;
   public static String mapFile;
@@ -149,7 +152,7 @@ public class Buffer {
   public static int gold; // have to put it somewhere.
 
   /* GameEvents */
-  public static Vector<GameEvent> events = new Vector<GameEvent>();
+  public static Hashtable<String,GameEvent> events = new Hashtable<String,GameEvent>();
 
   /* Shop Composition */
   public static Vector<Shop> shop = new Vector<Shop>();
@@ -265,17 +268,11 @@ public class Buffer {
   }
   
   /* Find a character in the party file by name */
-  public static int findEvent(String name) {
+  public static GameEvent findEvent(String name) {
     if (name.equals("none")) {
-      return (-1);
+      return (null);
     }
-    for (int i = 0; i < events.size(); i++) {
-      if (events.elementAt(i).name.equals(name)) {
-        return i;
-      }
-    }
-    //System.out.println("Unable to find event with name: " + name);
-    return (-1);
+    return events.getOrDefault(name, null);
   }
 
   // returns amount of sprites currently loaded

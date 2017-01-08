@@ -103,8 +103,8 @@ public class Zone {
         System.out.println("ERROR: Field zone." + zonenum
             + ".event does not appear to exist in the map .scriptfile!");
       } else {
-        f.nextEvent = f.ResolveEvent(Buffer.events.elementAt(Buffer
-            .findEvent(ename)));
+        f.nextEvent = f.ResolveEvent(Buffer
+            .findEvent(ename));
         f.repaint();
       }
     } else if (type.equals("mapswitch")) {

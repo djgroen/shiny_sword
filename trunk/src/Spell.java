@@ -50,6 +50,8 @@ public class Spell {
     this.name = name + " level " + level;
     this.power = Integer.parseInt(pfile.getProperty(name + "." + level
         + ".power"));
+    this.mp_cost = Integer.parseInt(pfile.getProperty(name + "." + level
+        + ".mp_cost"));
     this.range = Integer.parseInt(pfile.getProperty(name + "." + level
         + ".range"));
     this.area_size = Integer.parseInt(pfile.getProperty(name + "." + level

@@ -25,6 +25,9 @@ public class GameState implements Serializable {
   /* Battle status flags */
   public Hashtable<String,Integer> battles = new Hashtable<String,Integer>();
   
+  /* Visited maps flags */
+  public Hashtable<String,Integer> visits = new Hashtable<String,Integer>();
+  
   /* Cache of stored (and modified) maps. */
   public Hashtable<String,CachedMap> map_cache = new Hashtable<String,CachedMap>();
   
