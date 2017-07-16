@@ -236,7 +236,7 @@ public class Lib_Image {
     drawWindow(g, x, y, 100, 50);
     g.setColor(Color.white);
     g.setFont(Buffer.tinyboldtxt);
-    g.drawString("«Prev Next»", x + 8, y + 30);
+    g.drawString("<<Prev Next>>", x + 8, y + 30);
   }
 
   public static void drawBaseInfo(Graphics g, EntityStatsBlock es, int x, int y) {
@@ -672,8 +672,25 @@ public class Lib_Image {
       }
     }
 
-    /* Fourth Layer */
+    /* Fourth Layer: Game style */
     if (layer == 6 && map.getValue(ptx, pty, 6) == 0) {
+      for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
+        for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
+          if (map.getValue(i, j, 6) > 0) {
+            // tile_v[i][j][1] = Lib_Image.fastDraw((Graphics2D) g,
+            // tile_v[i][j][1], Buffer.tilesize*i-ini_x,
+            // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
+            g.drawImage(map.getBlock(i, j, 6), Buffer.tilesize * i - ini_x,
+                Buffer.tilesize * j - ini_y, m);
+            // slow drawing because VolatileImages don't seem to support
+            // transparency
+          }
+        }
+      }
+    }
+    
+    /* Fourth Layer: SMEE STYLE */
+    if (layer == 60) {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           if (Buffer.visibleRoofs == true) {

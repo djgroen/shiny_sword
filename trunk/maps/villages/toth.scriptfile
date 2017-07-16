@@ -51,3 +51,7 @@ zone.14.adjacent=true
 zone.15.type=mapswitch
 zone.15.target=wilderness/outside-toth
 zone.15.mark=W
+
+zone.16.type=mapswitch
+zone.16.target=wilderness/toth-nef
+zone.16.mark=S

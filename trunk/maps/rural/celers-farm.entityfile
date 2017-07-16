@@ -1,0 +1,15 @@
+1.tx=13
+1.source=sprites/horse.png
+1.ty=45
+1.responsive=smart
+1.eventfile=animals.events
+1.event=horse
+1.f=1
+
+2.tx=7
+2.source=sprites/horse.png
+2.ty=42
+2.responsive=smart
+2.eventfile=animals.events
+2.event=horse
+2.f=1

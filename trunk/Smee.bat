@@ -1,1 +1,1 @@
-java -cp bin Smee
+java -cp ShinySword/build/classes Smee

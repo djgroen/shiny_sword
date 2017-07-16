@@ -28,3 +28,7 @@ zone.3.adjacent=true
 
 zone.4.type=notify
 zone.4.text=Seolean: That's a nest you're walking into, <Player>.
+
+zone.5.type=mapswitch
+zone.5.target=battles/snakepit
+zone.5.mark=W

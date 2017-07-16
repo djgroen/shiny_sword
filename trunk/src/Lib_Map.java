@@ -53,7 +53,7 @@ public class Lib_Map {
       w.setTitle("Shiny Sword");
       // main.setSize(365, 265);
       w.setSize((int) (Buffer.screenx * Buffer.ScaleRatio + 5),
-          (int) (Buffer.screeny * Buffer.ScaleRatio + 25));
+          (int) (Buffer.screeny * Buffer.ScaleRatio + 40)); //was 25
       w.init();
       w.setResizable(false);
       w.setVisible(true);

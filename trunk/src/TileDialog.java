@@ -53,7 +53,7 @@ public class TileDialog extends JDialog implements ActionListener,
 
 		int tps = 672; // tilepanelsize
 		int gy = 420; // button grid y offset
-        int[] col = {tps+20, tps+120, tps+220};
+        int[] col = {tps+20, tps+120, tps+220, tps+320, tps+420};
         int[] row = {gy+10, gy+40, gy+70, gy+100, gy+130, gy+160};
 		
 		CreateButton("Paint", "P", col[0], row[0], 80, 20);
@@ -62,19 +62,23 @@ public class TileDialog extends JDialog implements ActionListener,
 
 		CreateButton("blur", "TTBlur", col[0], row[1], 80, 20);
 		CreateButton("hue", "TTHue", col[1], row[1], 80, 20);
-		CreateButton("Tdrop", "TTTDrop", col[2], row[1], 80, 20);
+		CreateButton("Ltop", "TTTDrop", col[2], row[1], 80, 20);
+                CreateButton("L 25%", "TTL25%", col[3], row[1], 80, 20);
+                CreateButton("L 75%", "TTL75%", col[4], row[1], 80, 20);
 		
 		CreateButton("Dither 5%", "TTDith5", col[0], row[2], 100, 20);
 		CreateButton("Dither 20%", "TTDith20", col[1], row[2], 100, 20);
-    CreateButton("Bdrop", "TTBDrop", col[2], row[2], 80, 20);
+                CreateButton("Dbottom", "TTBDrop", col[2], row[2], 80, 20);
+                CreateButton("D 25%", "TTD25%", col[3], row[2], 80, 20);
+                CreateButton("D 75%", "TTD75%", col[4], row[2], 80, 20);
 		
 		CreateButton("Noise 5", "TTNoise5", col[0], row[3], 100, 20);
 		CreateButton("Noise 20", "TTNoise20", col[1], row[3], 100, 20);
-    CreateButton("Lighten", "TTLighten", col[2], row[3], 80, 20);
+                CreateButton("Lighten", "TTLighten", col[2], row[3], 80, 20);
 		
 		CreateButton("Rotate", "TTRotate", col[0], row[4], 80, 20);
 		CreateButton("mirror", "TTMirror", col[1], row[4], 80, 20);
-    CreateButton("Darken", "TTDarken", col[2], row[4], 80, 20);
+                CreateButton("Darken", "TTDarken", col[2], row[4], 80, 20);
 		
 		CreateButton("Copy", "TTCopy", col[0], row[5], 80, 20);
 		CreateButton("Paste", "TTPaste", col[1], row[5], 80, 20);
@@ -205,8 +209,16 @@ public class TileDialog extends JDialog implements ActionListener,
 			} else if (se.endsWith("Hue")) {
 				tile.Hue(0.05f);
 			} else if (se.endsWith("TDrop")) {
-        tile.Drop(0.005f,true);
-      }	else if (se.endsWith("Lighten")) {
+                          tile.Drop(0.005f,true);
+                        } else if (se.endsWith("L25%")) {
+                          tile.Quarter(0.005f,true);
+                        } else if (se.endsWith("D25%")) {
+                          tile.Quarter(0.005f,false);
+                        } else if (se.endsWith("L75%")) {
+                          tile.ThreeQuarter(0.005f,true);
+                        } else if (se.endsWith("D75%")) {
+                          tile.ThreeQuarter(0.005f,false);
+                        } else if (se.endsWith("Lighten")) {
         tile.Lighten(0.05f);
       } else if (se.endsWith("Darken")) {
         tile.Lighten(-0.05f);

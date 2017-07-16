@@ -1,0 +1,77 @@
+#This is an events file specific for intellectual Lace.
+
+0.name=lace00
+0.type=switch
+0.text.0={if qLace==0 say}>>lacewakesup
+0.text.1={if qLace==1 say}>>lacenewtown
+0.text.2={if qLace==2 say}>>laceflavour
+
+1.name=lacewakesup
+1.type=text
+1.text.0={set qLace=1}We are, indeed, in a different reality altogether. The very fabric of this world is unlike Toth.
+1.text.1=The details will make all the difference, so let's stay sharp.
+
+2.name=lacenewtown
+2.type=switch
+2.text.0={if stone>24}>>laceguildopen
+2.text.1={if stone<25}>>laceguildbuild
+
+3.name=laceguildbuild
+3.type=text
+3.text.0=Hi <player>. I would like to build a small library, but I will need 25 pieces of stone to do so. Can you find them for me?
+
+4.name=laceguildopen
+4.type=prompt
+4.text.0=[hiagain] I think you may have sufficient stone now. Can I use them to build the library?
+4.text.1=[yes]
+4.next.1=lacebuild
+4.text.2=[no]
+
+5.name=lacebuild
+5.text.0={take 25stone}{gen Library5x4 30,20}{set qlace=2}Excellent! The library will be built before you know it!
+
+6.name=laceflavour
+6.type=prompt
+6.text.0=Hello <player>. What can I do for you today?
+6.text.1=How is the library doing>>lacelib
+6.text.2=Did you learn anything new about this place?>>laceintel
+6.text.3={if qNarvhad==1}Can you decipher this book about Narvhad?>>lacenarvhad
+6.text.4={if qNarvhad==2}Do you know how I can get into Narvhad's crypt?>>lacenarvhad2
+6.text.5={if iBookOfTolg>0}Is this tome of Tolg of any use to you?>>lacenarvhad3
+6.text.6={if qNarvhad==4}Did you find anything else in Narvhad's obituary?>>lacenarvhad4
+
+7.name=lacelib
+7.type=text
+7.text.0=Thank you for helping with the library. I've already found a few interesting books to stock the library with.
+7.text.1=You may want to read the one about force stones, for starters.
+
+8.name=laceintel
+8.type=text
+8.text.0=The landscape at the Lake of Reflection looks very unnaturally uneven and varied. I cannot help but think that there are some large underground structures there.
+8.text.1=For sure the pit to the southwest of the lake must have something underneath...
+
+9.name=lacenarvhad
+9.type=text
+9.text.0={set qNarvhad=2}What an interesting find! This book is in the Ranman language, which I am not really familiar with.
+9.text.1=Judging by its cover, I would estimate that the book has to be at least 300 years old.
+9.text.2=Additionally, by using my knowledge from other languages I can decipher minor elements. The book appears to be an obituary, describing his life.
+9.text.3=I notice passages about dust storms and disintegration. Perhaps this man was some type of dust mage?
+
+10.name=lacenarvhad2
+10.type=text
+10.text.0={set qNarvhad=3}Enter his crypt? That certainly sounds like a dangerous undertaking! The grave is very old, so perhaps the door can be lockpicked by Seolean?
+10.text.1=Alternatively, it could be that one of his descendants possesses the key. The book may provide hints on the whereabouts of these descendants.
+10.text.2=But I cannot decipher these right now. To do so, I will need to have at least one other time written in the Ranman language.
+
+11.name=lacenarvhad3
+11.type=text
+11.text.0={take iBookOfTolg}Oh, excellent! This book is bilingual!
+11.text.1={learn Lace LanguageRanman}(Lace spends a few tens of minutes studying the book).
+11.text.2=Okay, it's much clearer now. Apparently Ranman appears to have grown up in a region called the Coronites.
+11.text.3={set qNarvhad=4}I would say that it's rather likely that his descendants either still reside there, or that you will find more helpful evidence.
+11.text.4=By the way, I will also use the book to learn the Ranman language. Perhaps that may help us to communicate with the descendants.
+
+12.name=lacenarvhad4
+12.type=text
+12.text.0=Yes, more things are becoming clear now. It appears that he used to lead a sect called the Ash Lords, but fell in disfavour later in his life.
+12.text.1=Also, it is clear that he did not write his own obituary. I wonder who wrote it, if not the members of his sect?

@@ -49,8 +49,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   private JFrame jframeparent = this;
 
   SmeePanel screen;
-  int twidth = 1366;
-  int theight = 600;
+  int twidth = 1920;
+  int theight = 1080;
 
   int scrwidth = twidth * 3 / 5;
   int scrheight = theight - 100;
@@ -62,7 +62,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   int tsheight = scrheight - 10;
 
   int scrx = 20;
-  int scry = 19;
+  int scry = 5;
 
   int map_mtx = 0;
   int map_mty = 0;
@@ -286,8 +286,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     f.drawString(mouseover, 600, scrheight + 72);
   }
 
-  int row1y = 26;
-  int row2y = 52;
+  int row1y = 36;
+  int row2y = 62;
 
   public void paint(Graphics f) {
     super.paint(f);
@@ -812,11 +812,13 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /* Toggle Roof visibility */
     if (checkButton("Toggle Roofs")) {
       this.stopAnimation();
+      System.out.println(Buffer.visibleRoofs);
       if (Buffer.visibleRoofs == true) {
         Buffer.visibleRoofs = false;
       } else {
         Buffer.visibleRoofs = true;
       }
+      System.out.println(Buffer.visibleRoofs);
       this.startAnimation();
     }
 

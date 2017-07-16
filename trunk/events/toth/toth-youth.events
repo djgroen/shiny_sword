@@ -1,10 +1,10 @@
 0.name=yMephos
 0.type=prompt
-0.text.0=[hiagain] As you may well know, Toth has not been the same since the Cataclysm. I was forced to erect a force field to protect our town. Now we cannot leave it anymore.
+0.text.0=[hi] I am Mephos, the Governor of Toth. As you may well know, Toth has not been the same since the Great Collapse 185 years ago. We live largely in isolation now.
 0.text.1=Do we have enough food?>>yMephosFood
-0.text.2=What would I find outside of the force field?>>yMephosOutside
-0.text.3={if qCataclysm==0}Who caused the Cataclysm?>>yMephosCause
-0.text.4={if qCataclysm==1}Who caused the Cataclysm?>>yMephosCauseHonest
+0.text.2=What would I find outside of Toth?>>yMephosOutside
+0.text.3={if qCataclysm==0}Who caused the Great Collapse?>>yMephosCause
+0.text.4={if qCataclysm==1}Who caused the Great Collapse?>>yMephosCauseHonest
 0.text.5=[bye]
 
 1.name=yZandor
@@ -19,7 +19,7 @@
 
 3.name=zandorintro
 3.type=text
-3.text.0=I'm Zandor, a tradesman from Dalmar. I've settled here twelve years ago to peddle my wares.
+3.text.0=I'm Zandor, a tradesman from Nef. I've settled here twelve years ago to peddle my wares.
 3.text.1=I sell all sorts of things, but specialize in weapons and rare herbs in particular.
 
 4.name=ySeolean
@@ -62,8 +62,8 @@
 
 11.name=yMoox
 11.type=text
-11.text.0=That tent? Yes, that's mine. I got stuck here when the Cataclysm struck, so I got myself some temporary housing many years ago. 
-11.text.1=They say nothing is as permanent as temporary...
+11.text.0=That tent? Yes, that's mine. I used to live in the west, but my house unfortunately got covered up in a landslide last week. 
+11.text.1=But Toth isn't too bad. I might settle down here permanently...
 
 12.name=yDog
 12.type=text
@@ -104,9 +104,7 @@
 
 20.name=yMephosOutside
 20.type=text
-20.text.0=Beyond the barrier the lands are covered in Abyssal Fires. These fires are triggered by the Cataclysm, and keep spreading even when quenched.
-20.text.1=As far as I know, this town is all that remains of the Gothian Kingdom. The rest has been destroyed by the Fires.
-20.text.2=Along with the fires there are Abyssal Creatures, who feed on the fires. They are highly dangerous, killing all who can withstand the fire.
+20.text.0=There's the village of Nef to the north, and some mines to the Northeast. You may also find a few encampments but our kingdom is very small.
 20.next.0=yMephos
 
 21.name=yMephosCause
@@ -116,14 +114,14 @@
 
 22.name=yMephosCauseHonest
 22.text=text
-22.text.0=Okay, I'll be honest with you. I was one of the people who went to deep in that mountain, and caused the Cataclysm to occur...
+22.text.0=Okay, I'll be honest with you. I blew it up together with a band of miners, to shield us from a gigantic invasion of Sorks.
 22.next.0=yMephos
 
 23.name=yCataclysm
 23.type=text
-23.text.0={if qCataclysm==0 say}{set qCataclysm=1}This shelf contains a book about the Cataclysm.
-23.next.0=yCataclysmBook
+23.text.0={if qCataclysm==0 say}{set qCataclysm=1}This shelf contains a book about the Earthquake.
+23.next.0=yEarthquakeBook
 
-24.name=yCataclysmBook
+24.name=yEarthquakeBook
 24.type=bigtext
-24.textfile=toth/the-cataclysm.txt
+24.textfile=toth/the-earthquake.txt

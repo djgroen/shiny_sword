@@ -187,6 +187,106 @@ public class TileViewPanel extends JPanel implements MouseListener,
     UpdateTileOnMap();
   }
 
+  public void Quarter(float intensity, boolean lighten) {
+    intensity *= 23.5;
+    if (!lighten) {
+        intensity *= -1.0;
+    }
+      
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
+
+        Color c = new Color(getCurTile().getRGB(i, j));
+
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+            null);
+        
+        float distance = (float) Math.sqrt((0.0-i)*(0.0-i) + (0.0-j)*(0.0-j));
+        float strength = 0.0f;
+        if (distance < 23.5) {
+          strength = (23.5f - distance) / 23.5f; 
+        }
+        
+        float b_local = hsb[2] + strength * intensity;
+        
+        if(distance < 0.5) {
+          System.out.println("Quarter "+distance+" "+strength+" "+intensity+" "+b_local+" "+hsb[2]);
+        }
+        
+        if (b_local < 0.001) {
+          b_local = (float) 0.001;
+        }
+        if (b_local > 0.999) {
+          b_local = (float) 0.999;
+        }
+        int colorHue = Color.HSBtoRGB((float) (hsb[0]), hsb[1], b_local);
+        Color c2 = new Color(colorHue);
+
+        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
+                                                                            // this
+                                                                            // for
+                                                                            // hot
+                                                                            // pink!
+          Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
+              c2.getAlpha());
+
+          getCurTile().setRGB(i, j, d.getRGB());
+        }
+      }
+    }
+    UpdateTileOnMap();
+  }
+  
+  public void ThreeQuarter(float intensity, boolean lighten) {
+          intensity *= 23.5;
+    if (!lighten) {
+        intensity *= -1.0;
+    }
+      
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
+
+        Color c = new Color(getCurTile().getRGB(i, j));
+
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+            null);
+        
+        float distance = Math.min(i,j);
+        float strength = 0.0f;
+        if (distance < 23.5) {
+          strength = (23.5f - distance) / 23.5f; 
+        }
+        
+        float b_local = hsb[2] + strength * intensity;
+        
+        if(distance < 0.5) {
+          System.out.println("Quarter "+distance+" "+strength+" "+intensity+" "+b_local+" "+hsb[2]);
+        }
+        
+        if (b_local < 0.001) {
+          b_local = (float) 0.001;
+        }
+        if (b_local > 0.999) {
+          b_local = (float) 0.999;
+        }
+        int colorHue = Color.HSBtoRGB((float) (hsb[0]), hsb[1], b_local);
+        Color c2 = new Color(colorHue);
+
+        if (c.getRed() != 255 || c.getGreen() != 0 || c.getBlue() != 255) { // ignore
+                                                                            // this
+                                                                            // for
+                                                                            // hot
+                                                                            // pink!
+          Color d = new Color(c2.getRed(), c2.getGreen(), c2.getBlue(),
+              c2.getAlpha());
+
+          getCurTile().setRGB(i, j, d.getRGB());
+        }
+      }
+    }
+    UpdateTileOnMap();
+  }
+  
   public void Drop(float intensity, boolean top) {
     for (int i = 0; i < Buffer.tilesize; i++) {
       for (int j = 0; j < Buffer.tilesize; j++) {

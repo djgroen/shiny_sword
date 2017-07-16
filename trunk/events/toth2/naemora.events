@@ -1,0 +1,35 @@
+#This is an events file specific for desperate and hard-working Neamora.
+
+0.name=naemora00
+0.type=switch
+0.text.0={if qnaemora==0 say}>>naemorawakesup
+0.text.1={if qnaemora==1 say}>>naemoranewtown
+0.text.1={if qnaemora==2 say}>>naemoraflavour
+
+1.name=naemorawakesup
+1.type=text
+1.text.0=I don't know where we are, our parents are dead, our town is gone. All we have left is each other.
+
+2.name=naemoranewtown
+2.type=switch
+2.text.0={if wood>14}>>naemoraguildopen
+2.text.1={if wood<15}>>naemoraguildbuild
+
+3.name=naemoraguildbuild
+3.type=text
+3.text.0=Hi <player>. I would like to build a small training camp, but I will need 15 pieces of wood to do so. Can you find them for me?
+
+4.name=naemoraguildopen
+4.type=prompt
+4.text.0=[hiagain] I think you may have sufficient stone now. Can I use them to build the training camp?
+4.text.1=[yes]
+4.next.1=naemorabuild
+4.text.2=[no]
+
+5.name=naemorabuild
+5.text.0={take 25stone}{gen TrainingSchool6x6 40,10}{set qnaemora=2}Excellent! The training school will be built before you know it!
+
+6.name=naemoraflavour
+6.type=text
+6.text.0=I hope you enjoy the training school. Only with extreme effort will we be able to survive in this dreadful place.
+

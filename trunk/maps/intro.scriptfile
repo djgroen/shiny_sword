@@ -1,7 +1,4 @@
-#general.nextmap=zigguratdistrict
-#general.nextmap=villages/toth-burning
-general.nextmap=villages/froloth
-#general.nextmap=villages/toth
+general.nextmap=villages/toth
 general.maptype=movie
 general.music=music/grotto1.mid
 general.startx=15

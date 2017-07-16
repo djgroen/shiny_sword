@@ -3,5 +3,11 @@
 0.name=chronicler00
 0.type=prompt
 0.text.0=Hi, I'm a Chronicler who records and restores events in time. What would you like to do?
-0.text.1=Please record my events.
-0.text.2=Please restore my events.
+0.text.1=Please record my events.>>chronicler01
+0.text.2=Please restore my events.>>chronicler02
+
+1.name=chronicler01
+1.type=savegame
+
+2.name=chronicler02
+2.type=loadgame

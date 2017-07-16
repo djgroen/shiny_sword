@@ -1,1 +1,1 @@
-java -cp bin Shiny_Sword
+java -cp ShinySword/build/classes Shiny_Sword
