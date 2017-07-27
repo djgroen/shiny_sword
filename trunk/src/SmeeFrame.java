@@ -78,17 +78,13 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /*
      * IMAGE PRELOAD
      */
-    save = LoadImage.getImage("interface/Buttons/save_map_A.gif");
-    load = LoadImage.getImage("interface/Buttons/open_map_A.gif");
-    tile = LoadImage.getImage("interface/Buttons/tile_edit_A.gif");
-    resize = LoadImage.getImage("interface/Buttons/map_size_A.gif");
-    to_png = LoadImage.getImage("interface/Buttons/map_to_png_A.gif");
-    ts_save = LoadImage.getImage("interface/Buttons/save_tileset_A.gif");
-    ts_load = LoadImage.getImage("interface/Buttons/load_tileset_A.gif");
-    tog_roof = LoadImage.getImage("interface/Buttons/toggle_roof_A.gif");
-    sprite = LoadImage.getImage("interface/Buttons/sprite_edit_A.gif");
-
-    newmap = LoadImage.getImage("interface/Buttons/new_map_A.gif");
+    //String[] button_names = {"Resize Map","Save Map As","Load Map","Tile Editor","New Map","Export To PNG","Save Tileset As","Load Tileset","Toggle Roofs","Sprite Editor"};   
+    button_images = new Image[10];
+    String[] button_image_names = {"interface/Buttons/map_size_A.gif","interface/Buttons/save_map_A.gif","interface/Buttons/open_map_A.gif","interface/Buttons/tile_edit_A.gif","interface/Buttons/new_map_A.gif","interface/Buttons/map_to_png_A.gif","interface/Buttons/save_tileset_A.gif","interface/Buttons/load_tileset_A.gif","interface/Buttons/toggle_roof_A.gif","interface/Buttons/sprite_edit_A.gif"};
+    for (int i=0; i<10; i++) {
+        button_images[i] = ConvertImage.scaleImage(ConvertImage.toBufferedImage(LoadImage.getImage(button_image_names[i])),24,24,60,60);
+    }        
+    
     uparrow = LoadImage.getImage("interface/Scrollbar/up_A.gif");
     downarrow = LoadImage.getImage("interface/Scrollbar/down_A.gif");
     b1A = LoadImage.getImage("interface/Layers/1A.gif");
@@ -281,30 +277,26 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   void paintMouseOver(Graphics f) {
     /* Mouseover part */
     f.setColor(new Color(238, 238, 238));
-    f.fillRect(600, scrheight + 60, 150, 20);
+    f.fillRect(900, scrheight + 60, 150, 20);
     f.setColor(new Color(0, 0, 0));
-    f.drawString(mouseover, 600, scrheight + 72);
+    f.drawString(mouseover, 900, scrheight + 72);
   }
 
   int row1y = 36;
   int row2y = 62;
 
+  String[] button_names = {"Resize Map","Save Map As","Load Map","Tile Editor","New Map","Export To PNG","Save Tileset As","Load Tileset","Toggle Roofs","Sprite Editor"};  
+  Image[] button_images; 
+  
   public void paint(Graphics f) {
     super.paint(f);
     // Graphics2D g = (Graphics2D) f;
 
     // f.drawImage(bg, 3, 22, this);
-    f.drawImage(resize, 36, scry + scrheight + row2y, this);
-    f.drawImage(save, 36, scry + scrheight + row1y, this);
-    f.drawImage(load, 64, scry + scrheight + row2y, this);
-    f.drawImage(tile, 64, scry + scrheight + row1y, this);
-    f.drawImage(newmap, 92, scry + scrheight + row1y, this);
-    f.drawImage(to_png, 92, scry + scrheight + row2y, this);
-    f.drawImage(ts_save, 120, scry + scrheight + row1y, this);
-    f.drawImage(ts_load, 120, scry + scrheight + row2y, this);
-    f.drawImage(tog_roof, 148, scry + scrheight + row1y, this);
-    f.drawImage(sprite, 148, scry + scrheight + row2y, this);
-
+    for(int i=0; i<button_images.length; i++) {
+        f.drawImage(button_images[i], 36+60*i, scry + scrheight + row1y, this);
+    }
+    
     drawLayerButtons(f);
 
     f.drawImage(uparrow, tsx + tswidth, 45, this);
@@ -594,48 +586,19 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     return false;
   }
 
-  public boolean checkButton(String button_name) {
-    if (button_name.equals("Resize Map")) {
-      return (mx > 35 && mx < 60 && my > scry + scrheight + row2y && my < scry
-          + scrheight + row2y + 25);
+  public String checkButton() {
+    
+    if(my < scry +scrheight + row1y || my > scry +scrheight + row1y + 60) {
+        return "None";
     }
-    if (button_name.equals("Save Map As")) {
-      return (mx > 35 && mx < 60 && my > scry + scrheight + row1y && my < scry
-          + scrheight + row1y + 25);
+    
+    for(int i=0; i<button_names.length; i++) {
+        if(mx > 35+60*i && mx < 95+60*i) {
+            return button_names[i];
+        }
     }
-    if (button_name.equals("Load Map")) {
-      return (mx > 63 && mx < 88 && my > scry + scrheight + row2y && my < scry
-          + scrheight + row2y + 25);
-    }
-    if (button_name.equals("Tile Editor")) {
-      return (mx > 63 && mx < 88 && my > scry + scrheight + row1y && my < scry
-          + scrheight + row1y + 25);
-    }
-    if (button_name.equals("New Map")) {
-      return (mx > 91 && mx < 116 && my > scry + scrheight + row1y && my < scry
-          + scrheight + row1y + 25);
-    }
-    if (button_name.equals("Export To PNG")) {
-      return (mx > 91 && mx < 116 && my > scry + scrheight + row2y && my < scry
-          + scrheight + row2y + 25);
-    }
-    if (button_name.equals("Save Tileset As")) {
-      return (mx > 119 && mx < 144 && my > scry + scrheight + row1y && my < scry
-          + scrheight + row1y + 25);
-    }
-    if (button_name.equals("Load Tileset")) {
-      return (mx > 119 && mx < 144 && my > scry + scrheight + row2y && my < scry
-          + scrheight + row2y + 25);
-    }
-    if (button_name.equals("Toggle Roofs")) {
-      return (mx > 147 && mx < 172 && my > scry + scrheight + row1y && my < scry
-          + scrheight + row1y + 25);
-    }
-    if (button_name.equals("Sprite Editor")) {
-      return (mx > 147 && mx < 172 && my > scry + scrheight + row2y && my < scry
-          + scrheight + row2y + 25);
-    }
-    return false;
+    
+    return "None";
   }
 
   public void mousePressed(MouseEvent e) {
@@ -739,11 +702,13 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
 
     /* BUTTON PANEL */
     /* Resize Map */
-    if (checkButton("Resize Map")) {
+    String bv = checkButton();
+    
+    if (bv.equals("Resize Map")) {
       ResizeDialog R = new ResizeDialog(this, "Resize Map:");
     }
     /* Save Map as... */
-    else if (checkButton("Save Map As")) {
+    else if (bv.equals("Save Map As")) {
       this.stopAnimation();
       // Saving in SMF1 format
       if (!Buffer.linkedtileset.equals("none")) {
@@ -757,17 +722,17 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* Load Map */
-    if (checkButton("Load Map")) {
+    if (bv.equals("Load Map")) {
       LoadMap();
     }
     /* Tile Editor */
-    if (checkButton("Tile Editor")) {
+    if (bv.equals("Tile Editor")) {
       TileDialog dia = new TileDialog(this, "Tile Properties",
           Buffer.getCurTile(0));
       this.update(this.getGraphics());
     }
     /* New Map */
-    if (checkButton("New Map")) {
+    if (bv.equals("New Map")) {
       this.stopAnimation();
       Buffer.setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35,
           Buffer.tilesize));
@@ -779,7 +744,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* Map to PNG export */
-    if (checkButton("Export To PNG")) {
+    if (bv.equals("Export To PNG")) {
       FileIO.RenderToImage(0);
       FileIO.RenderToImage(1);
       FileIO.RenderToImage(2);
@@ -787,7 +752,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* Save Tileset as... */
-    if (checkButton("Save Tileset As")) {
+    if (bv.equals("Save Tileset As")) {
       this.stopAnimation();
       // Saving in SMF1 format
       FileIO.SaveTileset(
@@ -797,7 +762,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* Load Tileset as... */
-    if (checkButton("Load Tileset")) {
+    if (bv.equals("Load Tileset")) {
       this.stopAnimation();
       // Saving in SMF1 format
       Buffer.getCurMap().setTileset(
@@ -810,7 +775,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* Toggle Roof visibility */
-    if (checkButton("Toggle Roofs")) {
+    if (bv.equals("Toggle Roofs")) {
       this.stopAnimation();
       System.out.println(Buffer.visibleRoofs);
       if (Buffer.visibleRoofs == true) {
@@ -823,7 +788,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* Sprite Editor */
-    if (checkButton("Sprite Editor")) {
+    if (bv.equals("Sprite Editor")) {
       SpriteDialog dia = new SpriteDialog(this, "Edit Sprites");
       this.update(this.getGraphics());
     }
@@ -899,52 +864,59 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       /* Mouseover part */
       mx = e.getX();
       my = e.getY();
+      String bv = checkButton();
+      
       if (MouseInTileArea()) {
         if (this.mouseover != "Tile Picker") {
           this.mouseover = "Tile Picker";
           changed = 1;
         }
-      } else if (checkButton("Resize Map")) {
+      } else if (bv.equals("Resize Map")) {
         if (this.mouseover != "Resize Map") {
           this.mouseover = "Resize Map";
           changed = 1;
         }
-      } else if (checkButton("Save Map As")) {
+      } else if (bv.equals("Save Map As")) {
         if (this.mouseover != "Save Map As...") {
           this.mouseover = "Save Map As...";
           changed = 1;
         }
-      } else if (checkButton("Load Map")) {
+      } else if (bv.equals("Load Map")) {
         if (this.mouseover != "Load Map") {
           this.mouseover = "Load Map";
           changed = 1;
         }
-      } else if (checkButton("New Map")) {
+      } else if (bv.equals("New Map")) {
         if (this.mouseover != "New Map") {
           this.mouseover = "New Map";
           changed = 1;
         }
-      } else if (checkButton("Tile Editor")) {
+      } else if (bv.equals("Tile Editor")) {
         if (this.mouseover != "Tile Editor") {
           this.mouseover = "Tile Editor";
           changed = 1;
         }
-      } else if (checkButton("Save Tileset As")) {
+      } else if (bv.equals("Save Tileset As")) {
         if (this.mouseover != "Save Tileset") {
           this.mouseover = "Save Tileset";
           changed = 1;
         }
-      } else if (checkButton("Load Tileset")) {
+      } else if (bv.equals("Load Tileset")) {
         if (this.mouseover != "Load Tileset") {
           this.mouseover = "Load Tileset";
           changed = 1;
         }
-      } else if (checkButton("Toggle Roofs")) {
+      } else if (bv.equals("Toggle Roofs")) {
         if (this.mouseover != "Toggle Roofs") {
           this.mouseover = "Toggle Roofs";
           changed = 1;
         }
-      } else if (mx > 6 && mx < 21 && my > 86 && my < 107) {
+      } else if (bv.equals("Sprite Editor")) {
+        if (this.mouseover != "Sprite Editor") {
+          this.mouseover = "Sprite Editor";
+          changed = 1;
+        }
+      }else if (mx > 6 && mx < 21 && my > 86 && my < 107) {
         if (this.mouseover != "Layer 1") {
           this.mouseover = "Layer 1";
           changed = 1;
@@ -974,7 +946,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
           this.mouseover = "Script Zone Layer";
           changed = 1;
         }
-      } else if (checkButton("Export To PNG")) {
+      } else if (bv.equals("Export To PNG")) {
         if (this.mouseover != "Export to PNG") {
           this.mouseover = "Export to PNG";
           changed = 1;
