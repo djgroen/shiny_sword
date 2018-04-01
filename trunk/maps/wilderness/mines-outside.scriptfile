@@ -1,0 +1,49 @@
+general.nextmap=start
+general.maptype=walkabout
+general.music=music/TMP1.mid
+general.startx=22
+general.starty=22
+general.linkedtileset=kalavia.tiles
+
+mark.W.x=11
+mark.W.y=28
+
+#zone
+zone.1.type=mapswitch
+zone.1.target=villages/toth
+zone.1.mark=E
+
+#zone
+zone.2.type=mapswitch
+zone.2.target=mines/cardoro
+zone.2.mark=S
+
+#zone
+zone.3.type=mapswitch
+zone.3.target=small/sleeping-sorx
+zone.3.mark=S
+
+#zone
+zone.4.type=notify
+zone.4.adjacent=true
+zone.4.text=Mines of Cardoro.
+
+#zone
+zone.5.type=chest
+zone.5.contents=50G
+zone.5.adjacent=true
+zone.5.id=tn1
+
+#34,29
+zone.6.type=notify
+zone.6.adjacent=true
+zone.6.text=There seems to be a hole here...
+
+#dent in flower bed
+zone.7.type=notify
+zone.7.text=A strange mark here...
+
+#collapase monument
+zone.8.type=text
+zone.8.adjacent=true
+zone.8.text=In memory of the Great Earthquake of D861.

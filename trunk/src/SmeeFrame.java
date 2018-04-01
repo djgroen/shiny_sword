@@ -399,7 +399,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void LoadMap() {
     this.stopAnimation();
     // Loading in SMF1 format
-    Buffer.setCurMap(Lib_Util.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
+    Buffer.setCurMap(ConvertObjects.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
         .LoadMap(this.jframeparent)));
     
     Buffer.initializeTiles(Buffer.getCurMap());
@@ -518,10 +518,10 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       // Saving in SMF1 format
       if (!Buffer.linkedtileset.equals("none")) {
         FileIO.SaveTileset(Buffer.linkedtileset,
-            Lib_Util.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
+            ConvertObjects.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
             this.jframeparent);
       }
-      FileIO.SaveMap(Lib_Util.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
+      FileIO.SaveMap(ConvertObjects.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
           Buffer.linkedtileset), this.jframeparent);
     }
     if (key == KeyEvent.VK_L) // Key L invokes the load dialogue
@@ -713,10 +713,10 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       // Saving in SMF1 format
       if (!Buffer.linkedtileset.equals("none")) {
         FileIO.SaveTileset(Buffer.linkedtileset,
-            Lib_Util.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
+            ConvertObjects.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
             this.jframeparent);
       }
-      FileIO.SaveMap(Lib_Util.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
+      FileIO.SaveMap(ConvertObjects.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
           Buffer.linkedtileset), (JFrame) this.jframeparent);
       this.startAnimation();
     }
@@ -755,8 +755,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (bv.equals("Save Tileset As")) {
       this.stopAnimation();
       // Saving in SMF1 format
-      FileIO.SaveTileset(
-          Lib_Util.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
+      FileIO.SaveTileset(ConvertObjects.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
           this.jframeparent);
       this.startAnimation();
     }
@@ -765,8 +764,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (bv.equals("Load Tileset")) {
       this.stopAnimation();
       // Saving in SMF1 format
-      Buffer.getCurMap().setTileset(
-          Lib_Util.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+      Buffer.getCurMap().setTileset(ConvertObjects.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
               .LoadTileset(this.jframeparent)));
       Buffer.initializeTiles(Buffer.getCurMap());
       this.cur_map = Buffer.getCurMap();

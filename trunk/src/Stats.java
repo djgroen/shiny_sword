@@ -212,7 +212,11 @@ public class Stats {
     es.range = Integer.parseInt(mf.getProperty(name + ".range"));
     es.move = Integer.parseInt(mf.getProperty(name + ".move"));
     es.ai_style = mf.getProperty(name + ".ai_style", "");
+    es.movetype = mf.getProperty(name + ".movetype", "");
 
+    if (es.movetype.length()>0) {
+      e.movemanager = new MoveInteractions();  
+    }
     int j = 0;
 
     float hue = (float) Double

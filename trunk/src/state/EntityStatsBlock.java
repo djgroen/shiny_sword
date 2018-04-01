@@ -59,6 +59,7 @@ public class EntityStatsBlock implements Serializable{
   /* A.I. related variables */
   public boolean ai;
   public String ai_style;
+  public String movetype = "";
 
   public int backstab; /* Backstab damage multiplier (in %) */
   /*

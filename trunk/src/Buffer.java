@@ -769,7 +769,7 @@ public class Buffer {
     } else {
       System.out.println("maps/" + linkedtileset);
 
-      Tileset t = Lib_Util.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+      Tileset t = ConvertObjects.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
           .LoadTileset("maps/" + linkedtileset));
       cur_map.setTileset(t);
     }

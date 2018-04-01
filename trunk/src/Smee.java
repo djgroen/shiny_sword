@@ -29,7 +29,7 @@ class Smee {
     
 		System.out.println("Initializing tiles.");
     if((new File("tiles.gif")).exists()) {
-      cur_tileset = Lib_Util.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+      cur_tileset = ConvertObjects.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
           .LoadTileset("maps/kalavia.tiles"));
 		
 		  System.out.println("Initializing map array.");

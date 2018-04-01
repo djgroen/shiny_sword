@@ -99,9 +99,17 @@
 12.eventfile=toth/toth-youth.events
 12.event=yLucy
 
-12.name=Hann
-12.xy=24,5
-12.source=sprites/merchant.gif
-12.responsive=smart
-12.eventfile=toth/toth-youth.events
-12.event=yHann
+13.name=Hann
+13.xy=24,5
+13.source=sprites/merchant.gif
+13.responsive=smart
+13.eventfile=toth/toth-youth.events
+13.event=yHann
+
+14.name=Snake
+14.xy=36,27
+14.source=sprites/snake.png
+14.responsive=smart
+14.eventfile=toth/toth-youth.events
+14.event=ySnake
+14.move=random

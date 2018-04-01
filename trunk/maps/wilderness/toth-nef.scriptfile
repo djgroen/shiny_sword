@@ -7,6 +7,9 @@ general.linkedtileset=kalavia.tiles
 
 mark.S.x=11
 mark.S.y=28
+mark.N.x=20
+mark.N.y=1
+
 
 #zone
 zone.1.type=mapswitch
@@ -16,7 +19,7 @@ zone.1.mark=E
 #zone
 zone.2.type=mapswitch
 zone.2.target=villages/nef
-zone.2.mark=E
+zone.2.mark=S
 
 #zone
 zone.3.type=mapswitch

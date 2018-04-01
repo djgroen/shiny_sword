@@ -7,3 +7,10 @@ general.linkedtileset=kalavia.tiles
 
 mark.S.x=11
 mark.S.y=28
+
+zone.1.type=mapswitch
+zone.1.target=wilderness/toth-nef
+zone.1.mark=N
+
+zone.2.type=notify
+zone.2.text=A swirly portal. Perhaps this can bring me to another location someday...

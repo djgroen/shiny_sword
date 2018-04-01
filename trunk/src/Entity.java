@@ -19,6 +19,7 @@ public class Entity {
   private Sprite sprite;
   public EntityStatsBlock s;
   public Personality p;
+  public MoveInteractions movemanager; // object to manage automated movement on overland map.
 
   public Sprite getSprite() {
     return sprite;

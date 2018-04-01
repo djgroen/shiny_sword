@@ -17,7 +17,7 @@ public class ResizeDialog extends JDialog implements ActionListener
 	public ResizeDialog(Frame owner, String title)
 	{
 	super(owner,title);
-	this.setSize(270, 90);
+	this.setSize(1280, 768);
 
 	wider = new JSpinner();
 	wider.setValue(new Integer(Buffer.getCurMap().getWidth()));
