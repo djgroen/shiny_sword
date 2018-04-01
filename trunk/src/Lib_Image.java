@@ -580,14 +580,16 @@ public class Lib_Image {
         ini_y = 0;
       }
     }
-
+    
     if (layer == 0 && vol == 1) {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           try {
             int p = map.getValue(i, j, 0);
+            int heightOffset = (int) (Math.random()*24);
+
             tile_v[p] = DrawImage.fastDraw((Graphics2D) g, tile_v[p],
-                Buffer.tilesize * i - ini_x, Buffer.tilesize * j - ini_y,
+                Buffer.tilesize * i - ini_x, Buffer.tilesize * j - ini_y + heightOffset,
                 map.getBlock(i, j, 0));
           } catch (ArrayIndexOutOfBoundsException e) {
             System.out.println("ERROR: Tile located at x:" + i + ", y:" + j
@@ -645,8 +647,8 @@ public class Lib_Image {
       }
     }
 
-    /* OBS layer (3) or spot layer (7) */
-    if (layer == 3 || layer == 7) {
+    /* OBS layer (3) or spot layer (8) */
+    if (layer == 3 || layer == 8) {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           if (map.getValue(i, j, layer) == 1) {
