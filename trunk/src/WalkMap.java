@@ -1,9 +1,8 @@
 import java.awt.*;
-import javax.swing.*;
-
-import state.EntityStatsBlock;
-
 import java.io.*;
+import static java.lang.System.out;
+import state.EntityStatsBlock;
+import static terrain.LandTypes.TypeActiveOnSecondLayer;
 
 /*
  WalkMap.java 
@@ -16,6 +15,7 @@ public class WalkMap implements Serializable {
   private static int[][] oldobs;
   public static int[][] move_matrix;
   private int tilesize;
+  private int num_layers = 8; // 6 for SMF1, 7 for SMF2, 8 for SMF3
   
   // Tileset data structure containing the actual tile data
   private Tileset tileset;
@@ -51,21 +51,21 @@ public class WalkMap implements Serializable {
   public int TileValCheck(int i, int x, int y, int layer) {
     int len=tileset.getLength();
     if(i<0 || i>=len) {
-      System.out.println("Error: corrupted tile value " +i+ " on coords: " +x+ "/" +y+ ", layer "+layer+" reset to 0.");
+            out.println("Error: corrupted tile value " +i+ " on coords: " +x+ "/" +y+ ", layer "+layer+" reset to 0.");
       return 0;
     }
     return i;
   }
 
 
-  public void createSpotLayer() {
+  public void createLayer() {
     int x = tiles.length;
     int y = tiles[0].length;
     int z = tiles[0][0].length;
     
     int[][][] old_tiles = tiles.clone();
     
-    this.tiles = new int[width][height][8];
+    this.tiles = new int[width][height][z+1];
     for(int i=0; i<x; i++) {
       for(int j=0; j<y; j++) {
         for(int k=0; k<z; k++) {
@@ -114,7 +114,7 @@ public class WalkMap implements Serializable {
   
   /* Usefd only in SMF1 to SMF2 walkmap conversions. */
   public void setTiles(int[][][] t, int width, int height) {
-    this.tiles = new int[width][height][7];
+    this.tiles = new int[width][height][this.num_layers];
     
 
     if (t[0][0].length == 6) {
@@ -171,8 +171,8 @@ public class WalkMap implements Serializable {
 
   public WalkMap(Tileset tileset, int width, int height, int tilesize) { // Constructor
     this.tilesize = tilesize;
-    this.tiles = new int[width][height][7];
-    this.oldobs = new int[width][height];
+    this.tiles = new int[width][height][this.num_layers];
+        oldobs = new int[width][height];
     this.tileset = tileset;
     this.width = width; // width in tiles
     this.height = height; // height in tiles
@@ -188,13 +188,16 @@ public class WalkMap implements Serializable {
 
         /* SMF "2" extensions */
         tiles[i][j][6] = 0; // Fourth Layer
+        
+        /* SMF "3" extensions */
+        tiles[i][j][7] = 0; // Height Map Layer
       }
     }
   }
 
   /* Placement of movement obstacles */
   public int[] placeMoveObs(EntityStatsBlock e) {
-    move_matrix = Lib_Util.calcMoveArea(e);
+    move_matrix = calcMoveArea(e);
     // mappings of relative matrix values to absolute tile coords
     int rsx = (e.x / this.tilesize) - e.move - 1;
     int rsy = (e.y / this.tilesize) - e.move - 1;
@@ -203,7 +206,7 @@ public class WalkMap implements Serializable {
 
     // Backup old obstructions
     // TODO: Tweak!
-    System.out.println(width+ " "+ height);
+        out.println(width+ " "+ height);
     oldobs = new int[width][height];
     for (int x = 0; x < this.width; x++) {
       for (int y = 0; y < this.height; y++) {
@@ -286,9 +289,9 @@ public class WalkMap implements Serializable {
     y--;
     while(tiles[x][y][3] != 1 && tileset.getTile(tiles[x][y][0]).landEffect != Stats.getLE("Solid") && y>0) {
       y--;
-      System.out.println("y = "+y+", tile: "+tiles[x][y][0]+", obs:"+tiles[x][y][3]);
+            out.println("y = "+y+", tile: "+tiles[x][y][0]+", obs:"+tiles[x][y][3]);
     }
-    System.out.println("y = "+y);
+        out.println("y = "+y);
     return getTileColor(x,y,0);
   }
 
@@ -312,12 +315,12 @@ public class WalkMap implements Serializable {
     if (x < width && y < height) {
       int le = tileset.getTile(tiles[x][y][0]).landEffect;
       int le2 = tileset.getTile(tiles[x][y][1]).landEffect;
-      if(terrain.LandTypes.TypeActiveOnSecondLayer(le2)) {
+      if(   TypeActiveOnSecondLayer(le2)) {
         return le2;
       }
       return le;
     } else {
-      System.out
+            out
           .println("Error: the coordinates given to WalkMap.getLE are outside the map boundaries.");
       return (0);
     }
@@ -330,7 +333,7 @@ public class WalkMap implements Serializable {
         int a = tiles[i][0][0];
       }
     } catch(ArrayIndexOutOfBoundsException e) {
-      System.out.println("Error: map inconsistency. Width is not "+this.width+ " but "+i+" instead.");
+            out.println("Error: map inconsistency. Width is not "+this.width+ " but "+i+" instead.");
       this.width = i;
     }
     try {
@@ -338,16 +341,9 @@ public class WalkMap implements Serializable {
         int a = tiles[0][i][0];
       }
     } catch(ArrayIndexOutOfBoundsException e) {
-      System.out.println("Error: map inconsistency. Height is not "+this.height+ " but "+i+" instead.");
+            out.println("Error: map inconsistency. Height is not "+this.height+ " but "+i+" instead.");
       this.height = i;
     }
-  }
-
-  public boolean detectRoof(int x, int y) {
-    if ((tileset.getTile(tiles[x][y][2]).landEffect) == 8) {
-      return true;
-    }
-    return false;
   }
 
   public void setBlock(int x, int y, int layer, int value) { // sets value of
@@ -391,7 +387,7 @@ public class WalkMap implements Serializable {
     
     for (int i = 0; i < this.width; i++) {
       for (int j = 0; j < this.height; j++) {
-        for (int k = 0; k < 7; k++) {
+        for (int k = 0; k < this.num_layers; k++) {
           temp[i][j][k] = tiles[i][j][k];
         }
       }
@@ -400,14 +396,14 @@ public class WalkMap implements Serializable {
     if(w<30) w=30;
     if(h<30) h=30;
     
-    this.tiles = new int[w][h][7];
+    this.tiles = new int[w][h][this.num_layers];
 
     //int xo = Math.max(0,w-width);
     //int yo = Math.max(0,h-height); //for opposite alignment (not recommended)
     
     for (int i = 0; i < w && i < width; i++) {
       for (int j = 0; j < h && j < height; j++) {
-        for (int k = 0; k < 7; k++) {
+        for (int k = 0; k < this.num_layers; k++) {
           tiles[i][j][k] = temp[i][j][k];
         }
       }
