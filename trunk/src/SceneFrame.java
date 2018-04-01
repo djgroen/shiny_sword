@@ -1,8 +1,11 @@
-import static graphics.LoadImage.getImage;
-import java.awt.*;
-import java.awt.event.*;
+import graphics.LoadImage;
+
+import java.awt.*; 
+import java.awt.event.*; 
+
+import javax.swing.*;
+
 import java.util.*;
-import javax.swing.*; 
 
 /*
   SceneFrame.java
@@ -25,20 +28,20 @@ public abstract class SceneFrame extends JFrame
   private Vector<Image> frames;  
 
   public SceneFrame(String filename) {
-    Properties scenefile = ReadProperties(filename);
+    Properties scenefile = Lib_Util.ReadProperties(filename);
     
     int i = 0;
     
     String frame = scenefile.getProperty("frame."+i,"none");
     if(!frame.equals("none")) {
-      frames.addElement(getImage(frame));
+      frames.addElement(LoadImage.getImage(frame));
     }  
     
     while(!frame.equals("none")) {
      
       frame = scenefile.getProperty("frame."+i,"none");
       if(!frame.equals("none")) {
-        frames.addElement(getImage(frame));
+        frames.addElement(LoadImage.getImage(frame));
       }  
       
     }

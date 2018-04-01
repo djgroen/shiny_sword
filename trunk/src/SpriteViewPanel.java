@@ -1,17 +1,14 @@
-import static graphics.ConvertImage.ChangeHue;
+import graphics.ConvertImage;
+
 import java.awt.*;
-import java.awt.event.*;
-import static java.awt.event.MouseEvent.BUTTON1;
-import static java.awt.event.MouseEvent.BUTTON3;
-import java.awt.image.BufferedImage;
-import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
-import static java.lang.Integer.parseInt;
-import static java.lang.Math.abs;
-import static java.lang.Math.max;
-import static java.lang.Math.min;
-import static java.lang.Math.random;
-import static java.lang.System.out;
+
 import javax.swing.*;
+
+import java.io.*;
+import java.util.*;
+import java.awt.event.*;
+import java.awt.image.BufferedImage;
+
 import palette.Palette;
 
 /*
@@ -30,18 +27,18 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   int panelsize = 240;
   public static String gwidth = "8";
   public static String gheight = "8";
-  private int[] copypastebuffer = new int[tilesize * tilesize];
+  private int[] copypastebuffer = new int[Buffer.tilesize * Buffer.tilesize];
   public BufferedImage[] SpriteImage = new BufferedImage[8];
   public int frame_number = 0;
   Palette palette;
   private Color bgcolor;
 
   public int getGridHeight() {
-    return parseInt(gheight);
+    return Integer.parseInt(gheight);
   }
 
   public int getGridWidth() {
-    return parseInt(gwidth);
+    return Integer.parseInt(gwidth);
   }
 
   public static String[] gridlist = { "2", "4", "6", "8", "12", "16", "24",
@@ -54,7 +51,7 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
     palette = p;
 
     for (int i = 0; i < 8; i++) {
-      SpriteImage[i] = new BufferedImage(48, 48, TYPE_INT_ARGB);
+      SpriteImage[i] = new BufferedImage(48, 48, BufferedImage.TYPE_INT_ARGB);
     }
     bgcolor = new Color(24, 128, 24);
   }
@@ -79,14 +76,14 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
     getCurFrame().setRGB(x, y, palette.current_color[lr].getRGB());
     SpriteImage[frame_number] = getCurFrame();
 
-    if (xf && x < (tilesize - 1)
+    if (xf && x < (Buffer.tilesize - 1)
         && getCurFrame().getRGB(x + 1, y) == c.getRGB()) {
       Fill(c, x + 1, y, xf, yf);
     }
     if (xf && x > 0 && getCurFrame().getRGB(x - 1, y) == c.getRGB()) {
       Fill(c, x - 1, y, xf, yf);
     }
-    if (yf && y < (tilesize - 1)
+    if (yf && y < (Buffer.tilesize - 1)
         && getCurFrame().getRGB(x, y + 1) == c.getRGB()) {
       Fill(c, x, y + 1, xf, yf);
     }
@@ -108,14 +105,14 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
     int x1, y1, x2, y2;
     if (xf) {
       x1 = 0;
-      x2 =  tilesize - 1;
+      x2 = Buffer.tilesize - 1;
     } else {
       x1 = x;
       x2 = x;
     }
     if (yf) {
       y1 = 0;
-      y2 =  tilesize - 1;
+      y2 = Buffer.tilesize - 1;
     } else {
       y1 = x;
       y2 = y;
@@ -132,9 +129,9 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Dither(double factor) {
-    for (int i = 0; i < tilesize; i++) {
-      for (int j = 0; j < tilesize; j++) {
-        double a = random();
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
+        double a = Math.random();
         if (a < factor) {
           Color c = new Color(getCurFrame().getRGB(i, j), true);
           if (c.getAlpha() == 0)
@@ -166,13 +163,13 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Hue(float intensity) {
-        ChangeHue(intensity, getCurFrame());
+    ConvertImage.ChangeHue(intensity, getCurFrame());
   }
 
   public void HueAll(float intensity) {
-        for (BufferedImage SpriteImage1 : SpriteImage) {
-            ChangeHue(intensity, SpriteImage1);
-        }
+    for (int i = 0; i < SpriteImage.length; i++) {
+      ConvertImage.ChangeHue(intensity, SpriteImage[i]);
+    }
   }
 
   public int PixelBlend(Color[][] c, int i, int j, int intensity, String mode) {
@@ -184,32 +181,29 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
     int e[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     double numexcluded = 0.0;
 
-    d[0] = c[dect(i)][dect(j)];
-    d[1] = c[dect(i)][j];
-    d[2] = c[dect(i)][inct(j)];
-    d[3] = c[i][dect(j)];
+    d[0] = c[Lib_Util.dect(i)][Lib_Util.dect(j)];
+    d[1] = c[Lib_Util.dect(i)][j];
+    d[2] = c[Lib_Util.dect(i)][Lib_Util.inct(j)];
+    d[3] = c[i][Lib_Util.dect(j)];
     d[4] = c[i][j];
-    d[5] = c[i][inct(j)];
-    d[6] = c[inct(i)][dect(j)];
-    d[7] = c[inct(i)][j];
-    d[8] = c[inct(i)][inct(j)];
+    d[5] = c[i][Lib_Util.inct(j)];
+    d[6] = c[Lib_Util.inct(i)][Lib_Util.dect(j)];
+    d[7] = c[Lib_Util.inct(i)][j];
+    d[8] = c[Lib_Util.inct(i)][Lib_Util.inct(j)];
 
-        switch (mode) {
-            case "red":
-                for (int p = 0; p < 9; p++) {
-                    e[p] = d[p].getRed();
-                }         break;
-            case "green":
-                for (int p = 0; p < 9; p++) {
-                    e[p] = d[p].getGreen();
-                }         break;
-            case "blue":
-                for (int p = 0; p < 9; p++) {
-                    e[p] = d[p].getBlue();
-                }         break;
-            default:
-                break;
-        }
+    if (mode.equals("red")) {
+      for (int p = 0; p < 9; p++) {
+        e[p] = d[p].getRed();
+      }
+    } else if (mode.equals("green")) {
+      for (int p = 0; p < 9; p++) {
+        e[p] = d[p].getGreen();
+      }
+    } else if (mode.equals("blue")) {
+      for (int p = 0; p < 9; p++) {
+        e[p] = d[p].getBlue();
+      }
+    }
 
     for (int p = 0; p < 9; p++) {
       /* This ensures exclusion of transparent (hot pink) colors in the blur. */
@@ -236,21 +230,21 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Blur(int intensity, BufferedImage bi) {
-        out.println("Blur");
-    Color c[][] = new Color[tilesize][tilesize];
-    for (int i = 0; i < tilesize; i++) {
-      for (int j = 0; j < tilesize; j++) {
+    System.out.println("Blur");
+    Color c[][] = new Color[Buffer.tilesize][Buffer.tilesize];
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
         c[i][j] = new Color(bi.getRGB(i, j), true);
       }
     }
-    for (int i = 0; i < tilesize; i++) {
-      for (int j = 0; j < tilesize; j++) {
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
 
         int r = PixelBlend(c, i, j, intensity, "red");
         int g = PixelBlend(c, i, j, intensity, "green");
         int b = PixelBlend(c, i, j, intensity, "blue");
 
-                out.println(c[i][j].getRed() + " " + c[i][j].getGreen() + " "
+        System.out.println(c[i][j].getRed() + " " + c[i][j].getGreen() + " "
             + c[i][j].getBlue() + " " + c[i][j].getAlpha());
 
         if (c[i][j].getRed() == 255 && c[i][j].getGreen() == 0
@@ -274,22 +268,22 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void BlurAll(int intensity) {
-        for (BufferedImage SpriteImage1 : SpriteImage) {
-            Blur(intensity, SpriteImage1);
-        }
+    for (int i = 0; i < SpriteImage.length; i++) {
+      Blur(intensity, SpriteImage[i]);
+    }
   }
 
   public void Noise(int intensity) {
-    for (int i = 0; i < tilesize; i++) {
-      for (int j = 0; j < tilesize; j++) {
-        int m1 = (int) ((random() - 0.5) * intensity);
-        int m2 = (int) ((random() - 0.5) * intensity);
-        int m3 = (int) ((random() - 0.5) * intensity);
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
+        int m1 = (int) ((Math.random() - 0.5) * intensity);
+        int m2 = (int) ((Math.random() - 0.5) * intensity);
+        int m3 = (int) ((Math.random() - 0.5) * intensity);
 
         Color c = new Color(getCurFrame().getRGB(i, j), true);
-        int r = abs(min(255, c.getRed() + m1));
-        int g = abs(min(255, c.getGreen() + m2));
-        int b = abs(min(255, c.getBlue() + m3));
+        int r = Math.abs(Math.min(255, c.getRed() + m1));
+        int g = Math.abs(Math.min(255, c.getGreen() + m2));
+        int b = Math.abs(Math.min(255, c.getBlue() + m3));
         if (g == 0) {
           g = 1;
         } // prevent colors from noising into transparency.
@@ -311,8 +305,8 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
 
   private void ColorReplace(Color c_old, Color c_new, int frame_num) {
     // System.out.println(c_old.getRGB()+" "+c_new.getRGB()+" "+frame_num);
-    for (int i = 0; i < tilesize; i++) {
-      for (int j = 0; j < tilesize; j++) {
+    for (int i = 0; i < Buffer.tilesize; i++) {
+      for (int j = 0; j < Buffer.tilesize; j++) {
         Color c = new Color(SpriteImage[frame_num].getRGB(i, j));
         if (c.getRGB() == c_old.getRGB()) {
           SpriteImage[frame_num].setRGB(i, j, c_new.getRGB());
@@ -332,17 +326,17 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Copy() {
-    int s = tilesize;
+    int s = Buffer.tilesize;
     getCurFrame().getRGB(0, 0, s, s, copypastebuffer, 0, s);
   }
 
   public void Paste() {
-    int s = tilesize;
+    int s = Buffer.tilesize;
     getCurFrame().setRGB(0, 0, s, s, copypastebuffer, 0, s);
   }
 
   public void Rotate() {
-    int s = tilesize;
+    int s = Buffer.tilesize;
     int[] rotbuf = new int[s * s];
     getCurFrame().getRGB(0, 0, s, s, rotbuf, 0, s);
     for (int i = 0; i < s; i++) {
@@ -354,13 +348,13 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Move(int x, int y) {
-    int s = tilesize;
+    int s = Buffer.tilesize;
     int[] rotbuf = new int[s * s];
     getCurFrame().getRGB(0, 0, s, s, rotbuf, 0, s);
     for (int i = 0; i < s; i++) {
       for (int j = 0; j < s; j++) {
-        int x_new = max(0, min(s - 1, i + x));
-        int y_new = max(0, min(s - 1, j + y));
+        int x_new = Math.max(0, Math.min(s - 1, i + x));
+        int y_new = Math.max(0, Math.min(s - 1, j + y));
         int c = rotbuf[j * s + i];
         getCurFrame().setRGB(x_new, y_new, c);
       }
@@ -368,19 +362,19 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Widen(int x) {
-    int s = tilesize;
+    int s = Buffer.tilesize;
     int[] rotbuf = new int[s * s];
     getCurFrame().getRGB(0, 0, s, s, rotbuf, 0, s);
 
       for (int j = 0; j < s; j++) {
         for (int i = 1; i < s / 2; i++) {
           int i1 = (s/2) - i;
-          int x_new = max(0, min(s - 1, i1 + x));
+          int x_new = Math.max(0, Math.min(s - 1, i1 + x));
           int c = rotbuf[j * s + x_new];
           getCurFrame().setRGB(i1, j, c);
 
           int i2 = i + (s / 2);
-          int x2_new = max(0, min(s - 1, i2 - x));
+          int x2_new = Math.max(0, Math.min(s - 1, i2 - x));
           int c2 = rotbuf[j * s + x2_new];
           getCurFrame().setRGB(i2, j, c2);
         }
@@ -388,7 +382,7 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void Mirror() {
-    int s = tilesize;
+    int s = Buffer.tilesize;
     int[] mirbuf = new int[s * s];
     getCurFrame().getRGB(0, 0, s, s, mirbuf, 0, s);
     for (int i = 0; i < s; i++) {
@@ -412,13 +406,13 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void mousePressed(MouseEvent e) {
-    int x = (e.getX() / (panelsize / tilesize));
-    int y = (e.getY() / (panelsize / tilesize));
+    int x = (e.getX() / (panelsize / Buffer.tilesize));
+    int y = (e.getY() / (panelsize / Buffer.tilesize));
 
-    if (e.getButton() == BUTTON3) {
+    if (e.getButton() == MouseEvent.BUTTON3) {
       lr = 1;
     }
-    if (e.getButton() == BUTTON1) {
+    if (e.getButton() == MouseEvent.BUTTON1) {
       lr = 0;
     }
 
@@ -472,11 +466,11 @@ public class SpriteViewPanel extends JPanel implements MouseListener,
   }
 
   public void mouseDragged(MouseEvent e) {
-    int x = (e.getX() / (panelsize / tilesize));
-    int y = (e.getY() / (panelsize / tilesize));
+    int x = (e.getX() / (panelsize / Buffer.tilesize));
+    int y = (e.getY() / (panelsize / Buffer.tilesize));
 
     // !e.isControlDown()
-    if (x >= 0 && y >= 0 && x < tilesize && y < tilesize) {
+    if (x >= 0 && y >= 0 && x < Buffer.tilesize && y < Buffer.tilesize) {
       if (getCurFrame().getRGB(x, y) != palette.current_color[lr].getRGB()) {
 
         /* Paint action */

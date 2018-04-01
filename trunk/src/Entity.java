@@ -1,10 +1,9 @@
 import event.GameEvent;
-import static generators.DialogueBuilder.GenerateDialogueEvent;
-import static graphics.LoadImage.getImage;
-import static graphics.LoadImage.loadBufferedImage;
-import java.awt.Image;
-import static java.lang.System.out;
+import graphics.LoadImage;
 import roles.Personality;
+
+import java.awt.Image;
+
 import state.EntityStatsBlock;
 
 /*
@@ -41,7 +40,7 @@ public class Entity {
     img_attack = new Image[imgs.length];
 
     for (int i = 0; i < imgs.length; i++) {
-      img_attack[i] = getImage(imgs[i]);
+      img_attack[i] = LoadImage.getImage(imgs[i]);
     }
 
   }
@@ -66,22 +65,23 @@ public class Entity {
       temp = new Image[1];
     }
 
-        out.println(img);
-    temp[temp.length - 1] = loadBufferedImage(img);
+    System.out.println(img);
+    temp[temp.length - 1] = LoadImage.loadBufferedImage(img);
     this.img_attack = temp;
     // System.out.println(this.name+": "+temp.length+" :"+img+":");
   }
 
   public void loadEvent(String eventname) {
     if (eventname.equals("personality")) { //(this.p != null) {
-      this.interactevent = GenerateDialogueEvent(this.p);
-            out.println("Load event based on personality.");
+      this.interactevent = generators.DialogueBuilder.GenerateDialogueEvent(this.p);
+      System.out.println("Load event based on personality.");
       /* Not guaranteed to load an event. It may generate a null event once to finish a conversation. */
     } else {
       try {
-        this.interactevent = findEvent(eventname);
+        this.interactevent = Buffer
+            .findEvent(eventname);
       } catch (ArrayIndexOutOfBoundsException e) {
-                out
+        System.out
             .println("Critical error: Could not find event: " + eventname);
       }
     }
@@ -98,8 +98,8 @@ public class Entity {
   public Entity(Sprite a, int tilex, int tiley) {
     this.s = new EntityStatsBlock();
     this.sprite = a;
-    this.s.x = tilex * tilesize;
-    this.s.y = tiley * tilesize;
+    this.s.x = tilex * Buffer.tilesize;
+    this.s.y = tiley * Buffer.tilesize;
     this.s.f = 4;
     this.s.faction = 1;
     this.s.range = 1;

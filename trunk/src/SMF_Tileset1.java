@@ -1,7 +1,8 @@
 
 
-import java.io.*;
- import java.util.*;/*
+import java.util.*; import java.awt.*; import java.io.*; import java.awt.image.*;
+import javax.swing.*;
+/*
 	SMF_Tileset1.java
   	(c)1999-2003 SSC Development Team
 	Functions: 

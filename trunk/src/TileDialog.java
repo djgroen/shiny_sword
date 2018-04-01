@@ -1,20 +1,22 @@
 import interface_elements.Widgets;
+
 import java.awt.Container;
 import java.awt.Frame;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
-import static java.lang.System.out;
 import java.util.Vector;
+
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerListModel;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
+
 import palette.Palette;
 
 /*
@@ -38,7 +40,7 @@ public class TileDialog extends JDialog implements ActionListener,
 	Container c = this.getContentPane();
 	Palette chooser;
 	JDialog dialogparent = this;
-	private Vector<JButton> buttons = new Vector<>();
+	private Vector<JButton> buttons = new Vector<JButton>();
 
 	public void CreateButton(String text, String command, int x, int y, int w,
 			int h) {
@@ -86,15 +88,16 @@ public class TileDialog extends JDialog implements ActionListener,
 		CreateButton("next", "next", tps + 130, 5, 60, 20);
 		CreateButton(">>", "next10", tps + 190, 5, 50, 20);
 
-		current = new JLabel("Current Tile = " + getCurTile(0));
+		current = new JLabel("Current Tile = " + Buffer.getCurTile(0));
 		nexttile = new JSpinner();
-		nexttile.setValue(getCurMap().getTileset().getTile(getCurTile(0)).getNextTile());
+		nexttile.setValue(new Integer(Buffer.getCurMap().getTileset()
+				.getTile(Buffer.getCurTile(0)).getNextTile()));
 
-		out.println(gridlist[0]);
-		tgwidth = new JSpinner(new SpinnerListModel(gridlist));
-		tgheight = new JSpinner(new SpinnerListModel(gridlist));
-		tgwidth.setValue(gwidth);
-		tgheight.setValue(gheight);
+		System.out.println(TileViewPanel.gridlist[0]);
+		tgwidth = new JSpinner(new SpinnerListModel(TileViewPanel.gridlist));
+		tgheight = new JSpinner(new SpinnerListModel(TileViewPanel.gridlist));
+		tgwidth.setValue(TileViewPanel.gwidth);
+		tgheight.setValue(TileViewPanel.gheight);
 		tgwidth.addChangeListener(this);
 		tgheight.addChangeListener(this);
 
@@ -104,9 +107,9 @@ public class TileDialog extends JDialog implements ActionListener,
 		/* Land effect toggle */
 
 		//landeffect = new JSpinner(new SpinnerListModel(Stats.getLEList()));
-		landeffect = new JComboBox<>(getLEList());
-		landeffect.setSelectedIndex(getCurMap().getTileset()
-        .getTile(getCurTile(0)).landEffect);
+		landeffect = new JComboBox<String>(Stats.getLEList());
+		landeffect.setSelectedIndex(Buffer.getCurMap().getTileset()
+        .getTile(Buffer.getCurTile(0)).landEffect);
 		//landeffect.setValue(Stats.getLE(Buffer.getCurMap().getTileset()
 		//		.getTile(Buffer.getCurTile(0)).landEffect));
 
@@ -166,24 +169,25 @@ public class TileDialog extends JDialog implements ActionListener,
 	private void updateTile(int relative_position) {
 		/* Save current tile information. */
 		Integer i = (Integer) nexttile.getValue();
-		int j = i;
-		getCurMap().getTileset().getTile(getCurTile(0))
+		int j = i.intValue();
+		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0))
 				.setNextTile(j);
 
 		//j = Stats.getLE((String) landeffect.getValue());
 		j = landeffect.getSelectedIndex();
-		getCurMap().getTileset().getTile(getCurTile(0)).landEffect = j;
+		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0)).landEffect = j;
 
 		/* Change current tile */
-		setCurTile(getCurTile(0) + relative_position, 0);
+		Buffer.setCurTile(Buffer.getCurTile(0) + relative_position, 0);
 
 		/* Load new information */
-		current.setText("Current Tile = " + getCurTile(0));
-		nexttile.setValue(getCurMap().getTileset().getTile(getCurTile(0)).getNextTile());
+		current.setText("Current Tile = " + Buffer.getCurTile(0));
+		nexttile.setValue(new Integer(Buffer.getCurMap().getTileset()
+				.getTile(Buffer.getCurTile(0)).getNextTile()));
 		//landeffect.setValue(Stats.getLE(Buffer.getCurMap().getTileset()
 		//		.getTile(Buffer.getCurTile(0)).landEffect));
-		landeffect.setSelectedIndex(getCurMap().getTileset()
-        .getTile(getCurTile(0)).landEffect);
+		landeffect.setSelectedIndex(Buffer.getCurMap().getTileset()
+        .getTile(Buffer.getCurTile(0)).landEffect);
 		tile.repaint();
 	}
 
@@ -237,7 +241,7 @@ public class TileDialog extends JDialog implements ActionListener,
 		}
 
 		if ("imptile".equals(e.getActionCommand())) {
-			ImportTileSet(this.dialogparent);
+			FileIO.ImportTileSet(this.dialogparent);
 			/*
 			 * String filename = imptiles.getText();
 			 * System.out.println("The file is: "+filename); if(filename != "")
@@ -267,7 +271,7 @@ public class TileDialog extends JDialog implements ActionListener,
 		}
 
 		if ("newtileset".equals(e.getActionCommand())) {
-			LoadTileset(this.dialogparent);
+			FileIO.LoadTileset(this.dialogparent);
 			/*
 			 * String filename = imptiles.getText();
 			 * System.out.println("The file is: "+filename); if(filename != "")
@@ -276,28 +280,28 @@ public class TileDialog extends JDialog implements ActionListener,
 			 */
 		}
 		if ("addtile".equals(e.getActionCommand())) {
-			getCurMap().getTileset().addTile();
-			addTile();
-			out.println(getCurMap().getTileset().getLength());
+			Buffer.getCurMap().getTileset().addTile();
+			Buffer.addTile();
+			System.out.println(Buffer.getCurMap().getTileset().getLength());
 		}
 		if ("prev".equals(e.getActionCommand())) {
-			if (getCurTile(0) > 0) {
+			if (Buffer.getCurTile(0) > 0) {
 				updateTile(-1);
 			}
 		}
 		if ("next".equals(e.getActionCommand())) {
-			if (getCurTile(0) < (getCurMap().getTileset()
+			if (Buffer.getCurTile(0) < (Buffer.getCurMap().getTileset()
 					.getLength() - 1)) {
 				updateTile(1);
 			}
 		}
 		if ("prev10".equals(e.getActionCommand())) {
-			if (getCurTile(0) > 9) {
+			if (Buffer.getCurTile(0) > 9) {
 				updateTile(-10);
 			}
 		}
 		if ("next10".equals(e.getActionCommand())) {
-			if (getCurTile(0) < (getCurMap().getTileset()
+			if (Buffer.getCurTile(0) < (Buffer.getCurMap().getTileset()
 					.getLength() - 10)) {
 				updateTile(10);
 			}
@@ -306,20 +310,20 @@ public class TileDialog extends JDialog implements ActionListener,
 
 	public void windowClosing(WindowEvent e) {
 		Integer i = (Integer) nexttile.getValue();
-		int j = i;
-		getCurMap().getTileset().getTile(getCurTile(0))
+		int j = i.intValue();
+		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0))
 				.setNextTile(j);
 
 		//j = Stats.getLE((String) landeffect.getValue());
 		j = landeffect.getSelectedIndex();
-		getCurMap().getTileset().getTile(getCurTile(0)).landEffect = j;
+		Buffer.getCurMap().getTileset().getTile(Buffer.getCurTile(0)).landEffect = j;
 
 		this.dispose();
 	}
 
 	public void stateChanged(ChangeEvent e) {
-		gwidth = (String) tgwidth.getValue();
-		gheight = (String) tgheight.getValue();
+		TileViewPanel.gwidth = (String) tgwidth.getValue();
+		TileViewPanel.gheight = (String) tgheight.getValue();
 	}
 
 	public void windowClosed(WindowEvent e) {

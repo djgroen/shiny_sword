@@ -1,28 +1,19 @@
 package graphics;
 
 import java.awt.Color;
-import static java.awt.Color.HSBtoRGB;
-import static java.awt.Color.RGBtoHSB;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
-import static java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment;
 import java.awt.HeadlessException;
 import java.awt.Image;
-import static java.awt.RenderingHints.KEY_INTERPOLATION;
-import static java.awt.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR;
-import static java.awt.Transparency.BITMASK;
-import static java.awt.Transparency.OPAQUE;
+import java.awt.RenderingHints;
+import java.awt.Transparency;
 import java.awt.image.BufferedImage;
-import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
-import static java.awt.image.BufferedImage.TYPE_INT_RGB;
 import java.awt.image.ColorModel;
 import java.awt.image.PixelGrabber;
-import static java.lang.Math.max;
-import static java.lang.Math.min;
-import static java.lang.System.out;
+
 import javax.swing.ImageIcon;
 
 public class ConvertImage {
@@ -33,10 +24,10 @@ public class ConvertImage {
   
         Color c = new Color(b.getRGB(i, j), true);
   
-        float[] hsb = RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
-        int colorHue = HSBtoRGB((hsb[0]+h)%1.0f,
-                min(0.99f,max(0.01f, hsb[1]+s)), min(0.99f,max(0.01f, hsb[2]+v)));
+        int colorHue = Color.HSBtoRGB((hsb[0]+h)%1.0f,
+            Math.min(0.99f,Math.max(0.01f, hsb[1]+s)), Math.min(0.99f,Math.max(0.01f, hsb[2]+v)));
         Color c2 = new Color(colorHue);
         if (c.getAlpha() == 0)
           continue;
@@ -59,9 +50,9 @@ public class ConvertImage {
   
         Color c = new Color(b.getRGB(i, j), true);
   
-        float[] hsb = RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
+        float[] hsb = Color.RGBtoHSB(c.getRed(), c.getGreen(), c.getBlue(),
             null);
-        int colorHue = HSBtoRGB((float) (hue),
+        int colorHue = Color.HSBtoRGB((float) (hue),
             hsb[1], hsb[2]);
         Color c2 = new Color(colorHue);
         if (c.getAlpha() == 0)
@@ -107,12 +98,14 @@ public class ConvertImage {
       int hold, int w, int h) {
     // Create new (blank) image of required (scaled) size
   
-    BufferedImage scaledImage = new BufferedImage(w, h, TYPE_INT_ARGB);
+    BufferedImage scaledImage = new BufferedImage(w, h,
+        BufferedImage.TYPE_INT_ARGB);
   
     // Paint scaled version of image to new image
   
     Graphics2D graphics2D = scaledImage.createGraphics();
-    graphics2D.setRenderingHint(KEY_INTERPOLATION, VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+    graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+        RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
     graphics2D.drawImage(source, 0, 0, w, h, null);
   
     // clean up
@@ -136,12 +129,12 @@ public class ConvertImage {
   
     // Create a buffered image with a format that's compatible with the screen
     BufferedImage bimage = null;
-    GraphicsEnvironment ge = getLocalGraphicsEnvironment();
+    GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
     try {
       // Determine the type of transparency of the new buffered image
-      int transparency = OPAQUE;
+      int transparency = Transparency.OPAQUE;
       if (hasAlpha) {
-        transparency = BITMASK;
+        transparency = Transparency.BITMASK;
       }
   
       // Create the buffered image
@@ -155,9 +148,9 @@ public class ConvertImage {
   
     if (bimage == null) {
       // Create a buffered image using the default color model
-      int type = TYPE_INT_RGB;
+      int type = BufferedImage.TYPE_INT_RGB;
       if (hasAlpha) {
-        type =  TYPE_INT_ARGB;
+        type = BufferedImage.TYPE_INT_ARGB;
       }
       bimage = new BufferedImage(image.getWidth(null), image.getHeight(null),
           type);
@@ -187,7 +180,7 @@ public class ConvertImage {
     try {
       pg.grabPixels();
     } catch (InterruptedException e) {
-            out.println("Interrupted.");
+      System.out.println("Interrupted.");
     }
   
     // Get the image's color model
@@ -209,7 +202,7 @@ public class ConvertImage {
   public static BufferedImage Paste(BufferedImage top, BufferedImage bottom) {
     int x = top.getWidth();
     int y = top.getHeight();
-    BufferedImage b = new BufferedImage(x, y, TYPE_INT_ARGB);  
+    BufferedImage b = new BufferedImage(x, y,  BufferedImage.TYPE_INT_ARGB);  
     
     for (int i = 0; i < x; i++) {
       for (int j = 0; j < y; j++) {

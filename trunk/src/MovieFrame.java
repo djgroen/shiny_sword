@@ -1,13 +1,6 @@
 import java.awt.*;
 import java.awt.event.*;
-import static java.awt.event.KeyEvent.VK_A;
-import static java.awt.event.KeyEvent.VK_D;
-import static java.awt.event.KeyEvent.VK_DOWN;
-import static java.awt.event.KeyEvent.VK_F5;
-import static java.awt.event.KeyEvent.VK_F8;
-import static java.awt.event.KeyEvent.VK_LEFT;
-import static java.awt.event.KeyEvent.VK_RIGHT;
-import static java.awt.event.KeyEvent.VK_UP;
+
 import javax.swing.*;
 
 /*
@@ -51,11 +44,11 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
 
     screen = new MoviePanel(movieTicks, movieFrames);
 
-    timer = new Timer(TimerDelay, this); // Timer delay.TWEAKABLE
+    timer = new Timer(Buffer.TimerDelay, this); // Timer delay.TWEAKABLE
     prompt = new JTextField("");
 
-    screen.setBounds(0, 0, (int) (screenx * ScaleRatio),
-        (int) (screeny * ScaleRatio));
+    screen.setBounds(0, 0, (int) (Buffer.screenx * Buffer.ScaleRatio),
+        (int) (Buffer.screeny * Buffer.ScaleRatio));
 
     c.setLayout(null);
 
@@ -66,7 +59,7 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
     this.addWindowFocusListener(this);
 
     this.setVisible(true);
-    this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     startAnimation();
   }
 
@@ -75,45 +68,45 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
   public void init(int[] movieTicks, String[] movieFrames) {
     screen = new MoviePanel(movieTicks, movieFrames);
 
-    Timer timer = new Timer(TimerDelay, this); // Timer delay. TWEAKABLE
+    Timer timer = new Timer(Buffer.TimerDelay, this); // Timer delay. TWEAKABLE
     JTextField prompt = new JTextField("");
 
-    screen.setBounds(0, 0, (int) (screenx * ScaleRatio),
-        (int) (screeny * ScaleRatio));
+    screen.setBounds(0, 0, (int) (Buffer.screenx * Buffer.ScaleRatio),
+        (int) (Buffer.screeny * Buffer.ScaleRatio));
 
     c.setLayout(null);
 
     c.add(screen);
     c.add(prompt);
 
-        Init();
+    JukeBox.Init();
 
     prompt.addKeyListener(this);
     this.addWindowFocusListener(this);
 
     this.setVisible(true);
 
-        PlayWalkTune();
+    JukeBox.PlayWalkTune();
     startAnimation();
   }
 
   /* Switch to a different map! */
 
   public void SwitchMap(String mapname) {
-        lastMapName = curMapName;
-        curMapName = mapname;
-        StopAll();
+    Buffer.lastMapName = Buffer.curMapName;
+    Buffer.curMapName = mapname;
+    JukeBox.StopAll();
     this.setVisible(false);
 
-        firstPlayer();
+    Buffer.firstPlayer();
 
     c.remove(screen);
     c.remove(prompt);
     
-        cur_script.clear(); // TODO: build a better script caching system
+    Buffer.cur_script.clear(); // TODO: build a better script caching system
     // using Hashtables?
 
-        initMap(2, this, mapname);
+    Lib_Map.initMap(2, this, mapname);
 
   }
 
@@ -125,7 +118,7 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
     timer.stop();
   }
 
-  private int anim_delay = AnimDelay; // Animation delay per frame.
+  private int anim_delay = Buffer.AnimDelay; // Animation delay per frame.
                                              // TWEAKABLE
   private int anim_iterator = 0;
 
@@ -171,22 +164,22 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
      * SSC is not a browser, but F5 does invoke a screen refresh. Just in case
      * really ;)
      */
-    if (key == VK_F5) {
+    if (key == e.VK_F5) {
       this.paint(this.getGraphics());
     } 
-    else if (key == VK_F8) {
+    else if (key == KeyEvent.VK_F8) {
 
-            QuickLoad();
-            resetToPartyOnly();
-      int px = Player().s.x;
-      int py = Player().s.y;
-      SwitchMap(curMapName);
-            Player().s.x = px;
-            Player().s.y = py;
+      EventScriptEngine.QuickLoad();
+      Buffer.resetToPartyOnly();
+      int px = Buffer.Player().s.x;
+      int py = Buffer.Player().s.y;
+      SwitchMap(Buffer.curMapName);
+      Buffer.Player().s.x = px;
+      Buffer.Player().s.y = py;
     }
     // if(key == e.VK_ENTER)
-    else if (key == VK_A || key == VK_D) {
-            Update(this);
+    else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+      MoviePanel.Update(this);
     } 
 
   }
@@ -201,16 +194,16 @@ public class MovieFrame extends JFrame implements ActionListener, KeyListener,
     // Releasing the arrow keys stops any future movement in that direction,
     // but finishes the current move to the next tile
 
-    if (key == VK_UP) {
+    if (key == e.VK_UP) {
     }
 
-    if (key == VK_DOWN) {
+    if (key == e.VK_DOWN) {
     }
 
-    if (key == VK_LEFT) {
+    if (key == e.VK_LEFT) {
     }
 
-    if (key == VK_RIGHT) {
+    if (key == e.VK_RIGHT) {
     }
 
   }

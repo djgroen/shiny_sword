@@ -1,14 +1,14 @@
-import event.GameEvent;
-import static item.Construction.createItem;
-import java.awt.*;
-import java.awt.image.*;
-import static java.lang.Double.parseDouble;
-import static java.lang.Math.abs;
-import static java.lang.Math.random;
-import static java.lang.System.out;
 import java.util.*;
-import state.GameState;
+import java.awt.image.*;
+import java.awt.*;
+
+import javax.swing.JFrame;
+
+import event.GameEvent;
+import state.CachedMap;
 import state.Item;
+import state.GameState;
+import item.Construction;
 
 /*
  Buffer.java
@@ -71,26 +71,26 @@ public class Buffer {
     
     Set<String> keys = map_cache.keySet();
     for(String key: keys){
-      g.map_cache.put(key, saveCachedMap(map_cache.get(key), linkedtileset));
+      g.map_cache.put(key, Lib_Util.saveCachedMap(map_cache.get(key), linkedtileset));
     }
-        out.println("Size of Map Cache in buffer: "+map_cache.size()+" / in globals: "+g.map_cache.size());
+    System.out.println("Size of Map Cache in buffer: "+map_cache.size()+" / in globals: "+g.map_cache.size());
   }
 
   public static void LoadGlobals(GameState g) {
-        out.println("Loading mapname " + g.g.CurrentMap);
+    System.out.println("Loading mapname " + g.g.CurrentMap);
     gold = g.g.gold;
     curMapName = g.g.CurrentMap;
     wood = g.g.wood;
     stone = g.g.stone;
     
-        out.println("MAP CACHE SIZE (before LoadGlobals): "+map_cache.size());
-    map_cache = new Hashtable<>();
-        out.println("MAP CACHE SIZE: "+map_cache.size());
+    System.out.println("MAP CACHE SIZE (before LoadGlobals): "+Buffer.map_cache.size());
+    map_cache = new Hashtable<String,WalkMap>();
+    System.out.println("MAP CACHE SIZE: "+Buffer.map_cache.size());
     Set<String> keys = g.map_cache.keySet();
     for(String key: keys){
-      map_cache.put(key, loadCachedMap(g.map_cache.get(key)));
+      map_cache.put(key, Lib_Util.loadCachedMap(g.map_cache.get(key)));
     }
-        out.println("MAP CACHE SIZE (after LoadGlobals): "+map_cache.size());
+    System.out.println("MAP CACHE SIZE (after LoadGlobals): "+Buffer.map_cache.size());
     //System.out.println("Entry name = "+Buffer.map_cache.keys().nextElement());
     //System.out.println("Entry name (globals) = "+g.map_cache.keys().nextElement());
   }
@@ -101,11 +101,11 @@ public class Buffer {
   public static Properties cur_script; // current script
 
   public static int ScrW() {
-    return (int) (screenx * ScaleRatio);
+    return (int) (Buffer.screenx * Buffer.ScaleRatio);
   }
 
   public static int ScrH() {
-    return (int) (screeny * ScaleRatio);
+    return (int) (Buffer.screeny * Buffer.ScaleRatio);
   }
 
   public static void setCurMap(Object map) {
@@ -167,9 +167,9 @@ public class Buffer {
   // give item to the party, if there is any space left!
   public static boolean GiveItemToParty(String item_name) {
     for (int i = 0; i < Party.size(); i++) {
-      for (int k = 0; k < Party.elementAt(i).s.item.length; k++) {
-        if (    Party.elementAt(i).s.item[k] == null) {
-                    Party.elementAt(i).s.item[k] = createItem(item_name);
+      for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
+        if (Buffer.Party.elementAt(i).s.item[k] == null) {
+          Buffer.Party.elementAt(i).s.item[k] = item.Construction.createItem(item_name);
           return true;
         }
       }
@@ -180,12 +180,12 @@ public class Buffer {
   // give item to the party, if there is any space left!
   public static boolean TakeItemFromParty(String item_name) {
     for (int i = 0; i < Party.size(); i++) {
-      for (int k = 0; k < Party.elementAt(i).s.item.length; k++) {
+      for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
 
-        if (    Party.elementAt(i).s.item[k] != null) {
+        if (Buffer.Party.elementAt(i).s.item[k] != null) {
           //System.out.println(Buffer.Party.elementAt(i).s.item[k].wcallname+" "+Buffer.Party.elementAt(i).s.item[k].wname+" "+item_name);
-          if (      Party.elementAt(i).s.item[k].wcallname.equals(item_name)) {
-                        Party.elementAt(i).s.item[k] = null;
+          if (Buffer.Party.elementAt(i).s.item[k].wcallname.equals(item_name)) {
+            Buffer.Party.elementAt(i).s.item[k] = null;
             return true;
           }
         }
@@ -197,26 +197,26 @@ public class Buffer {
   public static int getNumberOfAvailableItemSlots() {
     int slots = 0;
     for (int i = 0; i < Party.size(); i++) {
-            for (Item item : Party.elementAt(i).s.item) {
-                if (item == null) {
-                    slots++;
-                }
-            }
+      for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
+        if (Buffer.Party.elementAt(i).s.item[k] == null) {
+          slots++;
+        }
+      }
     }
     return slots;
   }
 
   public static int findNumItemsInParty(String name) {
-        out.println(name);
+    System.out.println(name);
     int slots = 0;
     for (int i = 0; i < Party.size(); i++) {
-            for (Item item : Party.elementAt(i).s.item) {
-                if (item != null) {
-                    if (item.wcallname.equals(name)) {
-                        slots++;
-                    }
-                }
-            }
+      for (int k = 0; k < Buffer.Party.elementAt(i).s.item.length; k++) {
+        if (Buffer.Party.elementAt(i).s.item[k] != null) {
+          if (Buffer.Party.elementAt(i).s.item[k].wcallname.equals(name)) {
+            slots++;
+          }
+        }
+      }
     }
     return slots;
   }
@@ -293,7 +293,7 @@ public class Buffer {
   public static boolean checkAlive(int k) {
     // System.out.println("CHECK: "+k+" hp:"+getEnt(k).s.curhp);
     if (getEnt(k).s.curhp < 1) {
-            out.println(k + " " + getEnt(k).s.name + " is no longer alive.");
+      System.out.println(k + " " + getEnt(k).s.name + " is no longer alive.");
       cur_map
           .setValue(getEnt(k).s.x / tilesize, getEnt(k).s.y / tilesize, 5, 0);
       ents.removeElementAt(k);
@@ -324,8 +324,8 @@ public class Buffer {
     /* In Battle */
     if (map_type == 0) {
       for (int i = 0; i < targets.length; i++) {
-        int dist = abs(e.s.x / tilesize - getEnt(i).s.x / tilesize)
-            +   abs(e.s.y / tilesize - getEnt(i).s.y / tilesize);
+        int dist = Math.abs(e.s.x / tilesize - getEnt(i).s.x / tilesize)
+            + Math.abs(e.s.y / tilesize - getEnt(i).s.y / tilesize);
 
         if (dist < 2) {
           if (getEnt(i).s.responsive == true
@@ -341,8 +341,8 @@ public class Buffer {
     int ex = e.s.x / tilesize;
     int ey = e.s.y / tilesize;
     for (int i = 0; i < targets.length; i++) {
-      int dist = abs(e.s.x / tilesize - getEnt(i).s.x / tilesize)
-          + abs(e.s.y / tilesize - getEnt(i).s.y / tilesize);
+      int dist = Math.abs(e.s.x / tilesize - getEnt(i).s.x / tilesize)
+          + Math.abs(e.s.y / tilesize - getEnt(i).s.y / tilesize);
 
       if (facing == 3 && ex - getEnt(i).s.x / tilesize <= 0) { // up
         dist = 99;
@@ -363,7 +363,7 @@ public class Buffer {
       if (dist < 2 && map_type == 1) {
         if (getEnt(i).s.responsive == true) {
             //&& getEnt(i).s.faction != e.s.faction) {
-                    out.println("DetectTalk() returns:"+i);
+          System.out.println("DetectTalk() returns:"+i);
           return (i);
         }
       }
@@ -379,22 +379,22 @@ public class Buffer {
       zone = getZone(ex - 1, ey);
     }
     if (zone > 0) {
-            out.println("zone." + zone + ".adjacent");
+      System.out.println("zone." + zone + ".adjacent");
       
       /* Chests and doors are always adjacent activated. */
-      if (  cur_script.getProperty("zone." + zone + ".type").equals(
+      if (Buffer.cur_script.getProperty("zone." + zone + ".type").equals(
           "chest")) {
         return (-zone - 10);
       }
-      else if (cur_script.getProperty("zone." + zone + ".type").equals(
+      else if (Buffer.cur_script.getProperty("zone." + zone + ".type").equals(
           "door")) {
         return (-zone - 10);
       }
-      else if (cur_script.getProperty("zone." + zone + ".type").equals(
+      else if (Buffer.cur_script.getProperty("zone." + zone + ".type").equals(
           "lever")) {
         return (-zone - 10);
       }
-      else if (cur_script.getOrDefault("zone." + zone + ".adjacent","false").equals(
+      else if (Buffer.cur_script.getOrDefault("zone." + zone + ".adjacent","false").equals(
           "true")) {
         return (-zone - 10);
       }
@@ -415,7 +415,7 @@ public class Buffer {
    * Zones will be restored on map reload. 
    * (automatically used for notify events on the WalkMap)*/
   static void stripZoneNumber() {
-    int type = cur_map.getValue(Player().s.x/tilesize, Player().s.y/tilesize, 4);
+    int type = cur_map.getValue(Buffer.Player().s.x/tilesize, Buffer.Player().s.y/tilesize, 4);
     //System.out.println("We're looking for: "+type);
     for(int x=0; x<cur_map.getWidth(); x++) {
       for(int y=0; y<cur_map.getHeight(); y++) {
@@ -428,11 +428,11 @@ public class Buffer {
   }
 
   static void stripZone() {
-    stripZone(Player().s.x / tilesize, Player().s.y / tilesize);
+    stripZone(Buffer.Player().s.x / tilesize, Buffer.Player().s.y / tilesize);
   }
   
   static void stripSpot() {
-    cur_map.setBlock(Player().s.x / tilesize, Player().s.y / tilesize, 7, 0);
+    cur_map.setBlock(Buffer.Player().s.x / tilesize, Buffer.Player().s.y / tilesize, 7, 0);
   }
 
   public static void filterZones() {
@@ -446,9 +446,9 @@ public class Buffer {
       for (int y = 0; y < cur_map.getHeight(); y++) {
         if (cur_map.getValue(x, y, 4) > 0) {
           //System.out.println("trying to filter...");
-          double prob = parseDouble(cur_script.getProperty(
+          double prob = Double.parseDouble(Buffer.cur_script.getProperty(
               "zone." + cur_map.getValue(x, y, 4) + ".probability", "1.0"));
-          double roll = random();
+          double roll = Math.random();
 
           if (prob <= roll) {
             // System.out.println("zone " + cur_map.getValue(x, y, 4)
@@ -465,30 +465,30 @@ public class Buffer {
   public static void createSpotLayer() {
 
     // Add a spot layer to the current map.
-        cur_map.createLayer();
+    Buffer.cur_map.createSpotLayer();
 
     for (int x = 0; x < cur_map.getWidth(); x++) {
       for (int y = 0; y < cur_map.getHeight(); y++) {
         if (cur_map.getValue(x, y, 4) > 0) {
-          String traptype = cur_script.getProperty(
+          String traptype = Buffer.cur_script.getProperty(
               "zone." + cur_map.getValue(x, y, 4) + ".trapname", "none");
           //System.out.println("Trap = "+traptype+" zone = "+cur_map.getValue(x, y, 4));
           if (!traptype.equals("none")) {
 
-            int trap_id = getTrapId(traptype);
-            int spot_modifier = Spot(trap_id);
+            int trap_id = Traps.getTrapId(traptype);
+            int spot_modifier = Traps.Spot(trap_id);
             
-            double roll = random();
+            double roll = Math.random();
 
-            double spot = (Player().s.spot + spot_modifier) / 100.0;
+            double spot = (Buffer.Player().s.spot + spot_modifier) / 100.0;
             if (spot < 0.01) {
               spot = 0.01;
             }
             
-                        out.println("Spot: "+spot+" roll: "+roll);
+            System.out.println("Spot: "+spot+" roll: "+roll);
             
             if (spot >= roll) {
-                            cur_map.setBlock(x, y, 7, 1);
+              Buffer.cur_map.setBlock(x, y, 7, 1);
             }
           }
         }
@@ -499,7 +499,7 @@ public class Buffer {
 
   // Gets adjacent Sprites
   public static int[] getAdjacentEnts(boolean offensive) {
-        out.println("Player is: "+Player().s.name+", faction: "+Player().s.faction+", offensive = "+offensive);
+    System.out.println("Player is: "+Player().s.name+", faction: "+Player().s.faction+", offensive = "+offensive);
     return (getAdjacentEnts(Player(), Player().s.range / 3, Player().s.range, offensive));
   }
 
@@ -521,24 +521,24 @@ public class Buffer {
     int count = 0;
 
     for (int i = 0; i < targets.length; i++) {
-      int dist = abs(e.s.x / tilesize - getEnt(i).s.x / tilesize)
-          + abs(e.s.y / tilesize - getEnt(i).s.y / tilesize);
+      int dist = Math.abs(e.s.x / tilesize - getEnt(i).s.x / tilesize)
+          + Math.abs(e.s.y / tilesize - getEnt(i).s.y / tilesize);
 
       if (dist <= maxrange && dist > minrange) {
         if (offensive == true && getEnt(i).s.faction != e.s.faction) {
-                    out.println("GetEnt: "+getEnt(i).s.faction+" "+e.s.faction);
+          System.out.println("GetEnt: "+getEnt(i).s.faction+" "+e.s.faction);
           targets[count] = i;
           count++;
         } else if (offensive == false
             && (getEnt(i).s.faction == 0 || getEnt(i).s.faction == e.s.faction)) {
-                    out.println("GetEnt Friendly: "+getEnt(i).s.faction+" "+e.s.faction);
+          System.out.println("GetEnt Friendly: "+getEnt(i).s.faction+" "+e.s.faction);
           targets[count] = i;
           count++;
         }
       }
     }
 
-        out.println("getEnt Loop done: "+offensive);
+    System.out.println("getEnt Loop done: "+offensive);
     
     int[] selected = new int[count];
     for (int i = 0; i < count; i++) {
@@ -554,8 +554,8 @@ public class Buffer {
     int count = 0;
 
     for (int i = 0; i < targets.length; i++) {
-      int dist = abs(x - getEnt(i).s.x / tilesize)
-          + abs(y - getEnt(i).s.y / tilesize);
+      int dist = Math.abs(x - getEnt(i).s.x / tilesize)
+          + Math.abs(y - getEnt(i).s.y / tilesize);
 
       if (dist <= maxrange && dist > minrange) {
         if (offensive == true && getEnt(i).s.faction != Player().s.faction) {
@@ -594,14 +594,14 @@ public class Buffer {
       player = 0;
     }
     
-        CameraOverride = false;
+    camera.CameraOverride = false;
 
     cur_map.setValue(Player().s.x / tilesize, Player().s.y / tilesize, 5, 0);
 
-        MMorig = cur_map.placeMoveObs(Player().s);
+    Buffer.MMorig = cur_map.placeMoveObs(Buffer.Player().s);
 
     if (Player().s.ai == true) {
-      return (makeMoveString(Player(), tilesize));
+      return (AIengine.makeMoveString(Player(), Buffer.tilesize));
     }
 
     return (" ");
@@ -627,11 +627,11 @@ public class Buffer {
   
   public static boolean InParty(String name) {
     if(name.equals("None")) {
-            out.println("ERROR: Looking for a charname match in the Party, but one entity here has no .charname attribute!");
+      System.out.println("ERROR: Looking for a charname match in the Party, but one entity here has no .charname attribute!");
     }
-    for(int j=0; j<Party.size(); j++) {
+    for(int j=0; j<Buffer.Party.size(); j++) {
       //System.out.println(j+": Matching character names: -"+Buffer.Party.get(j).s.name+"-, -"+name+"-");
-      if(   Party.get(j).s.name.equals(name)) {
+      if(Buffer.Party.get(j).s.name.equals(name)) {
         return true;
       }
     }
@@ -738,11 +738,11 @@ public class Buffer {
   }
 
   public static void setCurLayer(int value) {
-        cur_layer = value;
+    Buffer.cur_layer = value;
   }
 
   public static int getCurLayer() {
-    return cur_layer;
+    return Buffer.cur_layer;
   }
 
   /*
@@ -759,20 +759,21 @@ public class Buffer {
    */
   {
 
-    linkedtileset = cur_script.getProperty("general.linkedtileset",
+    linkedtileset = Buffer.cur_script.getProperty("general.linkedtileset",
         "none");
-    String nm = cur_script.getProperty("general.nextmap", "none");
-        out.println("Linked tileset is: " + linkedtileset
+    String nm = Buffer.cur_script.getProperty("general.nextmap", "none");
+    System.out.println("Linked tileset is: " + linkedtileset
         + ", Next map is: " + nm);
     if (linkedtileset.equals("none")) {
 
     } else {
-            out.println("maps/" + linkedtileset);
+      System.out.println("maps/" + linkedtileset);
 
-      Tileset t = SMF_Tileset12Tileset((SMF_Tileset1) LoadTileset("maps/" + linkedtileset));
+      Tileset t = ConvertObjects.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
+          .LoadTileset("maps/" + linkedtileset));
       cur_map.setTileset(t);
     }
-    tiles = new Vector<>();
+    tiles = new Vector<BufferedImage>();
 
     int length = cur_map.getTileset().getLength();
     for (int i = 0; i < length; i++) {
@@ -794,11 +795,11 @@ public class Buffer {
   }
 
   public static void addTile() {
-    tiles.addElement(new Tile(tilesize).getSource(tilesize));
+    tiles.addElement(new Tile(Buffer.tilesize).getSource(Buffer.tilesize));
   }
 
   public static Item findItem(String name) {
-    return createItem(name);
+    return item.Construction.createItem(name);
   }
 
   public static int findShop(String name, String type) {
@@ -809,7 +810,7 @@ public class Buffer {
         return i;
       }
     }
-        out.println("ERROR: Shop not found. Name: "+name+", type: "+type);
+    System.out.println("ERROR: Shop not found. Name: "+name+", type: "+type);
     return (-1);
   }
 

@@ -1,5 +1,6 @@
 import interface_elements.Widgets;
-import static java.awt.Color.getHSBColor;
+
+import java.awt.Color;
 import java.awt.Container;
 import java.awt.Frame;
 import java.awt.Graphics;
@@ -8,16 +9,17 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.awt.image.BufferedImage;
-import static java.lang.System.out;
 import java.util.Vector;
+
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerListModel;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
+
 import palette.Palette;
 
 /*
@@ -39,10 +41,10 @@ public class SpriteDialog extends JDialog implements ActionListener,
   Palette chooser;
   JDialog dialogparent = this;
 
-  private Vector<JButton> buttons = new Vector<>();
+  private Vector<JButton> buttons = new Vector<JButton>();
 
   javax.swing.Timer timer; // this is for the preview animation :)
-  private int anim_delay = AnimDelay; // Animation delay per frame.
+  private int anim_delay = Buffer.AnimDelay; // Animation delay per frame.
   // TWEAKABLE
   private int anim_iterator = 0;
 
@@ -68,7 +70,7 @@ public class SpriteDialog extends JDialog implements ActionListener,
     chooser = new Palette();
 
     tile = new SpriteViewPanel(tps, this, chooser);
-    timer = new javax.swing.Timer(TimerDelay, this);
+    timer = new javax.swing.Timer(Buffer.TimerDelay, this);
 
     // interface elements
     CreateButton("next", "next", tps + 115, 5, 60, 20);
@@ -105,7 +107,7 @@ public class SpriteDialog extends JDialog implements ActionListener,
 
     fill = new JButton("Paint");
     fill.setActionCommand("P");
-    current = new JLabel("Frame #" + getCurTile(0));
+    current = new JLabel("Frame #" + Buffer.getCurTile(0));
 
     tclear = new JButton("Clear");
     tdith5 = new JButton("Dither 5%");
@@ -118,10 +120,10 @@ public class SpriteDialog extends JDialog implements ActionListener,
     tpaste = new JButton("Paste");
     trotate = new JButton("Rotate");
     tmirror = new JButton("Mirror");
-    tgwidth = new JSpinner(new SpinnerListModel(gridlist));
-    tgheight = new JSpinner(new SpinnerListModel(gridlist));
-    tgwidth.setValue(gwidth);
-    tgheight.setValue(gheight);
+    tgwidth = new JSpinner(new SpinnerListModel(TileViewPanel.gridlist));
+    tgheight = new JSpinner(new SpinnerListModel(TileViewPanel.gridlist));
+    tgwidth.setValue(TileViewPanel.gwidth);
+    tgheight.setValue(TileViewPanel.gheight);
     tgwidth.addChangeListener(this);
     tgheight.addChangeListener(this);
 
@@ -235,7 +237,7 @@ public class SpriteDialog extends JDialog implements ActionListener,
       if(anim_frame == 0) {
         hue_frame = hue_frame + 0.2f % 1.0f;
       }
-      g.setColor(getHSBColor(hue_frame, 0.7f, 0.5f));
+      g.setColor(Color.getHSBColor(hue_frame, 0.7f, 0.5f));
       g.fillRect(preview_x, preview_y, 48, 48);
       g.drawImage(tile.SpriteImage[tile.frame_number - (tile.frame_number % 2)
           + anim_frame], preview_x, preview_y, 48, 48, null);
@@ -293,13 +295,13 @@ public class SpriteDialog extends JDialog implements ActionListener,
       }
 
       if ("Load Sprite".equals(e.getActionCommand())) {
-        tile.SpriteImage = ImportSpriteImage(this.dialogparent);
+        tile.SpriteImage = FileIO.ImportSpriteImage(this.dialogparent);
         tile.repaint();
       }
       if ("Additive Load Sprite".equals(e.getActionCommand())) {
-        BufferedImage[] other = ImportSpriteImage(this.dialogparent);
-                out.println(other.length);
-        tile.SpriteImage = AddSprites(tile.SpriteImage, other);
+        BufferedImage[] other = FileIO.ImportSpriteImage(this.dialogparent);
+        System.out.println(other.length);
+        tile.SpriteImage = Lib_Image.AddSprites(tile.SpriteImage, other);
         tile.repaint();
       }
 
@@ -322,7 +324,7 @@ public class SpriteDialog extends JDialog implements ActionListener,
       }
 
       if ("Save Sprite".equals(e.getActionCommand())) {
-                SaveSpriteImage(tile.SpriteImage, (JFrame) this.getParent());
+        FileIO.SaveSpriteImage(tile.SpriteImage, (JFrame) this.getParent());
       }
       if ("prev".equals(e.getActionCommand())) {
         if (tile.frame_number > 0) {
@@ -348,8 +350,8 @@ public class SpriteDialog extends JDialog implements ActionListener,
   }
 
   public void stateChanged(ChangeEvent e) {
-        gwidth = (String) tgwidth.getValue();
-        gheight = (String) tgheight.getValue();
+    TileViewPanel.gwidth = (String) tgwidth.getValue();
+    TileViewPanel.gheight = (String) tgheight.getValue();
   }
 
   public void windowClosed(WindowEvent e) {

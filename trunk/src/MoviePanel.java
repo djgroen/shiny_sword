@@ -1,7 +1,11 @@
 
-import static graphics.LoadImage.getImage;
-import java.awt.*;
-import javax.swing.*;
+import graphics.LoadImage;
+
+import java.awt.*; 
+
+import javax.swing.*; 
+
+import java.io.*; import java.util.*;
 
 
 /*
@@ -29,7 +33,7 @@ public class MoviePanel extends JPanel
     mFrames=new Image[movieFrames.length];
 
     for(int i=0;i<movieFrames.length;i++){
-		mFrames[i]=getImage(movieFrames[i]);
+		mFrames[i]=LoadImage.getImage(movieFrames[i]);
 	}
 
 
@@ -39,16 +43,16 @@ public class MoviePanel extends JPanel
 	if(currentFrame<(mFrames.length-1)){
 	    currentFrame++;
 	} else {
-		m.SwitchMap(nextMap);
+		m.SwitchMap(Buffer.nextMap);
 	}
   }
 
   public void paintComponent(Graphics g) {
 
       super.paintComponent(g);
-      g.setFont(normaltxt);
-      if(ScaleRatio != 1.0) {
-        ((Graphics2D) g).scale(ScaleRatio, ScaleRatio);
+      g.setFont(Buffer.normaltxt);
+      if(Buffer.ScaleRatio != 1.0) {
+        ((Graphics2D) g).scale(Buffer.ScaleRatio,Buffer.ScaleRatio);
       }
 
 	  //All drawing should be done under here so it is scaled properly.

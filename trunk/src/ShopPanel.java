@@ -1,20 +1,14 @@
-import static graphics.LoadImage.getImage;
-import static item.Construction.createItemImage;
-import static item.Equip.EquipItem;
-import static item.Equip.isItemEquipable;
+import graphics.LoadImage;
+import item.Equip;
+
 import java.awt.*;
-import static java.awt.Color.black;
-import static java.awt.Color.red;
-import static java.awt.Color.white;
-import static java.awt.Font.BOLD;
-import java.awt.event.KeyEvent;
-import static java.awt.event.KeyEvent.VK_DOWN;
-import static java.awt.event.KeyEvent.VK_LEFT;
-import static java.awt.event.KeyEvent.VK_RIGHT;
-import static java.awt.event.KeyEvent.VK_UP;
-import java.util.Vector;
+
 import javax.swing.*;
+
 import state.Item;
+
+import java.awt.event.KeyEvent;
+import java.util.Vector;
 
 /*
  Shop.java
@@ -57,7 +51,7 @@ public class ShopPanel extends JPanel {
 
   public static void createShop(String theTown, String type) {
     //original method of constructing shops.
-    the_shop = getShop(findShop(theTown, type));
+    the_shop = Buffer.getShop(Buffer.findShop(theTown, type));
     menuplace = 2;
   }
   
@@ -70,32 +64,32 @@ public class ShopPanel extends JPanel {
   public static void showshop(Graphics g, String theTown, String shoptype) {
 
     while (doonce2 == 0) {
-      squareColor = red;
+      squareColor = Color.red;
 
-      boldFont = new Font("Arial", BOLD, 16);
-      smallFont = new Font("Arial", BOLD, 16);
+      boldFont = new Font("Arial", Font.BOLD, 16);
+      smallFont = new Font("Arial", Font.BOLD, 16);
       doonce2 = 1;
     }
 
     if (menuplace == 2) {
-            textBox(g, "Merchant::Hi there, what can I do for you?");
+      TextPanel.textBox(g, "Merchant::Hi there, what can I do for you?");
       nextplace = 3;
     } else if (menuplace == 3) {
       buyMenu(g, buysell);
       nextplace = 5;// check
       altnextplace = 50;
     } else if (menuplace == 4) {
-            textBox(g, "Merchant::Nice doing business with you!");
+      TextPanel.textBox(g, "Merchant::Nice doing business with you!");
     } else if (menuplace == 5) {
-            textBox(g, "Merchant::What exactly are you interested in?");
+      TextPanel.textBox(g, "Merchant::What exactly are you interested in?");
 
-            drawWindow(g, screenx-130, screeny-80, 120, 70);
-      g.setColor(white);
+      Lib_Image.drawWindow(g, Buffer.screenx-130, Buffer.screeny-80, 120, 70);
+      g.setColor(Color.white);
       g.setFont(boldFont);
       String thegold;
-      thegold = "" + gold + "";
-      g.drawString("GOLD", screenx-120, screeny-50);
-      g.drawString(thegold, screenx-90, screeny-30);
+      thegold = "" + Buffer.gold + "";
+      g.drawString("GOLD", Buffer.screenx-120, Buffer.screeny-50);
+      g.drawString(thegold, Buffer.screenx-90, Buffer.screeny-30);
 
       wepMenu(g, squarePlace, theTown); // theTown needs to have been brought in
                                         // as the mapname
@@ -103,7 +97,7 @@ public class ShopPanel extends JPanel {
       nextplace = 6;
       lastplace = 3;
     } else if (menuplace == 6) {
-            textBox(g, "Merchant::The " + wep[squarePlace].wname + " costs "
+      TextPanel.textBox(g, "Merchant::The " + wep[squarePlace].wname + " costs "
           + wep[squarePlace].wprice + " gold, do you want it?");
       yesnoMenu(g, yesno);
 
@@ -113,22 +107,22 @@ public class ShopPanel extends JPanel {
       altnextplace = 7;
       lastplace = 7;
     } else if (menuplace == 7) {
-            textBox(g, "Merchant::Oh well, you're missing out.");
+      TextPanel.textBox(g, "Merchant::Oh well, you're missing out.");
     } else if (menuplace == 8) {
       // need to check to see if you have enough gold.
       while (doonce1 == 0) {
-        if (    gold >= wep[squarePlace].wprice) {
+        if (Buffer.gold >= wep[squarePlace].wprice) {
           // we need to do this just once, it seems to be doing it over and over
           // again.
           // update their gold
-                    gold = ((gold) - (wep[squarePlace].wprice));
+          Buffer.gold = ((Buffer.gold) - (wep[squarePlace].wprice));
       
           // give them the weapon
-          for(int k=0; k<Party.elementAt(memberPlace).s.item.length; k++) {
-            if (        Party.elementAt(memberPlace).s.item[k] == null) {
-                            GiveItem(Party.elementAt(memberPlace), wep[squarePlace], k);
+          for(int k=0; k<Buffer.Party.elementAt(memberPlace).s.item.length; k++) {
+            if (Buffer.Party.elementAt(memberPlace).s.item[k] == null) {
+              Stats.GiveItem(Buffer.Party.elementAt(memberPlace), wep[squarePlace], k);
               if(pleaseEquip) {
-                                EquipItem(Party.elementAt(memberPlace).s, wep[squarePlace], k);
+                Equip.EquipItem(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace], k);
               }
               break;
             }
@@ -139,23 +133,23 @@ public class ShopPanel extends JPanel {
         }
         doonce1 = 1;
       }
-            textBox(g, message1);
+      TextPanel.textBox(g, message1);
     } else if (menuplace == 9) { // item chosen - text before member list.
-            textBox(g, "Merchant::Who's it for?");
+      TextPanel.textBox(g, "Merchant::Who's it for?");
     } else if (menuplace == 10) { // list members to choose who should hold item
       membersMenu(g, memberPlace);
     } else if (menuplace == 11) { // if hands are full
-            textBox(g,
+      TextPanel.textBox(g,
           "Merchant::They're carrying too much already!  Let somebody else hold it?");
       yesnoMenu(g, yesno);
     } else if (menuplace == 12) { // else hands not full if equippable
-            textBox(g, "Merchant::Want to equip it?");
+      TextPanel.textBox(g, "Merchant::Want to equip it?");
       yesnoMenu(g, yesno);
     } else if (menuplace == 13) { // else hands not full else - not equippable
-            textBox(g, "Merchant::They can't equip it, should they still hold it?");
+      TextPanel.textBox(g, "Merchant::They can't equip it, should they still hold it?");
       yesnoMenu(g, yesno);
     } else if (menuplace == 50) { // sell menu start chit chat
-            textBox(g, "Merchant::Whose and which item do you want to sell?");
+      TextPanel.textBox(g, "Merchant::Whose and which item do you want to sell?");
     } else if (menuplace == 51) {
       membersMenu(g, memberPlace);
     } else if (menuplace == 52) {
@@ -164,7 +158,7 @@ public class ShopPanel extends JPanel {
       // GET THE X DETAILS
       Item chosenItem;
 
-      chosenItem = Party.elementAt(memberPlace).s.item[itemPlace-1];
+      chosenItem = Buffer.Party.elementAt(memberPlace).s.item[itemPlace-1];
       String thechosenItem;
       String thechosenPrice;
 
@@ -172,23 +166,23 @@ public class ShopPanel extends JPanel {
       chosenPrice = chosenItem.wprice / 2;
       thechosenPrice = "" + chosenPrice + "";
 
-            textBox(g, "Merchant::I'll buy that " + thechosenItem + " for "
+      TextPanel.textBox(g, "Merchant::I'll buy that " + thechosenItem + " for "
           + thechosenPrice + " gold.");
       yesnoMenu(g, yesno);
       doonce1 = 0;
     } else if (menuplace == 54) {
-            textBox(g, "Merchant::Oh well.");
+      TextPanel.textBox(g, "Merchant::Oh well.");
     } else if (menuplace == 55) {
       while (doonce1 == 0) {
         // change gold amount
-                gold = gold + chosenPrice;
+        Buffer.gold = Buffer.gold + chosenPrice;
 
         // empty item slot from sold item.
-                Party.elementAt(memberPlace).s.item[itemPlace-1] = null;
+        Buffer.Party.elementAt(memberPlace).s.item[itemPlace-1] = null;
         doonce1 = 1;
       }
 
-            textBox(g, "It's a deal.");
+      TextPanel.textBox(g, "It's a deal.");
     }
   }
 
@@ -198,13 +192,13 @@ public class ShopPanel extends JPanel {
     Color yellowish = new Color(248, 216, 88);
     g.setColor(bg);
     g.fillRoundRect(x, y, w, h, 4, 4);
-    g.setColor(black);
+    g.setColor(Color.black);
     g.drawRoundRect(x, y, w, h, 4, 4);
     g.setColor(brownish);
     g.drawRoundRect((x + 1), (y + 1), (w - 2), (h - 2), 4, 5);
     g.setColor(yellowish);
     g.drawRoundRect((x + 2), (y + 2), (w - 4), (h - 4), 4, 5);
-    g.setColor(white);
+    g.setColor(Color.white);
     g.drawRoundRect((x + 3), (y + 3), (w - 6), (h - 6), 4, 5);
     g.setColor(brownish);
     g.drawRoundRect((x + 4), (y + 4), (w - 8), (h - 8), 4, 5);
@@ -212,8 +206,8 @@ public class ShopPanel extends JPanel {
 
   public static void buyMenu(Graphics g, String selected) {
 
-        drawWindow(g, 292, 185, 52, 24);
-    g.setColor(white);
+    Lib_Image.drawWindow(g, 292, 185, 52, 24);
+    g.setColor(Color.white);
     g.setFont(boldFont);
     g.drawString(selected, 298, 203);
 
@@ -224,16 +218,16 @@ public class ShopPanel extends JPanel {
     Image interImage;
 
     if (selected == "BUY") {
-      buyImage = getImage("interface\\i_buy1.gif");
-      sellImage = getImage("interface\\i_sell2.gif");
+      buyImage = LoadImage.getImage("interface\\i_buy1.gif");
+      sellImage = LoadImage.getImage("interface\\i_sell2.gif");
     } else {
-      buyImage = getImage("interface\\i_buy2.gif");
-      sellImage = getImage("interface\\i_sell1.gif");
+      buyImage = LoadImage.getImage("interface\\i_buy2.gif");
+      sellImage = LoadImage.getImage("interface\\i_sell1.gif");
     }
 
-    repairImage = getImage("interface\\i_repair2.gif");
-    dealsImage = getImage("interface\\i_deals2.gif");
-    interImage = getImage("interface\\b_menuback.gif");
+    repairImage = LoadImage.getImage("interface\\i_repair2.gif");
+    dealsImage = LoadImage.getImage("interface\\i_deals2.gif");
+    interImage = LoadImage.getImage("interface\\b_menuback.gif");
 
     g.drawImage(buyImage, 180, 176, null);
     g.drawImage(sellImage, 180, 200, null);
@@ -245,8 +239,8 @@ public class ShopPanel extends JPanel {
 
   public static void yesnoMenu(Graphics g, String selected) {
 
-        drawWindow(g, 230, 153, 50, 20);
-    g.setColor(white);
+    Lib_Image.drawWindow(g, 230, 153, 50, 20);
+    g.setColor(Color.white);
     g.setFont(boldFont);
     g.drawString(selected, 238, 166);
 
@@ -254,11 +248,11 @@ public class ShopPanel extends JPanel {
     Image noImage;
 
     if (selected == "Yes") {
-      yesImage = getImage("interface/i_yes1.gif");
-      noImage = getImage("interface/i_no2.gif");
+      yesImage = LoadImage.getImage("interface/i_yes1.gif");
+      noImage = LoadImage.getImage("interface/i_no2.gif");
     } else {
-      yesImage = getImage("interface/i_yes2.gif");
-      noImage = getImage("interface/i_no1.gif");
+      yesImage = LoadImage.getImage("interface/i_yes2.gif");
+      noImage = LoadImage.getImage("interface/i_no1.gif");
     }
 
     g.drawImage(yesImage, 160, 150, null);
@@ -268,25 +262,25 @@ public class ShopPanel extends JPanel {
 
   public static void wepMenu(Graphics g, int selectedWep, String theTown) {
 
-        drawWindow(g, 10, 10, screenx-20, 80);
+    Lib_Image.drawWindow(g, 10, 10, Buffer.screenx-20, 80);
     
     itemcount = the_shop.totalitems();
 
     wep = new Item[itemcount];
 
     for (int i = 0; i < itemcount; i++) {
-      wep[i] = findItem(the_shop.product[i]);
+      wep[i] = Buffer.findItem(the_shop.product[i]);
     }
 
     int counter;
     counter = 0;
     int xpos;
 
-    int scroll_increment = tilesize + 1;
+    int scroll_increment = Buffer.tilesize + 1;
     
     while (counter < itemcount) {
       xpos = (counter + 1) * scroll_increment;
-      Image theimage = createItemImage(wep[counter]);
+      Image theimage = item.Construction.createItemImage(wep[counter]);
       g.drawImage(theimage, xpos, 28, null);
       counter++;
     }
@@ -301,8 +295,8 @@ public class ShopPanel extends JPanel {
     g.drawRoundRect((sx), (sy), (sw), (sh), 4, 4);
     // g.drawRoundRect((sx+1), (sy+1), (sw-2), (sh-2), 4, 4);
 
-        drawWindow(g, sx, (sy + 62), 140, 60);
-    g.setColor(white);
+    Lib_Image.drawWindow(g, sx, (sy + 62), 140, 60);
+    g.setColor(Color.white);
     g.setFont(boldFont);
     g.drawString(wep[selectedWep].wcallname, (sx + 10), (sy + 84));
     String theprice;
@@ -315,17 +309,17 @@ public class ShopPanel extends JPanel {
 
 	int s = 2;  //temporary scaling factor.
 	  
-        drawWindow(g, 10*s, 10*s, 64*s, 80*s); // portrait box
-        drawWindow(g, 10*s, 90*s, 64*s, 35*s); // gold? box
-        drawWindow(g, 74*s, 10*s, 276*s, 115*s); // items box
-        drawWindow(g, 10*s, 125*s, 340*s, 105*s); // member list box
+    Lib_Image.drawWindow(g, 10*s, 10*s, 64*s, 80*s); // portrait box
+    Lib_Image.drawWindow(g, 10*s, 90*s, 64*s, 35*s); // gold? box
+    Lib_Image.drawWindow(g, 74*s, 10*s, 276*s, 115*s); // items box
+    Lib_Image.drawWindow(g, 10*s, 125*s, 340*s, 105*s); // member list box
 
     // need a function that changes the portrait as you move
-    Image myPortrait = getImage("portraits/a_seolean.gif");
+    Image myPortrait = LoadImage.getImage("portraits/a_seolean.gif");
     g.drawImage(myPortrait, 15*s, 15*s, null);
 
     int ypos;
-    g.setColor(white);
+    g.setColor(Color.white);
     g.setFont(boldFont);
 
     g.drawString("NAME", 20*s, 138*s);
@@ -333,12 +327,12 @@ public class ShopPanel extends JPanel {
       g.drawString("ATTACK", 95*s, 138*s);
     }
 
-    for (int i = 0; i < Party.size(); i++) {
+    for (int i = 0; i < Buffer.Party.size(); i++) {
       ypos = (150 + (i * 12))*s;
 
       if (buysell == "BUY") {
         String thestatchange;
-        if (    Party.elementAt(i).s.weptype.equals(wep[squarePlace].wtype)) {
+        if (Buffer.Party.elementAt(i).s.weptype.equals(wep[squarePlace].wtype)) {
           thestatchange = "equippable";
         } else {
           thestatchange = "unequippable";
@@ -346,7 +340,7 @@ public class ShopPanel extends JPanel {
         g.drawString(thestatchange, 95*s, ypos);
       }
 
-      g.drawString(Party.elementAt(i).s.name, 20*s, ypos);
+      g.drawString(Buffer.Party.elementAt(i).s.name, 20*s, ypos);
 
     }
 
@@ -362,24 +356,24 @@ public class ShopPanel extends JPanel {
 
     // draw character stats
 
-    g.setColor(white);
-    g.drawString(Party.elementAt(selectedMemb).s.classname, 80*s, 25*s);
-    g.drawString(Party.elementAt(selectedMemb).s.name, 140*s, 25*s);
+    g.setColor(Color.white);
+    g.drawString(Buffer.Party.elementAt(selectedMemb).s.classname, 80*s, 25*s);
+    g.drawString(Buffer.Party.elementAt(selectedMemb).s.name, 140*s, 25*s);
 
-    Item items[] = new Item[Party.elementAt(selectedMemb).s.item.length];
-    Image itemImage[] = new Image[Party.elementAt(selectedMemb).s.item.length];
+    Item items[] = new Item[Buffer.Party.elementAt(selectedMemb).s.item.length];
+    Image itemImage[] = new Image[Buffer.Party.elementAt(selectedMemb).s.item.length];
     
-    for(int k=0; k<Party.elementAt(selectedMemb).s.item.length; k++) {
-      if (  Party.elementAt(selectedMemb).s.item[k] != null) {
-        items[k] = findItem(Party.elementAt(selectedMemb).s.item[k].wcallname);
-        itemImage[k] = getImage(items[k].wimage);
+    for(int k=0; k<Buffer.Party.elementAt(selectedMemb).s.item.length; k++) {
+      if (Buffer.Party.elementAt(selectedMemb).s.item[k] != null) {
+        items[k] = Buffer.findItem(Buffer.Party.elementAt(selectedMemb).s.item[k].wcallname);
+        itemImage[k] = LoadImage.getImage(items[k].wimage);
       } else {
         items[k] = null;
       }
 
     }
 
-    g.setColor(white);
+    g.setColor(Color.white);
     g.setFont(smallFont);
 
     if(items[0] != null) {
@@ -480,14 +474,15 @@ public class ShopPanel extends JPanel {
     else if (menuplace == 10) {
       // check if hands are full
       boolean handsFull = true;
-            for (Item item : Party.elementAt(memberPlace).s.item) {
-                if (item == null) {
-                    handsFull = false;
-                    break;}
-            }
+      for(int k=0; k<Buffer.Party.elementAt(memberPlace).s.item.length; k++) {
+        if(Buffer.Party.elementAt(memberPlace).s.item[k] == null) {
+          handsFull = false;
+          break;
+        }
+      }
       if (!handsFull) {
         // if so, then check if it's equippable
-        if (    isItemEquipable(Party.elementAt(memberPlace).s, wep[squarePlace]))
+        if (Equip.isItemEquipable(Buffer.Party.elementAt(memberPlace).s, wep[squarePlace]))
         {
           yesno = "Yes";
           menuplace = 12;
@@ -538,8 +533,8 @@ public class ShopPanel extends JPanel {
     // choosing between members
     else if (menuplace == 51) {
       boolean handsEmpty = true;
-      for(int k=0; k<Party.elementAt(memberPlace).s.item.length; k++) {
-        if(     Party.elementAt(memberPlace).s.item[k] != null) {
+      for(int k=0; k<Buffer.Party.elementAt(memberPlace).s.item.length; k++) {
+        if(Buffer.Party.elementAt(memberPlace).s.item[k] != null) {
           itemPlace = k+1;
           handsEmpty = false;
           break;
@@ -580,7 +575,7 @@ public class ShopPanel extends JPanel {
     int key = e.getKeyCode();
     
     // START ELVENS INSERTION MUAHAHAHAAAAA
-    if (key == VK_UP) {
+    if (key == KeyEvent.VK_UP) {
 
       if (menuplace == 3) {
         buysell = "BUY";
@@ -591,28 +586,28 @@ public class ShopPanel extends JPanel {
           memberPlace = memberPlace - 1;
         }
       } else if (menuplace == 52) {
-        if (    Party.elementAt(memberPlace).s.item[0] != null) {
+        if (Buffer.Party.elementAt(memberPlace).s.item[0] != null) {
           itemPlace = 1;
         }
       }
 
-    } else if (key == VK_DOWN) {
+    } else if (key == KeyEvent.VK_DOWN) {
 
       if (menuplace == 3) {
         buysell = "SELL";
       } else if (menuplace == 10 || menuplace == 51) {
-        if (memberPlace >= Party.size()) {
-          memberPlace = Party.size() - 1;
+        if (memberPlace >= Buffer.Party.size()) {
+          memberPlace = Buffer.Party.size() - 1;
         } else {
           memberPlace++;
         }
       } else if (menuplace == 52) {
-        if (    Party.elementAt(memberPlace).s.item[3] != null) {
+        if (Buffer.Party.elementAt(memberPlace).s.item[3] != null) {
           itemPlace = 4;
         }
       }
 
-    } else if (key == VK_LEFT) {
+    } else if (key == KeyEvent.VK_LEFT) {
 
       if (menuplace == 5) {
         if (squarePlace <= 0) {
@@ -624,12 +619,12 @@ public class ShopPanel extends JPanel {
           || menuplace == 13 || menuplace == 53) {
         yesno = "Yes";
       } else if (menuplace == 52) {
-        if (    Party.elementAt(memberPlace).s.item[1] != null) {
+        if (Buffer.Party.elementAt(memberPlace).s.item[1] != null) {
           itemPlace = 2;
         }
       }
 
-    } else if (key == VK_RIGHT) {
+    } else if (key == KeyEvent.VK_RIGHT) {
 
       if (menuplace == 5) {
         if (squarePlace >= (itemcount - 1)) {
@@ -641,7 +636,7 @@ public class ShopPanel extends JPanel {
           || menuplace == 13 || menuplace == 53) {
         yesno = "No";
       } else if (menuplace == 52) {
-        if (    Party.elementAt(memberPlace).s.item[2] != null) {
+        if (Buffer.Party.elementAt(memberPlace).s.item[2] != null) {
           itemPlace = 3;
         }
       }

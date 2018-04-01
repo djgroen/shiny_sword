@@ -1,24 +1,28 @@
 
 
-import dialogs.TileGroupPreviewPanel;
 import interface_elements.Widgets;
 import io.TileGroup;
+
 import java.awt.Container;
+import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.awt.image.BufferedImage;
-import static java.lang.System.out;
 import java.util.Vector;
+
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JSpinner;
+import javax.swing.JPanel;
 import javax.swing.SpinnerNumberModel;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
+
+import dialogs.TileGroupPreviewPanel;
 
 /*
  TileDialog.java
@@ -34,8 +38,8 @@ public class TileGroupDialog extends JDialog implements ActionListener,
   
   Container c = this.getContentPane();
   JDialog dialogparent;
-  private Vector<JButton> buttons = new Vector<>();
-  private Vector<JLabel> labels = new Vector<>();
+  private Vector<JButton> buttons = new Vector<JButton>();
+  private Vector<JLabel> labels = new Vector<JLabel>();
   TileGroupPreviewPanel preview;
   JFrame parent;
 
@@ -79,7 +83,7 @@ public class TileGroupDialog extends JDialog implements ActionListener,
     tgwidth.setBounds(100, 10, 45, 20);
     tgheight.setBounds(100, 30, 45, 20);
 
-    int bt2 = tilesize*2;
+    int bt2 = Buffer.tilesize*2;
 
     
     int h = 2;
@@ -94,9 +98,9 @@ public class TileGroupDialog extends JDialog implements ActionListener,
       }
     }
    
-    BufferedImage preview_image = renderTileGroup(getCurMap(), tilegroup_tiles, w, h, tiles[0][0].length);
+    BufferedImage preview_image = Lib_Image.renderTileGroup(Buffer.getCurMap(), tilegroup_tiles, w, h, tiles[0][0].length);
     if(preview_image == null) {
-            out.println("ERROR: Empty preview image returned!");
+      System.out.println("ERROR: Empty preview image returned!");
     }
     preview = new TileGroupPreviewPanel(preview_image, bt2, this);
     
@@ -110,9 +114,11 @@ public class TileGroupDialog extends JDialog implements ActionListener,
     
     this.addWindowListener(this);
     
-    ChangeListener listener = (ChangeEvent e) -> {
+    ChangeListener listener = new ChangeListener() {
+      public void stateChanged(ChangeEvent e) {
         updateTileGroupTiles();
-        };
+      }
+    };
 
     tgwidth.addChangeListener(listener);
     tgheight.addChangeListener(listener);
@@ -136,7 +142,7 @@ public class TileGroupDialog extends JDialog implements ActionListener,
     }
     this.t = new TileGroup(tilegroup_tiles, w, h, tiles[0][0].length);
     
-    preview.updateImage(renderTileGroup(getCurMap(), tilegroup_tiles, w, h, tiles[0][0].length));
+    preview.updateImage(Lib_Image.renderTileGroup(Buffer.getCurMap(), tilegroup_tiles, w, h, tiles[0][0].length));
     preview.repaint();
   }
   
@@ -146,7 +152,7 @@ public class TileGroupDialog extends JDialog implements ActionListener,
     
     if (se.startsWith("TG")) {
       if (se.endsWith("Save")) {
-                SaveTileGroup(this.t, parent);
+        FileIO.SaveTileGroup(this.t, parent);
       }
     }
   }

@@ -1,12 +1,4 @@
-import static interface_elements.Notification.Add;
 import java.awt.event.KeyEvent;
-import static java.awt.event.KeyEvent.VK_DOWN;
-import static java.awt.event.KeyEvent.VK_F;
-import static java.awt.event.KeyEvent.VK_LEFT;
-import static java.awt.event.KeyEvent.VK_RIGHT;
-import static java.awt.event.KeyEvent.VK_UP;
-import static java.awt.event.KeyEvent.VK_W;
-import static java.lang.System.out;
 import java.util.Vector;
 
 public class Interactions {
@@ -72,26 +64,27 @@ public class Interactions {
   private static void OpenChest(int tx, int ty) {
     int closed_chest_tile = 34;
     int open_chest_tile = 35;
-    if (getCurMap().getValue(tx, ty, 1) == closed_chest_tile) {
+    if (Buffer.getCurMap().getValue(tx, ty, 1) == closed_chest_tile) {
 
-            getCurMap().setValue(tx, ty, 1, open_chest_tile);
+      Buffer.getCurMap().setValue(tx, ty, 1, open_chest_tile);
 
       int gold = 10;
-            gold += gold;
-            Add("<Player> opens the chest, and gains " + gold + " gold.");
+      Buffer.gold += gold;
+      interface_elements.Notification
+          .Add("<Player> opens the chest, and gains " + gold + " gold.");
     }
   }
 
   private static void Jump(int tx, int ty, int dest_x, int dest_y) {
-    if (Player().s.style.contains("Hunter")
-        || Player().s.style.contains("Striker")) {
-      if (  getLE(getCurMap().getLE(tx, ty)).equals("Water")) {
-        if (!   getLE(getCurMap().getLE(dest_x, dest_y)).equals(
+    if (Buffer.Player().s.style.contains("Hunter")
+        || Buffer.Player().s.style.contains("Striker")) {
+      if (Stats.getLE(Buffer.getCurMap().getLE(tx, ty)).equals("Water")) {
+        if (!Stats.getLE(Buffer.getCurMap().getLE(dest_x, dest_y)).equals(
             "Water")) {
-          if (      getCurMap().getValue(dest_x, dest_y, 3) == 0) {
-                        Player().s.x = dest_x * tilesize;
-                        Player().s.y = dest_y * tilesize;
-                        Add(Player().s.name+" jumped.");
+          if (Buffer.getCurMap().getValue(dest_x, dest_y, 3) == 0) {
+            Buffer.Player().s.x = dest_x * Buffer.tilesize;
+            Buffer.Player().s.y = dest_y * Buffer.tilesize;
+            interface_elements.Notification.Add(Buffer.Player().s.name+" jumped.");
           }
         }
       }
@@ -99,92 +92,93 @@ public class Interactions {
   }
 
   private static void QuenchFire(int tx, int ty) {
-    if (Player().s.element.contains("Water")
-        || Player().s.element.contains("Frost")) {
+    if (Buffer.Player().s.element.contains("Water")
+        || Buffer.Player().s.element.contains("Frost")) {
       int burning_fire_tile[] = { 355, 356 };
       int ash_tile = 375;
 
       for (int i = 0; i < burning_fire_tile.length; i++) {
-        if (    getCurMap().getValue(tx, ty, 1) == burning_fire_tile[i]) {
+        if (Buffer.getCurMap().getValue(tx, ty, 1) == burning_fire_tile[i]) {
 
-                    getCurMap().setValue(tx, ty, 1, ash_tile);
-                    getCurMap().setValue(tx, ty, 3, 0);
+          Buffer.getCurMap().setValue(tx, ty, 1, ash_tile);
+          Buffer.getCurMap().setValue(tx, ty, 3, 0);
 
-                    Add("Fire quenched.");
+          interface_elements.Notification.Add("Fire quenched.");
         }
-        if (    getCurMap().getValue(tx, ty, 2) == burning_fire_tile[i]) {
-                    getCurMap().setValue(tx, ty, 2, 0);
-                    getCurMap().setValue(tx, ty, 1, ash_tile);
-                    getCurMap().setValue(tx, ty, 3, 0);
+        if (Buffer.getCurMap().getValue(tx, ty, 2) == burning_fire_tile[i]) {
+          Buffer.getCurMap().setValue(tx, ty, 2, 0);
+          Buffer.getCurMap().setValue(tx, ty, 1, ash_tile);
+          Buffer.getCurMap().setValue(tx, ty, 3, 0);
 
-                    Add("Fire quenched.");
+          interface_elements.Notification.Add("Fire quenched.");
         }
       }
     }
   }
 
   private static void OpenBarrel(int tx, int ty) {
-    if (Player().s.weptype.contains("Light")) {
+    if (Buffer.Player().s.weptype.contains("Light")) {
       int closed_barrel_tile = 103;
       int open_barrel_tile = 374;
-      if (  getCurMap().getValue(tx, ty, 1) == closed_barrel_tile) {
+      if (Buffer.getCurMap().getValue(tx, ty, 1) == closed_barrel_tile) {
 
-                getCurMap().setValue(tx, ty, 1, open_barrel_tile);
+        Buffer.getCurMap().setValue(tx, ty, 1, open_barrel_tile);
 
         int gold = 5;
-                gold += gold;
-                Add(Player().s.name+" opens the barrel, and gains " + gold + " gold.");
+        Buffer.gold += gold;
+        interface_elements.Notification
+            .Add(Buffer.Player().s.name+" opens the barrel, and gains " + gold + " gold.");
       }
     }
   }
 
   private static void MineStone(int tx, int ty) {
-    if (Player().s.element.contains("Rock") || Player().s.element.contains("Mundane") || Player().s.weptype.contains("Pick")) {
+    if (Buffer.Player().s.element.contains("Rock") || Buffer.Player().s.element.contains("Mundane") || Buffer.Player().s.weptype.contains("Pick")) {
       int stone_tile = 440;
 
       // If choppable.
-      if (  getCurMap().getValue(tx, ty, 1) == stone_tile) {
+      if (Buffer.getCurMap().getValue(tx, ty, 1) == stone_tile) {
         // remove stone
-                getCurMap().setValue(tx, ty, 1, 0);
-                getCurMap().setValue(tx, ty, 5, 0);
+        Buffer.getCurMap().setValue(tx, ty, 1, 0);
+        Buffer.getCurMap().setValue(tx, ty, 5, 0);
 
         int stone = 1;
-                stone += stone;
-                Add("The mined rock provides " + stone
+        Buffer.stone += stone;
+        interface_elements.Notification.Add("The mined rock provides " + stone
             + " pieces of stone.");
       }
     }
   }
   
   private static void Chop(int tx, int ty) {
-    if (Player().s.weptype.contains("Axe")) {
+    if (Buffer.Player().s.weptype.contains("Axe")) {
       int trunk_tile = 44;
       int top_tile = 45;
 
       // If choppable.
-      if (  getCurMap().getValue(tx, ty, 1) == trunk_tile) {
+      if (Buffer.getCurMap().getValue(tx, ty, 1) == trunk_tile) {
         // remove tree base
-                getCurMap().setValue(tx, ty, 1, 0);
-                getCurMap().setValue(tx, ty, 3, 0);
+        Buffer.getCurMap().setValue(tx, ty, 1, 0);
+        Buffer.getCurMap().setValue(tx, ty, 3, 0);
 
         // remove tree top
-        if (    getCurMap().getValue(tx, ty - 1, 2) == top_tile) {
-                    getCurMap().setValue(tx, ty - 1, 2, 0);
-        } else if (getCurMap().getValue(tx, ty - 1, 6) == top_tile) {
-                    getCurMap().setValue(tx, ty - 1, 6, 0);
+        if (Buffer.getCurMap().getValue(tx, ty - 1, 2) == top_tile) {
+          Buffer.getCurMap().setValue(tx, ty - 1, 2, 0);
+        } else if (Buffer.getCurMap().getValue(tx, ty - 1, 6) == top_tile) {
+          Buffer.getCurMap().setValue(tx, ty - 1, 6, 0);
         }
         int wood = 1;
-                wood += wood;
-                Add("The chopped tree provides " + wood
+        Buffer.wood += wood;
+        interface_elements.Notification.Add("The chopped tree provides " + wood
             + " pieces of wood.");
       }
     }
   }
 
   private static void UseWalkAboutAbility() {
-    int ex = Player().s.x / tilesize;
-    int ey = Player().s.y / tilesize;
-    int facing = Player().s.f / 2;
+    int ex = Buffer.Player().s.x / Buffer.tilesize;
+    int ey = Buffer.Player().s.y / Buffer.tilesize;
+    int facing = Buffer.Player().s.f / 2;
 
     int tx = ex;
     int ty = ey;
@@ -205,12 +199,12 @@ public class Interactions {
       dest_x -= 2;
     }
 
-        out.println("Checking tile: " + tx + "," + ty + ","
-        + getCurMap().getValue(tx, ty, 1) + ","
-        + getLE(getCurMap().getLE(tx, ty)));
-        out.println("Checking dest tile: " + dest_x + "," + dest_y + ","
-        + getCurMap().getValue(dest_x, dest_y, 1) + ","
-        + getLE(getCurMap().getLE(dest_x, dest_y)));
+    System.out.println("Checking tile: " + tx + "," + ty + ","
+        + Buffer.getCurMap().getValue(tx, ty, 1) + ","
+        + Stats.getLE(Buffer.getCurMap().getLE(tx, ty)));
+    System.out.println("Checking dest tile: " + dest_x + "," + dest_y + ","
+        + Buffer.getCurMap().getValue(dest_x, dest_y, 1) + ","
+        + Stats.getLE(Buffer.getCurMap().getLE(dest_x, dest_y)));
 
     /*
      * MAP LAYERS: (bottom) 0,1,<entity>,2,6 (top) 3 = obstacles, 4 = zones, 5 =
@@ -232,7 +226,7 @@ public class Interactions {
     }
     opleft = 1;
     right = 0;
-        Player().s.f = 6 + anim_toggle;
+    Buffer.Player().s.f = 6 + Buffer.anim_toggle;
   }
 
   private static void WalkRight(boolean movestring) {
@@ -242,7 +236,7 @@ public class Interactions {
     }
     opright = 1;
     left = 0;
-        Player().s.f = 2 + anim_toggle;
+    Buffer.Player().s.f = 2 + Buffer.anim_toggle;
   }
 
   private static void WalkUp(boolean movestring) {
@@ -252,7 +246,7 @@ public class Interactions {
     }
     opup = 1;
     down = 0;
-        Player().s.f = 0 + anim_toggle;
+    Buffer.Player().s.f = 0 + Buffer.anim_toggle;
   }
 
   private static void WalkDown(boolean movestring) {
@@ -262,7 +256,7 @@ public class Interactions {
     }
     opdown = 1;
     up = 0;
-        Player().s.f = 4 + anim_toggle;
+    Buffer.Player().s.f = 4 + Buffer.anim_toggle;
   }
 
   public static String ProcessMoveString() {
@@ -307,24 +301,24 @@ public class Interactions {
       boolean walking = IsWalking();
 
       /* Simple: change facing of sprite. */
-      if (key == VK_F) {
-                Player().s.f = (Player().s.f + 2) % 8;
+      if (key == KeyEvent.VK_F) {
+        Buffer.Player().s.f = (Buffer.Player().s.f + 2) % 8;
       }
 
       /* Overland walking controls */
-      if (key == VK_UP && !walking) {
+      if (key == KeyEvent.VK_UP && !walking) {
         /*
          * "up != 1" prevents from queueing movement while the sprite is already
          * moving in the corresponding direction
          */
         WalkUp(false);
-      } else if (key == VK_DOWN && !walking) {
+      } else if (key == KeyEvent.VK_DOWN && !walking) {
         WalkDown(false);
-      } else if (key == VK_LEFT && !walking) {
+      } else if (key == KeyEvent.VK_LEFT && !walking) {
         WalkLeft(false);
-      } else if (key == VK_RIGHT && !walking) {
+      } else if (key == KeyEvent.VK_RIGHT && !walking) {
         WalkRight(false);
-      } else if (key == VK_W && !walking) {
+      } else if (key == KeyEvent.VK_W && !walking) {
         UseWalkAboutAbility();
       }
     }
@@ -337,11 +331,11 @@ public class Interactions {
     // Releasing the arrow keys stops any future movement in that direction,
     // but finishes the current move to the next tile
 
-    if (key == VK_UP) {
+    if (key == KeyEvent.VK_UP) {
       up = 2;
       opup = 0;
       if (opdown == 1) {
-                Player().s.f = 4 + anim_toggle;
+        Buffer.Player().s.f = 4 + Buffer.anim_toggle;
         down = 1;
         up = 0;
       } else if (opright == 1) {
@@ -353,11 +347,11 @@ public class Interactions {
       }
     }
 
-    if (key == VK_DOWN) {
+    if (key == KeyEvent.VK_DOWN) {
       down = 2;
       opdown = 0;
       if (opup == 1) {
-                Player().s.f = 0 + anim_toggle;
+        Buffer.Player().s.f = 0 + Buffer.anim_toggle;
         down = 0;
         up = 1;
       } else if (opright == 1) {
@@ -369,13 +363,13 @@ public class Interactions {
       }
     }
 
-    if (key == VK_LEFT) {
+    if (key == KeyEvent.VK_LEFT) {
       left = 2;
       opleft = 0;
       if (opright == 1) {
         left = 0;
         right = 1;
-                Player().s.f = 2 + anim_toggle;
+        Buffer.Player().s.f = 2 + Buffer.anim_toggle;
       } else if (opup == 1) {
         down = 0;
         up = 3;
@@ -385,13 +379,13 @@ public class Interactions {
       }
     }
 
-    if (key == VK_RIGHT) {
+    if (key == KeyEvent.VK_RIGHT) {
       right = 2;
       opright = 0;
       if (opleft == 1) {
         left = 1;
         right = 0;
-                Player().s.f = 6 + anim_toggle;
+        Buffer.Player().s.f = 6 + Buffer.anim_toggle;
       } else if (opup == 1) {
         down = 0;
         up = 3;

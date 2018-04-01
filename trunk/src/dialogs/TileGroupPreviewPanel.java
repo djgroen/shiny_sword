@@ -2,6 +2,7 @@ package dialogs;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 

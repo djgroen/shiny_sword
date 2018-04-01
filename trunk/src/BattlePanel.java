@@ -1,5 +1,7 @@
-import static graphics.LoadImage.getImage;
+import graphics.LoadImage;
+
 import java.awt.*;
+
 import javax.swing.*;
 
 /*
@@ -17,10 +19,10 @@ public class BattlePanel extends JPanel {
   public BattlePanel(WalkMap cur_map, int x, int y) {
 
     battle_menu = new Image[4];
-    battle_menu[0] = getImage("interface/new/attack.png");
-    battle_menu[2] = getImage("interface/new/item.png");
-    battle_menu[3] = getImage("interface/new/stay.png");
-    battle_menu[1] = getImage("interface/new/spells.png");
+    battle_menu[0] = LoadImage.getImage("interface/new/attack.png");
+    battle_menu[2] = LoadImage.getImage("interface/new/item.png");
+    battle_menu[3] = LoadImage.getImage("interface/new/stay.png");
+    battle_menu[1] = LoadImage.getImage("interface/new/spells.png");
 
     // X and Y are left in so that a initial camerapoint can be picked!
     this.cur_map = cur_map;
@@ -28,25 +30,25 @@ public class BattlePanel extends JPanel {
     this.setBackground(new Color((float) 0.0, (float) 0.0, (float) 0.0));
 
     // Don't forget to set the entity itself ;).
-        Player().s.x = x;
-        Player().s.y = y;
-        UpdatePlayerCamera();
+    Buffer.Player().s.x = x;
+    Buffer.Player().s.y = y;
+    CameraManager.UpdatePlayerCamera();
   }
 
   public void Update(int x, int y) {
     // Minor detail: Don't forget to move the entity itself ;).
-        Player().s.x = x;
-        Player().s.y = y;
+    Buffer.Player().s.x = x;
+    Buffer.Player().s.y = y;
   }
 
   public void Draw4BattleOptions(Graphics g) {
-    g.drawImage(battle_menu[0], (screenx / 2) - 25,
-        screeny - 120, this);
-    g.drawImage(battle_menu[3], (screenx / 2) - 25, screeny - 70,
+    g.drawImage(battle_menu[0], (Buffer.screenx / 2) - 25,
+        Buffer.screeny - 120, this);
+    g.drawImage(battle_menu[3], (Buffer.screenx / 2) - 25, Buffer.screeny - 70,
         this);
-    g.drawImage(battle_menu[1], (screenx / 2) - 75, screeny - 95,
+    g.drawImage(battle_menu[1], (Buffer.screenx / 2) - 75, Buffer.screeny - 95,
         this);
-    g.drawImage(battle_menu[2], (screenx / 2) + 25, screeny - 95,
+    g.drawImage(battle_menu[2], (Buffer.screenx / 2) + 25, Buffer.screeny - 95,
         this);
   }
 
@@ -59,29 +61,29 @@ public class BattlePanel extends JPanel {
 
       g.setColor(new Color(0, 0, 0, 128));
       if (option_number != 0) {
-        rx = (  screenx / 2) - 25;
-        ry =    screeny - 120;
+        rx = (Buffer.screenx / 2) - 25;
+        ry = Buffer.screeny - 120;
         g.fillRect(rx + 1, ry + 1, 48, 48);
       }
       if (option_number != 3) {
-        rx = (  screenx / 2) - 25;
-        ry =    screeny - 70;
+        rx = (Buffer.screenx / 2) - 25;
+        ry = Buffer.screeny - 70;
         g.fillRect(rx + 1, ry + 1, 48, 48);
       }
       if (option_number != 1) {
-        rx = (  screenx / 2) - 75;
-        ry =    screeny - 95;
+        rx = (Buffer.screenx / 2) - 75;
+        ry = Buffer.screeny - 95;
         g.fillRect(rx + 1, ry + 1, 48, 48);
       }
       if (option_number != 2) {
-        rx = (  screenx / 2) + 25;
-        ry =    screeny - 95;
+        rx = (Buffer.screenx / 2) + 25;
+        ry = Buffer.screeny - 95;
         g.fillRect(rx + 1, ry + 1, 48, 48);
       }
 
     } else if (option_number > 9 && option_number < 14) {
-            spellMenu(g, Player(), option_number - 10,
-            SL_choice());
+      Lib_Image.spellMenu(g, Buffer.Player(), option_number - 10,
+          BattleFrame.SL_choice());
     }
   }
 
@@ -89,122 +91,132 @@ public class BattlePanel extends JPanel {
 
     super.paintComponent(g);
 
-    g.setFont(normaltxt);
+    g.setFont(Buffer.normaltxt);
 
-    if (ScaleRatio != 1.0) {
-      ((Graphics2D) g).scale(ScaleRatio, ScaleRatio);
+    if (Buffer.ScaleRatio != 1.0) {
+      ((Graphics2D) g).scale(Buffer.ScaleRatio, Buffer.ScaleRatio);
     }
-        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 0, 1);
-        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 1, 1);
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
+        Buffer.screenx, Buffer.screeny, 0, 1);
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
+        Buffer.screenx, Buffer.screeny, 1, 1);
 
-    if (Mode() < 2) {
-            renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 100, 1);
+    if (BattleFrame.Mode() < 2) {
+      Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
+          Buffer.screenx, Buffer.screeny, 100, 1);
       // flashing tiles
     }
 
-    if (Mode() == 2) {
-      int playx = Player().s.x - getCX();
-      int playy = Player().s.y - getCY();
-      int maxran = Player().s.range;
-      int minran = (Player().s.range + 3) / 3;
-      int atk_type = Atk_type();
+    if (BattleFrame.Mode() == 2) {
+      int playx = Buffer.Player().s.x - CameraManager.getCX();
+      int playy = Buffer.Player().s.y - CameraManager.getCY();
+      int maxran = Buffer.Player().s.range;
+      int minran = (Buffer.Player().s.range + 3) / 3;
+      int atk_type = BattleFrame.Atk_type();
 
       // TODO: add spell chooser!
       if (atk_type > 1 && atk_type < 6) // spell 0 is cast
       {
-        Spell tempS = new Spell(Player().spell[atk_type - 2].shortname,
-                SL_choice());
+        Spell tempS = new Spell(Buffer.Player().spell[atk_type - 2].shortname,
+            BattleFrame.SL_choice());
         maxran = tempS.range;
         minran = 0;
-        if (    Player().spell[atk_type - 2].offensive == false) {
-          g.drawImage(getAtkRangeImage(), playx, playy, this);
+        if (Buffer.Player().spell[atk_type - 2].offensive == false) {
+          g.drawImage(Buffer.getAtkRangeImage(), playx, playy, this);
         }
       }
 
       // Place targeting markers!
       for (int i = minran; i < maxran + 1; i++) {
         for (int j = 0; j < i; j++) {
-          g.drawImage(getAtkRangeImage(), playx - tilesize * j,
-              playy - tilesize * (i - j), this);
-          g.drawImage(getAtkRangeImage(), playx + tilesize * j,
-              playy + tilesize * (i - j), this);
-          g.drawImage(getAtkRangeImage(), playx + tilesize
-              * (i - j), playy - tilesize * j, this);
-          g.drawImage(getAtkRangeImage(), playx - tilesize
-              * (i - j), playy + tilesize * j, this);
+          g.drawImage(Buffer.getAtkRangeImage(), playx - Buffer.tilesize * j,
+              playy - Buffer.tilesize * (i - j), this);
+          g.drawImage(Buffer.getAtkRangeImage(), playx + Buffer.tilesize * j,
+              playy + Buffer.tilesize * (i - j), this);
+          g.drawImage(Buffer.getAtkRangeImage(), playx + Buffer.tilesize
+              * (i - j), playy - Buffer.tilesize * j, this);
+          g.drawImage(Buffer.getAtkRangeImage(), playx - Buffer.tilesize
+              * (i - j), playy + Buffer.tilesize * j, this);
         }
       }
 
     }
 
     /* TODO: Move this to Lib_Image */
-    for (int i = 0; i < numEnts(); i++) {
+    for (int i = 0; i < Buffer.numEnts(); i++) {
       /* TODO: Be sure to add clipping of off screen entities !!! */
-      g.drawImage(getEnt(i).getSprite().getFrame(getEnt(i).s.f),
-            getEnt(i).s.x - getCX(),
-            getEnt(i).s.y - getCY(), this);
+      g.drawImage(Buffer.getEnt(i).getSprite().getFrame(Buffer.getEnt(i).s.f),
+          Buffer.getEnt(i).s.x - CameraManager.getCX(),
+          Buffer.getEnt(i).s.y - CameraManager.getCY(), this);
     }
 
-        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 2, 1);
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
+        Buffer.screenx, Buffer.screeny, 2, 1);
 
     /* Layer 4!!! */
-        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 6, 1);
+    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
+        Buffer.screenx, Buffer.screeny, 6, 1);
 
     /* Layer 3 */
     // Lib_Image.renderMap(cur_map, g, this, Buffer.getCX(), Buffer.getCY(),
     // Buffer.screenx, Buffer.screeny, 3, 1);
 
     /* Menu Draw */
-    if (Mode() == 1) {
-      if (  Bm_option() >= 0) {
-        DrawBattleMenu(g, Bm_option());
+    if (BattleFrame.Mode() == 1) {
+      if (BattleFrame.Bm_option() >= 0) {
+        DrawBattleMenu(g, BattleFrame.Bm_option());
       } else {
-                textBox(g, TempResp());
+        TextPanel.textBox(g, BattleFrame.TempResp());
       }
-    } else if (Mode() == 2) {
+    } else if (BattleFrame.Mode() == 2) {
       // TextPanel.textBox(g,"Pick the target of your attack","Choose wisely.","Lest you make large mistakes");
       int area_size = 1;
-      if (  Atk_type() > 1 && Atk_type() < 6) {
+      if (BattleFrame.Atk_type() > 1 && BattleFrame.Atk_type() < 6) {
         Spell tempS = new Spell(
-                Player().spell[Atk_type() - 2].shortname,
-                SL_choice());
+            Buffer.Player().spell[BattleFrame.Atk_type() - 2].shortname,
+            BattleFrame.SL_choice());
         area_size = tempS.area_size;
       }
 
       g.setColor(new Color(255, 255, 192));
 
-      g.drawRect(getEnt(getTarget()).s.x - getCX(),
-            getEnt(getTarget()).s.y - getCY(), tilesize, tilesize);
+      g.drawRect(Buffer.getEnt(BattleFrame.getTarget()).s.x - CameraManager.getCX(),
+          Buffer.getEnt(BattleFrame.getTarget()).s.y - CameraManager.getCY(),
+          Buffer.tilesize, Buffer.tilesize);
 
       if (area_size > 1) {
-        int x = getEnt(getTarget()).s.x - getCX();
-        int y = getEnt(getTarget()).s.y - getCY();
+        int x = Buffer.getEnt(BattleFrame.getTarget()).s.x - CameraManager.getCX();
+        int y = Buffer.getEnt(BattleFrame.getTarget()).s.y - CameraManager.getCY();
 
         // Place targeting markers!
         for (int i = 1; i < area_size; i++) {
           for (int j = 0; j < i; j++) {
-            g.drawRect(x - tilesize * j, y - tilesize * (i - j), tilesize, tilesize);
-            g.drawRect(x + tilesize * j, y + tilesize * (i - j), tilesize, tilesize);
-            g.drawRect(x + tilesize * (i - j), y - tilesize * j, tilesize, tilesize);
-            g.drawRect(x - tilesize * (i - j), y + tilesize * j, tilesize, tilesize);
+            g.drawRect(x - Buffer.tilesize * j, y - Buffer.tilesize * (i - j),
+                Buffer.tilesize, Buffer.tilesize);
+            g.drawRect(x + Buffer.tilesize * j, y + Buffer.tilesize * (i - j),
+                Buffer.tilesize, Buffer.tilesize);
+            g.drawRect(x + Buffer.tilesize * (i - j), y - Buffer.tilesize * j,
+                Buffer.tilesize, Buffer.tilesize);
+            g.drawRect(x - Buffer.tilesize * (i - j), y + Buffer.tilesize * j,
+                Buffer.tilesize, Buffer.tilesize);
           }
         }
       }
       // System.out.println("target = "+BattleFrame.getTarget());
-            statBox(g, 3, screeny - 80,
-            getEnt(getTarget()), false);
-    } else if (Mode() == 7) {
-      if (  DetectTalk() > 0) {
-                textBox(g, getEnt(DetectTalk()).s.resptext);
+      Lib_Image.statBox(g, 3, Buffer.screeny - 80,
+          Buffer.getEnt(BattleFrame.getTarget()), false);
+    } else if (BattleFrame.Mode() == 7) {
+      if (Buffer.DetectTalk() > 0) {
+        TextPanel.textBox(g, Buffer.getEnt(Buffer.DetectTalk()).s.resptext);
       }
     }
 
-    if (Mode() != 6) {
+    if (BattleFrame.Mode() != 6) {
       /* Statistics box in top right corner! */
-            playerStatBox(g);
-            terrainStatBox(g);
+      Lib_Image.playerStatBox(g);
+      Lib_Image.terrainStatBox(g);
     } else {
-            statsPage(g, Player());
+      Lib_Image.statsPage(g, Buffer.Player());
     }
   }
 }

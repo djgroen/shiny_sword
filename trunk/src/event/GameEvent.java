@@ -16,7 +16,7 @@ public class GameEvent {
    */
   
   public GameEvent() {
-    event_text = new Vector<>();
-    next_event = new Vector<>();
+    event_text = new Vector<String>();
+    next_event = new Vector<String>();
   }
 }

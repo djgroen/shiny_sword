@@ -1,18 +1,15 @@
 package generators;
 
-import event.GameEvent;
-import static item.Construction.RandomItem;
-import static java.lang.Character.toUpperCase;
-import static java.lang.System.getProperty;
-import static java.lang.System.out;
-import java.util.Properties;
 import java.util.Vector;
-import static properties.LibProperties.ReadProperties;
+import java.util.Properties;
+
+import properties.LibProperties;
+import event.GameEvent;
 import roles.Personality;
 
 public class Conversations {
   public static GameEvent buildOneTimeTextEvent(String text, Personality p) {
-    Vector<String> ending_event = new Vector<>();
+    Vector<String> ending_event = new Vector<String>();
     ending_event.add("-1");
 
     GameEvent e = new GameEvent();
@@ -27,7 +24,7 @@ public class Conversations {
   public static GameEvent ProcessIntroduction(Personality p, boolean output) {
     GameEvent e = new GameEvent();
     if (output) {
-            out.println("STAGE2: " + p.active_stage());
+      System.out.println("STAGE2: " + p.active_stage());
       if (p.active_stage().equals("start")) {
         e = buildOneTimeTextEvent("[hi] I am " + p.name + ".", p);
       } else if (p.active_stage().equals("second")) {
@@ -47,7 +44,8 @@ public class Conversations {
   }
 
   public static GameEvent ProcessJobTalk(Personality p, boolean output) {
-    Properties jobfile = ReadProperties(getProperty("user.dir") + "/gamefiles/jobfile.txt");
+    Properties jobfile = LibProperties.ReadProperties(System
+        .getProperty("user.dir") + "/gamefiles/jobfile.txt");
 
     String jobname = p.occupation;
     String job_intro_text = jobfile.getProperty(jobname + ".intro");
@@ -86,11 +84,11 @@ public class Conversations {
         }
         break;
       case "shop":
-            out.println("Stage Restart");
+        System.out.println("Stage Restart");
         p.stage_restart();
         break;
       case "blurb":
-            out.println("Stage Restart");
+        System.out.println("Stage Restart");
         p.stage_restart();
         break;
       }
@@ -102,20 +100,21 @@ public class Conversations {
       String prefix_type, Personality p) {
     GameEvent e = new GameEvent();
     e.type = "shop";
-    e.event_text = new Vector<>();
-    e.next_event = new Vector<>();
+    e.event_text = new Vector<String>();
+    e.next_event = new Vector<String>();
 
     if (p.shop != null) {
-            out.println("p.shop exists.");
+      System.out.println("p.shop exists.");
       e.event_text = p.shop;
-            for (String event_text : e.event_text) {
-                e.next_event.add("-1");
-            }
+      for (int i = 0; i < e.event_text.size(); i++) {
+        e.next_event.add("-1");
+      }
     } else {
       e.event_text.add(product_type);
 
       for (int i = 0; i < 6; i++) {
-        e.event_text.add(RandomItem(product_type, prefix_type));
+        e.event_text.add(item.Construction
+            .RandomItem(product_type, prefix_type));
         e.next_event.add("-1");
       }
       p.shop = e.event_text;
@@ -125,9 +124,10 @@ public class Conversations {
 
   // TODO: Finish this!
   public static GameEvent ProcessRegionTalk(Personality p, boolean output) {
-    Properties scriptfile = ReadProperties(getProperty("user.dir") + "/maps/" + p.location + ".scriptfile");
+    Properties scriptfile = LibProperties.ReadProperties(System
+        .getProperty("user.dir") + "/maps/" + p.location + ".scriptfile");
 
-    String location_name = toUpperCase(p.location.charAt(0))
+    String location_name = Character.toUpperCase(p.location.charAt(0))
         + p.location.substring(1);
 
     GameEvent e = new GameEvent();

@@ -3,6 +3,7 @@
  * Base move interactions for non-player entities on the walkabout map.
  */
 
+import java.awt.event.KeyEvent;
 import java.util.Vector;
 
 public class MoveInteractions {  
@@ -72,7 +73,7 @@ public class MoveInteractions {
     }
     opleft = 1;
     right = 0;
-        Player().s.f = 6 + anim_toggle;
+    Buffer.Player().s.f = 6 + Buffer.anim_toggle;
   }
 
   private static void WalkRight(boolean movestring) {
@@ -82,7 +83,7 @@ public class MoveInteractions {
     }
     opright = 1;
     left = 0;
-        Player().s.f = 2 + anim_toggle;
+    Buffer.Player().s.f = 2 + Buffer.anim_toggle;
   }
 
   private static void WalkUp(boolean movestring) {
@@ -92,7 +93,7 @@ public class MoveInteractions {
     }
     opup = 1;
     down = 0;
-        Player().s.f = 0 + anim_toggle;
+    Buffer.Player().s.f = 0 + Buffer.anim_toggle;
   }
 
   private static void WalkDown(boolean movestring) {
@@ -102,7 +103,7 @@ public class MoveInteractions {
     }
     opdown = 1;
     up = 0;
-        Player().s.f = 4 + anim_toggle;
+    Buffer.Player().s.f = 4 + Buffer.anim_toggle;
   }
 
   public static String ProcessMoveString() {

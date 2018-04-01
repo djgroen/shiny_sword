@@ -1,9 +1,9 @@
 package state;
 
 import java.io.*;
-import static java.lang.System.getProperty;
 import java.util.*;
-import static properties.LibProperties.ReadProperties;
+
+import properties.LibProperties;
 
 public class Region implements Serializable {
   String map_name = ""; // map name
@@ -12,7 +12,8 @@ public class Region implements Serializable {
   Hashtable<String, Integer> resources; //locally available food and resources.
   
   private Properties getScript() {
-    return ReadProperties(getProperty("user.dir") + "/maps/" + map_name + ".scriptfile");
+    return LibProperties.ReadProperties(System
+        .getProperty("user.dir") + "/maps/" + map_name + ".scriptfile");
   }
   
   public void findAdjacentRegions() {

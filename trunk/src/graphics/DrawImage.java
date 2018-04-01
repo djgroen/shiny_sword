@@ -1,13 +1,9 @@
 package graphics;
 
-import static java.awt.AlphaComposite.SRC_OVER;
-import static java.awt.AlphaComposite.getInstance;
+import java.awt.AlphaComposite;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.image.VolatileImage;
-import static java.awt.image.VolatileImage.IMAGE_INCOMPATIBLE;
-import static java.awt.image.VolatileImage.IMAGE_OK;
-import static java.awt.image.VolatileImage.IMAGE_RESTORED;
 
 public class DrawImage {
 
@@ -31,16 +27,16 @@ public class DrawImage {
   
       // Determine how to fix the volatile image
       switch (img.validate(g.getDeviceConfiguration())) {
-      case  IMAGE_OK:
+      case VolatileImage.IMAGE_OK:
         // This should not happen
         break;
-      case  IMAGE_INCOMPATIBLE:
+      case VolatileImage.IMAGE_INCOMPATIBLE:
         // Create a new volatile image object;
         // this could happen if the component was moved to another device
         img.flush();
         img = g.getDeviceConfiguration().createCompatibleVolatileImage(
             orig.getWidth(null), orig.getHeight(null));
-      case  IMAGE_RESTORED:
+      case VolatileImage.IMAGE_RESTORED:
         // Copy the original image to accelerated image memory
         Graphics2D gc = (Graphics2D) img.createGraphics();
         gc.drawImage(orig, 0, 0, null);
@@ -64,12 +60,12 @@ public class DrawImage {
   
         Graphics2D g2d = (Graphics2D) g;
   
-        g2d.setComposite(getInstance(SRC_OVER,
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
             alpha));
   
         g.drawImage(img, x, y, null);
   
-        g2d.setComposite(getInstance(SRC_OVER,
+        g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER,
             1.0f));
   
         // Check if it is still valid
@@ -84,16 +80,16 @@ public class DrawImage {
   
       // Determine how to fix the volatile image
       switch (img.validate(g.getDeviceConfiguration())) {
-      case  IMAGE_OK:
+      case VolatileImage.IMAGE_OK:
         // This should not happen
         break;
-      case  IMAGE_INCOMPATIBLE:
+      case VolatileImage.IMAGE_INCOMPATIBLE:
         // Create a new volatile image object;
         // this could happen if the component was moved to another device
         img.flush();
         img = g.getDeviceConfiguration().createCompatibleVolatileImage(
             orig.getWidth(null), orig.getHeight(null));
-      case  IMAGE_RESTORED:
+      case VolatileImage.IMAGE_RESTORED:
         // Copy the original image to accelerated image memory
         Graphics2D gc = (Graphics2D) img.createGraphics();
         gc.drawImage(orig, 0, 0, null);

@@ -2,10 +2,9 @@ package roles;
 
 import java.io.FileInputStream;
 import java.io.IOException;
-import static java.lang.System.out;
 import java.util.Properties;
 import java.util.Vector;
-import static java.util.concurrent.TimeUnit.MINUTES;
+import java.util.concurrent.TimeUnit;
 
 public class Twist {
   String target; // other entity or (group?) which is involved in the twist.
@@ -24,13 +23,13 @@ public class Twist {
     try {
       p.load(new FileInputStream(name));
     } catch (IOException e) {
-            out
+      System.out
           .println("Error reading properties file! Attempted to read property: "
               + name);
       try {
-                MINUTES.sleep(1);
+        TimeUnit.MINUTES.sleep(1);
       } catch (InterruptedException e1) {
-                out.println("Sleep interrupted");
+        System.out.println("Sleep interrupted");
       }
     }
     return (p);

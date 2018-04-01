@@ -1,6 +1,5 @@
 package state;
-import java.io.*;
- import java.util.*;
+import java.io.*; import java.util.*;
 
 public class Item implements Serializable
 {
@@ -15,7 +14,7 @@ public class Item implements Serializable
  private Hashtable<String, Integer> abilities;
  
  public Item() {
-   abilities = new Hashtable<>();
+   abilities = new Hashtable<String, Integer>();
  }
  
  public int getAbility(String name) {
@@ -24,12 +23,12 @@ public class Item implements Serializable
      return 0;
    }
    else {
-     return a;
+     return a.intValue();
    }
  }
  
  public void setAbility(String name, int value) {
-   abilities.put(name, value);
+   abilities.put(name, new Integer(value));
  }
  
  public void increaseAbility(String name, int value) {

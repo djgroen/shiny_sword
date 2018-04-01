@@ -2,7 +2,6 @@ package properties;
 
 import java.io.FileInputStream;
 import java.io.IOException;
-import static java.lang.System.out;
 import java.util.Enumeration;
 import java.util.Properties;
 import java.util.Vector;
@@ -14,7 +13,7 @@ public class LibProperties {
     try {
       p.load(new FileInputStream(name));
     } catch (IOException e) {
-            out
+      System.out
           .println("Error reading properties file! Attempted to read property: "
               + name);
     }
@@ -22,7 +21,7 @@ public class LibProperties {
   }
 
   public static Vector<String> GenerateFilteredList(Properties p, String filter, String property) {
-    Vector<String> names = new Vector<>();
+    Vector<String> names = new Vector<String>();
     
     Enumeration<Object> e = p.keys();
     while(e.hasMoreElements()) {
@@ -32,7 +31,7 @@ public class LibProperties {
       if(nameline.contains("."+property)) {
        
         String item_name = nameline.substring(0,nameline.indexOf("."+property));
-                out.println(nameline+" "+item_name+" "+filter+" "+property);
+        System.out.println(nameline+" "+item_name+" "+filter+" "+property);
         if(filter != null) {
           if((item_name.toLowerCase()).contains(filter.toLowerCase())) {
             names.add(item_name);
@@ -43,7 +42,7 @@ public class LibProperties {
         }
       }
     }
-        out.println("Property: "+property+". List size: "+names.size());
+    System.out.println("Property: "+property+". List size: "+names.size());
     return names;
   }
   

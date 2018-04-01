@@ -1,5 +1,9 @@
 import java.awt.*;
+
 import javax.swing.*;
+
+import java.io.*;
+import java.util.*;
 
 /*
  SmeePanel.java
@@ -23,7 +27,7 @@ public class SmeePanel extends JPanel {
   }
 
   public void Update(int x, int y) {
-    this.cur_map = getCurMap();
+    this.cur_map = Buffer.getCurMap();
     this.x = x;
     this.y = y;
   }
@@ -32,13 +36,13 @@ public class SmeePanel extends JPanel {
 
     super.paintComponent(g);
 
-        renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 0, 0); 
-        renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 1, 0); 
-        renderSprites(g, this, this.x, this.y, this.w, this.h);
-        renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 2, 0); 
-        renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 3, 0); 
-        renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 4, 0);
-        renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 60, 0);
+    Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 0, 0); 
+    Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 1, 0); 
+    Lib_Image.renderSprites(g, this, this.x, this.y, this.w, this.h);
+    Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 2, 0); 
+    Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 3, 0); 
+    Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 4, 0);
+    Lib_Image.renderMap(cur_map, g, this, this.x, this.y, this.w, this.h, 60, 0);
   }
 
 }

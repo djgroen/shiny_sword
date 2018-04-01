@@ -1,7 +1,10 @@
-import java.awt.image.*;
- import static java.awt.image.BufferedImage.TYPE_INT_ARGB;
- import java.io.*;
-
+import java.awt.*; import java.io.*; import java.awt.image.*;
+/*
+	Tile.java
+  	(c)1999-2002 SSC Development Team
+	Function: Managing single Tile data structure for use in maps.
+	Allowed Dependencies: None
+*/
 
 public class Tile implements Serializable
 {
@@ -25,7 +28,7 @@ public class Tile implements Serializable
 	
 	public BufferedImage getSource(int tilesize) {
 	
-	BufferedImage contents = new BufferedImage(tilesize,tilesize, TYPE_INT_ARGB);
+	BufferedImage contents = new BufferedImage(tilesize,tilesize,BufferedImage.TYPE_INT_ARGB);
 	contents.setRGB(0, 0, tilesize, tilesize, rgbs, 0, tilesize);
 	return contents;
 	}

@@ -1,12 +1,12 @@
 
 
-import static graphics.ConvertImage.cropImage;
-import static graphics.ConvertImage.scaleImage;
-import java.awt.*;
-import java.awt.image.*;
-import java.io.*;
-import static java.lang.System.out;
+import graphics.ConvertImage;
+
 import java.util.*;
+import java.awt.*;
+import java.io.*;
+import java.awt.image.*;
+
 import javax.swing.*;
 
 /*
@@ -22,16 +22,16 @@ public class Tileset implements Serializable {
   private int length; // Amount of different tiles in the tileset.
 
   public Tileset() {
-    tiles = new Vector<>();
+    tiles = new Vector<Tile>();
     for (int i = 0; i < 50; i++) {
-      tiles.addElement(new Tile(tilesize));
+      tiles.addElement(new Tile(Buffer.tilesize));
     }
 
     this.length = tiles.size();
   }
 
   public Tileset(String sourcefile, int sourcesize, int destsize, boolean padding) { // Constructor
-    tiles = new Vector<>();
+    tiles = new Vector<Tile>();
     Image tileset = new ImageIcon(sourcefile).getImage();
     int ssize_padded = sourcesize;
     if (padding) {
@@ -45,10 +45,10 @@ public class Tileset implements Serializable {
     // For loop to scan tiles from gif file
     for (int j = 0; j < height; j++) {
       for (int i = 0; i < width; i++) {
-        t =     cropImage(tileset, i * (ssize_padded), j
+        t = ConvertImage.cropImage(tileset, i * (ssize_padded), j
             * (ssize_padded), sourcesize, sourcesize);
         if(sourcesize != destsize) {
-          u =       scaleImage(t, sourcesize, sourcesize, destsize, destsize);
+          u = ConvertImage.scaleImage(t, sourcesize, sourcesize, destsize, destsize);
         } else { u = t; }
         tiles.addElement(new Tile(u, destsize));
       }
@@ -60,7 +60,7 @@ public class Tileset implements Serializable {
   public Tile getTile(int index) {
  // If the index is outside the Tile Vector
     if (index >= tiles.size()) {
-            out.println("Tile #" + index
+      System.out.println("Tile #" + index
           + " does not reside in the tileset. Grabbing tile 0 instead");
       return tiles.elementAt(0);
     }
@@ -68,7 +68,7 @@ public class Tileset implements Serializable {
   }
 
   public void addTile() {
-    tiles.addElement(new Tile(tilesize));
+    tiles.addElement(new Tile(Buffer.tilesize));
     length++;
   }
 
@@ -81,7 +81,7 @@ public class Tileset implements Serializable {
 
     // If the index is outside the Tile Vector
     if (index >= tiles.size()) {
-            out.println("Tile #" + index
+      System.out.println("Tile #" + index
           + " does not reside in the tileset. Grabbing tile 0 instead");
       return getTileContents(0);
     }

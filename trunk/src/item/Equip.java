@@ -1,6 +1,5 @@
 package item;
 
-import static java.lang.System.out;
 import state.EntityStatsBlock;
 import state.Item;
 
@@ -11,7 +10,7 @@ public class Equip {
       s.equipped[itemslot] = false;
       Item i = s.item[itemslot];
       applyItemEquipEffects(s, i, -1);
-            out.println("Unequipped the item in slot " + itemslot
+      System.out.println("Unequipped the item in slot " + itemslot
           + " with name " + i.wname);
     }
   }
@@ -44,11 +43,11 @@ public class Equip {
      * characters with weptype "Sword" and characters with weptype "2Handed". 
      * */
     String[] types = es.weptype.split(",");
-        for (String type : types) {
-            if (!i.wtype.contains(type)) {
-                return false;
-            }
-        }
+    for(int j=0; j<types.length; j++) {
+      if(!i.wtype.contains(types[j])) {
+        return false;
+      }
+    }
     return true;
   }
 
@@ -57,19 +56,19 @@ public class Equip {
     for (int k = 0; k < e.item.length; k++) {
       if (e.equipped[k]) {
         String[] types = i.wtype.split(",");
-                for (String type : types) {
-                    if (e.item[k].wtype.contains(type)) {
-                        UnEquipItem(e, k);
-                    }
-                }
+        for(int j=0; j<types.length; j++) {
+          if(e.item[k].wtype.contains(types[j])) {
+            UnEquipItem(e, k);
+          }
+        }
       }
     }
   
     applyItemEquipEffects(e, i, 1);    
     e.equipped[itemslot] = true;
-        out.println("Handed out a " + i.wname + " and equipped it in slot "
+    System.out.println("Handed out a " + i.wname + " and equipped it in slot "
         + itemslot);
-        out.println("Items are now: " + e.item[0] + ", " + e.item[1] + ", "
+    System.out.println("Items are now: " + e.item[0] + ", " + e.item[1] + ", "
         + e.item[2] + ", " + e.item[3] + ", ");
   }
 
