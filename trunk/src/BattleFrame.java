@@ -1,11 +1,30 @@
+import event.GameEvent;
 import java.awt.*;
 import java.awt.event.*;
+import static java.awt.event.KeyEvent.VK_A;
+import static java.awt.event.KeyEvent.VK_D;
+import static java.awt.event.KeyEvent.VK_DOWN;
+import static java.awt.event.KeyEvent.VK_F;
+import static java.awt.event.KeyEvent.VK_F5;
+import static java.awt.event.KeyEvent.VK_LEFT;
+import static java.awt.event.KeyEvent.VK_N;
+import static java.awt.event.KeyEvent.VK_R;
+import static java.awt.event.KeyEvent.VK_RIGHT;
+import static java.awt.event.KeyEvent.VK_S;
+import static java.awt.event.KeyEvent.VK_UP;
+import static java.lang.System.getProperty;
+import static java.lang.System.out;
 import java.util.Vector;
-
 import javax.swing.*;
-
-import event.GameEvent;
-import speech.SpeechFactory;
+import static movement.Move.down;
+import static movement.Move.left;
+import static movement.Move.opdown;
+import static movement.Move.opleft;
+import static movement.Move.opright;
+import static movement.Move.opup;
+import static movement.Move.right;
+import static movement.Move.up;
+import static speech.SpeechFactory.makeSpeech;
 
 /*
  BattleFrame.java
@@ -93,15 +112,15 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   public BattleFrame(WalkMap cur_map) {
     this.setVisible(false);
 
-    screen = new BattlePanel(cur_map, Buffer.Player().s.x, Buffer.Player().s.y);
+    screen = new BattlePanel(cur_map, Player().s.x, Player().s.y);
 
-    Buffer.MMorig = Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
+        MMorig = getCurMap().placeMoveObs(Player().s);
 
-    timer = new Timer(Buffer.TimerDelay, this); // Timer delay.TWEAKABLE
+    timer = new Timer(TimerDelay, this); // Timer delay.TWEAKABLE
     prompt = new JTextField("");
 
-    screen.setBounds(0, 0, (int) (Buffer.screenx * Buffer.ScaleRatio),
-        (int) (Buffer.screeny * Buffer.ScaleRatio));
+    screen.setBounds(0, 0, (int) (screenx * ScaleRatio),
+        (int) (screeny * ScaleRatio));
 
     c.setLayout(null);
 
@@ -112,7 +131,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     this.addWindowFocusListener(this);
 
     this.setVisible(true);
-    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    this.setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     startAnimation();
     execStartEvent();
@@ -120,48 +139,48 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   /* initialization after map switches */
   public void init() {
-    screen = new BattlePanel(Buffer.getCurMap(), Buffer.Player().s.x,
-        Buffer.Player().s.y);
-    Buffer.MMorig = Buffer.getCurMap().placeMoveObs(Buffer.Player().s);
+    screen = new BattlePanel(getCurMap(), Player().s.x,
+        Player().s.y);
+        MMorig = getCurMap().placeMoveObs(Player().s);
 
-    Timer timer = new Timer(Buffer.TimerDelay, this); // Timer delay. TWEAKABLE
+    Timer timer = new Timer(TimerDelay, this); // Timer delay. TWEAKABLE
     JTextField prompt = new JTextField("");
 
-    screen.setBounds(0, 0, (int) (Buffer.screenx * Buffer.ScaleRatio),
-        (int) (Buffer.screeny * Buffer.ScaleRatio));
+    screen.setBounds(0, 0, (int) (screenx * ScaleRatio),
+        (int) (screeny * ScaleRatio));
 
     c.setLayout(null);
 
     c.add(screen);
     c.add(prompt);
 
-    JukeBox.Init();
+        Init();
 
     prompt.addKeyListener(this);
     this.addWindowFocusListener(this);
 
     this.setVisible(true);
 
-    JukeBox.PlayWalkTune();
+        PlayWalkTune();
     startAnimation();
     execStartEvent();
 
   }
 
   void execStartEvent() {
-    String start_file = Buffer.cur_script
+    String start_file = cur_script
         .getProperty("start.eventfile", "none");
     if (!(start_file.equals("none"))) {
-      Lib_Util.initGameEventFile(System.getProperty("user.dir") + "/events/"
+            initGameEventFile(getProperty("user.dir") + "/events/"
           + start_file);
     }
-    String start_event = Buffer.cur_script.getProperty("start.event", "none");
-    String start_once = Buffer.cur_script.getProperty("start.once_only", "true");
+    String start_event = cur_script.getProperty("start.event", "none");
+    String start_once = cur_script.getProperty("start.once_only", "true");
     if (!(start_event.equals("none"))) {
-      if (!EventScriptEngine.IsMapVisited(Buffer.curMapName) || start_once.equals("true")) {
-        EventScriptEngine.VisitMap(Buffer.curMapName);
-        System.out.println("start_event");
-        current_event = Buffer.findEvent(start_event);
+      if (! IsMapVisited(curMapName) || start_once.equals("true")) {
+                VisitMap(curMapName);
+                out.println("start_event");
+        current_event = findEvent(start_event);
         next_event = ResolveTextEvent(current_event);
         start_script = true;
       }
@@ -170,39 +189,39 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   /* Switch to a different map! */
   public void SwitchMap(String mapname) {
-    Buffer.lastMapName = Buffer.curMapName;
-    Buffer.curMapName = mapname;
+        lastMapName = curMapName;
+        curMapName = mapname;
     stopAnimation();
-    JukeBox.StopAll();
+        StopAll();
     this.setVisible(false);
 
     c.remove(screen);
     c.remove(prompt);
 
-    Buffer.cur_script.clear(); // TODO: build a better script caching system
+        cur_script.clear(); // TODO: build a better script caching system
                                // using Hashtables?
 
-    Buffer.getCurMap().restoreObs();
+        getCurMap().restoreObs();
 
-    Lib_Map.initMap(0, this, mapname);
+        initMap(0, this, mapname);
 
-    Buffer.firstPlayer();
+        firstPlayer();
   }
 
   public synchronized void startAnimation() {
     timer.start();
-    Interactions.disabled = false;
-    Buffer.camera.timer.start();
-    CameraManager.CameraOverride = false;
+        disabled = false;
+        camera.timer.start();
+        CameraOverride = false;
   }
 
   public synchronized void stopAnimation() {
     // timer.stop();
-    Interactions.disabled = true;
-    Buffer.camera.timer.stop();
+        disabled = true;
+        camera.timer.stop();
   }
 
-  private int anim_delay = Buffer.AnimDelay; // Animation delay per frame.
+  private int anim_delay = AnimDelay; // Animation delay per frame.
                                              // TWEAKABLE
   private int anim_iterator = 0;
 
@@ -215,36 +234,36 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   /* Resets all movement stuff */
   public void resetMovement() {
-    movement.Move.up = 0;
-    movement.Move.down = 0;
-    movement.Move.left = 0;
-    movement.Move.right = 0;
-    movement.Move.opup = 0;
-    movement.Move.opdown = 0;
-    movement.Move.opleft = 0;
-    movement.Move.opright = 0;
+        up = 0;
+        down = 0;
+        left = 0;
+        right = 0;
+        opup = 0;
+        opdown = 0;
+        opleft = 0;
+        opright = 0;
   }
 
   int wait_counter = 0; // wait counter for end of AI movement.
 
   int eligibleForOffensiveSpells() {
     /* Check whether spell is actually offensive?? */
-    for (int i = 0; i < Buffer.Player().s.numspells; i++) {
-      Spell sp = Buffer.Player().spell[i];
-      int[] temp_targets = Buffer.getAdjacentEnts(sp);
+    for (int i = 0; i < Player().s.numspells; i++) {
+      Spell sp = Player().spell[i];
+      int[] temp_targets = getAdjacentEnts(sp);
       /*
        * Criterium for ALL spells. Spell must be affordable and there must be a
        * target...
        */
-      System.out.println("Probing spell " + i + " "
-          + Buffer.Player().s.numspells);
-      if (Buffer.Player().s.curmp > sp.mp_cost && temp_targets.length > 0) {
+            out.println("Probing spell " + i + " "
+          + Player().s.numspells);
+      if (  Player().s.curmp > sp.mp_cost && temp_targets.length > 0) {
         if (!sp.offensive) {
           /* Criterium to select a Healing Spell */
           if (sp.effect == "Heal") {
-            if (Buffer.getEnt(temp_targets[0]).s.maxhp
-                - Buffer.getEnt(temp_targets[0]).s.curhp > (sp.power / 2)) {
-              System.out.println("Healing target: " + Buffer.getEnt(i).s.name
+            if (        getEnt(temp_targets[0]).s.maxhp
+                -       getEnt(temp_targets[0]).s.curhp > (sp.power / 2)) {
+                            out.println("Healing target: " + getEnt(i).s.name
                   + "  " + sp.power);
               return i;
             }
@@ -271,31 +290,31 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     int newdirection = 0;
 
     /* A.I. targeting execution code!!! */
-    if (Buffer.Player().s.ai == true && mode == 2) {
+    if (Player().s.ai == true && mode == 2) {
       if (anim_iterator == anim_delay - 1) {
         c.remove(screen);
 
-        if (Buffer.Player().s.range > 2 && atk_type == 0) {
+        if (    Player().s.range > 2 && atk_type == 0) {
           atk_type = 1;
         }
 
         if (atk_type == 0) {
-          battle_anim = new MeleeSequencePanel(Buffer.Player(),
-              Buffer.getEnt(targets[0]));
-          System.out.println("Target: " + targets[0]);
+          battle_anim = new MeleeSequencePanel(Player(),
+                    getEnt(targets[0]));
+                    out.println("Target: " + targets[0]);
           battle_anim.setBounds(0, 0,
-              (int) (Buffer.screenx * Buffer.ScaleRatio),
-              (int) (Buffer.screeny * Buffer.ScaleRatio));
+              (int) (screenx * ScaleRatio),
+              (int) (screeny * ScaleRatio));
           cur_panel = battle_anim;
 
           /* TODO: Stop local animation loop? */
           c.add(battle_anim);
         } else if (atk_type == 1) {
-          ranged_anim = new RangedSequencePanel(Buffer.Player(),
-              Buffer.getEnt(targets[0]));
-          ranged_anim.setBounds(0, 0, Buffer.screenx
-              * (int) (Buffer.ScaleRatio),
-              (int) (Buffer.screeny * Buffer.ScaleRatio));
+          ranged_anim = new RangedSequencePanel(Player(),
+                    getEnt(targets[0]));
+          ranged_anim.setBounds(0, 0, screenx
+              * (int) (ScaleRatio),
+              (int) (screeny * ScaleRatio));
           cur_panel = ranged_anim;
 
           /* TODO: Stop local animation loop? */
@@ -303,20 +322,20 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         } else if (atk_type == 2) {
 
           // TODO: Engine for spell selection
-          System.out.println("About to cast spell #"
+                    out.println("About to cast spell #"
               + selected_spell_index_number + ".");
-          System.out.println("With name "
-              + Buffer.Player().spell[selected_spell_index_number].name + ".");
-          Spell s = Buffer.Player().spell[selected_spell_index_number];
+                    out.println("With name "
+              +     Player().spell[selected_spell_index_number].name + ".");
+          Spell s = Player().spell[selected_spell_index_number];
 
           // TODO: Engine for getting the targets of a spell.
           Entity[] t = new Entity[1];
-          t[0] = Buffer.getEnt(targets[0]);
+          t[0] =    getEnt(targets[0]);
 
-          spell_anim = new SpellSequencePanel(Buffer.Player(), t, s);
+          spell_anim = new SpellSequencePanel(Player(), t, s);
           spell_anim.setBounds(0, 0,
-              Buffer.screenx * (int) (Buffer.ScaleRatio),
-              (int) (Buffer.screeny * Buffer.ScaleRatio));
+                    screenx * (int) (ScaleRatio),
+              (int) (screeny * ScaleRatio));
           cur_panel = spell_anim;
 
           /* TODO: Stop local animation loop? */
@@ -324,80 +343,80 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         }
         this.paint(this.getGraphics());
         mode = 5;
-        if (Buffer.Player().s.faction != 0) {
-          JukeBox.PlayBattleTune(1);
+        if (    Player().s.faction != 0) {
+                    PlayBattleTune(1);
         } else {
-          JukeBox.PlayBattleTune(0);
+                    PlayBattleTune(0);
         }
       }
     }
 
     /* A.I. movescript execution code!!! */
-    if (Buffer.Player().s.ai == true && mode == 0) {
+    if (Player().s.ai == true && mode == 0) {
 
       // Clear old moves
-      if (curmove && Buffer.Player().s.y % Buffer.tilesize == 0
-          && Buffer.Player().s.x % Buffer.tilesize == 0
-          && movement.Move.left != 3 && movement.Move.right != 3
-          && movement.Move.up != 3 && movement.Move.down != 3) {
+      if (curmove && Player().s.y % tilesize == 0
+          && Player().s.x % tilesize == 0
+          && left != 3 && right != 3
+          && up != 3 && down != 3) {
         curmove = false;
-        movement.Move.up = 0;
-        movement.Move.down = 0;
-        movement.Move.left = 0;
-        movement.Move.right = 0;
+                up = 0;
+                down = 0;
+                left = 0;
+                right = 0;
         newdirection = 1;
       }
 
       // Grab next move from the movescript!
       if (curmove == false) {
         if (movestring.charAt(0) == 'r') {
-          movement.Move.right = 1;
-          movement.Move.opright = 1;
-          movement.Move.left = 0;
-          Buffer.Player().s.f = 2 + Buffer.anim_toggle;
+                    right = 1;
+                    opright = 1;
+                    left = 0;
+                    Player().s.f = 2 + anim_toggle;
           curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("r:"+movestring);
         } else if (movestring.charAt(0) == 'u') {
-          movement.Move.up = 1;
-          movement.Move.opup = 1;
-          movement.Move.down = 0;
-          Buffer.Player().s.f = 0 + Buffer.anim_toggle;
+                    up = 1;
+                    opup = 1;
+                    down = 0;
+                    Player().s.f = 0 + anim_toggle;
           curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("u:"+movestring);
         } else if (movestring.charAt(0) == 'd') {
-          movement.Move.down = 1;
-          movement.Move.opdown = 1;
-          movement.Move.up = 0;
-          Buffer.Player().s.f = 4 + Buffer.anim_toggle;
+                    down = 1;
+                    opdown = 1;
+                    up = 0;
+                    Player().s.f = 4 + anim_toggle;
           curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("d:"+movestring);
         } else if (movestring.charAt(0) == 'l') {
-          movement.Move.left = 1;
-          movement.Move.opleft = 1;
-          movement.Move.right = 0;
-          Buffer.Player().s.f = 6 + Buffer.anim_toggle;
+                    left = 1;
+                    opleft = 1;
+                    right = 0;
+                    Player().s.f = 6 + anim_toggle;
           curmove = true;
           movestring = movestring.substring(1);
           // System.out.println("l:"+movestring);
         } else {
           /* Attempt an attack sequence! */
-          System.out.println("Initial targeting.");
-          targets = Buffer.getAdjacentEnts(true);
-          System.out.println("Initial targeting done.");
+                    out.println("Initial targeting.");
+          targets = getAdjacentEnts(true);
+                    out.println("Initial targeting done.");
 
           /* Only works when Heal is spell #0. */
-          if (Buffer.Player().s.ai_style.contains("heal")
-              && Buffer.Player().spell[0].mp_cost < Buffer.Player().s.curmp
+          if (      Player().s.ai_style.contains("heal")
+              &&    Player().spell[0].mp_cost < Player().s.curmp
               && wait_counter == 0) {
-            System.out.println("Healing!");
-            int[] ftargets = Buffer.getAdjacentEnts(Buffer.Player().spell[0]);
+                        out.println("Healing!");
+            int[] ftargets = getAdjacentEnts(Player().spell[0]);
             selected_spell_index_number = 0;
             if (ftargets.length > 0
-                && Buffer.getEnt(ftargets[0]).s.maxhp
-                    - Buffer.getEnt(ftargets[0]).s.curhp > (Buffer.Player().spell[0].power / 4)) {
+                &&      getEnt(ftargets[0]).s.maxhp
+                    -   getEnt(ftargets[0]).s.curhp > (Player().spell[0].power / 4)) {
               mode = 2;
               atk_type = 2;
               targets = ftargets;
@@ -406,18 +425,17 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
           }
           if (eligibleForOffensiveSpells() > -1) {
             selected_spell_index_number = eligibleForOffensiveSpells();
-            System.out.println("Aiming to cast a spell! Number: "
+                        out.println("Aiming to cast a spell! Number: "
                 + selected_spell_index_number);
-            targets = Buffer
-                .getAdjacentEnts(Buffer.Player().spell[selected_spell_index_number]);
+            targets =   getAdjacentEnts(Player().spell[selected_spell_index_number]);
             mode = 2;
             atk_type = 2;
             return;
           }
           if (targets.length > 0) {
-            System.out.println("Regular attack! " + Buffer.Player().s.faction);
-            System.out.println("Target: " + Buffer.getEnt(targets[0]).s.name
-                + ", faction: " + Buffer.getEnt(targets[0]).s.faction);
+                        out.println("Regular attack! " + Player().s.faction);
+                        out.println("Target: " + getEnt(targets[0]).s.name
+                + ", faction: " + getEnt(targets[0]).s.faction);
             mode = 2;
             atk_type = 0;
             return;
@@ -428,15 +446,15 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
           } else {
             wait_counter = 0;
             // code for going to next player
-            Buffer.getCurMap().setValue(Buffer.Player().s.x / Buffer.tilesize,
-                Buffer.Player().s.y / Buffer.tilesize, 5,
-                (Buffer.playerIndex() + 1));
+                        getCurMap().setValue(Player().s.x / tilesize,
+                        Player().s.y / tilesize, 5,
+                (       playerIndex() + 1));
 
             if (checkFactionsAlive()) {
-              movestring = Buffer.nextPlayer();
+              movestring =  nextPlayer();
               resetMovement(); // is this causing the problem of continued
               // movement?
-              screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+              screen.Update(Player().s.x, Player().s.y);
               mode = 0;
             }
           }
@@ -449,63 +467,59 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     anim_iterator++;
     if (anim_iterator >= anim_delay) {
       anim_iterator = 0;
-      Buffer.getCurMap().updateMap();
-      Buffer.anim_toggle = 1 - Buffer.anim_toggle;
+            getCurMap().updateMap();
+            anim_toggle = 1 - anim_toggle;
 
       /* Entity animation */
-      if (Buffer.AnimateAllEnts == true) { // Animate all
-        for (int i = 0; i < Buffer.numEnts(); i++) {
-          Buffer.getEnt(i).s.f = Buffer.getEnt(i).s.f
-              - (Buffer.getEnt(i).s.f % 2) + Buffer.anim_toggle;
+      if (  AnimateAllEnts == true) { // Animate all
+        for (int i = 0; i < numEnts(); i++) {
+                    getEnt(i).s.f = getEnt(i).s.f
+              - (   getEnt(i).s.f % 2) + anim_toggle;
         }
       } else { // Animate player only
-        Buffer.Player().s.f = Buffer.Player().s.f - (Buffer.Player().s.f % 2)
-            + Buffer.anim_toggle;
+                Player().s.f = Player().s.f - (Player().s.f % 2)
+            +   anim_toggle;
       }
     }
 
     // block next movement if obstructed!
 
-    int ptx = Buffer.Player().s.x / Buffer.tilesize; // player tx
-    int pty = Buffer.Player().s.y / Buffer.tilesize; // player ty
-    int fac = Buffer.Player().s.faction;
+    int ptx = Player().s.x / tilesize; // player tx
+    int pty = Player().s.y / tilesize; // player ty
+    int fac = Player().s.faction;
     int spritenum = 0;
 
-    if (Buffer.Player().s.y % Buffer.tilesize == 0) {
-      spritenum = Buffer.getCurMap().getValue(ptx, pty - 1, 5);
-      if ((Buffer.getCurMap().getValue(ptx, pty - 1, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.up == 1) {
-        movement.Move.up = 0;
-        movement.Move.opup = 1;
+    if (Player().s.y % tilesize == 0) {
+      spritenum = getCurMap().getValue(ptx, pty - 1, 5);
+      if (( getCurMap().getValue(ptx, pty - 1, 3) == 1 || (spritenum > 0 && getEnt(spritenum - 1).s.faction != fac)) && up == 1) {
+                up = 0;
+                opup = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 0) { Buffer.Player().s.f = 0 +
         // Buffer.anim_toggle; }
       }
-      spritenum = Buffer.getCurMap().getValue(ptx, pty + 1, 5);
-      if ((Buffer.getCurMap().getValue(ptx, pty + 1, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.down == 1) {
-        movement.Move.down = 0;
-        movement.Move.opdown = 1;
+      spritenum = getCurMap().getValue(ptx, pty + 1, 5);
+      if (( getCurMap().getValue(ptx, pty + 1, 3) == 1 || (spritenum > 0 && getEnt(spritenum - 1).s.faction != fac)) && down == 1) {
+                down = 0;
+                opdown = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 2) { Buffer.Player().s.f = 4 +
         // Buffer.anim_toggle; }
       }
     }
-    if (Buffer.Player().s.x % Buffer.tilesize == 0) {
-      spritenum = Buffer.getCurMap().getValue(ptx + 1, pty, 5);
-      if ((Buffer.getCurMap().getValue(ptx + 1, pty, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.right == 1) {
-        movement.Move.right = 0;
-        movement.Move.opright = 1;
+    if (Player().s.x % tilesize == 0) {
+      spritenum = getCurMap().getValue(ptx + 1, pty, 5);
+      if (( getCurMap().getValue(ptx + 1, pty, 3) == 1 || (spritenum > 0 && getEnt(spritenum - 1).s.faction != fac)) && right == 1) {
+                right = 0;
+                opright = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 1) { Buffer.Player().s.f = 2 +
         // Buffer.anim_toggle; }
       }
-      spritenum = Buffer.getCurMap().getValue(ptx - 1, pty, 5);
-      if ((Buffer.getCurMap().getValue(ptx - 1, pty, 3) == 1 || (spritenum > 0 && Buffer
-          .getEnt(spritenum - 1).s.faction != fac)) && movement.Move.left == 1) {
-        movement.Move.left = 0;
-        movement.Move.opleft = 1;
+      spritenum = getCurMap().getValue(ptx - 1, pty, 5);
+      if (( getCurMap().getValue(ptx - 1, pty, 3) == 1 || (spritenum > 0 && getEnt(spritenum - 1).s.faction != fac)) && left == 1) {
+                left = 0;
+                opleft = 1;
         newdirection = 1;
         // if(Buffer.Player().s.f/2 != 3) { Buffer.Player().s.f = 6 +
         // Buffer.anim_toggle; }
@@ -513,76 +527,76 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     // actual movement
-    int d = Buffer.PixelSkip;
+    int d = PixelSkip;
 
-    if (movement.Move.up == 1 && Buffer.Player().s.y > 1) {
-      Buffer.Player().s.y -= d;
-      screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    if (up == 1 && Player().s.y > 1) {
+            Player().s.y -= d;
+      screen.Update(Player().s.x, Player().s.y);
       // if(Buffer.Player().s.f/2 != 0) { Buffer.Player().s.f = 0 +
       // Buffer.anim_toggle; }
-    } else if (movement.Move.down == 1
-        && Buffer.Player().s.y < (Buffer.getCurMap().getHeight() * Buffer.tilesize)
-            - Buffer.tilesize) {
-      Buffer.Player().s.y += d;
-      screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    } else if (down == 1
+        && Player().s.y < (getCurMap().getHeight() * tilesize)
+            - tilesize) {
+            Player().s.y += d;
+      screen.Update(Player().s.x, Player().s.y);
       // if(Buffer.Player().s.f/2 != 2) { Buffer.Player().s.f = 4 +
       // Buffer.anim_toggle; }
-    } else if (movement.Move.left == 1 && Buffer.Player().s.x > 1) {
-      Buffer.Player().s.x -= d;
-      screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    } else if (left == 1 && Player().s.x > 1) {
+            Player().s.x -= d;
+      screen.Update(Player().s.x, Player().s.y);
       // if(Buffer.Player().s.f/2 != 3) { Buffer.Player().s.f = 6 +
       // Buffer.anim_toggle; }
-    } else if (movement.Move.right == 1
-        && Buffer.Player().s.x < (Buffer.getCurMap().getWidth() * Buffer.tilesize)
-            - Buffer.tilesize) {
-      Buffer.Player().s.x += d;
-      screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    } else if (right == 1
+        && Player().s.x < (getCurMap().getWidth() * tilesize)
+            - tilesize) {
+            Player().s.x += d;
+      screen.Update(Player().s.x, Player().s.y);
       // if(Buffer.Player().s.f/2 != 1) { Buffer.Player().s.f = 2 +
       // Buffer.anim_toggle; }
     }
 
     // finish old movement!
 
-    else if (movement.Move.up == 2 && Buffer.Player().s.y > 1) {
-      if (Buffer.Player().s.y % Buffer.tilesize != 0) {
-        Buffer.Player().s.y -= d;
-        screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    else if (up == 2 && Player().s.y > 1) {
+      if (  Player().s.y % tilesize != 0) {
+                Player().s.y -= d;
+        screen.Update(Player().s.x, Player().s.y);
       } else {
-        movement.Move.up = 0;
+                up = 0;
         newdirection = 1;
       }
     }
 
-    else if (movement.Move.down == 2
-        && Buffer.Player().s.y < (Buffer.getCurMap().getHeight() * Buffer.tilesize)
-            - Buffer.tilesize) {
-      if (Buffer.Player().s.y % Buffer.tilesize != 0) {
-        Buffer.Player().s.y += d;
-        screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    else if (down == 2
+        && Player().s.y < (getCurMap().getHeight() * tilesize)
+            - tilesize) {
+      if (  Player().s.y % tilesize != 0) {
+                Player().s.y += d;
+        screen.Update(Player().s.x, Player().s.y);
       } else {
-        movement.Move.down = 0;
+                down = 0;
         newdirection = 1;
       }
     }
 
-    else if (movement.Move.left == 2 && Buffer.Player().s.x > 1) {
-      if (Buffer.Player().s.x % Buffer.tilesize != 0) {
-        Buffer.Player().s.x -= d;
-        screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    else if (left == 2 && Player().s.x > 1) {
+      if (  Player().s.x % tilesize != 0) {
+                Player().s.x -= d;
+        screen.Update(Player().s.x, Player().s.y);
       } else {
-        movement.Move.left = 0;
+                left = 0;
         newdirection = 1;
       }
     }
 
-    else if (movement.Move.right == 2
-        && Buffer.Player().s.x < (Buffer.getCurMap().getWidth() * Buffer.tilesize)
-            - Buffer.tilesize) {
-      if (Buffer.Player().s.x % Buffer.tilesize != 0) {
-        Buffer.Player().s.x += d;
-        screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+    else if (right == 2
+        && Player().s.x < (getCurMap().getWidth() * tilesize)
+            - tilesize) {
+      if (  Player().s.x % tilesize != 0) {
+                Player().s.x += d;
+        screen.Update(Player().s.x, Player().s.y);
       } else {
-        movement.Move.right = 0;
+                right = 0;
         newdirection = 1;
       }
     }
@@ -595,14 +609,14 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     if (newdirection == 1) {
-      if (movement.Move.up == 3) {
-        movement.Move.up = 1;
-      } else if (movement.Move.down == 3) {
-        movement.Move.down = 1;
-      } else if (movement.Move.left == 3) {
-        movement.Move.left = 1;
-      } else if (movement.Move.right == 3) {
-        movement.Move.right = 1;
+      if (  up == 3) {
+                up = 1;
+      } else if (down == 3) {
+                down = 1;
+      } else if (left == 3) {
+                left = 1;
+      } else if (right == 3) {
+                right = 1;
       }
     }
 
@@ -618,11 +632,11 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     f1lives = false;
     f2lives = false;
 
-    for (int i = 0; i < Buffer.numEnts(); i++) {
-      if (Buffer.getEnt(i).s.faction == 1) {
+    for (int i = 0; i < numEnts(); i++) {
+      if (  getEnt(i).s.faction == 1) {
         f1lives = true;
       }
-      if (Buffer.getEnt(i).s.faction > 1) {
+      if (  getEnt(i).s.faction > 1) {
         f2lives = true;
       }
     }
@@ -631,10 +645,10 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       // go directly to next map for now...
       // Rejuvenate HP and MP on force(and auto revive)
       rejuvenateAll();
-      if (Buffer.mapRepeatable.equals("no")) {
-        EventScriptEngine.WonBattle(Buffer.curMapName);
+      if (  mapRepeatable.equals("no")) {
+                WonBattle(curMapName);
       }
-      SwitchMap(Buffer.nextMap);
+      SwitchMap(nextMap);
       return false;
     } else if (!f1lives) { // lose
       rejuvenateAll(); // Change in the future to add penalties?
@@ -657,17 +671,17 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     this.paint(this.getGraphics());
 
     // code for going to next player
-    Buffer.getCurMap().setValue(Buffer.Player().s.x / Buffer.tilesize,
-        Buffer.Player().s.y / Buffer.tilesize, 5, (Buffer.playerIndex() + 1));
+        getCurMap().setValue(Player().s.x / tilesize,
+        Player().s.y / tilesize, 5, (playerIndex() + 1));
     if (checkFactionsAlive()) {
 
-      movestring = Buffer.nextPlayer();
+      movestring = nextPlayer();
       resetMovement();
 
-      screen.Update(Buffer.Player().s.x, Buffer.Player().s.y);
+      screen.Update(Player().s.x, Player().s.y);
       mode = 0;
       atk_type = 0;
-      JukeBox.PlayWalkTune();
+            PlayWalkTune();
     }
   }
 
@@ -677,8 +691,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
      * Conversation at the start of battle. TODO: Prompts are not implemented
      * yet!
      */
-    if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
-      System.out.println("Startup key pressed");
+    if (key == VK_A || key == VK_D) {
+            out.println("Startup key pressed");
       if (current_event == null) {
         mode = 0;
         start_script = false;
@@ -695,7 +709,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         current_event = null;
         return;
       }
-      System.out.println("Error: Unsupported event type: " + current_event.type
+            out.println("Error: Unsupported event type: " + current_event.type
           + ", in scriptfile.");
     }
   }
@@ -707,7 +721,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       return;
     }
 
-    if (Buffer.Player().s.ai == true && mode < 5) {
+    if (Player().s.ai == true && mode < 5) {
       return;
     }
 
@@ -718,52 +732,52 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     /* Overland walking controls */
     if (mode == 0) {
-      if (key == KeyEvent.VK_UP && movement.Move.up != 1) {
+      if (key == VK_UP && up != 1) {
         /*
          * "movement.Move.up != 1" prevents from queueing movement while the
          * sprite is already moving in the corresponding direction
          */
-        movement.Move.up = 3;
-        movement.Move.opup = 1;
-        movement.Move.down = 0;
-        Buffer.Player().s.f = 0 + Buffer.anim_toggle;
-      } else if (key == KeyEvent.VK_DOWN && movement.Move.down != 1) {
-        movement.Move.down = 3;
-        movement.Move.opdown = 1;
-        movement.Move.up = 0;
-        Buffer.Player().s.f = 4 + Buffer.anim_toggle;
-      } else if (key == KeyEvent.VK_LEFT && movement.Move.left != 1) {
-        movement.Move.left = 3;
-        movement.Move.opleft = 1;
-        movement.Move.right = 0;
-        Buffer.Player().s.f = 6 + Buffer.anim_toggle;
-      } else if (key == KeyEvent.VK_RIGHT && movement.Move.right != 1) {
-        movement.Move.right = 3;
-        movement.Move.opright = 1;
-        movement.Move.left = 0;
-        Buffer.Player().s.f = 2 + Buffer.anim_toggle;
+                up = 3;
+                opup = 1;
+                down = 0;
+                Player().s.f = 0 + anim_toggle;
+      } else if (key == VK_DOWN && down != 1) {
+                down = 3;
+                opdown = 1;
+                up = 0;
+                Player().s.f = 4 + anim_toggle;
+      } else if (key == VK_LEFT && left != 1) {
+                left = 3;
+                opleft = 1;
+                right = 0;
+                Player().s.f = 6 + anim_toggle;
+      } else if (key == VK_RIGHT && right != 1) {
+                right = 3;
+                opright = 1;
+                left = 0;
+                Player().s.f = 2 + anim_toggle;
       }
     }
 
     /* Battle Menu Controls */
     else if (mode == 1) {
-      if (key == KeyEvent.VK_UP) {
+      if (key == VK_UP) {
         if (bm_option < 4)
           bm_option = 0;
         else if (bm_option > 10) {
           bm_option--;
-          spell_lv_choice = Buffer.Player().spell[bm_option - 10].level;
+          spell_lv_choice = Player().spell[bm_option - 10].level;
         }
-      } else if (key == KeyEvent.VK_DOWN) {
+      } else if (key == VK_DOWN) {
         if (bm_option < 4)
           bm_option = 3;
         else if (bm_option > 9 && bm_option < 13) {
-          if (Buffer.Player().spell[bm_option - 9] != null) {
+          if (      Player().spell[bm_option - 9] != null) {
             bm_option++;
-            spell_lv_choice = Buffer.Player().spell[bm_option - 10].level;
+            spell_lv_choice = Player().spell[bm_option - 10].level;
           }
         }
-      } else if (key == KeyEvent.VK_LEFT) {
+      } else if (key == VK_LEFT) {
         if (bm_option < 4)
           bm_option = 1;
         else if (bm_option > 9 && bm_option < 13) {
@@ -772,11 +786,11 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
             // System.out.println("--:" +spell_lv_choice);
           }
         }
-      } else if (key == KeyEvent.VK_RIGHT) {
+      } else if (key == VK_RIGHT) {
         if (bm_option < 4)
           bm_option = 2;
         else if (bm_option > 9 && bm_option < 13) {
-          if (spell_lv_choice < Buffer.Player().spell[bm_option - 10].level) {
+          if (spell_lv_choice < Player().spell[bm_option - 10].level) {
             spell_lv_choice++;
             // System.out.println("++:"+spell_lv_choice);
           }
@@ -786,13 +800,13 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
     /* Target Selection Controls */
     else if (mode == 2) {
-      if (key == KeyEvent.VK_UP || key == KeyEvent.VK_LEFT) {
+      if (key == VK_UP || key == VK_LEFT) {
         if (bm_option > 0) {
           bm_option--;
         } else {
           bm_option = targets.length - 1;
         }
-      } else if (key == KeyEvent.VK_DOWN || key == KeyEvent.VK_RIGHT) {
+      } else if (key == VK_DOWN || key == VK_RIGHT) {
         bm_option++;
         bm_option = bm_option % targets.length;
       }
@@ -802,31 +816,30 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
      * SSC is not a browser, but F5 does invoke a screen refresh. Just in case
      * really ;)
      */
-    if (key == KeyEvent.VK_F5) {
+    if (key == VK_F5) {
       this.paint(this.getGraphics());
     }
 
     // temporary win and lost conditions.
-    else if (key == KeyEvent.VK_N) {
-      EventScriptEngine.WonBattle(Buffer.curMapName);
-      SwitchMap(Buffer.nextMap);
-    } else if (key == KeyEvent.VK_R) {
-      SwitchMap(Buffer.lastMapName);
+    else if (key == VK_N) {
+            WonBattle(curMapName);
+      SwitchMap(nextMap);
+    } else if (key == VK_R) {
+      SwitchMap(lastMapName);
     }
 
-    else if (key == KeyEvent.VK_A || key == KeyEvent.VK_D) {
+    else if (key == VK_A || key == VK_D) {
 
       if (mode == 0) { // this triggers zones and events, causing players to
                        // skip their turn...
-        System.out.println("DetectTalk returns: " + Buffer.DetectTalk());
-        if (Buffer.DetectTalk() < -10) {
+                out.println("DetectTalk returns: " + DetectTalk());
+        if (    DetectTalk() < -10) {
           // if DetectTalk returns -10 or less, a zone is triggered.
           bm_option = 0;
-          int mode = Zone.BattleFrameExecZoneAdj((Buffer.DetectTalk() + 10)
+          int mode = BattleFrameExecZoneAdj((DetectTalk() + 10)
               * -1, this);
-        } else if (Buffer.getCurMap().getValue(
-            Buffer.Player().s.x / Buffer.tilesize,
-            Buffer.Player().s.y / Buffer.tilesize, 5) == 0) {
+        } else if (getCurMap().getValue(Player().s.x / tilesize,
+                Player().s.y / tilesize, 5) == 0) {
           /* TODO: Finish remaining movement */
           mode = 1;
           bm_option = 0;
@@ -835,7 +848,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
       /* Mode 1 selection (Attack/Ability/Item/Stay menu) */
       else if (mode == 1 && bm_option == 0) { /* Select Attack */
-        targets = Buffer.getAdjacentEnts(true);
+        targets = getAdjacentEnts(true);
         if (targets.length > 0) {
           mode = 2;
           atk_type = 0;
@@ -845,23 +858,23 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
         } // go back to mode 0 if nobody is in range
       } else if (mode == 1 && bm_option == 1) { /* Select Spell/Ability */
         bm_option = 0;
-        if (Buffer.Player().spell[0] != null) {
+        if (    Player().spell[0] != null) {
           bm_option = 10;
-          spell_lv_choice = Buffer.Player().spell[0].level;
+          spell_lv_choice = Player().spell[0].level;
         } else {
           mode = 0;
           // if(Buffer.Player().s.spell0 == null)
           // System.out.println("spell0 is null?");
         }
-      } else if (mode == 1 && bm_option == 3 && Buffer.DetectTalk() > 0) {
+      } else if (mode == 1 && bm_option == 3 && DetectTalk() > 0) {
         /* TODO: Add talk events. */
         mode = 7;
       } else if (mode == 1 && bm_option > 9 && bm_option < 14) {
-        targets = Buffer.getAdjacentEnts((new Spell(
-            Buffer.Player().spell[bm_option - 10].shortname, spell_lv_choice)));
+        targets = getAdjacentEnts((new Spell(
+                Player().spell[bm_option - 10].shortname, spell_lv_choice)));
         if (targets.length > 0
-            && Buffer.Player().s.curmp > (new Spell(
-                Buffer.Player().spell[bm_option - 10].shortname,
+            &&  Player().s.curmp > (new Spell(
+                Player().spell[bm_option - 10].shortname,
                 spell_lv_choice)).mp_cost)
         // Buffer.Player().s.spell[bm_option-10].mp_cost)
         {
@@ -874,46 +887,46 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       else if (mode == 2) { /* Target selected */
         c.remove(screen);
 
-        if (Buffer.Player().s.range > 2 && atk_type == 0) {
+        if (    Player().s.range > 2 && atk_type == 0) {
           atk_type = 1;
         }
 
         if (atk_type == 0) {
-          battle_anim = new MeleeSequencePanel(Buffer.Player(),
-              Buffer.getEnt(getTarget()));
+          battle_anim = new MeleeSequencePanel(Player(),
+                    getEnt(getTarget()));
           cur_panel = battle_anim;
         }
 
         else if (atk_type == 1) {
-          ranged_anim = new RangedSequencePanel(Buffer.Player(),
-              Buffer.getEnt(getTarget()));
+          ranged_anim = new RangedSequencePanel(Player(),
+                    getEnt(getTarget()));
           cur_panel = ranged_anim;
         }
 
         else if (atk_type > 1 && atk_type < 6) {
-          int[] targets = Buffer.getAdjacentEnts(Buffer.getEnt(getTarget()),
-              -1, Buffer.Player().spell[atk_type - 2].area_size - 1, false);
+          int[] targets = getAdjacentEnts(getEnt(getTarget()),
+              -1,   Player().spell[atk_type - 2].area_size - 1, false);
           Entity[] targ_ents = new Entity[targets.length];
           for (int i = 0; i < targets.length; i++) {
-            targ_ents[i] = Buffer.getEnt(targets[i]);
+            targ_ents[i] = getEnt(targets[i]);
           }
 
-          spell_anim = new SpellSequencePanel(Buffer.Player(), targ_ents,
-              new Spell(Buffer.Player().spell[atk_type - 2].shortname,
+          spell_anim = new SpellSequencePanel(Player(), targ_ents,
+              new Spell(Player().spell[atk_type - 2].shortname,
                   spell_lv_choice));
           cur_panel = spell_anim;
         }
 
-        cur_panel.setBounds(0, 0, Buffer.screenx * (int) (Buffer.ScaleRatio),
-            (int) (Buffer.screeny * Buffer.ScaleRatio));
+        cur_panel.setBounds(0, 0, screenx * (int) (ScaleRatio),
+            (int) (screeny * ScaleRatio));
         c.add(cur_panel);
 
         this.paint(this.getGraphics());
         mode = 5;
-        if (Buffer.Player().s.ai == true) {
-          JukeBox.PlayBattleTune(1);
+        if (    Player().s.ai == true) {
+                    PlayBattleTune(1);
         } else {
-          JukeBox.PlayBattleTune(0);
+                    PlayBattleTune(0);
         }
       }
 
@@ -940,17 +953,17 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
           /* BATTLE SCRIPTED TALK EVENTS SECTION Specific for Mode 7! */
 
           /* implement join event after talk */
-          if (Buffer.getEnt(Buffer.DetectTalk()).s.battleevent.equals("join")) {
-            Buffer.getEnt(Buffer.DetectTalk()).s.faction = Buffer.Player().s.faction;
-            Buffer.getEnt(Buffer.DetectTalk()).s.ai = false;
+          if (      getEnt(DetectTalk()).s.battleevent.equals("join")) {
+                        getEnt(DetectTalk()).s.faction = Player().s.faction;
+                        getEnt(DetectTalk()).s.ai = false;
           }
           /* in this case. combat ends right after the talk */
-          else if (Buffer.getEnt(Buffer.DetectTalk()).s.battleevent
+          else if ( getEnt(DetectTalk()).s.battleevent
               .equals("end combat")) {
-            SwitchMap(Buffer.nextMap);
+            SwitchMap(  nextMap);
           }
         } else {
-          System.out
+                    out
               .println("Moving to the next turn... This is mode: " + mode);
           TransitionTurn(false);
         }
@@ -964,7 +977,7 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
          */
 
       }
-    } else if (key == KeyEvent.VK_S) {
+    } else if (key == VK_S) {
       if (mode == 0) {
         mode = 6;
       } else if (mode == 1 && bm_option < 10) {
@@ -976,8 +989,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       } else if (mode == 6) {
         mode = 0;
       }
-    } else if (key == KeyEvent.VK_F && mode == 0) {
-      Buffer.Player().s.f = (Buffer.Player().s.f + 2) % 8;
+    } else if (key == VK_F && mode == 0) {
+            Player().s.f = (Player().s.f + 2) % 8;
     }
   }
 
@@ -991,63 +1004,63 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
     // Releasing the arrow keys stops any future movement in that direction,
     // but finishes the current move to the next tile
     if (mode == 0) {
-      if (key == KeyEvent.VK_UP) {
-        movement.Move.up = 2;
-        movement.Move.opup = 0;
-        if (movement.Move.opdown == 1) {
-          movement.Move.down = 1;
-          movement.Move.up = 0;
-        } else if (movement.Move.opright == 1) {
-          movement.Move.left = 0;
-          movement.Move.right = 3;
-        } else if (movement.Move.opleft == 1) {
-          movement.Move.left = 3;
-          movement.Move.right = 0;
+      if (key == VK_UP) {
+                up = 2;
+                opup = 0;
+        if (    opdown == 1) {
+                    down = 1;
+                    up = 0;
+        } else if (opright == 1) {
+                    left = 0;
+                    right = 3;
+        } else if (opleft == 1) {
+                    left = 3;
+                    right = 0;
         }
       }
 
-      if (key == KeyEvent.VK_DOWN) {
-        movement.Move.down = 2;
-        movement.Move.opdown = 0;
-        if (movement.Move.opup == 1) {
-          movement.Move.down = 0;
-          movement.Move.up = 1;
-        } else if (movement.Move.opright == 1) {
-          movement.Move.left = 0;
-          movement.Move.right = 3;
-        } else if (movement.Move.opleft == 1) {
-          movement.Move.left = 3;
-          movement.Move.right = 0;
+      if (key == VK_DOWN) {
+                down = 2;
+                opdown = 0;
+        if (    opup == 1) {
+                    down = 0;
+                    up = 1;
+        } else if (opright == 1) {
+                    left = 0;
+                    right = 3;
+        } else if (opleft == 1) {
+                    left = 3;
+                    right = 0;
         }
       }
 
-      if (key == KeyEvent.VK_LEFT) {
-        movement.Move.left = 2;
-        movement.Move.opleft = 0;
-        if (movement.Move.opright == 1) {
-          movement.Move.left = 0;
-          movement.Move.right = 1;
-        } else if (movement.Move.opup == 1) {
-          movement.Move.down = 0;
-          movement.Move.up = 3;
-        } else if (movement.Move.opdown == 1) {
-          movement.Move.down = 3;
-          movement.Move.up = 0;
+      if (key == VK_LEFT) {
+                left = 2;
+                opleft = 0;
+        if (    opright == 1) {
+                    left = 0;
+                    right = 1;
+        } else if (opup == 1) {
+                    down = 0;
+                    up = 3;
+        } else if (opdown == 1) {
+                    down = 3;
+                    up = 0;
         }
       }
 
-      if (key == KeyEvent.VK_RIGHT) {
-        movement.Move.right = 2;
-        movement.Move.opright = 0;
-        if (movement.Move.opleft == 1) {
-          movement.Move.left = 1;
-          movement.Move.right = 0;
-        } else if (movement.Move.opup == 1) {
-          movement.Move.down = 0;
-          movement.Move.up = 3;
-        } else if (movement.Move.opdown == 1) {
-          movement.Move.down = 3;
-          movement.Move.up = 0;
+      if (key == VK_RIGHT) {
+                right = 2;
+                opright = 0;
+        if (    opleft == 1) {
+                    left = 1;
+                    right = 0;
+        } else if (opup == 1) {
+                    down = 0;
+                    up = 3;
+        } else if (opdown == 1) {
+                    down = 3;
+                    up = 0;
         }
       }
     }
@@ -1055,15 +1068,15 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
 
   public void rejuvenateAll() {
     // cycle through team members, make hp and mp = max.
-    for (int i = 0; i < Buffer.Party.size(); i++) {
+    for (int i = 0; i < Party.size(); i++) {
       int hp_heal_limit = 7;
-      if (Buffer.Party.get(i).s.curhp < hp_heal_limit) {
-        Buffer.Party.get(i).s.curhp = hp_heal_limit;
-        if (Buffer.Party.elementAt(i).s.maxhp < hp_heal_limit) {
-          Buffer.Party.get(i).s.curhp = Buffer.Party.elementAt(i).s.maxhp;
+      if (  Party.get(i).s.curhp < hp_heal_limit) {
+                Party.get(i).s.curhp = hp_heal_limit;
+        if (    Party.elementAt(i).s.maxhp < hp_heal_limit) {
+                    Party.get(i).s.curhp = Party.elementAt(i).s.maxhp;
         }
       }
-      Buffer.Party.get(i).s.curmp = Buffer.Party.elementAt(i).s.maxmp;
+            Party.get(i).s.curmp = Party.elementAt(i).s.maxmp;
     }
 
   }
@@ -1090,8 +1103,8 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
   }
 
   private void StartText(String entitytext) {
-    tempresp = SpeechFactory.makeSpeech(EventScriptEngine.Parse(entitytext),
-        EventScriptEngine.getP());
+    tempresp = makeSpeech(Parse(entitytext),
+        getP());
   }
 
   public GameEvent ResolveTextEvent(GameEvent e) {
@@ -1105,11 +1118,11 @@ public class BattleFrame extends JFrame implements ActionListener, KeyListener,
       return null;
     } else if (e.type.equals("text")) {
       StartText(e.event_text.elementAt(0));
-      System.out.println(e.name + " " + e.next_event.elementAt(0));
+            out.println(e.name + " " + e.next_event.elementAt(0));
       if (e.event_text.size() < 2) {
         if (e.next_event.elementAt(0).equals("-1"))
           return null;
-        return Buffer.findEvent(e.next_event
+        return  findEvent(e.next_event
             .elementAt(0));
       } else {
         GameEvent f = new GameEvent();

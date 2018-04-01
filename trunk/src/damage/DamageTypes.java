@@ -1,12 +1,12 @@
 package damage;
 
 import state.EntityStatsBlock;
-import terrain.LandTypes;
+import static terrain.LandTypes.Damage;
 
 public class DamageTypes {
 
   public static int applyDamage(int damage, String damagetype, EntityStatsBlock recipient, String landtype) {
-    double multiplier = LandTypes.Damage(landtype, damagetype);
+    double multiplier = Damage(landtype, damagetype);
     return (int) (damage*multiplier);
   }
 }

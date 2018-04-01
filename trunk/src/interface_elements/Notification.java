@@ -2,9 +2,10 @@ package interface_elements;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.FontMetrics;
+import static java.awt.Font.BOLD;
 import java.awt.Graphics;
 import java.util.Vector;
+import static parsing.StringExtraction.splitLines;
 
 public class Notification {
   public static Vector<String> notifications = new Vector<String>();
@@ -25,8 +26,8 @@ public class Notification {
   }
   
   public static void Add(Graphics g, String a) {
-    f = new Font("Dialog", Font.BOLD, 14);
-    Vector<String> as = parsing.StringExtraction.splitLines(g.getFontMetrics(f),a,600);
+    f = new Font("Dialog", BOLD, 14);
+    Vector<String> as = splitLines(g.getFontMetrics(f),a,600);
     for(int i=0; i<as.size(); i++) {
       if(as.get(i).length() > 0) {
         notifications.add(as.get(i));

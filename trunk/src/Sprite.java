@@ -1,12 +1,10 @@
-import graphics.ConvertImage;
-
+import static graphics.ConvertImage.cropImage;
+import static graphics.ConvertImage.scaleImage;
 import java.awt.*;
-import java.io.*;
 import java.awt.image.*;
-
-import javax.swing.*;
-
+import static java.lang.System.out;
 import java.util.*;
+import javax.swing.*;
 
 /*
  Sprite.java
@@ -23,7 +21,7 @@ public class Sprite {
    * also _saveable to images!
    */
   public Sprite(String sourcefile) {
-    frames = new Vector<BufferedImage>();
+    frames = new Vector<>();
     Image sourceimg = new ImageIcon(sourcefile).getImage();
     int height = 4;
     int width = 2;
@@ -31,10 +29,10 @@ public class Sprite {
     int sourceheight = sourceimg.getHeight(null);
 
     if (sourceheight < 50) {
-      System.out
+            out
           .println("Error loading spritefile: "+sourcefile+". The sourcefile has height < 50!\n");
     } else if (sourcewidth < 25) {
-      System.out
+            out
           .println("Error loading spritefile: "+sourcefile+". The sourcefile has height < 25!\n");
     } else {
 
@@ -45,9 +43,8 @@ public class Sprite {
       
       for (int j = 0; j < height; j++) {
         for (int i = 0; i < width; i++) {
-          frames.addElement(ConvertImage.scaleImage(ConvertImage.cropImage(sourceimg,
-              i * (sx + 1), j * (sy + 1), sx, sy), sx, sy, Buffer.tilesize,
-              Buffer.tilesize));
+          frames.addElement(scaleImage(cropImage(sourceimg,
+              i * (sx + 1), j * (sy + 1), sx, sy), sx, sy, tilesize, tilesize));
         }
       }
     }
@@ -64,7 +61,7 @@ public class Sprite {
       return ((BufferedImage) frames.elementAt(number));
     }
 
-    System.out.println("Error returning frame #" + number
+        out.println("Error returning frame #" + number
         + " from Sprite: The frame does not exist.");
     return null;
   }

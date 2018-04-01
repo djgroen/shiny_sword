@@ -1,5 +1,6 @@
-import java.awt.*; import javax.swing.*; import java.awt.event.*; 
-
+import java.awt.*;
+import java.awt.event.*; 
+ import javax.swing.*;
 /*
 	ResizeDialog.java
   	(c)1999-2003 SSC Development Team
@@ -20,10 +21,10 @@ public class ResizeDialog extends JDialog implements ActionListener
 	this.setSize(1280, 768);
 
 	wider = new JSpinner();
-	wider.setValue(new Integer(Buffer.getCurMap().getWidth()));
+	wider.setValue(getCurMap().getWidth());
 	
 	higher = new JSpinner();
-	higher.setValue(new Integer(Buffer.getCurMap().getHeight()));
+	higher.setValue(getCurMap().getHeight());
 	
 	c.setLayout(new GridLayout(3,2));
 	
@@ -46,11 +47,11 @@ public class ResizeDialog extends JDialog implements ActionListener
 	if("okay".equals(e.getActionCommand()))	{
 		
 		Integer i = (Integer) wider.getValue();
-		int ii = i.intValue();
+		int ii = i;
 		Integer j = (Integer) higher.getValue();
-		int jj = j.intValue();
+		int jj = j;
 		
-		Buffer.getCurMap().resize(ii,jj);
+		getCurMap().resize(ii,jj);
 		
 		this.dispose();
 		}

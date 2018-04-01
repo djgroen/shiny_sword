@@ -1,8 +1,3 @@
-import java.util.*;
-import java.awt.*;
-import java.io.*;
-import java.awt.image.*;
-
 import javax.swing.*;
 
 /*
@@ -22,38 +17,38 @@ public class Lib_Map {
   // mode 1 is old walkabout map
   // mode 2 is old movie frame
   public static void initMap(int mode, JFrame context, String mapname) {
-    Buffer.mapFile = null;
-    Buffer.frameFile = null;
-    Buffer.entityFile = null;
-    Buffer.StartX = 0;
-    Buffer.StartY = 0;
-    Buffer.curMapName = mapname;
+        mapFile = null;
+        frameFile = null;
+        entityFile = null;
+        StartX = 0;
+        StartY = 0;
+        curMapName = mapname;
     
-    Interactions.Reset();
-    int type = Lib_Util.loadMap(mapname);
+        Reset();
+    int type = loadMap(mapname);
 
     if (mode == 0 && type == 0) {
       ((BattleFrame) context).init();
     } else if (mode == 1 && type == 1) {
       ((WalkFrame) context).init();
     } else if (mode == 2 && type == 2) {
-      ((MovieFrame) context).init(Buffer.movieTicks, Buffer.movieFrames);
+      ((MovieFrame) context).init(movieTicks, movieFrames);
     } else if (type == 0) {
-      b = new BattleFrame(Buffer.getCurMap());
+      b = new BattleFrame(getCurMap());
       b.setTitle("Shiny Sword");
       // main.setSize(365, 265);
-      b.setSize((int) (Buffer.screenx * Buffer.ScaleRatio + 5),
-          (int) (Buffer.screeny * Buffer.ScaleRatio + 25));
+      b.setSize((int) (screenx * ScaleRatio + 5),
+          (int) (screeny * ScaleRatio + 25));
       b.setResizable(false);
       b.setVisible(true);
 
-      JukeBox.PlayWalkTune();
+            PlayWalkTune();
     } else if (type == 1) {
-      w = new WalkFrame(Buffer.getCurMap());
+      w = new WalkFrame(getCurMap());
       w.setTitle("Shiny Sword");
       // main.setSize(365, 265);
-      w.setSize((int) (Buffer.screenx * Buffer.ScaleRatio + 5),
-          (int) (Buffer.screeny * Buffer.ScaleRatio + 40)); //was 25
+      w.setSize((int) (screenx * ScaleRatio + 5),
+          (int) (screeny * ScaleRatio + 40)); //was 25
       w.init();
       w.setResizable(false);
       w.setVisible(true);
@@ -62,14 +57,14 @@ public class Lib_Map {
     } else if (type == 2) {
       // include movieticks int[] and movieframes=string[] in constructor call.
 
-      m = new MovieFrame(Buffer.movieTicks, Buffer.movieFrames);
+      m = new MovieFrame(movieTicks, movieFrames);
       m.setTitle("Shiny Sword");
-      m.setSize((int) (Buffer.screenx * Buffer.ScaleRatio + 5),
-          (int) (Buffer.screeny * Buffer.ScaleRatio + 25));
+      m.setSize((int) (screenx * ScaleRatio + 5),
+          (int) (screeny * ScaleRatio + 25));
       m.setResizable(false);
       m.setVisible(true);
 
-      JukeBox.PlayWalkTune();
+            PlayWalkTune();
     }
 
     /* If WalkFrame or BattleFrame */
@@ -77,8 +72,8 @@ public class Lib_Map {
       /*
        * Scriptfile is loaded now, so we can start filtering out zones and building the spot layer.
        */
-      Buffer.filterZones();
-      Buffer.createSpotLayer();
+            filterZones();
+            createSpotLayer();
     }
   }
 

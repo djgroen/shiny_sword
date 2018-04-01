@@ -1,9 +1,13 @@
 package state;
 
 
-import java.util.Vector;
-import java.util.Hashtable;
 import java.io.*;
+import static java.lang.Math.ceil;
+import static java.lang.Math.max;
+import static java.lang.Math.min;
+import static java.lang.System.out;
+import java.util.Hashtable;
+import java.util.Vector;
 
 /* Transparent and flat class for game states. Should not have sub-objects. */
 public class GameState implements Serializable {
@@ -14,28 +18,28 @@ public class GameState implements Serializable {
   public Globals g = new Globals();
   
   /* Chests */
-  public Hashtable<String,Boolean> c = new Hashtable<String,Boolean>();
+  public Hashtable<String,Boolean> c = new Hashtable<>();
   
   /* Keys */
-  public Hashtable<String,Integer> keys = new Hashtable<String,Integer>();
+  public Hashtable<String,Integer> keys = new Hashtable<>();
   
   /* Supplies, such as crafting resources. */
-  public Hashtable<String,Integer> supplies = new Hashtable<String,Integer>();
+  public Hashtable<String,Integer> supplies = new Hashtable<>();
   
   /* Battle status flags */
-  public Hashtable<String,Integer> battles = new Hashtable<String,Integer>();
+  public Hashtable<String,Integer> battles = new Hashtable<>();
   
   /* Visited maps flags */
-  public Hashtable<String,Integer> visits = new Hashtable<String,Integer>();
+  public Hashtable<String,Integer> visits = new Hashtable<>();
   
   /* Cache of stored (and modified) maps. */
-  public Hashtable<String,CachedMap> map_cache = new Hashtable<String,CachedMap>();
+  public Hashtable<String,CachedMap> map_cache = new Hashtable<>();
   
   /* quests */
-  public Vector<Quest> q = new Vector<Quest>();
+  public Vector<Quest> q = new Vector<>();
   public Vector<String> completed_quests;
-  public Vector<Organisation> o = new Vector<Organisation>();
-  public Vector<EntityStatsBlock> party_stats = new Vector<EntityStatsBlock>();
+  public Vector<Organisation> o = new Vector<>();
+  public Vector<EntityStatsBlock> party_stats = new Vector<>();
    
   /* personality traits */
   private String[] traits = {"integrity","friendliness","altruism","dominance","humour","spiritual","conformity"};
@@ -73,13 +77,13 @@ public class GameState implements Serializable {
   /* Personality functions */
   public void incPStat(char n) {
     int value = trait_values[getPIndex(n)];
-    trait_values[getPIndex(n)] = (int) Math.min(1000.0, value + Math.ceil((1000.0-value)*0.05));
-    System.out.println("trait "+n+" is now "+trait_values[getPIndex(n)]+".\n");
+    trait_values[getPIndex(n)] = (int) min(1000.0, value + ceil((1000.0-value)*0.05));
+        out.println("trait "+n+" is now "+trait_values[getPIndex(n)]+".\n");
   }
   public void decPStat(char n) {
     int value = trait_values[getPIndex(n)];
-    trait_values[getPIndex(n)] = (int) Math.max(0.0, value - Math.ceil(value*0.05));
-    System.out.println("trait "+n+" is now "+trait_values[getPIndex(n)]+".\n");
+    trait_values[getPIndex(n)] = (int) max(0.0, value - ceil(value*0.05));
+        out.println("trait "+n+" is now "+trait_values[getPIndex(n)]+".\n");
   }
   
   public int getNumQuests() {
@@ -119,18 +123,20 @@ public class GameState implements Serializable {
   
   public synchronized Object LoadState() {
     try {
-      ObjectInputStream in = new ObjectInputStream(new FileInputStream("quicksave.dat"));
-      // Deserialize the object
-      Object o = in.readObject();
-      in.close();
+        Object o;
+            // Deserialize the object
+            try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("quicksave.dat"))) {
+                // Deserialize the object
+                o = in.readObject();
+            }
 
       return o;
     } catch (ClassNotFoundException e) {
-      System.out.println(e);
-      System.out.println("Unable to recognize stored class.");
+            out.println(e);
+            out.println("Unable to recognize stored class.");
     } catch (IOException e) {
-      System.out.println(e);
-      System.out.println("Load failed");
+            out.println(e);
+            out.println("Load failed");
     }
     return null;
   }

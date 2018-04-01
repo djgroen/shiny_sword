@@ -1,3 +1,8 @@
+
+import static java.lang.Math.abs;
+import static java.lang.Math.random;
+import static java.lang.System.out;
+
 public class AIengine {
 
   /*TODO: monitor player movements, classify them using SAdoubles, 
@@ -44,13 +49,13 @@ public class AIengine {
 
             // System.out.println("x/y:"+rx+" "+ry+" mp:"+mp[x][y]);
 
-            int ent_val = Buffer.getCurMap().getValue(rx - 1, ry, 5);
+            int ent_val = getCurMap().getValue(rx - 1, ry, 5);
             int west = x - 1;
             if (reachability_matrix[west][y] == 0 && rx > 0) {
               movecost_matrix[west][y] = movecost_matrix[x][y]
-                  + Stats.getTileMoveCost(rx - 1, ry);
+                  +         getTileMoveCost(rx - 1, ry);
               if (movecost_matrix[west][y] > movepoints
-                  || (ent_val > 0 && Buffer.getEnt(ent_val - 1).s.faction != e.s.faction)) {
+                  || (ent_val > 0 && getEnt(ent_val - 1).s.faction != e.s.faction)) {
                 reachability_matrix[west][y] = -1;
                 movescript_matrix[west][y] = "X ";
               } else {
@@ -59,14 +64,14 @@ public class AIengine {
               }
             }
 
-            ent_val = Buffer.getCurMap().getValue(rx + 1, ry, 5);
+            ent_val =   getCurMap().getValue(rx + 1, ry, 5);
             int east = x + 1;
             if (reachability_matrix[east][y] == 0
-                && rx < Buffer.getCurMap().getHeight() - 1) {
+                && rx < getCurMap().getHeight() - 1) {
               movecost_matrix[east][y] = movecost_matrix[x][y]
-                  + Stats.getTileMoveCost(rx + 1, ry);
+                  +         getTileMoveCost(rx + 1, ry);
               if (movecost_matrix[east][y] > movepoints
-                  || (ent_val > 0 && Buffer.getEnt(ent_val - 1).s.faction != e.s.faction)) {
+                  || (ent_val > 0 && getEnt(ent_val - 1).s.faction != e.s.faction)) {
                 reachability_matrix[east][y] = -1;
                 movescript_matrix[east][y] = "X ";
               } else {
@@ -75,13 +80,13 @@ public class AIengine {
               }
             }
 
-            ent_val = Buffer.getCurMap().getValue(rx, ry - 1, 5);
+            ent_val =   getCurMap().getValue(rx, ry - 1, 5);
             int north = y - 1;
             if (reachability_matrix[x][north] == 0 && ry > 0) {
               movecost_matrix[x][north] = movecost_matrix[x][y]
-                  + Stats.getTileMoveCost(rx, ry - 1);
+                  +         getTileMoveCost(rx, ry - 1);
               if (movecost_matrix[x][north] > movepoints
-                  || (ent_val > 0 && Buffer.getEnt(ent_val - 1).s.faction != e.s.faction)) {
+                  || (ent_val > 0 && getEnt(ent_val - 1).s.faction != e.s.faction)) {
                 reachability_matrix[x][north] = -1;
                 movescript_matrix[x][north] = "X ";
               } else {
@@ -90,14 +95,14 @@ public class AIengine {
               }
             }
 
-            ent_val = Buffer.getCurMap().getValue(rx, ry + 1, 5);
+            ent_val =   getCurMap().getValue(rx, ry + 1, 5);
             int south = y + 1;
             if (reachability_matrix[x][south] == 0
-                && ry < Buffer.getCurMap().getWidth() - 1) {
+                && ry < getCurMap().getWidth() - 1) {
               movecost_matrix[x][south] = movecost_matrix[x][y]
-                  + Stats.getTileMoveCost(rx, ry + 1);
+                  +         getTileMoveCost(rx, ry + 1);
               if (movecost_matrix[x][south] > movepoints
-                  || (ent_val > 0 && Buffer.getEnt(ent_val - 1).s.faction != e.s.faction)) {
+                  || (ent_val > 0 && getEnt(ent_val - 1).s.faction != e.s.faction)) {
                 reachability_matrix[x][south] = -1;
                 movescript_matrix[x][south] = "X ";
               } else {
@@ -119,9 +124,9 @@ public class AIengine {
         int rx = (e.s.x / tilesize) - e.s.move - 1 + x;
         int ry = (e.s.y / tilesize) - e.s.move - 1 + y;
 
-        if (Buffer.getCurMap().getValue(rx, ry, 5) > 0) {
+        if (    getCurMap().getValue(rx, ry, 5) > 0) {
           movescript_matrix[x][y] = "X ";
-          System.out.println(rx + " " + ry + ": blocked");
+                    out.println(rx + " " + ry + ": blocked");
         }
       }
     }
@@ -138,67 +143,69 @@ public class AIengine {
       int tilesize, String ai_style) {
 
     int score = 0;
-    int maintargetx = Buffer.getEnt(0).s.x / tilesize;
-    int maintargety = Buffer.getEnt(0).s.y / tilesize;
+    int maintargetx = getEnt(0).s.x / tilesize;
+    int maintargety = getEnt(0).s.y / tilesize;
     // /TODO: change main target code so that not all ents target the party
     // leader?
 
     if (ai_style.equals("")) {
 
-      score = 100 - (Math.abs(maintargetx - x) + Math.abs(maintargety - y));
-      int[] adj_ents = Buffer.getAdjacentEnts(x, y, true);
+      score = 100 - (abs(maintargetx - x) + abs(maintargety - y));
+      int[] adj_ents = getAdjacentEnts(x, y, true);
 
       if (adj_ents.length > 0) {
         score += 25;
       }
 
       if (movelength < 4) {
-        score += (int) (Math.random() * 10.0);
+        score += (int) (random() * 10.0);
       }
     }
-    if (ai_style.equals("healer")) {
-      score = 100 - (Math.abs(maintargetx - x) + Math.abs(maintargety - y));
-      int[] adj_ents = Buffer.getAdjacentEnts(x, y, true);
-      int[] adj_ents2 = Buffer.getAdjacentEnts(x, y, false);
-
-      if (adj_ents.length > 0) {
-        score += 25;
-      }
-
-      score += adj_ents2.length * 10; // encourage the healer to stay close to
-                                      // the allies.
-      // /TODO: ignore this if MP==0?
-
-      if (movelength < 4) {
-        score += (int) (Math.random() * 10.0);
-      }
-    } else if (ai_style.equals("random")) {
-      score = (int) (Math.random() * 1000000.0);
-    } else if (ai_style.equals("aggressive")) {
-      int[] adj_ents = Buffer.getAdjacentEnts(x, y, range * 2, range * 3, true);
-      score += adj_ents.length * 10;
-
-      int[] adj_ents2 = Buffer.getAdjacentEnts(x, y, range, range * 2, true);
-      score += adj_ents2.length * 20;
-
-      int[] adj_ents3 = Buffer.getAdjacentEnts(x, y, 0, range, true);
-      score += adj_ents3.length * 40;
-
-      score += (int) (Math.random() * 10.0);
-    } else if (ai_style.equals("careful")) {
-      int[] adj_ents = Buffer.getAdjacentEnts(x, y, range * 2, range * 3, true);
-      score += adj_ents.length * 5;
-
-      int[] adj_ents2 = Buffer.getAdjacentEnts(x, y, range, range * 2, true);
-      score -= adj_ents2.length * 20;
-
-      int[] adj_ents3 = Buffer.getAdjacentEnts(x, y, 0, range, true);
-      if (adj_ents3.length == 1) {
-        score += 100;
-      }
-
-      score += Math.random() * 10;
-    }
+        switch (ai_style) {
+            case "healer":
+                {
+                    score = 100 - (abs(maintargetx - x) + abs(maintargety - y));
+                    int[] adj_ents = getAdjacentEnts(x, y, true);
+                    int[] adj_ents2 = getAdjacentEnts(x, y, false);
+                    if (adj_ents.length > 0) {
+                        score += 25;
+                    }             score += adj_ents2.length * 10; // encourage the healer to stay close to
+                    // the allies.
+                    // /TODO: ignore this if MP==0?
+                    if (movelength < 4) {
+                        score += (int) (random() * 10.0);
+                    }
+                    break;
+                }
+            case "random":
+                score = (int) (random() * 1000000.0);
+                break;
+            case "aggressive":
+                {
+                    int[] adj_ents = getAdjacentEnts(x, y, range * 2, range * 3, true);
+                    score += adj_ents.length * 10;
+                    int[] adj_ents2 = getAdjacentEnts(x, y, range, range * 2, true);
+                    score += adj_ents2.length * 20;
+                    int[] adj_ents3 = getAdjacentEnts(x, y, 0, range, true);
+                    score += adj_ents3.length * 40;
+                    score += (int) (random() * 10.0);
+                    break;
+                }
+            case "careful":
+                {
+                    int[] adj_ents = getAdjacentEnts(x, y, range * 2, range * 3, true);
+                    score += adj_ents.length * 5;
+                    int[] adj_ents2 = getAdjacentEnts(x, y, range, range * 2, true);
+                    score -= adj_ents2.length * 20;
+                    int[] adj_ents3 = getAdjacentEnts(x, y, 0, range, true);
+                    if (adj_ents3.length == 1) {
+                        score += 100;
+                    }             score += random() * 10;
+                    break;
+                }
+            default:
+                break;
+        }
     return score;
   }
 
@@ -206,12 +213,12 @@ public class AIengine {
 
     String ai_style = e.s.ai_style;
 
-    String aimm[][] = calcAIMove(e, Buffer.tilesize);
+    String aimm[][] = calcAIMove(e, tilesize);
 
     int max_score = 0;
     String movestring = "X ";
 
-    System.out.println("entity ai_style = " + ai_style);
+        out.println("entity ai_style = " + ai_style);
 
     for (int i = 0; i < (e.s.move * 2) + 3; i++) {
       for (int j = 0; j < (e.s.move * 2) + 3; j++) {
@@ -220,13 +227,12 @@ public class AIengine {
         int y = e.s.y / tilesize - e.s.move - 1 + j;
 
         if (aimm[i][j].charAt(0) != 'X') {
-          int cur_score = calcAIScore(x, y, e.s.range, aimm[i][j].length(),
-              Buffer.tilesize, ai_style);
+          int cur_score = calcAIScore(x, y, e.s.range, aimm[i][j].length(), tilesize, ai_style);
 
           if (cur_score > max_score) {
             max_score = cur_score;
             movestring = aimm[i][j];
-            System.out.println("entity walks to:" + x + " " + y
+                        out.println("entity walks to:" + x + " " + y
                 + ". New maxscore is:" + max_score + " ai_style = " + ai_style);
           }
         }

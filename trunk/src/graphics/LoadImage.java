@@ -1,10 +1,11 @@
 package graphics;
 
+import static graphics.ConvertImage.toBufferedImage;
 import java.awt.Image;
-import java.awt.Toolkit;
+import static java.awt.Toolkit.getDefaultToolkit;
 import java.awt.image.BufferedImage;
 import java.awt.image.ImageProducer;
-
+import static java.lang.System.out;
 import javax.swing.ImageIcon;
 
 public class LoadImage {
@@ -12,14 +13,14 @@ public class LoadImage {
   public static BufferedImage loadBufferedImage(String source) {
     ImageIcon i = new ImageIcon(source);
     if(i.getIconWidth() < 0) {
-      System.out.println("Could not find image from source: "+source);
+            out.println("Could not find image from source: "+source);
       return null;
     }
-    return ConvertImage.toBufferedImage(i.getImage());
+    return toBufferedImage(i.getImage());
   }
 
   public static Image getImage(ImageProducer fis) {
-    return Toolkit.getDefaultToolkit().createImage(fis);
+    return getDefaultToolkit().createImage(fis);
   }
 
   public static Image getImage(String filename) {

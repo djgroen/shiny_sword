@@ -1,13 +1,13 @@
-import graphics.ConvertImage;
-import graphics.LoadImage;
-
+import static damage.DamageTypes.applyDamage;
+import static graphics.ConvertImage.scaleImage;
+import static graphics.LoadImage.loadBufferedImage;
 import java.awt.image.*;
-
-import state.EntityStatsBlock;
-
+import static java.lang.Boolean.parseBoolean;
+import static java.lang.Integer.parseInt;
+import static java.lang.Math.random;
+import static java.lang.System.getProperty;
 import java.util.*;
-
-import damage.DamageTypes;
+import state.EntityStatsBlock;
 
 /*
  Spell.java
@@ -30,31 +30,31 @@ public class Spell {
   public boolean offensive;
 
   /* Graphical / Cinematic specification */
-  public Vector<BufferedImage> spellImage = new Vector<BufferedImage>();
+  public Vector<BufferedImage> spellImage = new Vector<>();
   public String animation_type;
 
-  Properties pfile = Lib_Util.ReadProperties(System.getProperty("user.dir")
+  Properties pfile = ReadProperties(getProperty("user.dir")
       + "/gamefiles/powers.txt");
 
   public BufferedImage lbi(String source) {
-    return LoadImage.loadBufferedImage(source);
+    return loadBufferedImage(source);
   }
 
   public Spell(String name, int level) {
     this.shortname = name;
     this.level = level;
 
-    this.offensive = Boolean.parseBoolean(pfile.getProperty(
+    this.offensive = parseBoolean(pfile.getProperty(
         name + ".offensive", "true"));
     this.effect = pfile.getProperty(name + ".effect");
     this.name = name + " level " + level;
-    this.power = Integer.parseInt(pfile.getProperty(name + "." + level
+    this.power = parseInt(pfile.getProperty(name + "." + level
         + ".power"));
-    this.mp_cost = Integer.parseInt(pfile.getProperty(name + "." + level
+    this.mp_cost = parseInt(pfile.getProperty(name + "." + level
         + ".mp_cost"));
-    this.range = Integer.parseInt(pfile.getProperty(name + "." + level
+    this.range = parseInt(pfile.getProperty(name + "." + level
         + ".range"));
-    this.area_size = Integer.parseInt(pfile.getProperty(name + "." + level
+    this.area_size = parseInt(pfile.getProperty(name + "." + level
         + ".area_size"));
     String[] spell_images = pfile.getProperty(name + "." + level + ".images", pfile.getProperty(name + ".images","None"))
         .split(",");
@@ -63,14 +63,14 @@ public class Spell {
     if (scalings_str.length == 4) {
 
       for (int i = 0; i < 4; i++) {
-        sc_int[i] = Integer.parseInt(scalings_str[i]);
-        this.spellImage.addElement(ConvertImage.scaleImage(
+        sc_int[i] = parseInt(scalings_str[i]);
+        this.spellImage.addElement(scaleImage(
             lbi(spell_images[i]), sc_int[0], sc_int[1], sc_int[2], sc_int[3]));
       }
     } else {
-      for (int i = 0; i < spell_images.length; i++) {
-        this.spellImage.addElement(lbi(spell_images[i]));
-      }
+            for (String spell_image : spell_images) {
+                this.spellImage.addElement(lbi(spell_image));
+            }
     }
     this.animation_type = pfile.getProperty(name + "." + level
         + ".animation_type", pfile.getProperty(name + ".animation_type","None"));
@@ -80,16 +80,15 @@ public class Spell {
   public int dealSpellDamage(int power, int base_damage_fraction, int spellres) {
     float range = (100.0f - (float) base_damage_fraction) * 2.0f;
     return (int) (power * ((100.0 - spellres) / 100.0)
-        * (base_damage_fraction + Math.random() * range) / 100);
+        * (base_damage_fraction + random() * range) / 100);
   }
 
   public Entity doEffect(Entity a, Entity d) {
     EntityStatsBlock ds = d.s;
 
-    int boost = Integer
-        .parseInt(a.s.abilities.getOrDefault("Spell Boost", "0"));
+    int boost = parseInt(a.s.abilities.getOrDefault("Spell Boost", "0"));
     for (int i = 0; i < boost; i++) {
-      if (Math.random() < 0.33) {
+      if (  random() < 0.33) {
         power++;
       }
     }
@@ -103,23 +102,22 @@ public class Spell {
       }
     }
     if (effect.equals("Force Damage")) {
-      ds.curhp -= DamageTypes.applyDamage(power, "blast", ds, land_type);
+      ds.curhp -= applyDamage(power, "blast", ds, land_type);
     }
     if (effect.equals("Fire Damage")) {
-      ds.curhp -= DamageTypes.applyDamage(
+      ds.curhp -= applyDamage(
           dealSpellDamage(power, 75, ds.spellres), "fire", ds, land_type);
     }
     if (effect.equals("Lightning Damage")) {
-      ds.curhp -= DamageTypes
-          .applyDamage(dealSpellDamage(power, 70, ds.spellres), "electricity",
+      ds.curhp -= applyDamage(dealSpellDamage(power, 70, ds.spellres), "electricity",
               ds, land_type);
     }
     if (effect.equals("Blast Damage")) {
-      ds.curhp -= DamageTypes.applyDamage(
+      ds.curhp -= applyDamage(
           dealSpellDamage(power, 80, ds.spellres), "blast", ds, land_type);
     }
     if (effect.equals("Drain Damage")) {
-      int damage = DamageTypes.applyDamage(
+      int damage = applyDamage(
           dealSpellDamage(power, 75, ds.spellres), "drain", ds, land_type);
       ds.curhp -= damage;
       a.s.curhp += damage;

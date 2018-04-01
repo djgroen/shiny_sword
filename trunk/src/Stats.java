@@ -1,10 +1,24 @@
-import graphics.ConvertImage;
-import item.Equip;
-
+import static graphics.ConvertImage.ChangeHue;
+import static graphics.ConvertImage.Lighten;
+import static graphics.ConvertImage.toBufferedImage;
+import static item.Equip.UnEquipItem;
+import static java.lang.Double.parseDouble;
+import static java.lang.Integer.parseInt;
+import static java.lang.Math.max;
+import static java.lang.Math.random;
+import static java.lang.Math.round;
+import static java.lang.System.getProperty;
+import static java.lang.System.out;
 import java.util.*;
-
 import state.EntityStatsBlock;
 import state.Item;
+import static terrain.LandTypes.Background;
+import static terrain.LandTypes.Cover;
+import static terrain.LandTypes.Id;
+import static terrain.LandTypes.List;
+import static terrain.LandTypes.MoveCost;
+import static terrain.LandTypes.Name;
+import static terrain.LandTypes.Obscure;
 
 /*
  Stats.java
@@ -30,7 +44,7 @@ public class Stats {
       } else {
         int level = 0;
         for (int j = 1; j < 5; j++) {
-          int spell_threshold = Integer.parseInt(classfile.getProperty(
+          int spell_threshold = parseInt(classfile.getProperty(
               charclass + ".s" + i + ".lv" + j + ".at", "10000"));
           if (spell_threshold <= es.s.level) {
             level = j;
@@ -40,7 +54,7 @@ public class Stats {
         if (level > 0) {
           es.spell[es.s.numspells] = new Spell(sp_name, level);
           es.s.numspells++;
-          System.out.println(es.s.name + " " + sp_name + " " + level);
+                    out.println(es.s.name + " " + sp_name + " " + level);
         }
       }
 
@@ -61,14 +75,14 @@ public class Stats {
       // spell name
       String sp_name = monsterfile.getProperty(
           monstername + ".s" + i + ".name", "none");
-      int level = Integer.parseInt(monsterfile.getProperty(monstername + ".s"
+      int level = parseInt(monsterfile.getProperty(monstername + ".s"
           + i + ".level", "1"));
       if (sp_name.equals("none")) {
         spells_exist = false;
       } else if (level > 0) {
         e.spell[e.s.numspells] = new Spell(sp_name, level);
         e.s.numspells++;
-        System.out.println("Monster spell: " + e.s.name + " " + sp_name + " "
+                out.println("Monster spell: " + e.s.name + " " + sp_name + " "
             + level);
       }
 
@@ -80,8 +94,7 @@ public class Stats {
   public static Entity genCharStats(Entity es, String name, String style, String element,
       int level) {
     EntityStatsBlock e = es.s;
-    Properties classfile = Lib_Util.ReadProperties(System
-        .getProperty("user.dir") + "/gamefiles/classfile");
+    Properties classfile = ReadProperties(getProperty("user.dir") + "/gamefiles/classfile");
 
     /* One attack animation for all at the moment */
     // String[] temp = {"images/codybattle1.gif","images/codybattle2.gif"};
@@ -96,30 +109,30 @@ public class Stats {
     e.level = 1;
 
     e.faction = 1; // for now, all the characters are on the good side
-    int style_id = Integer.parseInt(classfile
+    int style_id = parseInt(classfile
         .getProperty(style + ".index"));
-    int hp_base = Integer.parseInt(classfile
+    int hp_base = parseInt(classfile
         .getProperty(style_id + ".hp","24"));
     e.maxhp = hp_base + e.endurance;
     e.curhp = e.maxhp;
 
-    int backstab_base = Integer.parseInt(classfile.getProperty(style_id
+    int backstab_base = parseInt(classfile.getProperty(style_id
         + ".backstab", "115"));
     e.backstab = backstab_base;
 
-    int mindam_base = Integer.parseInt(classfile.getProperty(style_id
+    int mindam_base = parseInt(classfile.getProperty(style_id
         + ".damage", "0"));
-    e.mindam = mindam_base + (int) Math.round(e.strength * 0.3);
+    e.mindam = mindam_base + (int) round(e.strength * 0.3);
 
-    int dodge_base = Integer.parseInt(classfile.getProperty(style_id
+    int dodge_base = parseInt(classfile.getProperty(style_id
         + ".dodge", "10"));
     e.dod = dodge_base + e.reflexes;
 
-    int spellres_base = Integer.parseInt(classfile.getProperty(style_id
+    int spellres_base = parseInt(classfile.getProperty(style_id
         + ".spellres", "0"));
     e.spellres = spellres_base + e.presence*2;
 
-    int mp_base = Integer.parseInt(classfile.getProperty(
+    int mp_base = parseInt(classfile.getProperty(
         style_id + ".mp", "12"));
     if (mp_base > 0) {
       e.maxmp = mp_base + e.willpower;
@@ -129,10 +142,10 @@ public class Stats {
     /* Add spells! */
     //genSpells(classfile, charclass, es);
 
-    int range = Integer.parseInt(classfile.getProperty(style_id + ".range", "0"));
+    int range = parseInt(classfile.getProperty(style_id + ".range", "0"));
     e.range = range + 1;
 
-    int att_base = Integer.parseInt(classfile.getProperty(style_id
+    int att_base = parseInt(classfile.getProperty(style_id
         + ".attack","85"));
     if (range > 2) {
       e.att = att_base + e.precision - 5;
@@ -140,11 +153,10 @@ public class Stats {
       e.att = att_base + e.strength - 5;
     }
 
-    int move = Integer.parseInt(classfile.getProperty(style_id + ".move","0"));
+    int move = parseInt(classfile.getProperty(style_id + ".move","0"));
     e.move = 4 + move + (e.speed) / 3;
 
-    int spot = Integer
-        .parseInt(classfile.getProperty(style_id + ".spot", "0"));
+    int spot = parseInt(classfile.getProperty(style_id + ".spot", "0"));
     e.spot = spot + e.precision + e.willpower;
 
     e = AddFeature(e);
@@ -169,9 +181,8 @@ public class Stats {
   
   public static Entity giveSpells(Entity e) {
 
-    System.out.println("entity level = " + e.s.level);
-    Properties classfile = Lib_Util.ReadProperties(System
-        .getProperty("user.dir") + "/gamefiles/classfile");
+        out.println("entity level = " + e.s.level);
+    Properties classfile = ReadProperties(getProperty("user.dir") + "/gamefiles/classfile");
     genSpells(classfile, e.s.classname, e);
 
     return e;
@@ -182,7 +193,7 @@ public class Stats {
     // lizardman & cyclops!
     EntityStatsBlock es = e.s;
 
-    Properties mf = Lib_Util.ReadProperties(System.getProperty("user.dir")
+    Properties mf = ReadProperties(getProperty("user.dir")
         + "/gamefiles/monsterfile");
 
     if(es.name == null) {
@@ -195,22 +206,22 @@ public class Stats {
     
     es.faction = 2; // for now all monsters are on the evil side
 
-    es.level = Integer.parseInt(mf.getProperty(name + ".level"));
+    es.level = parseInt(mf.getProperty(name + ".level"));
 
     es.exp = es.level * 49;
 
-    es.maxhp = Integer.parseInt(mf.getProperty(name + ".hp"));
+    es.maxhp = parseInt(mf.getProperty(name + ".hp"));
     es.curhp = es.maxhp;
-    es.att = Integer.parseInt(mf.getProperty(name + ".att"));
-    es.mindam = Integer.parseInt(mf.getProperty(name + ".mindam"));
-    es.damran = Integer.parseInt(mf.getProperty(name + ".damran"));
-    es.dod = Integer.parseInt(mf.getProperty(name + ".dodge"));
-    es.spellres = Integer.parseInt(mf.getProperty(name + ".spellres"));
-    es.maxmp = Integer.parseInt(mf.getProperty(name + ".mp"));
+    es.att = parseInt(mf.getProperty(name + ".att"));
+    es.mindam = parseInt(mf.getProperty(name + ".mindam"));
+    es.damran = parseInt(mf.getProperty(name + ".damran"));
+    es.dod = parseInt(mf.getProperty(name + ".dodge"));
+    es.spellres = parseInt(mf.getProperty(name + ".spellres"));
+    es.maxmp = parseInt(mf.getProperty(name + ".mp"));
     es.curmp = es.maxmp;
-    es.armor = Integer.parseInt(mf.getProperty(name + ".armor"));
-    es.range = Integer.parseInt(mf.getProperty(name + ".range"));
-    es.move = Integer.parseInt(mf.getProperty(name + ".move"));
+    es.armor = parseInt(mf.getProperty(name + ".armor"));
+    es.range = parseInt(mf.getProperty(name + ".range"));
+    es.move = parseInt(mf.getProperty(name + ".move"));
     es.ai_style = mf.getProperty(name + ".ai_style", "");
     es.movetype = mf.getProperty(name + ".movetype", "");
 
@@ -219,26 +230,23 @@ public class Stats {
     }
     int j = 0;
 
-    float hue = (float) Double
-        .parseDouble(mf.getProperty(name + ".hue", "0.0"));
-    float darken = (float) Double.parseDouble(mf.getProperty(name + ".darken",
+    float hue = (float) parseDouble(mf.getProperty(name + ".hue", "0.0"));
+    float darken = (float) parseDouble(mf.getProperty(name + ".darken",
         "0.0"));
     if (map_type == 0) { // battle map
       while (j >= 0) {
         String temp = mf.getProperty(name + ".atkimage[" + j + "]");
         if (temp != null) {
           e.addAtkImage(temp);
-          e.img_attack[j] = ConvertImage.Lighten(
-              -darken,
-              ConvertImage.ChangeHue(hue,
-                  ConvertImage.toBufferedImage(e.img_attack[j])));
+          e.img_attack[j] = Lighten(-darken,
+                    ChangeHue(hue,
+                    toBufferedImage(e.img_attack[j])));
 
           /* This routine is relatively slow... */
           for (int i = 0; i < 8; i++) {
-            e.getSprite().setFrame(
-                i,
-                ConvertImage.Lighten(-darken / 2.0f,
-                    ConvertImage.ChangeHue(hue, e.getSprite().getFrame(i))));
+            e.getSprite().setFrame(i,
+                        Lighten(-darken / 2.0f,
+                        ChangeHue(hue, e.getSprite().getFrame(i))));
           }
         } else {
           break;
@@ -253,7 +261,7 @@ public class Stats {
   }
 
   public static int genIncrease(double s) {
-    double r = (Math.random() * 12.0);
+    double r = (random() * 12.0);
     double i = 0;
     if (r < 1.0) {
       i = s / 20.0;
@@ -267,7 +275,7 @@ public class Stats {
       i = 0;
     }
 
-    return (int) Math.round(i);
+    return (int) round(i);
   }
 
   public static Entity levelupEntity(Entity e) {
@@ -310,19 +318,19 @@ public class Stats {
 
     int tile_miss = 0;
     if (attack_mode == 'M') {
-      tile_miss = getTileMeleeMiss(d.x / Buffer.tilesize, d.y / Buffer.tilesize);
+      tile_miss = getTileMeleeMiss(d.x / tilesize, d.y / tilesize);
     }
     if (attack_mode == 'R') {
-      tile_miss = getTileMissileMiss(d.x / Buffer.tilesize, d.y
-          / Buffer.tilesize);
+      tile_miss = getTileMissileMiss(d.x / tilesize, d.y
+          / tilesize);
     }
 
     // Backstab increases the effective attack chance by 5% and halves the dodge
     // chance.
-    int hit_score = (int) (a.att + (10 * hitback) - tile_miss - (Math.random() * 100));
+    int hit_score = (int) (a.att + (10 * hitback) - tile_miss - (random() * 100));
     int dodge = (int) (d.dod - ((hitback * d.dod) / 2.0));
 
-    System.out.println("Hit score: " + hit_score + ", tile miss: " + tile_miss);
+        out.println("Hit score: " + hit_score + ", tile miss: " + tile_miss);
 
     String hit_type = "";
 
@@ -356,7 +364,7 @@ public class Stats {
     }
 
     /* Normal damage */
-    int damran = (int) (Math.round(Math.random() * ((float) a.damran)));
+    int damran = (int) (round(random() * ((float) a.damran)));
     int damage = a.mindam - armor + damran;
 
     int backstabfactor = a.backstab;
@@ -366,7 +374,7 @@ public class Stats {
     
     
     if (hitback == 1) {
-      damage = (int) Math.round((backstabfactor * damage) / 100.0);
+      damage = (int) round((backstabfactor * damage) / 100.0);
     }
 
     if (damage < 1) {
@@ -397,7 +405,7 @@ public class Stats {
       expGained = d.level * 49;
     }
     else if (type.contains("hit")) {
-      expGained = (int) Math.max(Math.round((d.level * 49.0 * damage) / (d.maxhp)),
+      expGained = (int) max(round((d.level * 49.0 * damage) / (d.maxhp)),
           1);
     }
     else if (type.contains("dodge")) {
@@ -443,7 +451,7 @@ public class Stats {
   }
 
   public static void RemoveItem(EntityStatsBlock e, int itemslot) {
-    Equip.UnEquipItem(e, itemslot);
+        UnEquipItem(e, itemslot);
     e.item[itemslot] = null;
   }
 
@@ -453,28 +461,28 @@ public class Stats {
    */
 
   private static String TType(int id) {
-    return terrain.LandTypes.Name(id);
+    return Name(id);
   }
   
   /* Getters */
   public static int getTileMeleeMiss(int x, int y) {
-    return terrain.LandTypes.Cover(TType(Buffer.getCurMap().getLE(x, y)));
+    return Cover(TType(getCurMap().getLE(x, y)));
   }
 
   public static int getTileMissileMiss(int x, int y) {
-    return terrain.LandTypes.Obscure(TType(Buffer.getCurMap().getLE(x, y)));
+    return Obscure(TType(getCurMap().getLE(x, y)));
   }
 
   public static int getTileMoveCost(int x, int y) {
-    return terrain.LandTypes.MoveCost(TType(Buffer.getCurMap().getLE(x, y)));
+    return MoveCost(TType(getCurMap().getLE(x, y)));
   }
 
   public static String getTileBattleBackground(int x, int y) {
-    return "images/"+terrain.LandTypes.Background(TType(Buffer.getCurMap().getLE(x, y)));
+    return "images/"+Background(TType(getCurMap().getLE(x, y)));
   }
 
   public static String[] getLEList() {
-    return terrain.LandTypes.List();
+    return List();
   }
 
   public static String getLE(int id) // get LE String from the list
@@ -483,18 +491,18 @@ public class Stats {
   }
 
   public static String getTileLE(int x, int y) {
-    if (x < Buffer.getCurMap().getWidth() && y < Buffer.getCurMap().getHeight()) {
-      return (getLE(Buffer.getCurMap().getLE(x, y)));
+    if (x < getCurMap().getWidth() && y < getCurMap().getHeight()) {
+      return (getLE(getCurMap().getLE(x, y)));
     } else {
-      System.out.println("Error: the coordinates (" + x + "," + y
+            out.println("Error: the coordinates (" + x + "," + y
           + ") given to Stats.getTileLE are outside the map boundaries ("
-          + Buffer.getCurMap().getWidth() + "x"
-          + Buffer.getCurMap().getHeight() + ").");
+          + getCurMap().getWidth() + "x"
+          + getCurMap().getHeight() + ").");
       return ("Plain");
     }
   }
 
   public static int getLE(String a) {
-    return terrain.LandTypes.Id(a);
+    return Id(a);
   }
 }

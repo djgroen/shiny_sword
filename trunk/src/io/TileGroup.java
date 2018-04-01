@@ -4,6 +4,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import static java.lang.Integer.parseInt;
+import static java.lang.System.out;
 import java.util.Properties;
 import java.util.Vector;
 
@@ -52,7 +54,7 @@ public class TileGroup {
 			p.store(new FileOutputStream(name),
 					"This is a Shiny Sword Tile Group File");
 		} catch (IOException e) {
-			System.out.println("Error writing properties file! Name = " + name);
+			out.println("Error writing properties file! Name = " + name);
 		}
 	}
 
@@ -61,17 +63,17 @@ public class TileGroup {
 		try {
 			p.load(new FileInputStream("maps\\tilegroups\\" + name));
 		} catch (IOException e) {
-			System.out.println("Error reading properties file! Attempted to read property: "+name);
+			out.println("Error reading properties file! Attempted to read property: "+name);
 		}
-		w = Integer.parseInt(p.getProperty("width"));
-		h = Integer.parseInt(p.getProperty("height"));
-		layers = Integer.parseInt(p.getProperty("layers"));
+		w = parseInt(p.getProperty("width"));
+		h = parseInt(p.getProperty("height"));
+		layers = parseInt(p.getProperty("layers"));
 		tiles = new int[w][h][layers];
 
 		for (int x = 0; x < w; x++) {
 			for (int y = 0; y < h; y++) {
 				for (int l = 0; l < layers; l++) {
-					tiles[x][y][l] = Integer.parseInt(p.getProperty(x + "." + y
+					tiles[x][y][l] = parseInt(p.getProperty(x + "." + y
 							+ "." + l, "0"));
 				}
 			}
@@ -81,22 +83,22 @@ public class TileGroup {
 	public static Vector<String> GetFilesInDir(String dirname) {
 		File folder = new File(dirname);
 		File[] listOfFiles = folder.listFiles();
-		Vector<String> filenames = new Vector<String>();
-		for (int i = 0; i < listOfFiles.length; i++) {
-			if (listOfFiles[i].isFile()) {
-				filenames.add(listOfFiles[i].getName());
-			} // (listOfFiles[i].isDirectory()) {
-		}
+		Vector<String> filenames = new Vector<>();
+        for (File listOfFile : listOfFiles) {
+            if (listOfFile.isFile()) {
+                filenames.add(listOfFile.getName());
+            } // (listOfFiles[i].isDirectory()) {
+        }
 		return filenames;
 	}
 
 	public static Vector<TileGroup> ReadTileGroupsFromDirectory() {
 		Vector<String> filenames = GetFilesInDir("maps\\tilegroups");
-		Vector<TileGroup> groups = new Vector<TileGroup>();
+		Vector<TileGroup> groups = new Vector<>();
 		for (int i = 0; i < filenames.size(); i++) {
 			groups.add(new TileGroup(filenames.get(i)));
 		}
-		System.out.println(groups.size() + " tile groups have been read in.");
+		out.println(groups.size() + " tile groups have been read in.");
 		return groups;
 	}
 

@@ -2,6 +2,10 @@ package terrain;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import static java.lang.Double.parseDouble;
+import static java.lang.Integer.parseInt;
+import static java.lang.System.getProperty;
+import static java.lang.System.out;
 import java.util.Properties;
 
 public class LandTypes {
@@ -16,7 +20,7 @@ public class LandTypes {
     try {
       p.load(new FileInputStream(name));
     } catch (IOException e) {
-      System.out
+            out
           .println("Error reading properties file! Attempted to read property: "
               + name);
     }
@@ -24,7 +28,7 @@ public class LandTypes {
   }
 
   public static void init() {
-    landtypes = ReadProperties(System.getProperty("user.dir")
+    landtypes = ReadProperties(getProperty("user.dir")
         + "/gamefiles/landtypes");
     
     int i=0;
@@ -48,7 +52,7 @@ public class LandTypes {
   
   public static int Id(String name) {
     if (!initialized) { init(); }
-    return Integer.parseInt(landtypes.getProperty(name+".id", "0"));
+    return parseInt(landtypes.getProperty(name+".id", "0"));
   }
   
   public static String Background(String name) {
@@ -58,23 +62,23 @@ public class LandTypes {
   
   public static int Cover(String name) {
     if (!initialized) { init(); }
-    return Integer.parseInt(landtypes.getProperty(name+".cover", "0"));
+    return parseInt(landtypes.getProperty(name+".cover", "0"));
   }
   
   public static int Obscure(String name) {
     if (!initialized) { init(); }
-    return Integer.parseInt(landtypes.getProperty(name+".obscure", "0"));
+    return parseInt(landtypes.getProperty(name+".obscure", "0"));
   }
   
   public static int MoveCost(String name) {
     if (!initialized) { init(); }
-    return Integer.parseInt(landtypes.getProperty(name+".movecost", "0"));
+    return parseInt(landtypes.getProperty(name+".movecost", "0"));
   }
 
   /* This function is used as part of DamageTypes.java in the damage package. */
   public static double Damage(String name, String damagetype) {
     if (!initialized) { init(); }
-    return Double.parseDouble(landtypes.getProperty(name+".damage."+damagetype, "1.0"));
+    return parseDouble(landtypes.getProperty(name+".damage."+damagetype, "1.0"));
   }
   
   public static boolean TypeActiveOnSecondLayer(int id) {
@@ -85,7 +89,7 @@ public class LandTypes {
     else if (landtypes.getProperty(name+".layer2", "false").equals("false")) {
       return false;
     }
-    System.out.println("Error: property "+name+".layer2 has an uninterpretable value.");
+        out.println("Error: property "+name+".layer2 has an uninterpretable value.");
     return false;
   }
   

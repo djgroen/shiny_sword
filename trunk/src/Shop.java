@@ -1,8 +1,4 @@
-import java.io.*;
 import java.util.*;
-import java.applet.*;
-import java.awt.*;
-import java.awt.event.*;
 
 /*
  Shop1.java

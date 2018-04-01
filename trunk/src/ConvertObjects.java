@@ -15,7 +15,7 @@ public class ConvertObjects {
 
     /* Converts Map from SMF1 Format */
     public static WalkMap SMF_WalkMap12WalkMap(SMF_WalkMap1 smf) {
-        WalkMap m = new WalkMap(Buffer.tilesize);
+        WalkMap m = new WalkMap(tilesize);
         m.setTileset(SMF_Tileset12Tileset(smf.tileset));
         m.resize(smf.width, smf.height);
         m.setTiles(smf.tiles, smf.width, smf.height);
@@ -39,7 +39,7 @@ public class ConvertObjects {
 
     /* Converts Tileset to SMF1 format */
     public static SMF_Tileset1 Tileset2SMF_Tileset1(Tileset t) {
-        SMF_Tileset1 smf = new SMF_Tileset1(Buffer.tilesize);
+        SMF_Tileset1 smf = new SMF_Tileset1(tilesize);
         smf.tiles = new Vector<SMF_Tile1>();
         /*
          * Generates a warning but so be it. There shall be no messing around with
@@ -70,7 +70,7 @@ public class ConvertObjects {
 
     /* Converts Tile from SMF1 format */
     public static Tile SMF_Tile12Tile(SMF_Tile1 smf) {
-        Tile t = new Tile(Buffer.tilesize);
+        Tile t = new Tile(tilesize);
         t.setRgbs(smf.rgbs);
         t.setNextTile(smf.nextTile % 100000);
         t.landEffect = smf.nextTile / 100000;
@@ -79,7 +79,7 @@ public class ConvertObjects {
 
     /* Converts Tile to SMF1 format (max 100000 tiles per tileset) */
     public static SMF_Tile1 Tile2SMF_Tile1(Tile t) {
-        SMF_Tile1 smf = new SMF_Tile1(Buffer.tilesize);
+        SMF_Tile1 smf = new SMF_Tile1(tilesize);
         smf.nextTile = t.getNextTile() + (t.landEffect * 100000);
         /* HACK: next tile is smf1 format stored land effect too! */
         smf.rgbs = t.getRgbs();

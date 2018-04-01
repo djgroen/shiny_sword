@@ -1,14 +1,13 @@
-import graphics.ConvertImage;
-import graphics.DrawImage;
-import graphics.LoadImage;
-
-import java.awt.*; 
-
-import javax.swing.*; 
-
-import java.io.*; 
-import java.awt.event.*; import java.awt.geom.*;
+import static graphics.ConvertImage.toBufferedImage;
+import static graphics.DrawImage.fastDraw;
+import static graphics.LoadImage.loadBufferedImage;
+import java.awt.*;
+import java.awt.event.*;
+import java.awt.geom.*;
+import static java.awt.geom.AffineTransform.getScaleInstance;
 import java.awt.image.*; 
+import static java.awt.image.AffineTransformOp.TYPE_NEAREST_NEIGHBOR;
+import javax.swing.*;
 
 /*
   RangedSequencePanel.java
@@ -34,7 +33,7 @@ public class RangedSequencePanel extends JPanel implements ActionListener
    * Or: Switch the entities and start out at frame 0 again O_O. 
    */
   
-  Timer timer = new Timer(Buffer.TimerDelay, this); //Timer delay.TWEAKABLE
+  Timer timer = new Timer(TimerDelay, this); //Timer delay.TWEAKABLE
   
   String checkHit;
   int damage = 0;
@@ -50,10 +49,10 @@ public class RangedSequencePanel extends JPanel implements ActionListener
   {
     super(true);
     
-    bg = LoadImage.loadBufferedImage(Stats.getTileBattleBackground(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize));
-    int color = Buffer.getCurMap().getTileColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize, 0);
-    int color2 = Buffer.getCurMap().getWallColor(d.s.x/Buffer.tilesize, d.s.y/Buffer.tilesize);
-    bg = Lib_Image.insertTileTextures(bg, color, color2);
+    bg = loadBufferedImage(getTileBattleBackground(d.s.x/tilesize, d.s.y/tilesize));
+    int color = getCurMap().getTileColor(d.s.x/tilesize, d.s.y/tilesize, 0);
+    int color2 = getCurMap().getWallColor(d.s.x/tilesize, d.s.y/tilesize);
+    bg = insertTileTextures(bg, color, color2);
     
     att_frames = new Image[a.img_attack.length];
     for(int i = 0; i < a.img_attack.length; i++) {
@@ -65,18 +64,18 @@ public class RangedSequencePanel extends JPanel implements ActionListener
     /* Load & Mirror Defender frame */
     def_frame = d.img_attack[0];
     
-    AffineTransform tx = AffineTransform.getScaleInstance(-1.0, 1.0); 
+    AffineTransform tx = getScaleInstance(-1.0, 1.0); 
     tx.translate(-def_frame.getWidth(null), 0);
-    AffineTransformOp op = new AffineTransformOp(tx, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
+    AffineTransformOp op = new AffineTransformOp(tx, TYPE_NEAREST_NEIGHBOR);
     
-    def_frame = op.filter(ConvertImage.toBufferedImage(def_frame), null);
+    def_frame = op.filter(toBufferedImage(def_frame), null);
     
     
     this.a = a;
     this.d = d;
     frame = 0;
-    checkHit = Stats.checkHit(a,d,'R');
-    damage = Stats.genDmg(a.s,d.s);
+    checkHit = checkHit(a,d,'R');
+    damage = genDmg(a.s,d.s);
     
     startAnimation();  
   }
@@ -100,21 +99,21 @@ public class RangedSequencePanel extends JPanel implements ActionListener
     }
     
     if(frame == 4) {
-      expGained = Stats.calcExp(d.s,damage,checkHit);
+      expGained = calcExp(d.s,damage,checkHit);
       a.s.exp += expGained;
       if(checkHit.contains("kill") && a.s.classname != null) {
-        goldGained = Stats.calcGold(d.s);
-        Buffer.gold += goldGained;
+        goldGained = calcGold(d.s);
+                gold += goldGained;
       }
     }
     
     if(frame == 5) {
-      if(Stats.checkLevelUp(a.s)) {
+      if(   checkLevelUp(a.s)) {
         levelGained = 1;
         oldmaxhp = a.s.maxhp;
         oldavdam = a.s.mindam + (a.s.damran/2);
         //a.exp -= Stats.calcExp(a);
-        Stats.levelupEntity(a);
+                levelupEntity(a);
       }
     }
     
@@ -135,21 +134,21 @@ public class RangedSequencePanel extends JPanel implements ActionListener
   }
   
   public void paintComponent(Graphics g) {
-    ((Graphics2D) g).scale(Buffer.ScaleRatio,Buffer.ScaleRatio);
+    ((Graphics2D) g).scale(ScaleRatio, ScaleRatio);
     
     g.setColor(new Color(0,0,0));
-    g.fillRect(0,0,Buffer.screenx,Buffer.screeny);
+    g.fillRect(0,0, screenx, screeny);
     
     if(frame != 2) {
-      bg_v = DrawImage.fastDraw((Graphics2D) g, bg_v, 0, 40, bg);
+      bg_v = fastDraw((Graphics2D) g, bg_v, 0, 40, bg);
       //g.drawImage(bg,0,40,this);
     }
     else {
       int offset = (anim_iterator*15);
       g.setColor(new Color(192,192,192));
       for(int i = 0; i<60; i++) {
-        g.fillOval((((i/6)*79+offset)%Buffer.screenx)-30,60+60*(i%6),30,15);
-        g.fillOval((((i/6)*79+offset+39)%Buffer.screenx)-30,60+60*(i%6)+30,30,15);
+        g.fillOval((((i/6)*79+offset)%screenx)-30,60+60*(i%6),30,15);
+        g.fillOval((((i/6)*79+offset+39)%screenx)-30,60+60*(i%6)+30,30,15);
       }  
     }  
     
@@ -165,7 +164,7 @@ public class RangedSequencePanel extends JPanel implements ActionListener
       }
     }
     else {
-      g.drawImage(att_frames[curfr],Buffer.screeny-5-att_frames[curfr].getWidth(this),ydef+30-att_frames[curfr].getHeight(this),this);
+      g.drawImage(att_frames[curfr],screeny-5-att_frames[curfr].getWidth(this),ydef+30-att_frames[curfr].getHeight(this),this);
 
     }
 
@@ -173,11 +172,11 @@ public class RangedSequencePanel extends JPanel implements ActionListener
     
     
     
-    Lib_Image.targetStatBox(g, d);
-    Lib_Image.playerStatBox(g);
+        targetStatBox(g, d);
+        playerStatBox(g);
        
     if(frame < 3) {
-      Lib_Image.battleBox(g, a.s.name+" attacks from distance...","","");
+            battleBox(g, a.s.name+" attacks from distance...","","");
     }
     else if(frame == 3) {
       String line1 = a.s.name+" attacks from distance...";
@@ -195,17 +194,17 @@ public class RangedSequencePanel extends JPanel implements ActionListener
       else if(checkHit.contains("kill")) {
         line3 = d.s.name+" dies in honor...";
       }
-      Lib_Image.battleBox(g,line1,line2,line3);
+            battleBox(g,line1,line2,line3);
     }  
     else if(frame == 4) {
-      Lib_Image.reportSpoils(g, a.s.name, expGained, goldGained);
+            reportSpoils(g, a.s.name, expGained, goldGained);
     }  
     else if(frame == 5) {
       if(levelGained == 0) {
-        Lib_Image.battleBox(g,a.s.name+" gains no level.","","");
+                battleBox(g,a.s.name+" gains no level.","","");
       }  
       else {
-        Lib_Image.battleBox(g,a.s.name+" becomes level "+a.s.level+".",
+                battleBox(g,a.s.name+" becomes level "+a.s.level+".",
                             "Max HP increases by "+(a.s.maxhp-oldmaxhp),
                             "Average Damage increases by "+(a.s.mindam+(a.s.damran/2.0)-oldavdam));
       }
@@ -221,7 +220,7 @@ public class RangedSequencePanel extends JPanel implements ActionListener
     timer.stop();
   }
   
-  private int anim_delay = Buffer.AnimDelay*6; //Animation delay per frame. TWEAKABLE
+  private int anim_delay = AnimDelay*6; //Animation delay per frame. TWEAKABLE
   private int anim_iterator = 0;
 
   public void actionPerformed(ActionEvent e) {     

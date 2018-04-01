@@ -1,9 +1,14 @@
 package palette;
 
 import java.awt.*;
-import javax.swing.*;
 import java.awt.event.*;
+import static java.awt.event.MouseEvent.BUTTON1;
+import static java.awt.event.MouseEvent.BUTTON3;
+import static java.lang.Math.max;
+import static java.lang.Math.min;
+import static java.lang.System.out;
 import java.util.*;
+import javax.swing.*;
 
 /*
  Palette.java 
@@ -16,7 +21,7 @@ public class Palette extends JPanel implements MouseListener {
   // These are the methods that must be implemented
   // in order to create a color chooser panel.
 
-  private Vector<Color> colors = new Vector<Color>();
+  private Vector<Color> colors = new Vector<>();
   public Color[] current_color = new Color[2];
   int custom_ramp_index = 0;
 
@@ -100,11 +105,11 @@ public class Palette extends JPanel implements MouseListener {
     //the custom ramp :)
     custom_ramp_index = colors.size();
     for (int i = 0; i < 15; i++) {
-      int r = Math.max(1, Math.min(255, current_color[0].getRed() - 140 + 20*i));
-      int g = Math.max(1, Math.min(255, current_color[0].getGreen() - 140 + 20*i));
-      int b = Math.max(1, Math.min(255, current_color[0].getBlue() - 140 + 20*i));
+      int r = max(1, min(255, current_color[0].getRed() - 140 + 20*i));
+      int g = max(1, min(255, current_color[0].getGreen() - 140 + 20*i));
+      int b = max(1, min(255, current_color[0].getBlue() - 140 + 20*i));
       
-      System.out.println(r+" "+g+" "+b);
+            out.println(r+" "+g+" "+b);
      
       colors.addElement(new Color(r + 140 - 20*i, g + 140 - 20*i, b + 140 - 20*i));
     }
@@ -113,11 +118,11 @@ public class Palette extends JPanel implements MouseListener {
   
   public void UpdateCustomRamp() {
     for (int i = 0; i < 15; i++) {
-      int r = Math.max(1, Math.min(255, current_color[0].getRed() - 140 + 20*i));
-      int g = Math.max(1, Math.min(255, current_color[0].getGreen() - 140 + 20*i));
-      int b = Math.max(1, Math.min(255, current_color[0].getBlue() - 140 + 20*i));
+      int r = max(1, min(255, current_color[0].getRed() - 140 + 20*i));
+      int g = max(1, min(255, current_color[0].getGreen() - 140 + 20*i));
+      int b = max(1, min(255, current_color[0].getBlue() - 140 + 20*i));
       
-      System.out.println(r+" "+g+" "+b);
+            out.println(r+" "+g+" "+b);
       
       colors.setElementAt(new Color(r, g, b), custom_ramp_index+i);
       this.repaint();
@@ -151,14 +156,14 @@ public class Palette extends JPanel implements MouseListener {
 
     if (index < colors.size()) {
       // changes tile value whenever clicked.
-      if (e.getButton() == MouseEvent.BUTTON1) {
+      if (e.getButton() == BUTTON1) {
         current_color[0] = (Color) colors.get(index);
         if (index == 0) {
           current_color[0] = new Color(255, 0, 255, 0);
         } else {
           UpdateCustomRamp();
         }
-      } else if (e.getButton() == MouseEvent.BUTTON3) {
+      } else if (e.getButton() == BUTTON3) {
         current_color[1] = (Color) colors.get(index);
         if (index == 0) {
           current_color[1] = new Color(255, 0, 255, 0);

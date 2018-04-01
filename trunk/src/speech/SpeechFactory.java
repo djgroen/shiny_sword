@@ -1,17 +1,18 @@
 package speech;
 
+import static java.lang.Math.random;
 import java.util.Vector;
 
 public class SpeechFactory {
 
   public static String Choose(Vector<String> s) {
-    int choice = (int) (Math.random()*s.size());
+    int choice = (int) (random()*s.size());
     //System.out.println(s.elementAt(choice));
     return s.elementAt(choice);
   }
   
   public static String speechEncourage(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Go for it!");
     s.addElement("Of course! Do it!");
@@ -20,7 +21,7 @@ public class SpeechFactory {
   }
   
   public static String speechDiscourage(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Don't do it!");
     s.addElement("I don't think that's a good idea.");
@@ -29,7 +30,7 @@ public class SpeechFactory {
   }
   
   public static String speechNo(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     if(p[1]>200) { s.addElement("No, thank you."); }
     if(p[1]<800) { s.addElement("No."); }
@@ -43,7 +44,7 @@ public class SpeechFactory {
   }
   
   public static String speechYes(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     if(p[1]>200) { s.addElement("Yes, thank you."); }
     if(p[1]<800) { s.addElement("Yes."); }
@@ -57,7 +58,7 @@ public class SpeechFactory {
   }
   
   public static String speechILikeHim(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("He's a good guy.");
     s.addElement("I do like him.");
@@ -69,7 +70,7 @@ public class SpeechFactory {
   }
   
   public static String speechILoveHim(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("He's a great guy!");
     s.addElement("I really like him, actually.");
@@ -81,7 +82,7 @@ public class SpeechFactory {
   }
   
   public static String speechIDontLikeHim(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("I'm not too fond of that guy.");
     s.addElement("I don't really like him.");
@@ -93,7 +94,7 @@ public class SpeechFactory {
   }
   
   public static String speechIHateHim(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("I'm not too fond at all of that guy.");
     s.addElement("I hate him.");
@@ -105,7 +106,7 @@ public class SpeechFactory {
   }
   
   public static String speechDislikeHi(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     s.add("Get lost.");
     s.add("I'm not talking to you.");
     s.add("Go bother someone else.");
@@ -114,7 +115,7 @@ public class SpeechFactory {
   }
   
   public static String speechBye(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.add("Bye.");
     s.add("I have to go now. See you later");
@@ -130,7 +131,7 @@ public class SpeechFactory {
   }
   
   public static String speechHi(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.add("Hi there.");
     s.add("It's good to see you.");
@@ -148,7 +149,7 @@ public class SpeechFactory {
   }
   
   public static String speechHiAgain(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.add("Hi again.");
     s.add("It's good to see you again.");
@@ -164,7 +165,7 @@ public class SpeechFactory {
   }
   
   public static String speechTooBad(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.add("That's too bad.");
     s.add("Fair enough");
@@ -176,7 +177,7 @@ public class SpeechFactory {
     }
   
   public static String speechTripleDot(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Oh, I see.");
     s.addElement("...");
@@ -189,7 +190,7 @@ public class SpeechFactory {
   }
   
   public static String speechTellAbout(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     if(p[1]>200) { s.addElement("Could you tell me more about "); }
     if(p[1]<800) { s.addElement("Do you know more about "); }
@@ -203,7 +204,7 @@ public class SpeechFactory {
   }
   
   public static String speechConfirm(int[] p, String verb) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Yes I "+verb+".");
     s.addElement("Indeed I "+verb+".");
@@ -214,7 +215,7 @@ public class SpeechFactory {
   }
   
   public static String speechDeny(int[] p, String verb) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("No I "+verb+".");
     s.addElement("I'm afraid I "+verb+".");
@@ -225,7 +226,7 @@ public class SpeechFactory {
   }
   
   public static String speechThanks(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Thanks.");
     s.addElement("Thank you.");
@@ -238,7 +239,7 @@ public class SpeechFactory {
   }
 
   public static String speechThanksAgain(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Thanks again.");
     s.addElement("Thank you once more.");
@@ -250,7 +251,7 @@ public class SpeechFactory {
   }
   
   public static String speechMake(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("Could you make me");
     s.addElement("I would like to have");
@@ -262,7 +263,7 @@ public class SpeechFactory {
   }
   
   public static String speechWhoAreYou(int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     s.addElement("So, who do I have the honor of talking with?");
     s.addElement("Could you tell me a bit about yourself?.");
@@ -301,7 +302,7 @@ public class SpeechFactory {
     return s;
   }
   public static Vector<String> makeSpeech(Vector<String> in, int[] p) {
-    Vector<String> s = new Vector<String>();
+    Vector<String> s = new Vector<>();
     
     for(int i=0; i<in.size(); i++) {
       s.addElement(makeSpeech(in.elementAt(i),p));

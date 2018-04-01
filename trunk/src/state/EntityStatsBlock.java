@@ -76,12 +76,12 @@ public class EntityStatsBlock implements Serializable{
    */
   
   
-  public Hashtable<String,Integer> status = new Hashtable<String,Integer>();
+  public Hashtable<String,Integer> status = new Hashtable<>();
   
-  public Hashtable<String,String> abilities = new Hashtable<String,String>();
+  public Hashtable<String,String> abilities = new Hashtable<>();
 
-  public Vector<String> features = new Vector<String>();
-  public Vector<String> powers = new Vector<String>();
+  public Vector<String> features = new Vector<>();
+  public Vector<String> powers = new Vector<>();
   
   public void addFeatureSlot() {
     // TODO Auto-generated method stub

@@ -10,7 +10,7 @@ public class CameraManager implements ActionListener {
   public javax.swing.Timer timer;
 
   public CameraManager() {
-    timer = new javax.swing.Timer(Buffer.TimerDelay, this); // Timer
+    timer = new javax.swing.Timer(TimerDelay, this); // Timer
     // delay.TWEAKABLE
   }
 
@@ -18,23 +18,23 @@ public class CameraManager implements ActionListener {
 
     if (xy < (screensize / 2)) {
       return 0;
-    } else if (xy < (mapsize * Buffer.tilesize)
+    } else if (xy < (mapsize * tilesize)
         - (screensize / 2)) {
       return(xy - (screensize / 2));
     } else {
-      return((mapsize * Buffer.tilesize)
+      return((mapsize * tilesize)
           - screensize);
     }
   }
   
   public static int setXOnScreen(int x) {
-    WalkMap cur_map = Buffer.getCurMap(); // necessary?
-    return setXYOnScreen(x, Buffer.screenx, cur_map.getWidth());
+    WalkMap cur_map = getCurMap(); // necessary?
+    return setXYOnScreen(x, screenx, cur_map.getWidth());
   }
   
   public static int setYOnScreen(int y) {
-    WalkMap cur_map = Buffer.getCurMap(); // necessary?
-    return setXYOnScreen(y, Buffer.screeny, cur_map.getHeight());
+    WalkMap cur_map = getCurMap(); // necessary?
+    return setXYOnScreen(y, screeny, cur_map.getHeight());
   }
   
   public static void setDestX(int x) {
@@ -46,10 +46,10 @@ public class CameraManager implements ActionListener {
   }
   
   public static void UpdatePlayerCamera() {  
-    int x = Buffer.Player().s.x;
-    int y = Buffer.Player().s.y;
-    CameraManager.setCX(setXOnScreen(x));
-    CameraManager.setCY(setYOnScreen(y));
+    int x = Player().s.x;
+    int y = Player().s.y;
+        setCX(setXOnScreen(x));
+        setCY(setYOnScreen(y));
   }
   
   
@@ -82,7 +82,7 @@ public class CameraManager implements ActionListener {
         }
       }
     } else {
-      if (!CameraManager.CameraOverride) {
+      if (! CameraOverride) {
         UpdatePlayerCamera();
       }
     }

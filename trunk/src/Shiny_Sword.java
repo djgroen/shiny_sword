@@ -1,11 +1,9 @@
-import item.Construction;
-
-import javax.swing.*;
-
+import static interface_elements.Notification.Add;
+import static item.Construction.initItemFile;
 import java.awt.*;
-import java.awt.event.*;
-import java.io.*;
-import java.util.*;
+import static java.awt.Font.*;
+import static java.lang.System.out;
+import javax.swing.*;
 
 /*
  Shiny_Sword.java
@@ -19,62 +17,62 @@ class Shiny_Sword {
 
   public static void main(String args[]) {
 
-    interface_elements.Notification.Add("Welcome to The Shiny Sword.");
+        Add("Welcome to The Shiny Sword.");
     
-    System.out.println("Starting Shiny_Sword: The Dark Dimension...");
+        out.println("Starting Shiny_Sword: The Dark Dimension...");
 
     // Set in-game fonts
-    Buffer.tinyboldtxt = new Font("Monospaced", Font.BOLD, 14);
-    Buffer.smalltxt = new Font("Dialog", Font.PLAIN, 16);
-    Buffer.smallfixedtxt = new Font("Monospaced", Font.BOLD, 16);
-    Buffer.normaltxt = new Font("Dialog", Font.PLAIN, 20);
-    Buffer.italictxt = new Font("Dialog", Font.ITALIC, 24);
+        tinyboldtxt = new Font("Monospaced", BOLD, 14);
+        smalltxt = new Font("Dialog", PLAIN, 16);
+        smallfixedtxt = new Font("Monospaced", BOLD, 16);
+        normaltxt = new Font("Dialog", PLAIN, 20);
+        italictxt = new Font("Dialog", ITALIC, 24);
 
     // add trivial images
-    Buffer.setObsImage(new ImageIcon("interface/tile_obstructed.gif")
+        setObsImage(new ImageIcon("interface/tile_obstructed.gif")
         .getImage()); // temp
-    Buffer.setFlashImage(new ImageIcon("interface/flashtile_1.png").getImage(),
+        setFlashImage(new ImageIcon("interface/flashtile_1.png").getImage(),
         new ImageIcon("interface/flashtile_2.png").getImage());
-    Buffer.setAtkRangeImage(
+        setAtkRangeImage(
         new ImageIcon("interface/atkrangetile_1.png").getImage(),
         new ImageIcon("interface/atkrangetile_2.png").getImage());
 
-    System.out.println("Loading settings.cfg...");
+        out.println("Loading settings.cfg...");
 
-    Lib_Util.configInit();
+        configInit();
 
-    System.out.println("Initializing tiles & map array.");
+        out.println("Initializing tiles & map array.");
 
     // Lib_Util.loadMap("start");
 
-    System.out.println("Initializing sound.");
+        out.println("Initializing sound.");
 
-    System.out.println("Launching interface. Happy playing!");
+        out.println("Launching interface. Happy playing!");
 
-    Buffer.firstPlayer();
+        firstPlayer();
 
     /* Initializing Jukebox */
     // int type = Lib_Util.initScriptFile("maps\\start.scriptfile");
     // Buffer.map_type = type;
-    Buffer.map_type = 0;
-    Buffer.currentMusic = "music/grotto1.mid";
-    JukeBox.Init();
+        map_type = 0;
+        currentMusic = "music/grotto1.mid";
+        Init();
     
-    System.out.println("Parsing your eventfile. . .");
-    Lib_Util.initGameEventFile();
-    Lib_Util.initOrganisationFile();
+        out.println("Parsing your eventfile. . .");
+        initGameEventFile();
+        initOrganisationFile();
     
-    System.out.println("Parsing your itemfile and trapfile. . .");
-    Construction.initItemFile();
-    Traps.initTraps();
+        out.println("Parsing your itemfile and trapfile. . .");
+        initItemFile();
+        initTraps();
 
-    System.out.println("Parsing your shopfile. . .");
-    Lib_Util.initShopFile();
+        out.println("Parsing your shopfile. . .");
+        initShopFile();
 
-    System.out.println("Parsing your partyfile. . .");
-    Lib_Util.initPartyFile();
+        out.println("Parsing your partyfile. . .");
+        initPartyFile();
 
-    Lib_Map.initMap(3, new JFrame(), "intro");
+        initMap(3, new JFrame(), "intro");
 
     // BattleFrame main = new BattleFrame(Buffer.getCurMap());
     // main.setTitle("Shiny Sword");

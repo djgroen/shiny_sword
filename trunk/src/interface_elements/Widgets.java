@@ -3,7 +3,6 @@ package interface_elements;
 import java.awt.Container;
 import java.awt.event.ActionListener;
 import java.util.Vector;
-
 import javax.swing.JButton;
 import javax.swing.JLabel;
 

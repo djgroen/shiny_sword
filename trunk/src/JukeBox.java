@@ -1,6 +1,10 @@
-import javax.sound.midi.*;
 import java.io.*;
-import java.util.*;
+import static java.lang.System.out;
+import javax.sound.midi.*;
+import static javax.sound.midi.MidiSystem.getReceiver;
+import static javax.sound.midi.MidiSystem.getSequence;
+import static javax.sound.midi.MidiSystem.getSequencer;
+import static javax.sound.midi.Sequencer.LOOP_CONTINUOUSLY;
 
 /*
  JukeBox.java
@@ -36,9 +40,9 @@ public class JukeBox {
       }
 
     } catch (InvalidMidiDataException e) {
-      System.out.println("Error: invalid MIDI data.");
+            out.println("Error: invalid MIDI data.");
     }
-    if (Buffer.MusicOn) {
+    if (MusicOn) {
       sequencer.start();
     }
   }
@@ -51,18 +55,18 @@ public class JukeBox {
 
     // Start playing
     try {
-      w_seq = MidiSystem.getSequence(new File(Buffer.currentMusic));
+      w_seq = getSequence(new File(currentMusic));
       sequencer.setSequence(w_seq);
-      sequencer.setLoopCount(sequencer.LOOP_CONTINUOUSLY);
+      sequencer.setLoopCount(LOOP_CONTINUOUSLY);
     } catch (IOException e) {
-      System.out.println("Error: problem loading song.");
+            out.println("Error: problem loading song.");
     } catch (InvalidMidiDataException e) {
-      System.out.println("Error: invalid MIDI data.");
+            out.println("Error: invalid MIDI data.");
     }
 
     sequencer.setTickPosition(walkaboutpos);
 
-    if (Buffer.MusicOn && sequencer.isOpen()) {
+    if (MusicOn && sequencer.isOpen()) {
       sequencer.start();
     }
   }
@@ -78,35 +82,33 @@ public class JukeBox {
     if (initialized == false) {
       try {
         // From file
-        b_seq = MidiSystem.getSequence(new File("music/goodbattle.mid"));
-        b_seq_evil = MidiSystem.getSequence(new File("music/evilbattle.mid"));
+        b_seq = getSequence(new File("music/goodbattle.mid"));
+        b_seq_evil = getSequence(new File("music/evilbattle.mid"));
 
         // Create a sequencer for the sequence
-        sequencer = MidiSystem.getSequencer();
-        sequencer.setLoopCount(sequencer.LOOP_CONTINUOUSLY);
+        sequencer = getSequencer();
+        sequencer.setLoopCount(LOOP_CONTINUOUSLY);
         sequencer.open();
 
       } catch (IOException e) {
-        System.out.println("Coult not open music file");
+                out.println("Coult not open music file");
       } catch (MidiUnavailableException e) {
-        System.out.println("Cannot play midi files");
+                out.println("Cannot play midi files");
       } catch (InvalidMidiDataException e) {
-        System.out.println("Midi file not valid");
+                out.println("Midi file not valid");
       }
 
       try {
         // From file
-        w_seq = MidiSystem.getSequence(new File(Buffer.currentMusic));
+        w_seq = getSequence(new File(currentMusic));
 
         // Create a sequencer for the sequence
-        sequencer = MidiSystem.getSequencer();
-        receiver = MidiSystem.getReceiver();
+        sequencer = getSequencer();
+        receiver = getReceiver();
 
         sequencer.open();
         sequencer.setSequence(w_seq);
-      } catch (IOException e) {
-      } catch (MidiUnavailableException e) {
-      } catch (InvalidMidiDataException e) {
+      } catch (IOException | MidiUnavailableException | InvalidMidiDataException e) {
       }
       initialized = true;
     }

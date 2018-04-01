@@ -1,8 +1,10 @@
 package generators;
 
+import static java.lang.Math.random;
+
 public class WordBuilder {
   public static String Vowel() {
-    double x = Math.random();
+    double x = random();
     if(x<0.8) {
       return pick_random(vowels);
     }
@@ -16,7 +18,7 @@ public class WordBuilder {
   }
   
   public static String Consonant() {
-    double x = Math.random();
+    double x = random();
     if(x<0.65) {
     return pick_random(consonants);
     }
@@ -30,7 +32,7 @@ public class WordBuilder {
     int len=2;
 
     while(len < 10) {
-      double i = Math.random();
+      double i = random();
       if(i < (11.0 - ((double) len))/10.0) {
         len += 1;
       } else {
@@ -42,7 +44,7 @@ public class WordBuilder {
     boolean last_was_vowel = false;
     
     for(int i=0; i<len; i++) {
-      double j = Math.random();
+      double j = random();
       
       if(i>0) {
         if(last_was_vowel) {
@@ -71,7 +73,7 @@ public class WordBuilder {
   }
   
   private static String pick_random(String[] a) {
-    return a[(int) (Math.random()*((double) a.length))];
+    return a[(int) (random()*((double) a.length))];
   }
   
   /* Vowel list */

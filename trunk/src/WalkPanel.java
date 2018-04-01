@@ -1,9 +1,7 @@
+import static interface_elements.Notification.Draw;
 import java.awt.*;
-
+import static java.lang.System.out;
 import javax.swing.*;
-
-import java.io.*;
-import java.util.*;
 
 /*
  WalkPanel.java
@@ -25,17 +23,17 @@ public class WalkPanel extends JPanel {
 
     // System.out.println("Set PlayerM location: "+Buffer.StartX+" "+Buffer.Player().s.x+" "+Buffer.Player().s.y);
     // Don't forget to set the entity itself ;).
-    Buffer.Player().s.x = x;
-    Buffer.Player().s.y = y;
+        Player().s.x = x;
+        Player().s.y = y;
     // System.out.println("Set PlayerN location: "+Buffer.StartX+" "+Buffer.Player().s.x+" "+Buffer.Player().s.y);
-    CameraManager.UpdatePlayerCamera();
+        UpdatePlayerCamera();
   }
 
   public void Update(int x, int y) {
     // System.out.println("Set PlayerO location: "+Buffer.StartX+" "+Buffer.Player().s.x+" "+Buffer.Player().s.y);
     // Minor detail: Don't forget to move the entity itself ;).
-    Buffer.Player().s.x = x;
-    Buffer.Player().s.y = y;
+        Player().s.x = x;
+        Player().s.y = y;
     // System.out.println("Set PlayerP location: "+Buffer.StartX+" "+Buffer.Player().s.x+" "+Buffer.Player().s.y);
   }
 
@@ -43,30 +41,24 @@ public class WalkPanel extends JPanel {
 
     super.paintComponent(g);
 
-    g.setFont(Buffer.normaltxt);
+    g.setFont(normaltxt);
 
-    if (Buffer.ScaleRatio != 1.0) {
-      ((Graphics2D) g).scale(Buffer.ScaleRatio, Buffer.ScaleRatio);
+    if (ScaleRatio != 1.0) {
+      ((Graphics2D) g).scale(ScaleRatio, ScaleRatio);
     }
-    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
-        Buffer.screenx, Buffer.screeny, 0, 1);
-    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
-        Buffer.screenx, Buffer.screeny, 1, 1);
+        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 0, 1);
+        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 1, 1);
 
-    Lib_Image.renderSprites(g, this, CameraManager.getCX(), CameraManager.getCY(),
-        Buffer.screenx, Buffer.screeny);
+        renderSprites(g, this, getCX(), getCY(), screenx, screeny);
 
-    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
-        Buffer.screenx, Buffer.screeny, 2, 1);
+        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 2, 1);
 
     /* Layer 4 :) */
-    if (Buffer.roofs) {
-      Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
-          Buffer.screenx, Buffer.screeny, 6, 1);
+    if (roofs) {
+            renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 6, 1);
     }
 
-    Lib_Image.renderMap(cur_map, g, this, CameraManager.getCX(), CameraManager.getCY(),
-        Buffer.screenx, Buffer.screeny, 7, 1);
+        renderMap(cur_map, g, this, getCX(), getCY(), screenx, screeny, 7, 1);
 
     /* Visible Obstruction Layer (for debug purposes) */
     // Lib_Image.renderMap(cur_map,g,this,interface_elements.CameraManager.getCX(),interface_elements.CameraManager.getCY(),Buffer.screenx,Buffer.screeny,3,1);
@@ -75,32 +67,32 @@ public class WalkPanel extends JPanel {
     // Lib_Image.statsPage(g);
     // }
 
-    interface_elements.Notification.Draw(g, Buffer.screenx, Buffer.screeny);
+        Draw(g, screenx, screeny);
 
-    if (WalkFrame.Mode() == 1) {
-      String[] temp = WalkFrame.TempResp().split(",");
+    if (Mode() == 1) {
+      String[] temp = TempResp().split(",");
 
-      if (WalkFrame.Shopping() == 1 || temp[0].equals("shop") == true) {
+      if (  Shopping() == 1 || temp[0].equals("shop") == true) {
         // this.cur_map = cur_map;
-        System.out.println(WalkFrame.TempResp());
-        ShopPanel.showshop(g, Buffer.curMapName, "weapons"); // current map parsed
+                out.println(TempResp());
+                showshop(g, curMapName, "weapons"); // current map parsed
                                                           // with it to
         // get the shop.
       } else if (temp[0].equals("priest") == true) {
-        Priest.showpriest(g);
+                showpriest(g);
       }
       /*
        * else if(WalkFrame.Prompting() == 1) { TextPanel.showPrompt(g); }
        */
-      else if (WalkFrame.ContextMenu() == 1) {
-        ContextMenu.Display(g);
-      } else if (!WalkFrame.BigText()) {
-        TextPanel.textBox(g, WalkFrame.TempResp());
-        if (Interactions.getMode().equals("prompt")) {
-          TextPanel.showPromptChoices(g);
+      else if (ContextMenu() == 1) {
+                Display(g);
+      } else if (!BigText()) {
+                textBox(g, TempResp());
+        if (    getMode().equals("prompt")) {
+                    showPromptChoices(g);
         }
       } else {
-        TextPanel.bigTextBox(g, WalkFrame.TempResp());
+                bigTextBox(g, TempResp());
       }
     }
   }

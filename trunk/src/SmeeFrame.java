@@ -1,7 +1,8 @@
-import graphics.ConvertImage;
-import graphics.LoadImage;
+import static graphics.ConvertImage.scaleImage;
+import static graphics.ConvertImage.toBufferedImage;
+import static graphics.LoadImage.getImage;
 import io.TileGroup;
-
+import static io.TileGroup.ReadTileGroupsFromDirectory;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Graphics;
@@ -9,8 +10,27 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import static java.awt.event.KeyEvent.VK_1;
+import static java.awt.event.KeyEvent.VK_2;
+import static java.awt.event.KeyEvent.VK_3;
+import static java.awt.event.KeyEvent.VK_4;
+import static java.awt.event.KeyEvent.VK_5;
+import static java.awt.event.KeyEvent.VK_6;
+import static java.awt.event.KeyEvent.VK_CONTROL;
+import static java.awt.event.KeyEvent.VK_DOWN;
+import static java.awt.event.KeyEvent.VK_F5;
+import static java.awt.event.KeyEvent.VK_G;
+import static java.awt.event.KeyEvent.VK_L;
+import static java.awt.event.KeyEvent.VK_LEFT;
+import static java.awt.event.KeyEvent.VK_RIGHT;
+import static java.awt.event.KeyEvent.VK_S;
+import static java.awt.event.KeyEvent.VK_SHIFT;
+import static java.awt.event.KeyEvent.VK_UP;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
+import static java.awt.event.MouseEvent.BUTTON1;
+import static java.awt.event.MouseEvent.BUTTON2;
+import static java.awt.event.MouseEvent.BUTTON3;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.awt.event.MouseWheelEvent;
@@ -18,12 +38,11 @@ import java.awt.event.MouseWheelListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
 import java.awt.image.BufferedImage;
+import static java.lang.Math.max;
+import static java.lang.Math.min;
+import static java.lang.System.out;
 import java.util.Vector;
-
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JScrollBar;
-import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.Timer;
 
@@ -57,8 +76,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
 
   int tsx = scrwidth + 30;
   int tsy = 46;
-  int tswidth = ((twidth - tsx - 10) / (Buffer.tilesize + 1))
-      * (Buffer.tilesize + 1);
+  int tswidth = ((twidth - tsx - 10) / (tilesize + 1))
+      * (tilesize + 1);
   int tsheight = scrheight - 10;
 
   int scrx = 20;
@@ -71,7 +90,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   // ButtonPanel buttons;
 
   public SmeeFrame(WalkMap cur_map) {
-    Tile_Groups = TileGroup.ReadTileGroupsFromDirectory();
+    Tile_Groups = ReadTileGroupsFromDirectory();
 
     this.setVisible(false);
 
@@ -82,23 +101,23 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     button_images = new Image[10];
     String[] button_image_names = {"interface/Buttons/map_size_A.gif","interface/Buttons/save_map_A.gif","interface/Buttons/open_map_A.gif","interface/Buttons/tile_edit_A.gif","interface/Buttons/new_map_A.gif","interface/Buttons/map_to_png_A.gif","interface/Buttons/save_tileset_A.gif","interface/Buttons/load_tileset_A.gif","interface/Buttons/toggle_roof_A.gif","interface/Buttons/sprite_edit_A.gif"};
     for (int i=0; i<10; i++) {
-        button_images[i] = ConvertImage.scaleImage(ConvertImage.toBufferedImage(LoadImage.getImage(button_image_names[i])),24,24,60,60);
+        button_images[i] = scaleImage(toBufferedImage(getImage(button_image_names[i])),24,24,60,60);
     }        
     
-    uparrow = LoadImage.getImage("interface/Scrollbar/up_A.gif");
-    downarrow = LoadImage.getImage("interface/Scrollbar/down_A.gif");
-    b1A = LoadImage.getImage("interface/Layers/1A.gif");
-    b1B = LoadImage.getImage("interface/Layers/1B.gif");
-    b2A = LoadImage.getImage("interface/Layers/2A.gif");
-    b2B = LoadImage.getImage("interface/Layers/2B.gif");
-    b3A = LoadImage.getImage("interface/Layers/3A.gif");
-    b3B = LoadImage.getImage("interface/Layers/3B.gif");
-    b4A = LoadImage.getImage("interface/Layers/4A.gif");
-    b4B = LoadImage.getImage("interface/Layers/4B.gif");
-    b5A = LoadImage.getImage("interface/Layers/5A.gif");
-    b5B = LoadImage.getImage("interface/Layers/5B.gif");
-    b6A = LoadImage.getImage("interface/Layers/6A.gif");
-    b6B = LoadImage.getImage("interface/Layers/6B.gif");
+    uparrow = getImage("interface/Scrollbar/up_A.gif");
+    downarrow = getImage("interface/Scrollbar/down_A.gif");
+    b1A = getImage("interface/Layers/1A.gif");
+    b1B = getImage("interface/Layers/1B.gif");
+    b2A = getImage("interface/Layers/2A.gif");
+    b2B = getImage("interface/Layers/2B.gif");
+    b3A = getImage("interface/Layers/3A.gif");
+    b3B = getImage("interface/Layers/3B.gif");
+    b4A = getImage("interface/Layers/4A.gif");
+    b4B = getImage("interface/Layers/4B.gif");
+    b5A = getImage("interface/Layers/5A.gif");
+    b5B = getImage("interface/Layers/5B.gif");
+    b6A = getImage("interface/Layers/6A.gif");
+    b6B = getImage("interface/Layers/6B.gif");
     button1 = b1B;
     button2 = b2A;
     button3 = b3A;
@@ -114,8 +133,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     this.cur_map = cur_map;
 
     // buttons = new ButtonPanel(this);
-    Buffer.setCurMap(cur_map);
-    Buffer.setCurLayer(0);
+        setCurMap(cur_map);
+        setCurLayer(0);
     screen = new SmeePanel(cur_map, 0, 0, (int) scrwidth, scrheight);
 
     timer = new Timer(25, this);
@@ -149,7 +168,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     this.setSize(twidth, theight);
     this.setResizable(false);
     this.setVisible(true);
-    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    this.setDefaultCloseOperation(EXIT_ON_CLOSE);
     this.paint(this.getGraphics());
   }
 
@@ -174,37 +193,37 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   int start;
 
   public void paintCurTiles(Graphics f) {
-    if (Buffer.getCurLayer() < 3 || Buffer.getCurLayer() == 6) {
+    if (getCurLayer() < 3 || getCurLayer() == 6) {
       if (!show_tilegroups) {
 
-        f.drawImage(cur_map.getTileset().getTileContents(Buffer.getCurTile(0)),
+        f.drawImage(cur_map.getTileset().getTileContents(getCurTile(0)),
             scrx + scrwidth + 10, scry + scrheight + 24, scrx + scrwidth + 57,
             scry + scrheight + 71, 0, 0, 47, 47, new Color(0), this);
-        f.drawImage(cur_map.getTileset().getTileContents(Buffer.getCurTile(1)),
+        f.drawImage(cur_map.getTileset().getTileContents(getCurTile(1)),
             scrx + scrwidth + 60, scry + scrheight + 24, scrx + scrwidth + 107,
             scry + scrheight + 71, 0, 0, 47, 47, new Color(0), this);
 
       } else { // draw current tile groups
 
-        int[][][] t = Tile_Groups.get(Buffer.getCurTile(0)).tiles();
-        int[][][] u = Tile_Groups.get(Buffer.getCurTile(1)).tiles();
+        int[][][] t = Tile_Groups.get(getCurTile(0)).tiles();
+        int[][][] u = Tile_Groups.get(getCurTile(1)).tiles();
 
-        int i = Buffer.getCurTile(0);
-        int j = Buffer.getCurTile(1);
+        int i = getCurTile(0);
+        int j = getCurTile(1);
 
-        BufferedImage y = Lib_Image.renderTileGroup(Buffer.getCurMap(), t,
+        BufferedImage y = renderTileGroup(getCurMap(), t,
             Tile_Groups.get(i).w(), Tile_Groups.get(i).h(), Tile_Groups.get(i)
                 .layers());
-        y = ConvertImage.scaleImage(y, Tile_Groups.get(i).w(),
+        y =     scaleImage(y, Tile_Groups.get(i).w(),
             Tile_Groups.get(i).h(), 48, 48);
         f.drawImage(y, scrx + scrwidth + 10, scry + scrheight + 24, scrx
             + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, new Color(0),
             this);
 
-        BufferedImage z = Lib_Image.renderTileGroup(Buffer.getCurMap(), u,
+        BufferedImage z = renderTileGroup(getCurMap(), u,
             Tile_Groups.get(j).w(), Tile_Groups.get(j).h(), Tile_Groups.get(j)
                 .layers());
-        z = ConvertImage.scaleImage(z, Tile_Groups.get(j).w(),
+        z =     scaleImage(z, Tile_Groups.get(j).w(),
             Tile_Groups.get(j).h(), 48, 48);
         f.drawImage(z, scrx + scrwidth + 60, scry + scrheight + 24, scrx
             + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47,
@@ -216,33 +235,33 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       f.fillRect(scrx + scrwidth + 10, scry + scrheight + 24, 48, 48);
       f.fillRect(scrx + scrwidth + 60, scry + scrheight + 24, 48, 48);
       f.setColor(new Color(0, 0, 0));
-      f.drawString("" + Buffer.getCurTile(0) + "", scrx + scrwidth + 25, scry
+      f.drawString("" + getCurTile(0) + "", scrx + scrwidth + 25, scry
           + scrheight + 44);
-      f.drawString("" + Buffer.getCurTile(1) + "", scrx + scrwidth + 75, scry
+      f.drawString("" + getCurTile(1) + "", scrx + scrwidth + 75, scry
           + scrheight + 44);
     }
   }
 
-  int tswidth_t = tswidth / (Buffer.tilesize + 1);
-  int tsheight_t = tsheight / (Buffer.tilesize + 1);
+  int tswidth_t = tswidth / (tilesize + 1);
+  int tsheight_t = tsheight / (tilesize + 1);
 
   public void drawTileset(Graphics f) {
     // drawing tileset
     f.setColor(new Color(0, 0, 0));
     f.fillRect(tsx, tsy, tswidth, tsheight);
 
-    int maxt = Math.min(start + tswidth_t * tsheight_t, cur_map.getTileset()
+    int maxt = min(start + tswidth_t * tsheight_t, cur_map.getTileset()
         .getLength());
 
     for (int i = start; i < maxt; i++) {
       f.drawImage(cur_map.getTileset().getTileContents(i), tsx
-          + (((i - start) % tswidth_t) * (Buffer.tilesize + 1)), tsy
-          + (((i - start) / tswidth_t) * (Buffer.tilesize + 1)), new Color(0),
+          + (((i - start) % tswidth_t) * (tilesize + 1)), tsy
+          + (((i - start) / tswidth_t) * (tilesize + 1)), new Color(0),
           this);
     }
   }
 
-  private Vector<TileGroup> Tile_Groups = new Vector<TileGroup>();
+  private Vector<TileGroup> Tile_Groups = new Vector<>();
 
   public void drawTileGroups(Graphics f) {
     /*
@@ -261,15 +280,15 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     int tgwidth_t = tswidth_t / 2;
     int tgheight_t = tsheight_t / 2;
 
-    int maxt = Math.min(start + tgwidth_t * tgheight_t, Tile_Groups.size());
+    int maxt = min(start + tgwidth_t * tgheight_t, Tile_Groups.size());
 
     for (int i = start; i < maxt; i++) {
-      System.out.println("iter: " + i + " " + maxt);
-      f.drawImage(Lib_Image.renderTileGroup(Buffer.getCurMap(), Tile_Groups
+            out.println("iter: " + i + " " + maxt);
+      f.drawImage(renderTileGroup(getCurMap(), Tile_Groups
           .get(i).tiles(), Tile_Groups.get(i).w(), Tile_Groups.get(i).h(),
           Tile_Groups.get(i).layers()), tsx
-          + (((i - start) % tgwidth_t) * (2 * Buffer.tilesize + 2)), tsy
-          + (((i - start) / tgwidth_t) * (2 * Buffer.tilesize + 2)), new Color(
+          + (((i - start) % tgwidth_t) * (2 * tilesize + 2)), tsy
+          + (((i - start) / tgwidth_t) * (2 * tilesize + 2)), new Color(
           0), this);
     }
   }
@@ -319,12 +338,12 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void update() {
     // super.update(f);
 
-    System.out.println("update");
+        out.println("update");
 
     Graphics f = this.getGraphics();
     // this.paint(this.getGraphics());
 
-    if (Buffer.FullDraw == true) {
+    if (FullDraw == true) {
       this.paint(f);
     } else {
       paintCurTiles(f);
@@ -362,7 +381,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     anim_iterator++;
     if (anim_iterator >= anim_delay) {
       anim_iterator = 0;
-      Buffer.getCurMap().updateMap();
+            getCurMap().updateMap();
     }
 
     // Map repaint
@@ -382,14 +401,14 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
 
   public void updateScreenAndMapMouseOver(Graphics g) {
     screen.Update(x, y);
-    this.mouseover = "Map x: " + (mx + this.x) / Buffer.tilesize + ", y: "
-        + (my + this.y) / Buffer.tilesize;
+    this.mouseover = "Map x: " + (mx + this.x) / tilesize + ", y: "
+        + (my + this.y) / tilesize;
     paintMouseOver(g);
   }
 
   public void ScrollTileset(int change) {
     int start_old = this.start;
-    this.start = Math.min(Math.max(0, this.start + change * tswidth_t), cur_map
+    this.start = min(max(0, this.start + change * tswidth_t), cur_map
         .getTileset().getLength() - (tswidth_t * tsheight_t));
     if (this.start != start_old) {
       drawTileset(this.getGraphics());
@@ -399,14 +418,14 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void LoadMap() {
     this.stopAnimation();
     // Loading in SMF1 format
-    Buffer.setCurMap(ConvertObjects.SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
+        setCurMap(SMF_WalkMap12WalkMap((SMF_WalkMap1) FileIO
         .LoadMap(this.jframeparent)));
     
-    Buffer.initializeTiles(Buffer.getCurMap());
-    Buffer.entityFile = Buffer.curMapName.substring(0, Buffer.curMapName.length() - 4)+".entityfile";
-    Lib_Util.initEntityFile(Buffer.entityFile, -1);
+        initializeTiles(getCurMap());
+        entityFile = curMapName.substring(0, curMapName.length() - 4)+".entityfile";
+        initEntityFile(entityFile, -1);
     
-    this.cur_map = Buffer.getCurMap();
+    this.cur_map = getCurMap();
     screen.Update(0, 0);
     this.paint(this.getGraphics());
     this.startAnimation();
@@ -417,7 +436,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     int key = e.getKeyCode();
 
     // The arrow keys are used to scroll the map.
-    if (key == KeyEvent.VK_UP) {
+    if (key == VK_UP) {
       /*
        * if (MouseInTileArea()) { // tile scroll with mouse wheel
        * ScrollTileset(-1); } else
@@ -426,31 +445,31 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       }
       updateScreenAndMapMouseOver(this.getGraphics());
     }
-    if (key == KeyEvent.VK_DOWN) {
+    if (key == VK_DOWN) {
       /*
        * if (MouseInTileArea()) { // tile scroll with mouse wheel
        * ScrollTileset(1); } else
-       */if (y < (Buffer.getCurMap().getHeight()) * Buffer.tilesize
+       */if (y < (getCurMap().getHeight()) * tilesize
           - (scrheight + scrollspeed)) {
         y += scrollspeed;
       }
       updateScreenAndMapMouseOver(this.getGraphics());
     }
-    if (key == KeyEvent.VK_LEFT) {
+    if (key == VK_LEFT) {
       if (x > (scrollspeed - 1))
         x -= scrollspeed;
       updateScreenAndMapMouseOver(this.getGraphics());
     }
-    if (key == KeyEvent.VK_RIGHT) {
-      if (x < (Buffer.getCurMap().getWidth()) * Buffer.tilesize
+    if (key == VK_RIGHT) {
+      if (x < (getCurMap().getWidth()) * tilesize
           - (scrwidth + scrollspeed))
         x += scrollspeed;
       updateScreenAndMapMouseOver(this.getGraphics());
     }
 
     // Keys 1,2 and 3 are used to switch layers.
-    if (key == KeyEvent.VK_1) {
-      Buffer.setCurLayer(0);
+    if (key == VK_1) {
+            setCurLayer(0);
       button1 = b1B;
       button2 = b2A;
       button3 = b3A;
@@ -459,8 +478,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       button6 = b6A;
       this.updateCurLayer(this.getGraphics());
     }
-    if (key == KeyEvent.VK_2) {
-      Buffer.setCurLayer(1);
+    if (key == VK_2) {
+            setCurLayer(1);
       button1 = b1A;
       button2 = b2B;
       button3 = b3A;
@@ -469,8 +488,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       button6 = b6A;
       this.updateCurLayer(this.getGraphics());
     }
-    if (key == KeyEvent.VK_3) {
-      Buffer.setCurLayer(2);
+    if (key == VK_3) {
+            setCurLayer(2);
       button1 = b1A;
       button2 = b2A;
       button3 = b3B;
@@ -479,9 +498,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       button6 = b6A;
       this.updateCurLayer(this.getGraphics());
     }
-    if (key == KeyEvent.VK_4) // Layer 4!
+    if (key == VK_4) // Layer 4!
     {
-      Buffer.setCurLayer(6);
+            setCurLayer(6);
       button1 = b1A;
       button2 = b2A;
       button3 = b3A;
@@ -490,9 +509,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       button6 = b6A;
       this.updateCurLayer(this.getGraphics());
     }
-    if (key == KeyEvent.VK_5) // Obstruction layer!
+    if (key == VK_5) // Obstruction layer!
     {
-      Buffer.setCurLayer(3);
+            setCurLayer(3);
       button1 = b1A;
       button2 = b2A;
       button3 = b3A;
@@ -501,9 +520,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       button6 = b6A;
       this.updateCurLayer(this.getGraphics());
     }
-    if (key == KeyEvent.VK_6) // Event layer!
+    if (key == VK_6) // Event layer!
     {
-      Buffer.setCurLayer(4);
+            setCurLayer(4);
       button1 = b1A;
       button2 = b2A;
       button3 = b3A;
@@ -513,44 +532,43 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       this.updateCurLayer(this.getGraphics());
     }
 
-    if (key == KeyEvent.VK_S) // Key S invokes the save dialogue
+    if (key == VK_S) // Key S invokes the save dialogue
     {
       // Saving in SMF1 format
-      if (!Buffer.linkedtileset.equals("none")) {
-        FileIO.SaveTileset(Buffer.linkedtileset,
-            ConvertObjects.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
+      if (! linkedtileset.equals("none")) {
+                SaveTileset(linkedtileset,
+                Tileset2SMF_Tileset1(getCurMap().getTileset()),
             this.jframeparent);
       }
-      FileIO.SaveMap(ConvertObjects.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
-          Buffer.linkedtileset), this.jframeparent);
+            SaveMap(WalkMap2SMF_WalkMap1(getCurMap(), linkedtileset), this.jframeparent);
     }
-    if (key == KeyEvent.VK_L) // Key L invokes the load dialogue
+    if (key == VK_L) // Key L invokes the load dialogue
     {
       LoadMap();
     }
 
-    if (key == KeyEvent.VK_F5) // Key F5 invokes a very simple refresh :)
+    if (key == VK_F5) // Key F5 invokes a very simple refresh :)
     {
       this.paint(this.getGraphics());
     }
-    if (key == KeyEvent.VK_SHIFT) {
+    if (key == VK_SHIFT) {
       scrollspeed = 96;
       bucketfill = true;
     }
-    if (key == KeyEvent.VK_CONTROL) {
+    if (key == VK_CONTROL) {
       usetilegroup = true;
     }
-    if (key == KeyEvent.VK_G) {
+    if (key == VK_G) {
       // toggle view between tiles and tile groups. Should add a button
       // for this too!
       if (!show_tilegroups) {
         show_tilegroups = true;
-        Buffer.setCurTile(0, 0);
-        Buffer.setCurTile(0, 1);
+                setCurTile(0, 0);
+                setCurTile(0, 1);
       } else {
         show_tilegroups = false;
-        Buffer.setCurTile(0, 0);
-        Buffer.setCurTile(0, 1);
+                setCurTile(0, 0);
+                setCurTile(0, 1);
       }
       this.paint(this.getGraphics());
     }
@@ -562,11 +580,11 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void keyReleased(KeyEvent e) {
     // Key controls
     int key = e.getKeyCode();
-    if (key == KeyEvent.VK_SHIFT) {
+    if (key == VK_SHIFT) {
       scrollspeed = 24;
       bucketfill = false;
     }
-    if (key == KeyEvent.VK_CONTROL) {
+    if (key == VK_CONTROL) {
       usetilegroup = false;
     }
   }
@@ -604,10 +622,10 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void mousePressed(MouseEvent e) {
     int button_status = e.getButton();
 
-    if (button_status == e.BUTTON1) {
+    if (button_status == BUTTON1) {
       mb1 = true;
     }
-    if (button_status == e.BUTTON2 || button_status == e.BUTTON3) {
+    if (button_status == BUTTON2 || button_status == BUTTON3) {
       mb2 = true;
     }
 
@@ -619,20 +637,20 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (MouseInTileArea()) {
       int selected = 0;
       if (!show_tilegroups) { // select single tiles
-        selected = ((e.getX() - tsx) / (Buffer.tilesize + 1))
-            + (((e.getY() - tsy) / (Buffer.tilesize + 1)) * tswidth_t)
+        selected = ((e.getX() - tsx) / (tilesize + 1))
+            + (((e.getY() - tsy) / (tilesize + 1)) * tswidth_t)
             + this.start;
       } else { // select tile groups, which have double-sized panels.
-        selected = ((e.getX() - tsx) / (Buffer.tilesize * 2 + 2))
-            + (((e.getY() - tsy) / (Buffer.tilesize * 2 + 2)) * (tswidth_t / 2))
+        selected = ((e.getX() - tsx) / (tilesize * 2 + 2))
+            + (((e.getY() - tsy) / (tilesize * 2 + 2)) * (tswidth_t / 2))
             + this.start;
       }
       if (selected < tile_len) {
         if (mb1) {
-          Buffer.setCurTile(selected, 0);
+                    setCurTile(selected, 0);
           this.updateCurTile(0);
         } else {
-          Buffer.setCurTile(selected, 1);
+                    setCurTile(selected, 1);
           this.updateCurTile(1);
         }
       }
@@ -640,10 +658,10 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     }
 
     /* MAP PANEL */
-    int x = (mx + this.x) / Buffer.tilesize;
-    int y = (my + this.y) / Buffer.tilesize;
-    WalkMap map = Buffer.getCurMap();
-    int layer = Buffer.getCurLayer();
+    int x = (mx + this.x) / tilesize;
+    int y = (my + this.y) / tilesize;
+    WalkMap map = getCurMap();
+    int layer = getCurLayer();
 
     if (e.getSource() == screen && mx < scrwidth && my < scrheight) {
       if (!show_tilegroups) {
@@ -651,11 +669,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
           if (layer != 3 && layer != 4) { // normal layers
             int curValue = map.getTiles()[x][y][layer];
             if (mb1) {
-              Lib_Map
-                  .TileFill(map, x, y, layer, curValue, Buffer.getCurTile(0));
+                            TileFill(map, x, y, layer, curValue, getCurTile(0));
             } else {
-              Lib_Map
-                  .TileFill(map, x, y, layer, curValue, Buffer.getCurTile(1));
+                            TileFill(map, x, y, layer, curValue, getCurTile(1));
             }
           }
         } else if (usetilegroup == true) {
@@ -667,14 +683,14 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
           /*
            * Update Tile Groups so that the new group can be used in the editor.
            */
-          Tile_Groups = TileGroup.ReadTileGroupsFromDirectory();
+          Tile_Groups = ReadTileGroupsFromDirectory();
           this.paint(this.getGraphics());
         } else {
           if (layer != 3) { // normal layers
             if (mb1 || layer == 4) {
-              map.setBlock(x, y, layer, Buffer.getCurTile(0));
+              map.setBlock(x, y, layer, getCurTile(0));
             } else {
-              map.setBlock(x, y, layer, Buffer.getCurTile(1));
+              map.setBlock(x, y, layer, getCurTile(1));
             }
           } else { // obstruction layer!
             if (mb1) {
@@ -688,14 +704,14 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         }
 
       } else { // draw tile group on map.
-        System.out.println("Drawing tile group " + this.map_mtx + " "
+                out.println("Drawing tile group " + this.map_mtx + " "
             + this.map_mty);
         if (mb1) {
-          Lib_Map.DrawTileGroup(map, this.map_mtx, this.map_mty, Tile_Groups
-              .get(Buffer.getCurTile(0)).tiles());
+                    DrawTileGroup(map, this.map_mtx, this.map_mty, Tile_Groups
+              .get( getCurTile(0)).tiles());
         } else {
-          Lib_Map.DrawTileGroup(map, this.map_mtx, this.map_mty, Tile_Groups
-              .get(Buffer.getCurTile(1)).tiles());
+                    DrawTileGroup(map, this.map_mtx, this.map_mty, Tile_Groups
+              .get( getCurTile(1)).tiles());
         }
       }
     }
@@ -711,13 +727,12 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     else if (bv.equals("Save Map As")) {
       this.stopAnimation();
       // Saving in SMF1 format
-      if (!Buffer.linkedtileset.equals("none")) {
-        FileIO.SaveTileset(Buffer.linkedtileset,
-            ConvertObjects.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
+      if (! linkedtileset.equals("none")) {
+                SaveTileset(linkedtileset,
+                Tileset2SMF_Tileset1(getCurMap().getTileset()),
             this.jframeparent);
       }
-      FileIO.SaveMap(ConvertObjects.WalkMap2SMF_WalkMap1(Buffer.getCurMap(),
-          Buffer.linkedtileset), (JFrame) this.jframeparent);
+            SaveMap(WalkMap2SMF_WalkMap1(getCurMap(), linkedtileset), (JFrame) this.jframeparent);
       this.startAnimation();
     }
 
@@ -728,16 +743,15 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /* Tile Editor */
     if (bv.equals("Tile Editor")) {
       TileDialog dia = new TileDialog(this, "Tile Properties",
-          Buffer.getCurTile(0));
+            getCurTile(0));
       this.update(this.getGraphics());
     }
     /* New Map */
     if (bv.equals("New Map")) {
       this.stopAnimation();
-      Buffer.setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35,
-          Buffer.tilesize));
-      Buffer.initializeTiles(Buffer.getCurMap());
-      this.cur_map = Buffer.getCurMap();
+            setCurMap((WalkMap) new WalkMap(new Tileset(), 35, 35, tilesize));
+            initializeTiles(getCurMap());
+      this.cur_map = getCurMap();
       screen.Update(0, 0);
       this.paint(this.getGraphics());
       this.startAnimation();
@@ -745,17 +759,17 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
 
     /* Map to PNG export */
     if (bv.equals("Export To PNG")) {
-      FileIO.RenderToImage(0);
-      FileIO.RenderToImage(1);
-      FileIO.RenderToImage(2);
-      FileIO.RenderToImage(3);
+            RenderToImage(0);
+            RenderToImage(1);
+            RenderToImage(2);
+            RenderToImage(3);
     }
 
     /* Save Tileset as... */
     if (bv.equals("Save Tileset As")) {
       this.stopAnimation();
       // Saving in SMF1 format
-      FileIO.SaveTileset(ConvertObjects.Tileset2SMF_Tileset1(Buffer.getCurMap().getTileset()),
+            SaveTileset(Tileset2SMF_Tileset1(getCurMap().getTileset()),
           this.jframeparent);
       this.startAnimation();
     }
@@ -764,10 +778,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (bv.equals("Load Tileset")) {
       this.stopAnimation();
       // Saving in SMF1 format
-      Buffer.getCurMap().setTileset(ConvertObjects.SMF_Tileset12Tileset((SMF_Tileset1) FileIO
-              .LoadTileset(this.jframeparent)));
-      Buffer.initializeTiles(Buffer.getCurMap());
-      this.cur_map = Buffer.getCurMap();
+            getCurMap().setTileset(SMF_Tileset12Tileset((SMF_Tileset1) LoadTileset(this.jframeparent)));
+            initializeTiles(getCurMap());
+      this.cur_map = getCurMap();
       this.paint(this.getGraphics());
       this.startAnimation();
     }
@@ -775,13 +788,13 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     /* Toggle Roof visibility */
     if (bv.equals("Toggle Roofs")) {
       this.stopAnimation();
-      System.out.println(Buffer.visibleRoofs);
-      if (Buffer.visibleRoofs == true) {
-        Buffer.visibleRoofs = false;
+            out.println(visibleRoofs);
+      if (  visibleRoofs == true) {
+                visibleRoofs = false;
       } else {
-        Buffer.visibleRoofs = true;
+                visibleRoofs = true;
       }
-      System.out.println(Buffer.visibleRoofs);
+            out.println(visibleRoofs);
       this.startAnimation();
     }
 
@@ -808,11 +821,11 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
 
   public void mouseReleased(MouseEvent e) {
     int button_status = e.getButton();
-    if (button_status == MouseEvent.BUTTON1) {
+    if (button_status == BUTTON1) {
       mb1 = false;
     }
-    if (button_status == MouseEvent.BUTTON2
-        || button_status == MouseEvent.BUTTON3) {
+    if (button_status == BUTTON2
+        || button_status == BUTTON3) {
       mb2 = false;
     }
   }
@@ -831,19 +844,19 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       // changes tile value whenever dragged and clicked.
       int mx = e.getX();
       int my = e.getY();
-      int cur_tile = Buffer.getCurTile(1);
+      int cur_tile = getCurTile(1);
       if (mb1) {
-        cur_tile = Buffer.getCurTile(0);
+        cur_tile = getCurTile(0);
       }
 
-      int x = (mx + this.x) / Buffer.tilesize;
-      int y = (my + this.y) / Buffer.tilesize;
+      int x = (mx + this.x) / tilesize;
+      int y = (my + this.y) / tilesize;
       if (e.getSource() == screen && mx < scrwidth && my < scrheight) {
-        if (Buffer.getCurLayer() < 3 || Buffer.getCurLayer() == 6) { // normal
+        if (    getCurLayer() < 3 || getCurLayer() == 6) { // normal
           // layers
-          Buffer.getCurMap().setBlock(x, y, Buffer.getCurLayer(), cur_tile);
-        } else if (Buffer.getCurLayer() == 3) { // obstruction layer!
-          Buffer.getCurMap().setBlock(x, y, 3, this.lastobsaction);
+                    getCurMap().setBlock(x, y, getCurLayer(), cur_tile);
+        } else if (getCurLayer() == 3) { // obstruction layer!
+                    getCurMap().setBlock(x, y, 3, this.lastobsaction);
           /* Currently no land effect supported yet. Only obs or non-obs. */
         }
       }
@@ -853,8 +866,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   public void mouseMoved(MouseEvent e) {
     int changed = 0;
     if (e.getSource() == screen) {
-      map_mtx = (e.getX() + this.x) / Buffer.tilesize;
-      map_mty = (e.getY() + this.y) / Buffer.tilesize;
+      map_mtx = (e.getX() + this.x) / tilesize;
+      map_mty = (e.getY() + this.y) / tilesize;
       this.mouseover = "Map x: " + map_mtx + ", y: " + map_mty;
       Graphics f = this.getGraphics();
       paintMouseOver(f);

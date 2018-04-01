@@ -3,13 +3,14 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+import static java.lang.System.out;
 import java.util.Optional;
-import javafx.application.Platform;
+import static javafx.application.Platform.runLater;
 import javafx.scene.control.*;
-import javafx.scene.control.ButtonBar.ButtonData;
+import static javafx.scene.control.ButtonBar.ButtonData.OK_DONE;
+import static javafx.scene.control.ButtonType.CANCEL;
 import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
-import javax.xml.soap.Node;
 
 /**
  *
@@ -26,8 +27,8 @@ public class Dialogs {
         //dialog.setGraphic(new ImageView(this.getClass().getResource("login.png").toString()));
 
         // Set the button types.
-        ButtonType loginButtonType = new ButtonType("Login", ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(loginButtonType, ButtonType.CANCEL);
+        ButtonType loginButtonType = new ButtonType("Login", OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(loginButtonType, CANCEL);
 
         // Create the width and height labels and fields.
         GridPane grid = new GridPane();
@@ -46,7 +47,7 @@ public class Dialogs {
         grid.add(height, 1, 1);
 
         // Enable/Disable login button depending on whether a width was entered.
-        ButtonType buttonTypeOk = new ButtonType("Okay", ButtonData.OK_DONE);
+        ButtonType buttonTypeOk = new ButtonType("Okay", OK_DONE);
         buttonTypeOk.setDisable(true);
         
         dialog.getDialogPane().getButtonTypes().add(buttonTypeOk);
@@ -59,12 +60,12 @@ public class Dialogs {
         dialog.getDialogPane().setContent(grid);
 
         // Request focus on the width field by default.
-        Platform.runLater(() -> width.requestFocus());
+        runLater(() -> width.requestFocus());
 
         Optional<Pair<String, String>> result = dialog.showAndWait();
 
         if(result.ifPresent()) {
-            System.out.println("width=" + width.getText() + ", height=" + height.getText());
+            out.println("width=" + width.getText() + ", height=" + height.getText());
         }
     }
 }

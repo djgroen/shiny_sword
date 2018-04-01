@@ -1,10 +1,13 @@
 package roles;
 
+import static java.lang.Math.random;
+import static java.lang.System.out;
 import java.util.Hashtable;
 import java.util.Properties;
 import java.util.Vector;
-
-import properties.LibProperties;
+import static properties.LibProperties.GenerateFilteredList;
+import static properties.LibProperties.ReadProperties;
+import static random.Gen.range;
 import state.EntityStatsBlock;
 
 public class Personality {
@@ -88,18 +91,18 @@ public class Personality {
   }
 
   public void GenerateTopics() {
-    System.out.println("Topics generated.");
-    this.topics = new Vector<String>();
-    this.stages = new Vector<String>();
+        out.println("Topics generated.");
+    this.topics = new Vector<>();
+    this.stages = new Vector<>();
     AddTopic("occupation");
     AddTopic("introduction");
     AddTopic("region");
 
-    this.active_topic_index = random.Gen.range(this.topics.size());
+    this.active_topic_index = range(this.topics.size());
   }
 
   public Personality() {
-    System.out
+        out
         .println("ERROR: Calling personality constructor without arguments.");
   }
 
@@ -110,21 +113,20 @@ public class Personality {
 
     /* Gender */
     this.gender = "M";
-    if (Math.random() >= 0.5) {
+    if (random() >= 0.5) {
       this.gender = "F";
     }
 
     /* Traits */
-    Properties traits = properties.LibProperties
-        .ReadProperties("roles/traits.txt");
+    Properties traits = ReadProperties("roles/traits.txt");
     String[] traits_list = (traits.getProperty("traits")).split(",");
-    int num_traits = (int) (Math.random() * 4.0);
+    int num_traits = (int) (random() * 4.0);
 
     String personality_traits = "";
     int[] ts = new int[num_traits];
     // System.out.println(traits_list.length+" "+num_traits);
     for (int i = 0; i < num_traits; i++) {
-      int t = (int) Math.random() * traits_list.length;
+      int t = (int) random() * traits_list.length;
       boolean duplicate = false;
       for (int j = 0; j < i; j++) {
         if (ts[j] == t) {
@@ -142,7 +144,7 @@ public class Personality {
     this.traits = personality_traits;
 
     /* Health */
-    double h = Math.random();
+    double h = random();
     if (h > 0.9) {
       this.health = "Traumatized";
       if (h > 0.96) {
@@ -154,17 +156,16 @@ public class Personality {
     }
 
     /* Occupation */
-    Vector<String> occupation_list = LibProperties.GenerateFilteredList(
-        LibProperties.ReadProperties("gamefiles/jobfile.txt"), "", "intro");
+    Vector<String> occupation_list = GenerateFilteredList(ReadProperties("gamefiles/jobfile.txt"), "", "intro");
     this.occupation = s.occupation;
     if (this.occupation.equals("undefined")) {
-      this.occupation = occupation_list.get(random.Gen.range(occupation_list
+      this.occupation = occupation_list.get(range(occupation_list
           .size()));
     }
 
     /* Location */
     if (current_location == null) {
-      System.out.println("ERROR: Construction personality without a location!");
+            out.println("ERROR: Construction personality without a location!");
       current_location = "Personally unknown";
     }
 

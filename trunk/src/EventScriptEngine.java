@@ -1,51 +1,49 @@
-import java.util.Iterator;
+import io.TileGroup;
+import static java.lang.Integer.parseInt;
+import static java.lang.Math.random;
+import static java.lang.System.getProperty;
+import static java.lang.System.out;
 import java.util.Properties;
-import java.util.Set;
 import java.util.Vector;
-
 import state.GameState;
 import state.Organisation;
-import state.EntityStatsBlock;
-
-import io.TileGroup;
 
 public class EventScriptEngine {
   private static GameState g = new GameState();
 
   public static void BackupPartyToGameState() {
-    g.party_stats = new Vector<EntityStatsBlock>();
-    for (int i = 0; i < Buffer.Party.size(); i++) {
-      g.party_stats.add(Buffer.Party.get(i).s);
+    g.party_stats = new Vector<>();
+    for (int i = 0; i < Party.size(); i++) {
+      g.party_stats.add(Party.get(i).s);
     }
   }
 
   public static void QuickSave() {
     BackupPartyToGameState();
-    Buffer.SaveGlobals(g);
+        SaveGlobals(g);
     g.SaveState();
   }
 
   public static void QuickLoad() {
-    Properties classfile = Lib_Util.ReadProperties(System
-        .getProperty("user.dir") + "/gamefiles/classfile");
+    Properties classfile = ReadProperties(getProperty("user.dir") + "/gamefiles/classfile");
 
     g = (GameState) g.LoadState();
-    Buffer.LoadGlobals(g);
-    System.out.println("PARTY SIZE: " + Buffer.Party.size());
-    if (Buffer.Party.size() == 0) {
-      Lib_Util.addPartyMember(g.party_stats.get(0).name);
+        LoadGlobals(g);
+        out.println("PARTY SIZE: " + Party.size());
+    if (Party.size() == 0) {
+            addPartyMember(g.party_stats.get(0).name);
     }
-    Buffer.Party.get(0).loadStatsBlock(g.party_stats.get(0));
-    Buffer.Party.set(0, Stats.genSpells(classfile,
-        Buffer.Party.get(0).s.classname, Buffer.Party.get(0)));
-    Buffer.Party.setSize(1);
+        Party.get(0).loadStatsBlock(g.party_stats.get(0));
+        Party.set(0, genSpells(classfile,
+        Party.get(0).s.classname, Party.get(0)));
+        Party.setSize(1);
 
     for (int i = 1; i < g.party_stats.size(); i++) {
-      Lib_Util.addPartyMember(g.party_stats.get(i).name);
-      Buffer.Party.get(i).loadStatsBlock(g.party_stats.get(i));
+            addPartyMember(g.party_stats.get(i).name);
+            Party.get(i).loadStatsBlock(g.party_stats.get(i));
       // System.out.println("He level = "+Buffer.Party.get(i).s.level+" "+i+" "+Buffer.Party.size());
-      Buffer.Party.set(i, Stats.genSpells(classfile,
-          Buffer.Party.get(i).s.classname, Buffer.Party.get(i)));
+            Party.set(i, genSpells(classfile,
+            Party.get(i).s.classname, Party.get(i)));
     }
   }
 
@@ -58,8 +56,8 @@ public class EventScriptEngine {
   }
 
   public static void WonBattle(String a) {
-    System.out.println("Won battle: " + a);
-    g.battles.put(a, new Integer(1));
+        out.println("Won battle: " + a);
+    g.battles.put(a, 1);
   }
   
   public static boolean IsMapVisited(String a) {
@@ -71,8 +69,8 @@ public class EventScriptEngine {
   }
 
   public static void VisitMap(String a) {
-    System.out.println("Visited map: " + a);
-    g.visits.put(a, new Integer(1));
+        out.println("Visited map: " + a);
+    g.visits.put(a, 1);
   }
 
   public static void giveKey(String a) {
@@ -101,7 +99,7 @@ public class EventScriptEngine {
   }
 
   public static void Error(String Message) {
-    System.out.println("Entity Response Error: " + Message);
+        out.println("Entity Response Error: " + Message);
   }
 
   public static int[] getP() {
@@ -109,14 +107,14 @@ public class EventScriptEngine {
   }
 
   public static boolean getChestVar(String code) {
-    return g.c.getOrDefault(code, false).booleanValue();
+    return g.c.getOrDefault(code, false);
   }
 
   public static void setChestVar(String code, boolean value) {
     try {
       g.c.put(code, value);
     } catch (NumberFormatException e) {
-      System.out
+            out
           .println("Critical error. This treasure chest does not have an id value set!");
     }
   }
@@ -124,22 +122,25 @@ public class EventScriptEngine {
   private static void setVar(String code, int value) {
     char c = code.charAt(0);
 
-    if (code.toLowerCase().equals("wood")) {
-      Buffer.wood = value;
-      return;
-    } else if (code.toLowerCase().equals("stone")) {
-      Buffer.stone = value;
-      return;
-    } else if (code.toLowerCase().equals("gold")) {
-      Buffer.gold = value;
-      return;
-    }
+        switch (code.toLowerCase()) {
+            case "wood":
+                wood = value;
+                return;
+            case "stone":
+                stone = value;
+                return;
+            case "gold":
+                gold = value;
+                return;
+            default:
+                break;
+        }
 
     switch (c) {
     case 'f':
       // System.out.println("set var "+ Integer.parseInt(code.substring(1)) +
       // " to " + value);
-      g.f[Integer.parseInt(code.substring(1))] = value;
+      g.f[parseInt(code.substring(1))] = value;
       break; // set a game flag
     case 'q':
       g.Quest(code.substring(1)).f = value;
@@ -158,59 +159,61 @@ public class EventScriptEngine {
     char c = code.charAt(0);
     int var = 0;
 
-    if (code.toLowerCase().equals("wood")) {
-      var = Buffer.wood;
-    } else if (code.toLowerCase().equals("stone")) {
-      var = Buffer.stone;
-    } else if (code.toLowerCase().equals("gold")) {
-      var = Buffer.gold;
-    } else if (code.toLowerCase().equals("spot")) {
-      var = Buffer.Player().s.spot;
-    } else {
-    
-
-      switch (c) {
-      case 'f':
-        var = g.f[Integer.parseInt(code.substring(1))];
-        break; // set a game flag
-      case 'q':
-        var = g.Quest(code.substring(1)).f;
-        break; // set a quest flag
-      case 'o':
-        var = (findOrg(code.substring(1))).rank;
-        break; // set an organization flag
-      case 'b': // for battles!
-        System.out.println("comparing battle: " + code.substring(1));
-        Object b = g.battles.getOrDefault(code.substring(1), null);
-        if (b == null) {
-          var = 0;
-        } else {
-          var = (Integer) b;
+        switch (code.toLowerCase()) {
+            case "wood":
+                var = wood;
+                break;
+            case "stone":
+                var = stone;
+                break;
+            case "gold":
+                var = gold;
+                break;
+            case "spot":
+                var = Player().s.spot;
+                break;
+            default:
+                switch (c) {
+                    case 'f':
+                        var = g.f[parseInt(code.substring(1))];
+                        break; // set a game flag
+                    case 'q':
+                        var = g.Quest(code.substring(1)).f;
+                        break; // set a quest flag
+                    case 'o':
+                        var = (findOrg(code.substring(1))).rank;
+                        break; // set an organization flag
+                    case 'b':
+                        // for battles!
+                        out.println("comparing battle: " + code.substring(1));
+                        Object b = g.battles.getOrDefault(code.substring(1), null);
+                        if (b == null) {
+                            var = 0;
+                        } else {
+                            var = (Integer) b;
+                        }               break;
+                    case 'k': // for keys!
+                        Object k = g.keys.getOrDefault(code.substring(1), null);
+                        if (k == null) {
+                            var = 0;
+                        } else {
+                            var = (Integer) k;
+                        }
+                        break;  case 'p':
+                            var = g.getPersonalityValue(code.substring(1));
+                            break;  // TODO: Move items from Buffer to GameState!
+                    case 'i':
+                        if (code.substring(1).equals("G")) {
+                            var = gold;
+                        } else {
+                            var = findNumItemsInParty(code.substring(1));
+                        }
+                        break;
+                    default:
+                        Error("Unknown variable prefix: " + code);
+                }
+                break;
         }
-        break;
-      case 'k': // for keys!
-        Object k = g.keys.getOrDefault(code.substring(1), null);
-        if (k == null) {
-          var = 0;
-        } else {
-          var = (Integer) k;
-        }
-        break;
-      case 'p':
-        var = g.getPersonalityValue(code.substring(1));
-        break;
-      // TODO: Move items from Buffer to GameState!
-      case 'i':
-        if (code.substring(1).equals("G")) {
-          var = Buffer.gold;
-        } else {
-          var = Buffer.findNumItemsInParty(code.substring(1));
-        }
-        break;
-      default:
-        Error("Unknown variable prefix: " + code);
-      }
-    }
 
     // System.out.println("seeking value: "+value+", var value = "+var+", substr = "+code.substring(1)+", mode = "+mode);
 
@@ -265,14 +268,14 @@ public class EventScriptEngine {
 
     /* Special case for comparing names, which are strings, not ints */
     if (a.substring(0, 4).equals("name")) {
-      if (a.substring(6).equals(Buffer.Player().s.name)) {
+      if (a.substring(6).equals(Player().s.name)) {
         return true;
       }
       return false;
     }
 
     String code = a.substring(1, comp[mode]);
-    int value = Integer.parseInt(a.substring(comp[mode] + complen));
+    int value = parseInt(a.substring(comp[mode] + complen));
 
     boolean c = compVar(a.substring(0, comp[mode]), value, mode);
     return c;
@@ -284,52 +287,52 @@ public class EventScriptEngine {
     int d = a.indexOf('=');
     int p = a.indexOf('+');
     int m = a.indexOf('-');
-    System.out.println(d + ":" + a + ":");
+        out.println(d + ":" + a + ":");
     if (d == -1) {
       Error("in set <something>: <something> did not contain a '='.");
       return;
     }
 
-    int value = Integer.parseInt(a.substring(d + 1));
+    int value = parseInt(a.substring(d + 1));
     if (p != -1 && d != -1 && p == d - 1) { // +=
-      value += g.f[Integer.parseInt(a.substring(1, p))];
+      value += g.f[parseInt(a.substring(1, p))];
       setVar(a.substring(0, p), value);
     } else if (m != -1 && d != -1 && m == d - 1) { // -=
-      value -= g.f[Integer.parseInt(a.substring(1, m))];
+      value -= g.f[parseInt(a.substring(1, m))];
       setVar(a.substring(0, m), value);
     } else {
       setVar(a.substring(0, d), value);
     }
-    System.out.println(value);
+        out.println(value);
   }
 
   public static void join(String name) {
-    if (!Buffer.InParty(name)) {
-      Lib_Util.addPartyMember(name);
+    if (!InParty(name)) {
+            addPartyMember(name);
     }
   }
 
   /* give an item to the party */
   public static boolean give(String item) {
     if (item.matches("[0-9]+(G|g)")) {
-      Buffer.gold += Integer.parseInt(item.substring(0, item.length() - 1));
+            gold += parseInt(item.substring(0, item.length() - 1));
     } else if (item.matches("[0-9]+(wood|Wood)")) {
-      Buffer.wood += Integer.parseInt(item.substring(0, item.length() - 1));
+            wood += parseInt(item.substring(0, item.length() - 1));
     } else if (item.matches("[0-9]+(stone|Stone)")) {
-      Buffer.stone += Integer.parseInt(item.substring(0, item.length() - 1));
+            stone += parseInt(item.substring(0, item.length() - 1));
     } else if (item.matches("[0-9]+(EXP|exp|Exp)")) {
-      int exp_increase = Integer.parseInt(item.substring(0, item.length() - 3));
-      for (int i = 0; i < Buffer.Party.size(); i++) {
-        Entity e = Buffer.Party.elementAt(i);
+      int exp_increase = parseInt(item.substring(0, item.length() - 3));
+      for (int i = 0; i < Party.size(); i++) {
+        Entity e = Party.elementAt(i);
         e.s.exp += exp_increase;
-        if (Stats.checkLevelUp(e.s)) {
-          Stats.levelupEntity(e);
+        if (    checkLevelUp(e.s)) {
+                    levelupEntity(e);
         }
       }
     } else if (item.endsWith("Key")) {
       giveKey(item.substring(0, item.length() - 3));
     } else {
-      return Buffer.GiveItemToParty(item);
+      return GiveItemToParty(item);
     }
     return true;
   }
@@ -337,12 +340,12 @@ public class EventScriptEngine {
   /* Heals party up to a predefined amount of hit points. */
   public static boolean heal(String amount) {
     if (amount.matches("[0-9]+")) {
-      int hp_limit = Integer.parseInt(amount);
-      for (int i = 0; i < Buffer.Party.size(); i++) {
-        if (Buffer.Party.get(i).s.curhp < hp_limit) {
-          Buffer.Party.get(i).s.curhp = hp_limit;
-          if (Buffer.Party.get(i).s.curhp > Buffer.Party.get(i).s.maxhp) {
-            Buffer.Party.get(i).s.curhp = Buffer.Party.get(i).s.maxhp;
+      int hp_limit = parseInt(amount);
+      for (int i = 0; i < Party.size(); i++) {
+        if (    Party.get(i).s.curhp < hp_limit) {
+                    Party.get(i).s.curhp = hp_limit;
+          if (      Party.get(i).s.curhp > Party.get(i).s.maxhp) {
+                        Party.get(i).s.curhp = Party.get(i).s.maxhp;
           }
         }
       }
@@ -353,38 +356,38 @@ public class EventScriptEngine {
 
   /* take an item from the party */
   public static boolean take(String item) {
-    System.out.println("Taking " + item);
+        out.println("Taking " + item);
     /* taking gold */
     if (item.matches("[0-9]+(g|G)")) {
-      Buffer.gold -= Integer.parseInt(item.substring(0, item.length() - 1));
-      if (Buffer.gold >= 0)
+            gold -= parseInt(item.substring(0, item.length() - 1));
+      if (  gold >= 0)
         return true;
       else
         return false;
     }
 
     if (item.matches("[0-9]+(wood|Wood)")) {
-      Buffer.wood -= Integer.parseInt(item.substring(0, item.length() - 4));
-      if (Buffer.wood >= 0)
+            wood -= parseInt(item.substring(0, item.length() - 4));
+      if (  wood >= 0)
         return true;
       else
         return false;
     }
     
     if (item.matches("[0-9]+(stone|Stone)")) {
-      Buffer.stone -= Integer.parseInt(item.substring(0, item.length() - 5));
-      if (Buffer.stone >= 0)
+            stone -= parseInt(item.substring(0, item.length() - 5));
+      if (  stone >= 0)
         return true;
       else
         return false;
     }
 
     if (item.startsWith("i")) {
-      return Buffer.TakeItemFromParty(item.substring(1));
+      return TakeItemFromParty(item.substring(1));
     }
 
     /* taking any other item */
-    return Buffer.TakeItemFromParty(item);
+    return TakeItemFromParty(item);
   }
 
   public static boolean BranchParse(String script) {
@@ -396,12 +399,12 @@ public class EventScriptEngine {
     String splitted[] = script.split(" ");
     String coordinates[] = splitted[2].split(",");
 
-    int tx = Integer.parseInt(coordinates[0]);
-    int ty = Integer.parseInt(coordinates[1]);
+    int tx = parseInt(coordinates[0]);
+    int ty = parseInt(coordinates[1]);
     TileGroup t = new TileGroup(splitted[1] + ".txt");
-    System.out.println(script + " " + tx + " " + ty + " " + splitted[1]);
-    Lib_Map.ClearAndDrawTileGroup(Buffer.getCurMap(), tx, ty, t.tiles());
-    Buffer.setInMapCache(Buffer.mapFile, Buffer.getCurMap());
+        out.println(script + " " + tx + " " + ty + " " + splitted[1]);
+        ClearAndDrawTileGroup(getCurMap(), tx, ty, t.tiles());
+        setInMapCache(mapFile, getCurMap());
   }
   
   public static void camera(String script) {
@@ -410,15 +413,15 @@ public class EventScriptEngine {
     int tx = 0;
     int ty = 0;
     if(coordinates.length == 2) {
-      tx = Integer.parseInt(coordinates[0]);
-      ty = Integer.parseInt(coordinates[1]);
+      tx =  parseInt(coordinates[0]);
+      ty =  parseInt(coordinates[1]);
     } else {
-      tx = Buffer.findEnt(coordinates[0]).s.x/Buffer.tilesize;
-      ty = Buffer.findEnt(coordinates[0]).s.y/Buffer.tilesize;
+      tx =  findEnt(coordinates[0]).s.x/tilesize;
+      ty =  findEnt(coordinates[0]).s.y/tilesize;
     }
-    CameraManager.CameraOverride = true;
-    CameraManager.setDestX(tx*Buffer.tilesize);
-    CameraManager.setDestY(ty*Buffer.tilesize);
+        CameraOverride = true;
+        setDestX(tx*tilesize);
+        setDestY(ty*tilesize);
   }
 
   /* Parses System Commands */
@@ -432,10 +435,10 @@ public class EventScriptEngine {
         // if this is the last statement
         if (script.indexOf(' ') == -1) {
           if (compare(script.substring(0, script.indexOf('}')))) {
-            System.out.println(script + " = true");
+                        out.println(script + " = true");
             return true;
           } else {
-            System.out.println(script + " = false");
+                        out.println(script + " = false");
             return false;
           }
         }
@@ -444,11 +447,11 @@ public class EventScriptEngine {
           branch = compare(script.substring(0, script.indexOf(' ')));
           if (!branch) {
             script = "";
-            System.out.println(script + " = false2");
+                        out.println(script + " = false2");
             return false;
           } else {
             script = script.substring(script.indexOf(' ') + 1);
-            System.out.println(script + " = true2");
+                        out.println(script + " = true2");
             // System.out.println(script);
             // script = ""; //TEMP
           }
@@ -482,7 +485,7 @@ public class EventScriptEngine {
       } else if (script.substring(0, 4).equals("join")) {
         script = script.substring(5);
         if (script.indexOf(' ') == -1) {
-          System.out.println("join event: "
+                    out.println("join event: "
               + script.substring(0, script.indexOf('}')) + "<-");
           join(script.substring(0, script.indexOf('}')));
           script = "";
@@ -512,7 +515,7 @@ public class EventScriptEngine {
         // triggered_chest_count++;
         // }
         // }
-        int chest_unlocked = (int) (Math.random() * triggered_chest_count);
+        int chest_unlocked = (int) (random() * triggered_chest_count);
         int chest_lookup = 0;
         // for (int i = 0; i < g.c.length; i++) {
         // if (g.c[i] == true) {
@@ -529,8 +532,8 @@ public class EventScriptEngine {
   }
 
   public static String insertGlobals(String s) {
-    s = s.replace("<player>", Buffer.Player().s.name);
-    return s.replace("<Player>", Buffer.Player().s.name);
+    s = s.replace("<player>", Player().s.name);
+    return s.replace("<Player>", Player().s.name);
   }
 
   public static String Parse(String script) {
@@ -565,7 +568,7 @@ public class EventScriptEngine {
         } else if (mode == 1) {
           int end = script.indexOf('}') + 1;
           if (end < 1) {
-            System.out
+                        out
                 .println("The response text of this entity is ill-formatted. It shall therefore be ignored.");
             script = "";
             response = "";
@@ -649,7 +652,7 @@ public class EventScriptEngine {
   }
 
   public static Vector<String> filterTildeAndBrackets(Vector<String> t) {
-    Vector<String> u = new Vector<String>();
+    Vector<String> u = new Vector<>();
     for (int i = 0; i < t.size(); i++) {
       u.addElement(insertGlobals(filterTildeAndBrackets(t.elementAt(i))));
     }
@@ -659,18 +662,18 @@ public class EventScriptEngine {
   /* Org getter and setter */
   public static Organisation findOrg(String name) {
     for (int i = 0; i < g.o.size(); i++) {
-      System.out.println(g.o.elementAt(i).name + "/" + name);
+            out.println(g.o.elementAt(i).name + "/" + name);
       if (g.o.elementAt(i).name.equals(name)) {
         return g.o.elementAt(i);
       }
     }
-    System.out.println("Error, organisation not found. Looking for name: "
+        out.println("Error, organisation not found. Looking for name: "
         + name);
     return null;
   }
 
   public static void addOrg(String name) {
-    System.out.println("adding a new organization");
+        out.println("adding a new organization");
     g.o.addElement(new Organisation(name));
   }
 }
