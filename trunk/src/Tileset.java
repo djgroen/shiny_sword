@@ -95,6 +95,6 @@ public class Tileset implements Serializable {
   }
 
   public int getLength() {
-    return length;
+    return this.tiles.size();
   }
 }

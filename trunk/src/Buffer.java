@@ -463,7 +463,7 @@ public class Buffer {
   public static void createSpotLayer() {
 
     // Add a spot layer to the current map.
-    Buffer.cur_map.createSpotLayer();
+    Buffer.cur_map.createLayer();
 
     for (int x = 0; x < cur_map.getWidth(); x++) {
       for (int y = 0; y < cur_map.getHeight(); y++) {

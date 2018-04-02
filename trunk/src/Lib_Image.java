@@ -602,8 +602,18 @@ public class Lib_Image {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           int heightOffset = map.getValue(i, j, 7);
-          g.drawImage(map.getBlock(i, j, 0), Buffer.tilesize * i - ini_x + heightOffset,
-              Buffer.tilesize * j - ini_y, m);
+          int heightDifference = 0;
+          int xpos = Buffer.tilesize * i - ini_x;
+          int ypos = Buffer.tilesize * j - ini_y  - heightOffset;
+          g.drawImage(map.getBlock(i, j, 0), xpos, ypos, m);
+          if (j < max_ty) {
+            heightDifference = heightOffset - map.getValue(i, j+1, 7);
+            if(heightDifference > 0) {
+              System.out.println(i+" "+j+" "+heightDifference+" "+heightOffset+" "+map.getValue(i, j+1, 7));
+              g.setColor(new Color(map.getTileColor(i,j,0)));
+              g.fillRect(xpos, ypos + Buffer.tilesize, Buffer.tilesize, heightDifference);
+            }
+          }
         }
       }
     }
@@ -732,7 +742,7 @@ public class Lib_Image {
 
             g.drawImage(Buffer.getFlashImage(),
                 (Buffer.tilesize * (rsx + x2) - ini_x), (Buffer.tilesize
-                    * (rsy + y2) - ini_y + map.getValue(i, j, 7)), m);
+                    * (rsy + y2) - ini_y + map.getValue(rsx + x2, rsy + y2, 7)), m);
           }
         }
       }

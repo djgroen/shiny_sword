@@ -21,7 +21,7 @@ public class WalkMap implements Serializable {
   private Tileset tileset;
 
   public Tileset getTileset() {
-    return tileset;
+    return this.tileset;
   }
 
   public void setTileset(Tileset t) {
@@ -37,8 +37,8 @@ public class WalkMap implements Serializable {
   
   public int[][][] getClearedTiles() {
     int [][][] exported_tiles = tiles.clone();
-    int width = tiles.length;
-    int height = tiles[0].length;
+    int width = this.tiles.length;
+    int height = this.tiles[0].length;
     for(int i=0; i<width; i++) {
       for(int j=0; j<height; j++) {
          exported_tiles[i][j][5]=0;
@@ -49,27 +49,28 @@ public class WalkMap implements Serializable {
   }
 
   public int TileValCheck(int i, int x, int y, int layer) {
-    int len=tileset.getLength();
+    return i;
+    /*int len=this.tileset.getLength();
     if(i<0 || i>=len) {
-            out.println("Error: corrupted tile value " +i+ " on coords: " +x+ "/" +y+ ", layer "+layer+" reset to 0.");
+            out.println("Error: corrupted tile value " +i+ " on coords: " +x+ "/" +y+ ", layer "+layer+" reset to 0. Tileset has length "+len+".");
       return 0;
     }
-    return i;
+    return i;*/
   }
 
 
   public void createLayer() {
-    int x = tiles.length;
-    int y = tiles[0].length;
-    int z = tiles[0][0].length;
+    int x = this.tiles.length;
+    int y = this.tiles[0].length;
+    int z = this.tiles[0][0].length;
     
-    int[][][] old_tiles = tiles.clone();
+    int[][][] old_tiles = this.tiles.clone();
     
     this.tiles = new int[width][height][z+1];
     for(int i=0; i<x; i++) {
       for(int j=0; j<y; j++) {
         for(int k=0; k<z; k++) {
-          tiles[i][j][k] = old_tiles[i][j][k];
+          this.tiles[i][j][k] = old_tiles[i][j][k];
         }
       }
     }
@@ -79,11 +80,11 @@ public class WalkMap implements Serializable {
   public void setObsInZone(int zone_num, int obs_value) {
     for (int i = 0; i < width; i++) {
       for (int j = 0; j < height; j++) {
-        if(tiles[i][j][4] == zone_num) {
+        if(this.tiles[i][j][4] == zone_num) {
           if(obs_value == -1) {
-            tiles[i][j][3] = 1 - tiles[i][j][3];
+            this.tiles[i][j][3] = 1 - this.tiles[i][j][3];
           } else {
-            tiles[i][j][3] = obs_value;
+            this.tiles[i][j][3] = obs_value;
           }
         }
       }
@@ -116,17 +117,22 @@ public class WalkMap implements Serializable {
   public void setTiles(int[][][] t, int width, int height) {
     this.tiles = new int[width][height][this.num_layers];
     
-
-    if (t[0][0].length == 6) {
+    int numlayers_smf = t[0][0].length;
+    if (numlayers_smf < this.num_layers) {
       for (int i = 0; i < width; i++) {
         for (int j = 0; j < height; j++) {
           this.tiles[i][j][0] = TileValCheck(t[i][j][0],i,j,0);
           this.tiles[i][j][1] = TileValCheck(t[i][j][1],i,j,1);
           this.tiles[i][j][2] = TileValCheck(t[i][j][2],i,j,2);
-          this.tiles[i][j][3] = TileValCheck(t[i][j][3],i,j,3);
-          this.tiles[i][j][4] = TileValCheck(t[i][j][4],i,j,4);
-          this.tiles[i][j][5] = TileValCheck(t[i][j][5],i,j,5);
-          this.tiles[i][j][6] = 0;
+          this.tiles[i][j][3] = t[i][j][3];
+          this.tiles[i][j][3] = t[i][j][4];
+          this.tiles[i][j][3] = t[i][j][5];
+          if(numlayers_smf>6) {
+            this.tiles[i][j][6] = TileValCheck(t[i][j][6],i,j,6);
+            if(numlayers_smf>7) {
+              this.tiles[i][j][7] = TileValCheck(t[i][j][7],i,j,7);
+            }
+          }
         }
       }
     } else {
@@ -197,7 +203,7 @@ public class WalkMap implements Serializable {
 
   /* Placement of movement obstacles */
   public int[] placeMoveObs(EntityStatsBlock e) {
-    move_matrix = calcMoveArea(e);
+    move_matrix = Lib_Util.calcMoveArea(e);
     // mappings of relative matrix values to absolute tile coords
     int rsx = (e.x / this.tilesize) - e.move - 1;
     int rsy = (e.y / this.tilesize) - e.move - 1;
