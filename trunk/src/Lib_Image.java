@@ -586,7 +586,7 @@ public class Lib_Image {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           try {
             int p = map.getValue(i, j, 0);
-            int heightOffset = (int) (Math.random()*24);
+            int heightOffset = map.getValue(i, j, 7);
 
             tile_v[p] = DrawImage.fastDraw((Graphics2D) g, tile_v[p],
                 Buffer.tilesize * i - ini_x, Buffer.tilesize * j - ini_y + heightOffset,
@@ -601,8 +601,8 @@ public class Lib_Image {
     } else if (layer == 0 && vol == 0) {
       for (int i = ini_x / Buffer.tilesize; i <= max_tx; i++) {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
-
-          g.drawImage(map.getBlock(i, j, 0), Buffer.tilesize * i - ini_x,
+          int heightOffset = map.getValue(i, j, 7);
+          g.drawImage(map.getBlock(i, j, 0), Buffer.tilesize * i - ini_x + heightOffset,
               Buffer.tilesize * j - ini_y, m);
         }
       }
@@ -617,7 +617,7 @@ public class Lib_Image {
             // tile_v[p], Buffer.tilesize*i-ini_x,
             // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
             g.drawImage(map.getBlock(i, j, 1), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y, m);
+                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
             // slow drawing because VolatileImages don't seem to support
             // transparency
           }
@@ -634,7 +634,7 @@ public class Lib_Image {
             // tile_v[i][j][2], Buffer.tilesize*i-ini_x,
             // Buffer.tilesize*j-ini_y, map.getBlock(i,j,2));
             g.drawImage(map.getBlock(i, j, 2), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y, m);
+                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
             // slow drawing because VolatileImages don't seem to support
             // transparency
           }
@@ -653,7 +653,7 @@ public class Lib_Image {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           if (map.getValue(i, j, layer) == 1) {
             g.drawImage(Buffer.getObsImage(), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y, m);
+                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
           }
         }
       }
@@ -665,7 +665,7 @@ public class Lib_Image {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           if (map.getValue(i, j, 4) > 0) {
             g.drawImage(Buffer.getZoneImage(), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y, m);
+                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
             g.setColor(new Color(0, 0, 0));
             g.drawString("" + map.getValue(i, j, 4), Buffer.tilesize * i
                 - ini_x + 18, Buffer.tilesize * j - ini_y + 28);
@@ -683,7 +683,7 @@ public class Lib_Image {
             // tile_v[i][j][1], Buffer.tilesize*i-ini_x,
             // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
             g.drawImage(map.getBlock(i, j, 6), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y, m);
+                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
             // slow drawing because VolatileImages don't seem to support
             // transparency
           }
@@ -701,7 +701,7 @@ public class Lib_Image {
               // tile_v[i][j][1], Buffer.tilesize*i-ini_x,
               // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
               g.drawImage(map.getBlock(i, j, 6), Buffer.tilesize * i - ini_x,
-                  Buffer.tilesize * j - ini_y, m);
+                  Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
               // slow drawing because VolatileImages don't seem to support
               // transparency
             }
@@ -732,7 +732,7 @@ public class Lib_Image {
 
             g.drawImage(Buffer.getFlashImage(),
                 (Buffer.tilesize * (rsx + x2) - ini_x), (Buffer.tilesize
-                    * (rsy + y2) - ini_y), m);
+                    * (rsy + y2) - ini_y + map.getValue(i, j, 7)), m);
           }
         }
       }

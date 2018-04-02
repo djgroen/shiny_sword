@@ -2,8 +2,6 @@ import java.util.*;
 import java.awt.image.*;
 import java.awt.*;
 
-import javax.swing.JFrame;
-
 import event.GameEvent;
 import state.CachedMap;
 import state.Item;

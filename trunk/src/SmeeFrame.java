@@ -579,11 +579,13 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   boolean mb2; // right mouse button
 
   boolean MouseInTileArea() {
-    if (mx > tsx && mx < tsx + tswidth + 1 && my > tsy
-        && my < tsy + tsheight + 1) {
-      return true;
-    }
-    return false;
+    return mx > tsx && mx < tsx + tswidth + 1 && my > tsy
+            && my < tsy + tsheight + 1;
+  }
+  
+  boolean MouseInMapArea() {
+    return mx > scrx && mx < scrx + scrwidth + 1 && my > scry
+            && my < scry + scrheight + 1;
   }
 
   public String checkButton() {
@@ -969,6 +971,11 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (MouseInTileArea()) { // tile scroll with mouse wheel
       int rotation = e.getWheelRotation();
       ScrollTileset(rotation * 5);
+    }
+    if (MouseInMapArea()) {
+      int rotation = e.getWheelRotation();
+      WalkMap map = Buffer.getCurMap();
+      map.setBlock(x, y, 7, map.getValue(x,y,7) + rotation*8);
     }
   }
 
