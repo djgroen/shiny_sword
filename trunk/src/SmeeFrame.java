@@ -974,7 +974,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       
       int rotation = e.getWheelRotation();
       WalkMap map = Buffer.getCurMap();
-      map.setBlock(map_mtx, map_mty, 7, map.getValue(map_mtx, map_mty, 7) - rotation*8);
+      map.setBlock(map_mtx, map_mty, 7, map.getValue(map_mtx, map_mty, 7) - rotation*24);
     }
   }
 

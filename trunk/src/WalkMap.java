@@ -290,6 +290,35 @@ public class WalkMap implements Serializable {
     return rgb_return;
   }
   
+  public int[] getTileColors(int x, int y, int layer) {
+    int rgbs[] = tileset.getTile(tiles[x][y][layer]).getRgbs();
+    int a=0;
+    int r=0;
+    int g=0;
+    int b=0;
+    int tile_area = this.tilesize*this.tilesize;
+    for(int i=0; i<tile_area; i++) {
+      a += (rgbs[i] >> 24) & 0xFF;
+      r += (rgbs[i] >> 16) & 0xFF;
+      g += (rgbs[i] >> 8) & 0xFF;
+      b += rgbs[i] & 0xFF;
+    }
+    a /= tile_area;
+    r /= tile_area;
+    g /= tile_area;
+    b /= tile_area;
+    
+    int rgb1 = ((a&0x0ff)<<24)|((r&0x0ff)<<16)|((g&0x0ff)<<8)|(b&0x0ff);
+    
+    r /= 2;
+    g /= 2;
+    b /= 2;
+    
+    int rgb2 = ((a&0x0ff)<<24)|((r&0x0ff)<<16)|((g&0x0ff)<<8)|(b&0x0ff);
+    int[] rgb_return = {rgb1, rgb2};
+    return rgb_return;
+  }
+  
   public int getWallColor(int x, int y) {
     restoreObs(); //TODO: Move to sensible spot!
     y--;

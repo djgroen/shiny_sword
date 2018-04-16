@@ -425,7 +425,7 @@ public class Lib_Image {
   public static void itemPage(Graphics g, Entity es, int k) {
     statsPage(g, es, k);
   }
-
+  
   public static void terrainStatBox(Graphics g) {
     g.setFont(Buffer.smallfixedtxt);
 
@@ -607,11 +607,30 @@ public class Lib_Image {
           int ypos = Buffer.tilesize * j - ini_y  - heightOffset;
           g.drawImage(map.getBlock(i, j, 0), xpos, ypos, m);
           if (j < max_ty) {
+            if(heightOffset != 0) {
+              g.setColor(new Color(map.getTileColors(i,j,0)[1]));
+              g.drawRect(xpos, ypos, Buffer.tilesize-1, Buffer.tilesize-1);
+            }
             heightDifference = heightOffset - map.getValue(i, j+1, 7);
             if(heightDifference > 0) {
               System.out.println(i+" "+j+" "+heightDifference+" "+heightOffset+" "+map.getValue(i, j+1, 7));
-              g.setColor(new Color(map.getTileColor(i,j,0)));
-              g.fillRect(xpos, ypos + Buffer.tilesize, Buffer.tilesize, heightDifference);
+              
+              //g.fillRect(xpos, ypos + Buffer.tilesize, Buffer.tilesize, heightDifference);
+              
+              Graphics2D g2d = (Graphics2D) g;
+
+              Color startColor = new Color(map.getTileColors(i,j,0)[0]);
+              Color endColor = new Color(map.getTileColors(i,j,0)[1]);
+             
+              int xg = xpos + (Buffer.tilesize/2);
+              int ys[] = {ypos + Buffer.tilesize + heightDifference - 24, ypos + Buffer.tilesize + heightDifference};
+              
+              
+              
+              GradientPaint gradient = new GradientPaint(xg, ys[0], startColor, xg, ys[1], endColor);
+              g2d.setPaint(gradient);
+
+              g2d.fillRect(xpos, ypos + Buffer.tilesize, Buffer.tilesize, heightDifference);
             }
           }
         }
@@ -627,7 +646,7 @@ public class Lib_Image {
             // tile_v[p], Buffer.tilesize*i-ini_x,
             // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
             g.drawImage(map.getBlock(i, j, 1), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
+                Buffer.tilesize * j - ini_y - map.getValue(i, j, 7), m);
             // slow drawing because VolatileImages don't seem to support
             // transparency
           }
@@ -644,7 +663,7 @@ public class Lib_Image {
             // tile_v[i][j][2], Buffer.tilesize*i-ini_x,
             // Buffer.tilesize*j-ini_y, map.getBlock(i,j,2));
             g.drawImage(map.getBlock(i, j, 2), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
+                Buffer.tilesize * j - ini_y - map.getValue(i, j, 7), m);
             // slow drawing because VolatileImages don't seem to support
             // transparency
           }
@@ -663,7 +682,7 @@ public class Lib_Image {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           if (map.getValue(i, j, layer) == 1) {
             g.drawImage(Buffer.getObsImage(), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
+                Buffer.tilesize * j - ini_y - map.getValue(i, j, 7), m);
           }
         }
       }
@@ -675,7 +694,7 @@ public class Lib_Image {
         for (int j = ini_y / Buffer.tilesize; j <= max_ty; j++) {
           if (map.getValue(i, j, 4) > 0) {
             g.drawImage(Buffer.getZoneImage(), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
+                Buffer.tilesize * j - ini_y - map.getValue(i, j, 7), m);
             g.setColor(new Color(0, 0, 0));
             g.drawString("" + map.getValue(i, j, 4), Buffer.tilesize * i
                 - ini_x + 18, Buffer.tilesize * j - ini_y + 28);
@@ -693,7 +712,7 @@ public class Lib_Image {
             // tile_v[i][j][1], Buffer.tilesize*i-ini_x,
             // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
             g.drawImage(map.getBlock(i, j, 6), Buffer.tilesize * i - ini_x,
-                Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
+                Buffer.tilesize * j - ini_y - map.getValue(i, j, 7), m);
             // slow drawing because VolatileImages don't seem to support
             // transparency
           }
@@ -711,7 +730,7 @@ public class Lib_Image {
               // tile_v[i][j][1], Buffer.tilesize*i-ini_x,
               // Buffer.tilesize*j-ini_y, map.getBlock(i,j,1));
               g.drawImage(map.getBlock(i, j, 6), Buffer.tilesize * i - ini_x,
-                  Buffer.tilesize * j - ini_y + map.getValue(i, j, 7), m);
+                  Buffer.tilesize * j - ini_y - map.getValue(i, j, 7), m);
               // slow drawing because VolatileImages don't seem to support
               // transparency
             }
@@ -742,7 +761,7 @@ public class Lib_Image {
 
             g.drawImage(Buffer.getFlashImage(),
                 (Buffer.tilesize * (rsx + x2) - ini_x), (Buffer.tilesize
-                    * (rsy + y2) - ini_y + map.getValue(rsx + x2, rsy + y2, 7)), m);
+                    * (rsy + y2) - ini_y - map.getValue(rsx + x2, rsy + y2, 7)), m);
           }
         }
       }
