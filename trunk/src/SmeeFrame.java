@@ -413,6 +413,25 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     this.startAnimation();
   }
 
+  private void setButton(int button_number) {  
+    button1 = b1A;
+    button2 = b2A;
+    button3 = b3A;
+    button4 = b4A;
+    button5 = b5A;
+    button6 = b6A;
+    
+    switch(button_number) {
+        case 1: button1 = b1B;
+        case 2: button2 = b2B;
+        case 3: button3 = b3B;
+        case 4: button4 = b4B;
+        case 5: button5 = b5B;
+        case 6: button6 = b6B;
+    }
+            
+  }
+  
   public void keyPressed(KeyEvent e) {
     // Key controls
     int key = e.getKeyCode();
@@ -422,8 +441,8 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       /*
        * if (MouseInTileArea()) { // tile scroll with mouse wheel
        * ScrollTileset(-1); } else
-       */if (y > (scrollspeed - 1)) {
-        y -= scrollspeed;
+       */if (this.y > (scrollspeed - 1)) {
+        this.y -= scrollspeed;
       }
       updateScreenAndMapMouseOver(this.getGraphics());
     }
@@ -431,86 +450,56 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       /*
        * if (MouseInTileArea()) { // tile scroll with mouse wheel
        * ScrollTileset(1); } else
-       */if (y < (Buffer.getCurMap().getHeight()) * Buffer.tilesize
+       */if (this.y < (Buffer.getCurMap().getHeight()) * Buffer.tilesize
           - (scrheight + scrollspeed)) {
-        y += scrollspeed;
+        this.y += scrollspeed;
       }
       updateScreenAndMapMouseOver(this.getGraphics());
     }
     if (key == KeyEvent.VK_LEFT) {
-      if (x > (scrollspeed - 1))
-        x -= scrollspeed;
+      if (this.x > (scrollspeed - 1))
+        this.x -= scrollspeed;
       updateScreenAndMapMouseOver(this.getGraphics());
     }
     if (key == KeyEvent.VK_RIGHT) {
-      if (x < (Buffer.getCurMap().getWidth()) * Buffer.tilesize
+      if (this.x < (Buffer.getCurMap().getWidth()) * Buffer.tilesize
           - (scrwidth + scrollspeed))
-        x += scrollspeed;
+        this.x += scrollspeed;
       updateScreenAndMapMouseOver(this.getGraphics());
     }
 
     // Keys 1,2 and 3 are used to switch layers.
     if (key == KeyEvent.VK_1) {
       Buffer.setCurLayer(0);
-      button1 = b1B;
-      button2 = b2A;
-      button3 = b3A;
-      button4 = b4A;
-      button5 = b5A;
-      button6 = b6A;
+      this.setButton(1);
       this.updateCurLayer(this.getGraphics());
     }
     if (key == KeyEvent.VK_2) {
       Buffer.setCurLayer(1);
-      button1 = b1A;
-      button2 = b2B;
-      button3 = b3A;
-      button4 = b4A;
-      button5 = b5A;
-      button6 = b6A;
+      this.setButton(2);
       this.updateCurLayer(this.getGraphics());
     }
     if (key == KeyEvent.VK_3) {
       Buffer.setCurLayer(2);
-      button1 = b1A;
-      button2 = b2A;
-      button3 = b3B;
-      button4 = b4A;
-      button5 = b5A;
-      button6 = b6A;
+      this.setButton(3);
       this.updateCurLayer(this.getGraphics());
     }
     if (key == KeyEvent.VK_4) // Layer 4!
     {
       Buffer.setCurLayer(6);
-      button1 = b1A;
-      button2 = b2A;
-      button3 = b3A;
-      button4 = b4B;
-      button5 = b5A;
-      button6 = b6A;
+      this.setButton(4);
       this.updateCurLayer(this.getGraphics());
     }
     if (key == KeyEvent.VK_5) // Obstruction layer!
     {
       Buffer.setCurLayer(3);
-      button1 = b1A;
-      button2 = b2A;
-      button3 = b3A;
-      button4 = b4A;
-      button5 = b5B;
-      button6 = b6A;
+      this.setButton(5);
       this.updateCurLayer(this.getGraphics());
     }
     if (key == KeyEvent.VK_6) // Event layer!
     {
       Buffer.setCurLayer(4);
-      button1 = b1A;
-      button2 = b2A;
-      button3 = b3A;
-      button4 = b4A;
-      button5 = b5A;
-      button6 = b6B;
+      this.setButton(6);
       this.updateCurLayer(this.getGraphics());
     }
 
@@ -969,12 +958,17 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
       ScrollTileset(rotation * 5);
     }
     if (e.getSource() == screen) {
-      map_mtx = (e.getX() - this.x) / Buffer.tilesize;
-      map_mty = (e.getY() - this.y) / Buffer.tilesize;
+      map_mtx = (e.getX() + this.x) / Buffer.tilesize;
+      map_mty = (e.getY() + this.y) / Buffer.tilesize;
       
       int rotation = e.getWheelRotation();
       WalkMap map = Buffer.getCurMap();
-      map.setBlock(map_mtx, map_mty, 7, map.getValue(map_mtx, map_mty, 7) - rotation*24);
+      if (this.bucketfill == false) {
+        map.setBlock(map_mtx, map_mty, 7, map.getValue(map_mtx, map_mty, 7) - rotation*24);
+      } else {
+        //tile fill with compare layer 0 (see last argument).  
+        Lib_Map.TileFill(map, map_mtx, map_mty, 7, map.getValue(map_mtx, map_mty, 0), map.getValue(map_mtx, map_mty, 7) - rotation*24, 0);  
+      }
     }
   }
 

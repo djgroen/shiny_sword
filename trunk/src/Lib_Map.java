@@ -84,32 +84,37 @@ public class Lib_Map {
 
   /* Replace adjacent tiles of the same current type with the new type. */
   public static void TileFill(WalkMap map, int x, int y, int layer,
-      int curValue, int newValue) {
-    if (curValue == newValue) {
+      int curValue, int newValue, int compare_layer) {
+    if (map.getTiles()[x][y][layer] == newValue) {
       return;
     }
 
     map.setBlock(x, y, layer, newValue);
     if (x > 0) {
-      if (map.getTiles()[x - 1][y][layer] == curValue) {
-        TileFill(map, x - 1, y, layer, curValue, newValue);
+      if (map.getTiles()[x - 1][y][compare_layer] == curValue) {
+        TileFill(map, x - 1, y, layer, curValue, newValue, compare_layer);
       }
     }
     if (x < map.getWidth() - 1) {
-      if (map.getTiles()[x + 1][y][layer] == curValue) {
-        TileFill(map, x + 1, y, layer, curValue, newValue);
+      if (map.getTiles()[x + 1][y][compare_layer] == curValue) {
+        TileFill(map, x + 1, y, layer, curValue, newValue, compare_layer);
       }
     }
     if (y > 0) {
-      if (map.getTiles()[x][y - 1][layer] == curValue) {
-        TileFill(map, x, y - 1, layer, curValue, newValue);
+      if (map.getTiles()[x][y - 1][compare_layer] == curValue) {
+        TileFill(map, x, y - 1, layer, curValue, newValue, compare_layer);
       }
     }
     if (y < map.getHeight() - 1) {
-      if (map.getTiles()[x][y + 1][layer] == curValue) {
-        TileFill(map, x, y + 1, layer, curValue, newValue);
+      if (map.getTiles()[x][y + 1][compare_layer] == curValue) {
+        TileFill(map, x, y + 1, layer, curValue, newValue, compare_layer);
       }
     }
+  }
+  
+  public static void TileFill(WalkMap map, int x, int y, int layer,
+      int curValue, int newValue) {
+    TileFill(map, x, y, layer, curValue, newValue, layer);
   }
 
   public static void DrawTileGroup(WalkMap map, int x, int y, int[][][] tiles) {
