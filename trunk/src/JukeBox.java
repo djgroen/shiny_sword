@@ -20,6 +20,7 @@ public class JukeBox {
   private static boolean initialized = false;
 
   public static void PlayBattleTune(int type) {
+    if (sequencer == null) return; // no MIDI device
     walkaboutpos = sequencer.getTickPosition();
 
     if (sequencer.isRunning()) {
@@ -44,6 +45,7 @@ public class JukeBox {
   }
 
   public static void PlayWalkTune() {
+    if (sequencer == null) return; // no MIDI device
 
     if (sequencer.isRunning()) {
       sequencer.stop();
@@ -68,6 +70,7 @@ public class JukeBox {
   }
 
   public static void StopAll() {
+    if (sequencer == null) return; // no MIDI device
     if (sequencer.isRunning()) {
       sequencer.stop();
       sequencer.setMicrosecondPosition(0);

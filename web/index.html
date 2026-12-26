@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shiny Sword</title>
+<style>
+  body { margin:0; background:#111; color:#ddd; font-family:sans-serif; text-align:center }
+  #game { margin:0 auto }
+</style>
+<script src="https://cjrtnc.leaningtech.com/4.3/loader.js"></script>
+</head>
+<body>
+<p id="status">Loading The Shiny Sword… the first visit takes a while.</p>
+<div id="game"></div>
+<script>
+(async () => {
+  try {
+    await cheerpjInit({ version: 8 });
+    cheerpjCreateDisplay(1024, 768, document.getElementById("game"));
+    const base = "/app" + location.pathname.replace(/[^/]*$/, "");
+    await cheerpjRunMain("WebLauncher", base + "game.jar", base + "assets.zip");
+  } catch (e) {
+    document.getElementById("status").textContent = "Could not start: " + e;
+  }
+})();
+</script>
+</body>
+</html>
