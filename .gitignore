@@ -216,4 +216,5 @@ pip-log.txt
 #Mr Developer
 .mr.developer.cfg
 /trunk/JavaApplication1/nbproject/private/
-/trunk/Shiny Sword/nbproject/private/
+/trunk/Shiny Sword/nbproject/private/build/
+dist/
