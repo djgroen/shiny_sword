@@ -178,12 +178,15 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (Buffer.getCurLayer() < 3 || Buffer.getCurLayer() == 6) {
       if (!show_tilegroups) {
 
+        f.setColor(Color.BLACK);
+        f.fillRect(scrx + scrwidth + 10, scry + scrheight + 24, 47, 47);
+        f.fillRect(scrx + scrwidth + 60, scry + scrheight + 24, 47, 47);
         f.drawImage(cur_map.getTileset().getTileContents(Buffer.getCurTile(0)),
             scrx + scrwidth + 10, scry + scrheight + 24, scrx + scrwidth + 57,
-            scry + scrheight + 71, 0, 0, 47, 47, new Color(0), this);
+            scry + scrheight + 71, 0, 0, 47, 47, this);
         f.drawImage(cur_map.getTileset().getTileContents(Buffer.getCurTile(1)),
             scrx + scrwidth + 60, scry + scrheight + 24, scrx + scrwidth + 107,
-            scry + scrheight + 71, 0, 0, 47, 47, new Color(0), this);
+            scry + scrheight + 71, 0, 0, 47, 47, this);
 
       } else { // draw current tile groups
 
@@ -199,8 +202,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         y = ConvertImage.scaleImage(y, Tile_Groups.get(i).w(),
             Tile_Groups.get(i).h(), 48, 48);
         f.drawImage(y, scrx + scrwidth + 10, scry + scrheight + 24, scrx
-            + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, new Color(0),
-            this);
+            + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, this);
 
         BufferedImage z = Lib_Image.renderTileGroup(Buffer.getCurMap(), u,
             Tile_Groups.get(j).w(), Tile_Groups.get(j).h(), Tile_Groups.get(j)
@@ -208,8 +210,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         z = ConvertImage.scaleImage(z, Tile_Groups.get(j).w(),
             Tile_Groups.get(j).h(), 48, 48);
         f.drawImage(z, scrx + scrwidth + 60, scry + scrheight + 24, scrx
-            + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47,
-            new Color(0), this);
+            + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47, this);
 
       }
     } else {
@@ -238,8 +239,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     for (int i = start; i < maxt; i++) {
       f.drawImage(cur_map.getTileset().getTileContents(i), tsx
           + (((i - start) % tswidth_t) * (Buffer.tilesize + 1)), tsy
-          + (((i - start) / tswidth_t) * (Buffer.tilesize + 1)), new Color(0),
-          this);
+          + (((i - start) / tswidth_t) * (Buffer.tilesize + 1)), this);
     }
   }
 
@@ -270,8 +270,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
           .get(i).tiles(), Tile_Groups.get(i).w(), Tile_Groups.get(i).h(),
           Tile_Groups.get(i).layers()), tsx
           + (((i - start) % tgwidth_t) * (2 * Buffer.tilesize + 2)), tsy
-          + (((i - start) / tgwidth_t) * (2 * Buffer.tilesize + 2)), new Color(
-          0), this);
+          + (((i - start) / tgwidth_t) * (2 * Buffer.tilesize + 2)), this);
     }
   }
 
