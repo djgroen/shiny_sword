@@ -7,7 +7,10 @@
 <style>
   body { margin:0; background:#111; color:#ddd; font-family:sans-serif; text-align:center }
   #game { margin:0 auto; width:1024px; height:768px }
-  .editor #game { width:1920px; height:1080px }
+  .editor { overflow:hidden }
+  .editor p { margin:4px }
+  .editor #status { display:none }
+  .editor #game { width:100vw; height:calc(100vh - 36px) }
   a { color:#8cf }
 </style>
 <script src="https://cjrtnc.leaningtech.com/4.3/loader.js"></script>
