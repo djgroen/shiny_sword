@@ -171,18 +171,18 @@ public static void saveMenu(Graphics g, String selected)
 
   if(selected=="RAISE")
   {
-   raiseImage=LoadImage.getImage("interface\\i_raise1.gif");
-   saveImage=LoadImage.getImage("interface\\i_save2.gif");
+   raiseImage=LoadImage.getImage("interface/i_raise1.gif");
+   saveImage=LoadImage.getImage("interface/i_save2.gif");
   }
   else
   {
-   raiseImage=LoadImage.getImage("interface\\i_raise2.gif");
-   saveImage=LoadImage.getImage("interface\\i_save1.gif");
+   raiseImage=LoadImage.getImage("interface/i_raise2.gif");
+   saveImage=LoadImage.getImage("interface/i_save1.gif");
   }
 
-   cureImage=LoadImage.getImage("interface\\i_cure2.gif");
-   promoteImage=LoadImage.getImage("interface\\i_promote2.gif");
-   interImage=LoadImage.getImage("interface\\b_menuback.gif");
+   cureImage=LoadImage.getImage("interface/i_cure2.gif");
+   promoteImage=LoadImage.getImage("interface/i_promote2.gif");
+   interImage=LoadImage.getImage("interface/b_menuback.gif");
 
   g.drawImage(raiseImage, 180, 176, null);
   g.drawImage(saveImage, 180, 200, null);

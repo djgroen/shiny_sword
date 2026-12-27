@@ -218,16 +218,16 @@ public class ShopPanel extends JPanel {
     Image interImage;
 
     if (selected == "BUY") {
-      buyImage = LoadImage.getImage("interface\\i_buy1.gif");
-      sellImage = LoadImage.getImage("interface\\i_sell2.gif");
+      buyImage = LoadImage.getImage("interface/i_buy1.gif");
+      sellImage = LoadImage.getImage("interface/i_sell2.gif");
     } else {
-      buyImage = LoadImage.getImage("interface\\i_buy2.gif");
-      sellImage = LoadImage.getImage("interface\\i_sell1.gif");
+      buyImage = LoadImage.getImage("interface/i_buy2.gif");
+      sellImage = LoadImage.getImage("interface/i_sell1.gif");
     }
 
-    repairImage = LoadImage.getImage("interface\\i_repair2.gif");
-    dealsImage = LoadImage.getImage("interface\\i_deals2.gif");
-    interImage = LoadImage.getImage("interface\\b_menuback.gif");
+    repairImage = LoadImage.getImage("interface/i_repair2.gif");
+    dealsImage = LoadImage.getImage("interface/i_deals2.gif");
+    interImage = LoadImage.getImage("interface/b_menuback.gif");
 
     g.drawImage(buyImage, 180, 176, null);
     g.drawImage(sellImage, 180, 200, null);

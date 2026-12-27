@@ -19,7 +19,8 @@
 <p id="status">Loading The Shiny Sword… the first visit takes a while.</p>
 <p><a href="?">Game</a> | <a href="?app=smee">SMEE map editor</a>
   <span id="export" hidden> | <input id="path" value="maps/mymap.smf" size="30">
-  <button id="download">Download file</button></span></p>
+  <button id="download">Download file</button></span>
+  | <button id="reset">Reset game data</button></p>
 <div id="game"></div>
 <script>
 const smee = new URLSearchParams(location.search).get("app") === "smee";
@@ -38,8 +39,28 @@ document.getElementById("download").onclick = async () => {
     alert("Could not read " + path);
   }
 };
+document.getElementById("reset").onclick = () => {
+  if (!confirm("Delete all saves and edited maps stored in this browser? This cannot be undone.")) return;
+  sessionStorage.setItem("reset", "1");
+  location.reload(); // delete on the next load, before CheerpJ opens the storage
+};
+async function resetIfRequested() {
+  if (!sessionStorage.getItem("reset")) return;
+  sessionStorage.removeItem("reset");
+  const stores = (await indexedDB.databases()).filter(db => db.name.startsWith("cjFS"));
+  if (!stores.length) alert("No stored game data was found, so nothing was deleted.");
+  for (const db of stores) {
+    await new Promise((done, fail) => {
+      const request = indexedDB.deleteDatabase(db.name);
+      request.onsuccess = done;
+      request.onerror = () => fail(request.error);
+      request.onblocked = () => alert("Close other game or SMEE tabs to finish the reset.");
+    });
+  }
+}
 (async () => {
   try {
+    await resetIfRequested();
     await cheerpjInit({ version: 8 });
     cheerpjCreateDisplay(-1, -1, document.getElementById("game"));
     document.getElementById("export").hidden = !smee;
