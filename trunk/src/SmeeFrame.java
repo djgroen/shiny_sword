@@ -49,8 +49,9 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
   private JFrame jframeparent = this;
 
   SmeePanel screen;
-  int twidth = 1920;
-  int theight = 1080;
+  // Fit the screen (in the browser: the CheerpJ display), up to Full HD.
+  int twidth = Math.min(1920, java.awt.Toolkit.getDefaultToolkit().getScreenSize().width);
+  int theight = Math.min(1080, java.awt.Toolkit.getDefaultToolkit().getScreenSize().height);
 
   int scrwidth = twidth * 3 / 5;
   int scrheight = theight - 100;
@@ -74,6 +75,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     Tile_Groups = TileGroup.ReadTileGroupsFromDirectory();
 
     this.setVisible(false);
+    this.setUndecorated(true);
 
     /*
      * IMAGE PRELOAD
@@ -178,12 +180,15 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     if (Buffer.getCurLayer() < 3 || Buffer.getCurLayer() == 6) {
       if (!show_tilegroups) {
 
+        f.setColor(Color.BLACK);
+        f.fillRect(scrx + scrwidth + 10, scry + scrheight + 24, 47, 47);
+        f.fillRect(scrx + scrwidth + 60, scry + scrheight + 24, 47, 47);
         f.drawImage(cur_map.getTileset().getTileContents(Buffer.getCurTile(0)),
             scrx + scrwidth + 10, scry + scrheight + 24, scrx + scrwidth + 57,
-            scry + scrheight + 71, 0, 0, 47, 47, new Color(0), this);
+            scry + scrheight + 71, 0, 0, 47, 47, this);
         f.drawImage(cur_map.getTileset().getTileContents(Buffer.getCurTile(1)),
             scrx + scrwidth + 60, scry + scrheight + 24, scrx + scrwidth + 107,
-            scry + scrheight + 71, 0, 0, 47, 47, new Color(0), this);
+            scry + scrheight + 71, 0, 0, 47, 47, this);
 
       } else { // draw current tile groups
 
@@ -199,8 +204,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         y = ConvertImage.scaleImage(y, Tile_Groups.get(i).w(),
             Tile_Groups.get(i).h(), 48, 48);
         f.drawImage(y, scrx + scrwidth + 10, scry + scrheight + 24, scrx
-            + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, new Color(0),
-            this);
+            + scrwidth + 57, scry + scrheight + 71, 0, 0, 47, 47, this);
 
         BufferedImage z = Lib_Image.renderTileGroup(Buffer.getCurMap(), u,
             Tile_Groups.get(j).w(), Tile_Groups.get(j).h(), Tile_Groups.get(j)
@@ -208,8 +212,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
         z = ConvertImage.scaleImage(z, Tile_Groups.get(j).w(),
             Tile_Groups.get(j).h(), 48, 48);
         f.drawImage(z, scrx + scrwidth + 60, scry + scrheight + 24, scrx
-            + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47,
-            new Color(0), this);
+            + scrwidth + 107, scry + scrheight + 71, 0, 0, 47, 47, this);
 
       }
     } else {
@@ -238,8 +241,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     for (int i = start; i < maxt; i++) {
       f.drawImage(cur_map.getTileset().getTileContents(i), tsx
           + (((i - start) % tswidth_t) * (Buffer.tilesize + 1)), tsy
-          + (((i - start) / tswidth_t) * (Buffer.tilesize + 1)), new Color(0),
-          this);
+          + (((i - start) / tswidth_t) * (Buffer.tilesize + 1)), this);
     }
   }
 
@@ -270,8 +272,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
           .get(i).tiles(), Tile_Groups.get(i).w(), Tile_Groups.get(i).h(),
           Tile_Groups.get(i).layers()), tsx
           + (((i - start) % tgwidth_t) * (2 * Buffer.tilesize + 2)), tsy
-          + (((i - start) / tgwidth_t) * (2 * Buffer.tilesize + 2)), new Color(
-          0), this);
+          + (((i - start) / tgwidth_t) * (2 * Buffer.tilesize + 2)), this);
     }
   }
 
@@ -283,7 +284,7 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     f.drawString(mouseover, 900, scrheight + 72);
   }
 
-  int row1y = 36;
+  int row1y = 30; // leaves a margin below the 60px buttons
   int row2y = 62;
 
   String[] button_names = {"Resize Map","Save Map As","Load Map","Tile Editor","New Map","Export To PNG","Save Tileset As","Load Tileset","Toggle Roofs","Sprite Editor"};  
@@ -422,12 +423,12 @@ public class SmeeFrame extends JFrame implements ActionListener, KeyListener,
     button6 = b6A;
     
     switch(button_number) {
-        case 1: button1 = b1B;
-        case 2: button2 = b2B;
-        case 3: button3 = b3B;
-        case 4: button4 = b4B;
-        case 5: button5 = b5B;
-        case 6: button6 = b6B;
+        case 1: button1 = b1B; break;
+        case 2: button2 = b2B; break;
+        case 3: button3 = b3B; break;
+        case 4: button4 = b4B; break;
+        case 5: button5 = b5B; break;
+        case 6: button6 = b6B; break;
     }
             
   }

@@ -59,7 +59,7 @@ public class TileGroup {
 	public void Read(String name) {
 		p = new Properties();
 		try {
-			p.load(new FileInputStream("maps\\tilegroups\\" + name));
+			p.load(new FileInputStream("maps/tilegroups/" + name));
 		} catch (IOException e) {
 			System.out.println("Error reading properties file! Attempted to read property: "+name);
 		}
@@ -91,7 +91,7 @@ public class TileGroup {
 	}
 
 	public static Vector<TileGroup> ReadTileGroupsFromDirectory() {
-		Vector<String> filenames = GetFilesInDir("maps\\tilegroups");
+		Vector<String> filenames = GetFilesInDir("maps/tilegroups");
 		Vector<TileGroup> groups = new Vector<TileGroup>();
 		for (int i = 0; i < filenames.size(); i++) {
 			groups.add(new TileGroup(filenames.get(i)));

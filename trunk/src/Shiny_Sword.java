@@ -54,7 +54,7 @@ class Shiny_Sword {
     Buffer.firstPlayer();
 
     /* Initializing Jukebox */
-    // int type = Lib_Util.initScriptFile("maps\\start.scriptfile");
+    // int type = Lib_Util.initScriptFile("maps/start.scriptfile");
     // Buffer.map_type = type;
     Buffer.map_type = 0;
     Buffer.currentMusic = "music/grotto1.mid";

@@ -613,7 +613,6 @@ public class Lib_Image {
             }
             heightDifference = heightOffset - map.getValue(i, j+1, 7);
             if(heightDifference > 0) {
-              System.out.println(i+" "+j+" "+heightDifference+" "+heightOffset+" "+map.getValue(i, j+1, 7));
               
               //g.fillRect(xpos, ypos + Buffer.tilesize, Buffer.tilesize, heightDifference);
               

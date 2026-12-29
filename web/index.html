@@ -6,20 +6,66 @@
 <title>The Shiny Sword</title>
 <style>
   body { margin:0; background:#111; color:#ddd; font-family:sans-serif; text-align:center }
-  #game { margin:0 auto }
+  #game { margin:0 auto; width:1024px; height:768px }
+  .editor { overflow:hidden }
+  .editor p { margin:4px }
+  .editor #status { display:none }
+  .editor #game { width:100vw; height:calc(100vh - 36px) }
+  a { color:#8cf }
 </style>
 <script src="https://cjrtnc.leaningtech.com/4.3/loader.js"></script>
 </head>
 <body>
 <p id="status">Loading The Shiny Sword… the first visit takes a while.</p>
+<p><a href="?">Game</a> | <a href="?app=smee">SMEE map editor</a>
+  <span id="export" hidden> | <input id="path" value="maps/mymap.smf" size="30">
+  <button id="download">Download file</button></span>
+  | <button id="reset">Reset game data</button></p>
 <div id="game"></div>
 <script>
+const smee = new URLSearchParams(location.search).get("app") === "smee";
+if (smee) {
+  document.body.className = "editor";
+  document.title = "SMEE - Shiny Sword map editor";
+}
+document.getElementById("download").onclick = async () => {
+  const path = document.getElementById("path").value.trim();
+  try {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(await cjFileBlob("/files/" + path));
+    link.download = path.split("/").pop();
+    link.click();
+  } catch (e) {
+    alert("Could not read " + path);
+  }
+};
+document.getElementById("reset").onclick = () => {
+  if (!confirm("Delete all saves and edited maps stored in this browser? This cannot be undone.")) return;
+  sessionStorage.setItem("reset", "1");
+  location.reload(); // delete on the next load, before CheerpJ opens the storage
+};
+async function resetIfRequested() {
+  if (!sessionStorage.getItem("reset")) return;
+  sessionStorage.removeItem("reset");
+  const stores = (await indexedDB.databases()).filter(db => db.name.startsWith("cjFS"));
+  if (!stores.length) alert("No stored game data was found, so nothing was deleted.");
+  for (const db of stores) {
+    await new Promise((done, fail) => {
+      const request = indexedDB.deleteDatabase(db.name);
+      request.onsuccess = done;
+      request.onerror = () => fail(request.error);
+      request.onblocked = () => alert("Close other game or SMEE tabs to finish the reset.");
+    });
+  }
+}
 (async () => {
   try {
+    await resetIfRequested();
     await cheerpjInit({ version: 8 });
-    cheerpjCreateDisplay(1024, 768, document.getElementById("game"));
+    cheerpjCreateDisplay(-1, -1, document.getElementById("game"));
+    document.getElementById("export").hidden = !smee;
     const base = "/app" + location.pathname.replace(/[^/]*$/, "");
-    await cheerpjRunMain("WebLauncher", base + "game.jar", base + "assets.zip");
+    await cheerpjRunMain("WebLauncher", base + "game.jar", base + "assets.zip", smee ? "Smee" : "Shiny_Sword");
   } catch (e) {
     document.getElementById("status").textContent = "Could not start: " + e;
   }

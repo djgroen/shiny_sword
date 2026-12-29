@@ -28,10 +28,10 @@ public class ContextMenu {
   public static String Screen = "MainMenu";
   // MainMenu, Status, Item, Spells, Study
 
-  static Image status_image = LoadImage.getImage("interface\\new\\status.png");
-  static Image study_image = LoadImage.getImage("interface\\new\\study.png");
-  static Image item_image = LoadImage.getImage("interface\\new\\item.png");
-  static Image spells_image = LoadImage.getImage("interface\\new\\spells.png");
+  static Image status_image = LoadImage.getImage("interface/new/status.png");
+  static Image study_image = LoadImage.getImage("interface/new/study.png");
+  static Image item_image = LoadImage.getImage("interface/new/item.png");
+  static Image spells_image = LoadImage.getImage("interface/new/spells.png");
 
   private static void MainMenu() {
     Option = "Status";

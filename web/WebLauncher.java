@@ -1,7 +1,7 @@
 import java.io.*;
 import java.util.zip.*;
 
-/** Unpacks the game data into the working directory once, then starts the game. */
+/** Unpacks the game data into the working directory once, then starts the game or SMEE. */
 public class WebLauncher {
   public static void main(String[] args) throws Exception {
     File marker = new File(".unpacked");
@@ -20,7 +20,7 @@ public class WebLauncher {
       }
       marker.createNewFile();
     }
-    java.lang.reflect.Method m = Class.forName("Shiny_Sword").getDeclaredMethod("main", String[].class);
+    java.lang.reflect.Method m = Class.forName(args.length > 1 ? args[1] : "Shiny_Sword").getDeclaredMethod("main", String[].class);
     m.setAccessible(true);
     m.invoke(null, (Object) new String[0]);
   }
