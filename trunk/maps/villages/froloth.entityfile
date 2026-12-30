@@ -23,10 +23,10 @@
 3.eventfile=froloth.events
 3.event=drana00
 
-3.tx=34
-3.ty=33
-3.source=sprites/brownie_female.png
-3.portrait=skinnyelf.png
-3.responsive=smart
-3.eventfile=froloth.events
-3.event=thea00
+4.tx=34
+4.ty=33
+4.source=sprites/brownie_female.png
+4.portrait=skinnyelf.png
+4.responsive=smart
+4.eventfile=froloth.events
+4.event=thea00

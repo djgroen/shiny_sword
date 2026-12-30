@@ -1,6 +1,6 @@
 general.nextmap=start
 general.maptype=walkabout
-general.music=music/strings2.mid
+general.music=music/strings2.MID
 general.startx=43
 general.starty=34
 general.linkedtileset=kalavia.tiles

@@ -91,8 +91,8 @@
 
 13.name=mephos2a
 13.text.0=This quest is trickier. Lafebre Ducati, a famous archaeological explorer here in Azrat, has gone missing.
-13.next.1=He has supposedly been last sighted at the entrance of the Ziggurat. If this is true, then you'll be facing some tough opposition.
-13.next.2=The Ziggurat is home to many ReAssembled, those who have woken up from the dead. And there are rumours of even more sinister creatures residing there.
+13.text.1=He has supposedly been last sighted at the entrance of the Ziggurat. If this is true, then you'll be facing some tough opposition.
+13.text.2=The Ziggurat is home to many ReAssembled, those who have woken up from the dead. And there are rumours of even more sinister creatures residing there.
 13.next.0=mephos2a2
 
 14.name=mephos2a2

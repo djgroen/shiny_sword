@@ -4,7 +4,7 @@
 0.type=switch
 0.text.0={if qnaemora==0 say}>>naemorawakesup
 0.text.1={if qnaemora==1 say}>>naemoranewtown
-0.text.1={if qnaemora==2 say}>>naemoraflavour
+0.text.2={if qnaemora==2 say}>>naemoraflavour
 
 1.name=naemorawakesup
 1.type=text

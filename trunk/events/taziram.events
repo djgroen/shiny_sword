@@ -79,7 +79,7 @@
 15.text.1={if oChurchOfTheQuestionMark>0}
 15.next.1=mazrik02
 
-16.name=mazrik01
+16.name=mazrik02
 16.type=prompt
 16.text.0=Welcome Follower! How is it I can or cannot help you?
 16.text.1=I would like to donate to the Church.

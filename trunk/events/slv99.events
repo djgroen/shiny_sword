@@ -64,7 +64,7 @@
 10.text.1=~pf-~So you're basically a slave then?>>slv05
 10.text.2=You sounds quite sophisticated...for a labourer...>>slv06
 10.text.3=Oh, I didn't know all that. That was enlightening, thank you.
-10.text.3=~pf-~[...]
+10.text.4=~pf-~[...]
 
 11.name=slv05
 11.text.0=I suppose many people consider us as such.

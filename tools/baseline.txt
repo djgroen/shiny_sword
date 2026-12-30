@@ -1,9 +1,5 @@
-events/animals.events: key '0.name' is set twice; only the last value is used
-events/animals.events: key '0.text.0' is set twice; only the last value is used
 events/lace.events: event 'lace00' is also defined in events/toth/lace.events, events/toth2/lace.events
 events/legion/vulgar.events: event 'vulgarRepatriate' does not exist
-events/mephos.events: event 'He has supposedly been last sighted at the entrance of the Ziggurat. If this is true, then you'll be facing some tough opposition.' does not exist
-events/mephos.events: event 'The Ziggurat is home to many ReAssembled, those who have woken up from the dead. And there are rumours of even more sinister creatures residing there.' does not exist
 events/moshtar.events: event 'moshtar00' is also defined in events/toth/moshtar.events, events/toth2/moshtar.events
 events/rebels.events: event 'torst00' is also defined in events/rebels/torst.events
 events/rebels.events: event 'torst01' is also defined in events/rebels/torst.events
@@ -18,9 +14,6 @@ events/rebels.events: event 'torstquest1b' is also defined in events/rebels/tors
 events/rebels.events: event 'torstquest1done' is also defined in events/rebels/torst.events
 events/rebels.events: event 'torsttoobad' is also defined in events/rebels/torst.events
 events/rebels/delia.events: event 'deliaRepatriate' does not exist
-events/slv99.events: key '10.text.3' is set twice; only the last value is used
-events/taziram.events: event 'mazrik01' is defined twice; loading stops at the second one
-events/taziram.events: event 'mazrik02' does not exist
 events/toth/lace.events: event 'lacebuild' is also defined in events/toth2/lace.events
 events/toth/lace.events: event 'laceflavour' is also defined in events/toth2/lace.events
 events/toth/lace.events: event 'laceguildbuild' is also defined in events/toth2/lace.events
@@ -46,7 +39,6 @@ events/toth/naemora.events: event 'naemoraguildbuild' is also defined in events/
 events/toth/naemora.events: event 'naemoraguildopen' is also defined in events/toth2/naemora.events
 events/toth/naemora.events: event 'naemoranewtown' is also defined in events/toth2/naemora.events
 events/toth/naemora.events: event 'naemorawakesup' is also defined in events/toth2/naemora.events
-events/toth/naemora.events: key '0.text.1' is set twice; only the last value is used
 events/toth/seolean.events: event 'seolean00' is also defined in events/toth2/seolean.events
 events/toth/seolean.events: event 'seoleanbuildmeetinghouse' is also defined in events/toth2/seolean.events
 events/toth/seolean.events: event 'seoleanguildbuild' is also defined in events/toth2/seolean.events
@@ -83,25 +75,17 @@ events/toth/toth-youth.events: event 'yZandor' is also defined in events/toth2/t
 events/toth/toth-youth.events: event 'ydreamsequence' is also defined in events/toth2/toth-youth.events
 events/toth/toth-youth.events: event 'zandorintro' is also defined in events/toth2/toth-youth.events
 events/toth/toth-youth.events: event 'zandorshop' is also defined in events/toth2/toth-youth.events
-events/toth/toth-youth.events: text file 'toth/the-earthquake.txt' not found
-events/toth2/naemora.events: key '0.text.1' is set twice; only the last value is used
-events/toth2/toth-youth.events: text file 'toth/the-cataclysm.txt' not found
 maps/auria.scriptfile: map 'maps/auria/hourfarm.scriptfile' not found
 maps/auria/abandoned-fortress-walk.scriptfile: map 'maps/azrat/abandoned-fortress-walk.scriptfile' not found
 maps/auria/axialtoweroutside.scriptfile: map 'maps/cliff-to-paluna2.scriptfile' not found
 maps/auria/cliff-to-paluna.scriptfile: map 'maps/cliff-to-paluna2.scriptfile' not found
 maps/azrat-crossing.entityfile: portrait 'portraits/questionpriestess.png' not found
-maps/azrat-crossing.scriptfile: event file 'events/azrat-crossing' not found
-maps/azrat-southbarracks.scriptfile: music 'music/strings2.mid' not found
-maps/azrat/golddistrict.scriptfile: music 'music/piano2.mid' not found
 maps/azrat/zigtop.scriptfile: map 'maps/ziggurat-walkabout.scriptfile' not found
 maps/battles/cliffside.scriptfile: map 'maps/ratcliffs.scriptfile' not found
 maps/battles/snakepit.scriptfile: map 'maps/wilderness/snakepit-walk.scriptfile' not found
-maps/cotqm/trial2.scriptfile: music 'music/drumbirds.mid' not found
 maps/crypts/narvhad.scriptfile: map 'maps/crypts/narvhad1.scriptfile' not found
 maps/dungeons/rb4-walk.scriptfile: map 'maps/dungeons/rb5.scriptfile' not found
 maps/dungeons/rb4.scriptfile: map 'maps/dungeons/rb5.scriptfile' not found
-maps/rural/celers-farm.entityfile: event 'horse' does not exist
 maps/sewers/taz-sewers.scriptfile: key 'zone.5.mark' is set twice; only the last value is used
 maps/sewers/taz-sewers.scriptfile: map 'maps/sewers/councillary-sewers.scriptfile' not found
 maps/sewers/taz-sewers.scriptfile: map 'maps/sewers/gold-sewers.scriptfile' not found
@@ -111,17 +95,10 @@ maps/start.entityfile: image 'sprites/kyra.gif' not found
 maps/start.scriptfile: map 'maps/redeemers.scriptfile' not found
 maps/start.scriptfile: map 'maps/world1.scriptfile' not found
 maps/taziram.entityfile: portrait 'portraits/questionpriestess.png' not found
-maps/taziram.scriptfile: event 'taziram.txt' does not exist
-maps/taziram.scriptfile: music 'music/strings1.mid' not found
-maps/villages/froloth.entityfile: key '3.event' is set twice; only the last value is used
-maps/villages/froloth.entityfile: key '3.tx' is set twice; only the last value is used
-maps/villages/froloth.entityfile: key '3.ty' is set twice; only the last value is used
 maps/villages/toth.entityfile: event 'ySnake' does not exist
 maps/villages/uxol.entityfile: event 'ySnake' does not exist
 maps/wilderness/lake_of_reflection.scriptfile: map 'maps/dungeons/catacombs_of_reflection.scriptfile' not found
-maps/wilderness/lake_of_reflection.scriptfile: map 'maps/new-toth.scriptfile' not found
 maps/wilderness/lake_of_reflection.scriptfile: music 'music/TMP4.mid' not found
 maps/wilderness/mines-outside.scriptfile: map 'maps/mines/cardoro.scriptfile' not found
 maps/wilderness/mines-outside.scriptfile: map 'maps/small/sleeping-sorx.scriptfile' not found
-maps/wilderness/outside-toth.entityfile: key '2.ty' is set twice; only the last value is used
 maps/wilderness/outside-toth.scriptfile: music 'music/TMP4.mid' not found

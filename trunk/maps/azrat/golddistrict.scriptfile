@@ -1,6 +1,6 @@
 general.nextmap=azrat/arena-outside
 general.maptype=walkabout
-general.music=music/piano2.mid
+general.music=music/piano2.MID
 general.startx=8
 general.starty=20
 general.repeating=no

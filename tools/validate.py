@@ -102,7 +102,7 @@ def main():
             elif re.match(r"\d+\.text\.\d+$", key) and ">>" in value:
                 need_event(path, value.split(">>")[1])
             elif re.match(r"\d+\.textfile$", key):
-                need(path, value, "text file")
+                need(path, value and f"texts/{value}", "text file")
 
     for path in files("maps/**/*.scriptfile"):
         data = properties(path)

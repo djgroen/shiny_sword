@@ -125,8 +125,8 @@ public class WalkMap implements Serializable {
           this.tiles[i][j][1] = TileValCheck(t[i][j][1],i,j,1);
           this.tiles[i][j][2] = TileValCheck(t[i][j][2],i,j,2);
           this.tiles[i][j][3] = t[i][j][3];
-          this.tiles[i][j][3] = t[i][j][4];
-          this.tiles[i][j][3] = t[i][j][5];
+          this.tiles[i][j][4] = t[i][j][4];
+          this.tiles[i][j][5] = t[i][j][5];
           if(numlayers_smf>6) {
             this.tiles[i][j][6] = TileValCheck(t[i][j][6],i,j,6);
             if(numlayers_smf>7) {
